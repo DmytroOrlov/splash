@@ -12,9 +12,11 @@
 #include "TestChecks.hpp"
 #include "ane/Handoff.hpp"
 #include "metal/MetalBackend.hpp"
+#include "ops/AneFfn.hpp"
 
 #import <Metal/Metal.h>
 
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -384,6 +386,90 @@ void eventsNeverDecrease(MetalBackend &backend) {
   std::cout << "PASS a shared event never decreases\n";
 }
 
+// [Gate 4 / U-01] The outstanding count (Handoff::outstanding): the evaluations
+// the agent has been started for, or queued for itself, and has not been told
+// back. Each one keeps the surfaces, the shared event and the program it runs on
+// borrowed until its report arrives, so the fourth witness counts them rather
+// than asking whether the handoff retired. Reading the count waits for nothing,
+// starts nothing and cancels nothing; a report the test holds is what stands.
+void outstandingAreCounted(MetalBackend &backend) {
+  const auto settled = [&](std::function<bool()> done) {
+    const auto deadline = AwakeClock::now() + std::chrono::seconds(5);
+    while (!done() && AwakeClock::now() < deadline)
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    return done();
+  };
+  ane::Handoff handoff(backend, kBound);
+  std::mutex parkMutex;
+  std::condition_variable wake;
+  bool handed = false;
+  ane::Handoff::Report held;
+  const ane::Handoff::Start hold = [&](const SharedEvent &, uint64_t, uint64_t,
+                                       ane::Handoff::Report report) {
+    {
+      std::lock_guard lock(parkMutex);
+      held = std::move(report);
+      handed = true;
+    }
+    wake.notify_all();
+  };
+  const uint64_t ready = handoff.next(), done = handoff.next();
+  handoff.queue(ready, done, hold);
+  require(settled([&] { return handed; }), "the job the test holds the report of never started");
+  require(handoff.outstanding() == 1 && !handoff.idle() && handoff.outstanding() > 0,
+          "an evaluation the agent has not reported was not counted");
+  held(true);
+  require(settled([&] { return handoff.outstanding() == 0 && handoff.idle(); }),
+          "the report did not retire its count");
+  std::cout << "PASS unreported evaluations are counted, and each report retires its own\n";
+}
+
+void partialQueueFailureReleasesSubmittedWaits(MetalBackend &backend) {
+  ane::Handoff handoff(backend, std::chrono::seconds(10));
+  const auto firstReady = handoff.next(), firstDone = handoff.next();
+  const auto secondReady = handoff.next(), secondDone = handoff.next();
+  auto marker = zeroed(backend);
+  const std::array dispatches{addition(marker, 1, 1)};
+  const std::array events{EventStep{0, handoff.event(), firstDone, EventStep::Kind::Wait},
+                          EventStep{0, handoff.event(), secondDone, EventStep::Kind::Wait}};
+  auto ticket = backend.submitCommandAsync(Command{dispatches, events});
+  ane::Handoff::Report held;
+  handoff.queue(firstReady, firstDone, [&](const SharedEvent &, uint64_t, uint64_t, ane::Handoff::Report report) {
+    held = std::move(report);
+  });
+  handoff.queue(secondReady, secondDone, [](const SharedEvent &, uint64_t, uint64_t, ane::Handoff::Report) {
+    throw std::runtime_error("partial queue refusal");
+  });
+  static_cast<void>(ticket.wait());
+  require(reached(handoff.event()) >= secondDone && handoff.retired() &&
+              handoff.outstanding() == 1 && !handoff.idle(),
+          "submitted wait was not released while its accepted report was held");
+  held(true);
+  require(handoff.idle() && handoff.outstanding() == 0,
+          "accepted report did not discharge the partial submission");
+  std::cout << "PASS partial queue failure released Metal waits before accepted report retirement\n";
+}
+
+void preparationWaitsForActualCallback(MetalBackend &backend) {
+  auto scratch = zeroed(backend);
+  const std::array dispatches{addition(scratch, 1, 1)};
+  std::promise<void> release;
+  const auto gate = release.get_future().share();
+  auto ticket = backend.submitCommandAsync(Command{dispatches, {}}, [gate] { gate.wait(); });
+  const auto timing = ticket.wait();
+  const bool owedAfterLogicalCompletion = !backend.callbacksRetired();
+  auto retired = std::async(std::launch::async, [&] {
+    ops::AneFfn::waitForPreparation(backend);
+  });
+  const bool returnedEarly = retired.wait_for(std::chrono::milliseconds(20)) == std::future_status::ready;
+  release.set_value();
+  retired.get();
+  require(owedAfterLogicalCompletion && !returnedEarly && backend.callbacksRetired() &&
+              timing.wallSeconds > 0.0,
+          "synchronous preparation released scratch before the real callback retired");
+  std::cout << "PASS preparation retained scratch after logical completion until Metal callback retirement\n";
+}
+
 } // namespace
 
 int main(int argc, const char *argv[]) {
@@ -404,6 +490,9 @@ int main(int argc, const char *argv[]) {
       }
       times(backend);
       cancels(backend);
+      outstandingAreCounted(backend);
+      partialQueueFailureReleasesSubmittedWaits(backend);
+      preparationWaitsForActualCallback(backend);
     } catch (const std::exception &error) {
       std::cout << "FAIL " << error.what() << '\n';
       return 1;

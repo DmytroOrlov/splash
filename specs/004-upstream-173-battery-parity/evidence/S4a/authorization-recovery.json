@@ -1,0 +1,11 @@
+{
+  "previousFailure": "Authorization package path unavailable",
+  "verifiedPackageSha256": "a25dbae6524407f824786b71d5dd0ccf242e2ac5e136809e25340499a850447a",
+  "verifiedPackageMembers": 569,
+  "verifiedSourceCount": 950,
+  "verifiedLinkWitnesses": 10,
+  "productionSourceDelta": [],
+  "newBuildExecutions": [],
+  "newTestExecutions": [],
+  "timestamp": "2026-11-26T18:37:20.231232+00:00"
+}

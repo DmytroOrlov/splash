@@ -1,0 +1,14 @@
+{
+  "operatorApproval": "SPLASH_APPROVE_D05_ENGINE_BUDGET=38080",
+  "scope": "exact checker conflict block only",
+  "upstreamReference": 31209,
+  "resolvedCount": 38080,
+  "approvedCeiling": 38080,
+  "headroom": 0,
+  "originalSourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "successorSourceManifestSha256": "bde0a7c1540323c62b0dc0518f68190112e2a2c0b03148142f04555beb9665bf",
+  "oldCheckerSha256": "b24c5d894bd580b3b05d1fbb11d44aa72ade18b4bd11de8ad02e9aa5be7ebc2f",
+  "newCheckerSha256": "59fbc338674adb29f379f9a53a4239796a3e276885ef06c37e607dbbd3a0a2f3",
+  "T089Authorized": false,
+  "noOtherGateWaiver": true
+}

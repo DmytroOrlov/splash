@@ -1,0 +1,4 @@
+17:35:47 TTFT of request 7: 55.1762 ms: own prefill 55.1252, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.0510839
+17:35:47 Weights released on request; the next request restores them
+17:35:48 TTFT of request 1: 0.0767909 ms: own prefill 0.0307491, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.0460418
+native fd transport tests passed

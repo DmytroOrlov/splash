@@ -1,0 +1,34 @@
+{
+  "approval": "operator explicit SPLASH_APPROVE_S5_CONDITIONAL_SKIPS=1 at application",
+  "scope": "S5 only; no S6 physical or repository gate waiver",
+  "swift": {
+    "AppFlowTests": {
+      "reason": "SPLASH_APP_MODELS absent; SPLASH_RUNTIME absent",
+      "tests": [
+        "thisMacIsSupportedAndGetsSuggestions",
+        "aModelInstallsStartsServesAndStops",
+        "switchingStopsOneModelAndStartsTheNext",
+        "modelFilesOnThisMacStartAndAnswer",
+        "aStartThatFailsSaysWhy",
+        "aBusyPortFailsAtOnce",
+        "quittingStopsEverythingAndStartsNothing",
+        "aRelaunchStopsTheServerACrashLeftBehind",
+        "aDownloadReportsProgressCancelsAndResumes"
+      ],
+      "disposition": "conditional not executed; integrated/physical evidence remains S6/T092"
+    },
+    "snapshotExports": {
+      "reason": "SPLASH_APP_SNAPSHOTS absent",
+      "tests": [
+        "aRefusalAStopAndATakeFrameByFrame",
+        "atItsTopAndScrolled",
+        "aSwitchFrameByFrame",
+        "showcase",
+        "whileAReplyStreams"
+      ],
+      "disposition": "conditional export-only not executed"
+    }
+  },
+  "optionalClientFish": "outside authorized S5 commands, not executed; no S6 waiver",
+  "knownIssue": "WaitForTests.aConditionThatStaysFalseStillTimesOut intentionally expects failure of bounded wait, executed and passed"
+}

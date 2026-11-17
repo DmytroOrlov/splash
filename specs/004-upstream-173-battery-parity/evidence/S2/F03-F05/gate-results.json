@@ -1,0 +1,62 @@
+[
+  {
+    "name": "engine",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/Scheduler.cpp",
+        "runtime/model/DraftContextPlan.cpp",
+        "runtime/engine/KvPool.cpp",
+        "runtime/engine/KvCache.cpp",
+        "runtime/engine/StateCache.cpp",
+        "runtime/engine/Cache.cpp",
+        "runtime/engine/WriteBehind.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "runtime/engine/Engine.cpp",
+        "runtime/engine/EngineMemory.cpp",
+        "runtime/engine/PassCommand.cpp",
+        "runtime/engine/WeightResidency.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/model/SlotFile.cpp",
+        "dev/tests/engine/engine_requests_test.cpp",
+        "dev/tests/engine/engine_checkpoints_test.cpp",
+        "dev/tests/engine/engine_commands_test.cpp",
+        "dev/tests/engine/engine_memory_test.cpp",
+        "dev/tests/engine/engine_spill_test.cpp",
+        "dev/tests/engine/engine_disk_test.cpp",
+        "dev/tests/engine/engine_memory_rules_test.cpp",
+        "dev/tests/engine/engine_release_property_test.cpp",
+        "dev/tests/engine/TimingProfile.cpp",
+        "dev/tests/engine/engine_test_main.cpp",
+        "-o",
+        "build/engine-tests/engine"
+      ],
+      "exitCode": 0,
+      "timestamp": "2026-11-26T16:11:04.423218+00:00",
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/logs/engine-compile.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/engine"
+      ],
+      "exitCode": 0,
+      "timestamp": "2026-11-26T16:11:07.881808+00:00",
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/logs/engine-run.log",
+      "logSha256": "e34e7c01e9a1fcc91a0f5c7823c4fd58a70977f3022469ae5c3a1bfb1d1d00b0"
+    },
+    "binarySha256": "5ad66125f645343a28dfa17aa16a25ce171129cb557e974b35d9c7ade7926f6c"
+  }
+]

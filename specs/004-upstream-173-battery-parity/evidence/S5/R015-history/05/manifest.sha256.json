@@ -1,0 +1,10 @@
+{
+  "before/app/Tests/SplashTests/DrawerTests.swift": "30b25259d53d564b808bc48ae6f10b09c39729f69079ff99a26c78518c4841a3",
+  "checkout/app/Tests/SplashTests/DrawerTests.swift": "1be0cb9d548bc8377775285cb9fd1a5918fba5ea9d3e068e5408711f83186e4c",
+  "checkout/specs/004-upstream-173-battery-parity/evidence/S5/source-manifest-after-R015.json": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "swift-full-detached.log": "32c05fb1720a6fb65d1ea9a37582147e562c343cc6e792e02cd4e242a6dbae15",
+  "swift-drawer-detached.log": "ad7d9afa2add43f82fe0fd3126553e440905c6bb50dd668c96ee880cc62a6f9f",
+  "outcome.json": "c6c8f5f9b7d494790ba36a8d75e065e653770972f51a37d36ef3dfcffde269ca",
+  "stdout.log": "c6c8f5f9b7d494790ba36a8d75e065e653770972f51a37d36ef3dfcffde269ca",
+  "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "S4a-F01",
+    "slice": "S4a",
+    "severity": "blocking",
+    "owner": "S4a implementation",
+    "status": "CLOSED",
+    "evidenceRequired": "Terminal publication after an exception following unique completion election, exactly-once notification, independent actual driver retirement.",
+    "closureEvidence": [
+      "runtime/metal/MetalBackend.mm:587,1187-1197,1263-1291",
+      "metal_backend_test.mm::completionProcessingFailure",
+      "logs/F01-F02-run-metal-backend.log: 63 passed, 0 failed",
+      "External correction review ACCEPT",
+      "S4A-REVIEW-008 independent closure assessment"
+    ]
+  },
+  {
+    "id": "S4a-F02",
+    "slice": "S4a",
+    "severity": "blocking",
+    "owner": "S4a implementation",
+    "status": "CLOSED",
+    "evidenceRequired": "Historical duplicate-layer refusal preserved at the target unjoined-step boundary without encoding dispatches.",
+    "closureEvidence": [
+      "dev/tests/engine/ane_ffn_test.mm:766-781",
+      "ane_ffn_test.mm::refusals",
+      "logs/F01-F02-run-ane-ffn-split.log: exit 0",
+      "Legal post-join repetition retained",
+      "External correction review ACCEPT",
+      "S4A-REVIEW-008 independent closure assessment"
+    ]
+  }
+]

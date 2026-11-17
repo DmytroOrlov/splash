@@ -1,0 +1,162 @@
+Building for debugging...
+[Pre-planning 1 / 272]
+[Planning deferred tasks]
+[1 / 78] SwiftTerm_SwiftTerm
+[12 / 73]
+[12 / 66]
+[13 / 67] SwiftTermBuildInfoGenerator-product
+[23 / 103]
+[28 / 103]
+[32 / 103]
+[36 / 103]
+[39 / 103]
+[44 / 103]
+[45 / 103]
+[46 / 103]
+[47 / 103]
+[50 / 103] SwiftTermBuildInfoGenerator-product
+[52 / 103] SwiftTermBuildInfoGenerator-product
+warning: missing creator for mutated node: ('/Users/do/git/splash/app/.build/out/Products/Debug/SwiftTerm_SwiftTerm.bundle/Contents/MacOS')
+[56 / 102] SwiftTerm_SwiftTerm
+[57 / 102] SwiftTerm_SwiftTerm
+[61 / 102] SwiftTerm
+[62 / 103] SwiftTerm
+[77 / 154]
+[86 / 154]
+[88 / 154]
+[94 / 154]
+[96 / 154]
+[113 / 154] SwiftTerm
+[121 / 154] SwiftTerm
+[121 / 154] Splash-product
+[131 / 263]
+[134 / 263]
+[142 / 263] SwiftTerm
+[145 / 263] SwiftTerm
+[154 / 263]
+[156 / 263]
+[160 / 263]
+[166 / 263]
+[170 / 263]
+[172 / 263]
+[173 / 263]
+[188 / 263]
+[191 / 263]
+[195 / 263]
+[197 / 263]
+[202 / 263]
+[217 / 263] Splash-product
+[218 / 263] Splash-product
+[220 / 263] Splash-product
+[222 / 263] Splash-product
+[224 / 263] Splash-product
+[227 / 263] Splash-product
+[229 / 263] Splash-product
+[237 / 263] Splash
+[239 / 261] SplashTests-product
+[239 / 261] Splash-product
+[239 / 261] Splash
+[239 / 261] Splash-product
+[239 / 261] Splash
+[241 / 261] Splash-product
+[243 / 261] Splash-product
+[250 / 261] SplashTests-product
+[251 / 281]
+[255 / 281]
+[270 / 281] SplashTests-product
+/Users/do/git/splash/app/Tests/SplashTests/MainViewTests.swift:45:48: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'window.contentView.flatMap(field)' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m43 |[0;0m         }
+ [0;36m44 |[0;0m         try await waitFor(window.contentView.flatMap(field) != nil)
+ [0;36m45 |[0;0m         window.makeFirstResponder(try #require([4;39mwindow.contentView.flatMap(field)[0;0m))
+    [0;36m|[0;0m                                                `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'window.contentView.flatMap(field)' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m46 |[0;0m         try await waitFor((window.firstResponder as? NSTextView)?.isFieldEditor == true)
+ [0;36m47 |[0;0m         // SwiftUI sees where the keyboard went, as it does before the user's next key.
+[275 / 281] SplashTests-product
+/Users/do/git/splash/app/Tests/SplashTests/DrawerTests.swift:713:16: [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m711 |[0;0m         var name = [CChar](repeating: 0, count: 256)
+[0;36m712 |[0;0m         proc_name(pid, &name, UInt32(name.count))
+[0;36m713 |[0;0m         return String(cString: name)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m714 |[0;0m     }
+[0;36m715 |[0;0m 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[277 / 281] SplashTests-product
+Build complete! (25,02 sec)
+Test Suite 'All tests' started at 2026-11-27 13:06:01.794.
+Test Suite 'All tests' passed at 2026-11-27 13:06:01.800.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+➜ Suite AppFlowTests skipped.
+➜ Test thisMacIsSupportedAndGetsSuggestions() skipped.
+➜ Test aModelInstallsStartsServesAndStops() skipped.
+➜ Test switchingStopsOneModelAndStartsTheNext() skipped.
+➜ Test modelFilesOnThisMacStartAndAnswer() skipped.
+➜ Test aStartThatFailsSaysWhy() skipped.
+➜ Test aBusyPortFailsAtOnce() skipped.
+➜ Test quittingStopsEverythingAndStartsNothing() skipped.
+➜ Test aRelaunchStopsTheServerACrashLeftBehind() skipped.
+➜ Test aDownloadReportsProgressCancelsAndResumes() skipped.
+◇ Suite ChatContextFlowTests started.
+◇ Test aPromptTheContextCannotHoldStaysAndANewChatSendsIt() started.
+✔ Test aPromptTheContextCannotHoldStaysAndANewChatSendsIt() passed after 1.559 seconds.
+◇ Test aDraftItsChatCanHoldStaysAsANewChatOpens() started.
+✔ Test aDraftItsChatCanHoldStaysAsANewChatOpens() passed after 1.371 seconds.
+◇ Test aDraftGoesWithANewChatWithAnImageStillBeingEncoded() started.
+✔ Test aDraftGoesWithANewChatWithAnImageStillBeingEncoded() passed after 1.068 seconds.
+◇ Test deletingAChatForgetsItsDraft() started.
+✔ Test deletingAChatForgetsItsDraft() passed after 0.733 seconds.
+◇ Test aPromptInsideTheReplyAllowanceStillGoes() started.
+✔ Test aPromptInsideTheReplyAllowanceStillGoes() passed after 1.068 seconds.
+◇ Test aFailedOrSlowCountHoldsNothingBack() started.
+✔ Test aFailedOrSlowCountHoldsNothingBack() passed after 1.639 seconds.
+◇ Test sendWaitsForAnImageStillBeingAttached() started.
+✔ Test sendWaitsForAnImageStillBeingAttached() passed after 0.788 seconds.
+◇ Test aPDFGoesAsAFileWithinTheModelsLimits() started.
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+✔ Test aPDFGoesAsAFileWithinTheModelsLimits() passed after 0.816 seconds.
+◇ Test aRefusedMessageGoesBackToTheComposer() started.
+✔ Test aRefusedMessageGoesBackToTheComposer() passed after 0.859 seconds.
+◇ Test aNewChatsFirstMessageStaysInTheComposerUntilTheServerTakesIt() started.
+✔ Test aNewChatsFirstMessageStaysInTheComposerUntilTheServerTakesIt() passed after 0.874 seconds.
+◇ Test aFirstMessageHeldIsStoppedOrTakenWhereverTheWindowIs() started.
+✔ Test aFirstMessageHeldIsStoppedOrTakenWhereverTheWindowIs() passed after 0.792 seconds.
+◇ Test aQuitWhileTheServerHoldsAFirstMessageWritesNoChat() started.
+✔ Test aQuitWhileTheServerHoldsAFirstMessageWritesNoChat() passed after 0.730 seconds.
+◇ Test aQuitWhileTheServerHoldsALaterMessageKeepsItInItsChat() started.
+✔ Test aQuitWhileTheServerHoldsALaterMessageKeepsItInItsChat() passed after 0.773 seconds.
+◇ Test aLaterMessageStoppedBeforeTheServerTakesItGoesBack() started.
+✔ Test aLaterMessageStoppedBeforeTheServerTakesItGoesBack() passed after 0.825 seconds.
+◇ Test aMessageThatComesBackOnceAnotherChatIsOpenOpensItsChat() started.
+✔ Test aMessageThatComesBackOnceAnotherChatIsOpenOpensItsChat() passed after 0.895 seconds.
+◇ Test theRingStaysAsChatsOpen() started.
+✔ Test theRingStaysAsChatsOpen() passed after 1.406 seconds.
+✔ Suite ChatContextFlowTests passed after 16.207 seconds.
+◇ Suite ChatContextTests started.
+◇ Test theRingFillsAndWarnsAsThePromptGrows() started.
+✔ Test theRingFillsAndWarnsAsThePromptGrows() passed after 0.001 seconds.
+◇ Test countsTheSameImagesHistoryAndReasoningAsGeneration() started.
+✔ Test countsTheSameImagesHistoryAndReasoningAsGeneration() passed after 0.003 seconds.
+◇ Test aCountBelongsToItsPrompt() started.
+✔ Test aCountBelongsToItsPrompt() passed after 0.025 seconds.
+◇ Test anOldCountCannotReplaceANewerPromptsCount() started.
+✔ Test anOldCountCannotReplaceANewerPromptsCount() passed after 0.120 seconds.
+◇ Test typingWaitsAndAFailedCountLeavesNone() started.
+✔ Test typingWaitsAndAFailedCountLeavesNone() passed after 0.962 seconds.
+◇ Test theRingKeepsTheLastCountOfItsConversation() started.
+✔ Test theRingKeepsTheLastCountOfItsConversation() passed after 0.061 seconds.
+◇ Test eachConversationKeepsItsLastCount() started.
+✔ Test eachConversationKeepsItsLastCount() passed after 0.048 seconds.
+◇ Test validatesCountResponsesAndSurfacesServerErrors() started.
+✔ Test validatesCountResponsesAndSurfacesServerErrors() passed after 0.005 seconds.
+✔ Suite ChatContextTests passed after 1.229 seconds.
+◇ Suite ChatScreenTests started.
+◇ Test theComposersWordsChangeInPlaceAsTheServerStops() started.
+✔ Test theComposersWordsChangeInPlaceAsTheServerStops() passed after 11.258 seconds.
+◇ Test theComposersMarkMovesWithItsWords() started.
+✔ Test theComposersMarkMovesWithItsWords() passed after 11.007 seconds.
+◇ Test sendMovesWithTheComposer() started.
+✔ Test sendMovesWithTheComposer() passed after 11.528 seconds.
+◇ Test aFirstMessageTheServerRefusesLeavesTheWindowAsItWas() started.

@@ -10,6 +10,7 @@
 #include "model/ExpertStore.hpp"
 #include "model/ModelSizing.hpp"
 #include "model/RuntimeArenas.hpp"
+#include "model/QwenState.hpp"
 #include "model/WeightStore.hpp"
 #include "ops/AneFfnMeasurement.hpp"
 #include "ops/KvSlotFormat.hpp"
@@ -25,6 +26,7 @@
 #include <span>
 #include <sstream>
 #include <utility>
+#include <type_traits>
 
 namespace splash::engine {
 namespace {
@@ -601,87 +603,178 @@ RuntimeResourcesError::RuntimeResourcesError(RuntimeResourceStage stage,
   commandOutOfMemory_ = error.outOfMemory();
 }
 
+// Plans die before LoadedModel. LoadedModel destroys vision/draft/target
+// views (including model-only stores, which drain their reads) before images;
+// images own the source-writer closures and weight allocations. Shared SSD
+// readers are not owned here: all stream shares refer to the retained pool.
+// Once synchronization constructs, resource assembly only performs these
+// nonthrowing moves; a constructor failure cannot strand a model borrow.
+static_assert(std::is_nothrow_move_constructible_v<model::LoadedModel>);
+static_assert(std::is_nothrow_move_constructible_v<ops::ExecutionPlans>);
+static_assert(std::is_nothrow_move_constructible_v<EngineMemoryPlan>);
+static_assert(std::is_nothrow_move_constructible_v<RuntimeCacheIdentity>);
+static_assert(std::is_nothrow_move_constructible_v<PersistentCacheFiles>);
+static_assert(std::is_nothrow_move_constructible_v<ReleasableMemory>);
+static_assert(std::is_nothrow_move_constructible_v<AneFfnOutcome>);
+
+struct RuntimeResources::ResolvedPlacement {
+  uint64_t tableBytes = 0;
+  uint64_t expertBytes = 0;
+  uint64_t explicitFloorBytes = 0;
+  double floorShare = 0;
+  uint64_t capBytes = 0;
+  uint64_t floorBytes = 0;
+  uint64_t tableCharge = 0;
+  ops::Int8Activations int8Activations;
+  model::RuntimeGeometry geometry;
+  CacheDiskQuota cacheDisk;
+};
+
+struct RuntimeResources::AcceptedCalibration {
+  std::string key;
+  std::vector<std::optional<std::string>> tables;
+  std::vector<uint32_t> prefillRows;
+  AneFfnOutcome outcome;
+  std::optional<ops::AneFfn::OperatingState> split;
+};
+
+struct ModelResidency::Storage final {
+  // Declaration order is the destruction order reversed: ReleasableMemory's
+  // images/store pointers and split callbacks die before the split's program,
+  // the plans, and the model's images, streamed stores and writer closures.
+  model::LoadedModel model;
+  ops::ExecutionPlans operators;
+  std::unique_ptr<ops::AneFfn> aneFfn;
+  std::optional<AneFfnStart> pending;
+  AneFfnOutcome outcome;
+  std::function<bool()> cancelled;
+  ReleasableMemory releasable;
+
+  Storage(model::LoadedModel &&loadedModel, ops::ExecutionPlans &&plans,
+          std::unique_ptr<ops::AneFfn> &&split);
+};
+
+ModelResidency::Storage::Storage(model::LoadedModel &&loadedModel,
+                                 ops::ExecutionPlans &&plans,
+                                 std::unique_ptr<ops::AneFfn> &&split)
+    : model(std::move(loadedModel)), operators(std::move(plans)),
+      aneFfn(std::move(split)),
+      // Built last from members already in place: the images and expert store
+      // it borrows, and the split's callbacks. Its parts vector may throw
+      // before ReleasableMemory itself is entered, unwinding the moves already
+      // made into the partially built Storage.
+      releasable({model.images.get(), model.expertStore()},
+                 ReleasableMemory::Split{[this] { return aneFfn && aneFfn->release(); },
+                                         [this] { if (aneFfn) aneFfn->restore(); }}) {}
+
+ModelResidency::ModelResidency(model::LoadedModel &&model,
+                               ops::ExecutionPlans &&operators,
+                               std::unique_ptr<ops::AneFfn> &&aneFfn)
+    // Allocate before moving: a failed allocation (Storage's new, or its
+    // ReleasableMemory's parts) leaves the caller's model, plans and split
+    // intact until they unwind, in their own local destruction order.
+    : storage_(std::make_unique<Storage>(std::move(model), std::move(operators),
+                                         std::move(aneFfn))) {}
+ModelResidency::ModelResidency(ModelResidency &&) noexcept = default;
+ModelResidency &ModelResidency::operator=(ModelResidency &&) noexcept = default;
+ModelResidency::~ModelResidency() = default;
+model::LoadedModel &ModelResidency::model() noexcept { return storage_->model; }
+const model::LoadedModel &ModelResidency::model() const noexcept { return storage_->model; }
+const ops::ExecutionPlans &ModelResidency::operators() const noexcept {
+  return storage_->operators;
+}
+ops::AneFfn *ModelResidency::aneFfn() noexcept {
+  return storage_ ? storage_->aneFfn.get() : nullptr;
+}
+const ops::AneFfn *ModelResidency::aneFfn() const noexcept {
+  return storage_ ? storage_->aneFfn.get() : nullptr;
+}
+ReleasableMemory *ModelResidency::releasableMemory() noexcept {
+  return storage_ ? &storage_->releasable : nullptr;
+}
+const ReleasableMemory *ModelResidency::releasableMemory() const noexcept {
+  return storage_ ? &storage_->releasable : nullptr;
+}
+
 RuntimeResources::RuntimeResources(
-    PersistentCacheFiles persistentCache,
-    std::unique_ptr<metal::MetalBackend> backend, std::shared_ptr<model::SsdReaders> readers,
-    model::LoadedModel model, ops::ExecutionPlans operators, EngineMemoryPlan memoryPlan,
-    RuntimeCacheIdentity cacheIdentity,
-    std::unique_ptr<MemoryGovernor> memoryGovernor, ClaimId startClaim,
-    std::unique_ptr<MemoryGovernor::Scope> startScope,
-    std::unique_ptr<kv::PageStorage> kvPages,
-    std::unique_ptr<model::QwenStateStorage> stateStorage,
-    std::unique_ptr<KvPageTier> kvTier, std::unique_ptr<DiskSpace> diskSpace,
-    std::unique_ptr<KvPool> kvPool, std::unique_ptr<engine::Cache> cache,
-    AneFfnStart aneFfn, kv::Format kvFormat, std::string buildId, std::function<bool()> cancelled,
-    std::unique_ptr<model::KvBlockCache> blockCache,
-    std::unique_ptr<model::KvHistoryStream> historyStream, bool spillAlways,
+    PersistentCacheFiles &&persistentCache,
+    std::unique_ptr<metal::MetalBackend> &&backend, std::shared_ptr<model::SsdReaders> &&readers,
+    ModelResidency &&residency, EngineMemoryPlan &&memoryPlan,
+    RuntimeCacheIdentity &&cacheIdentity,
+    std::unique_ptr<MemoryGovernor> &&memoryGovernor, ClaimId startClaim,
+                   std::unique_ptr<MemoryGovernor::Scope> &&startScope,
+    std::unique_ptr<kv::PageStorage> &&kvPages,
+    std::unique_ptr<model::QwenStateStorage> &&stateStorage,
+    std::unique_ptr<KvPageTier> &&kvTier, std::unique_ptr<DiskSpace> &&diskSpace,
+    std::unique_ptr<KvPool> &&kvPool, std::unique_ptr<engine::Cache> &&cache,
+    std::unique_ptr<WriteBehind> &&writeBehind,
+    AneFfnOutcome &&aneFfnOutcome,
+    std::unique_ptr<model::KvBlockCache> &&blockCache,
+    std::unique_ptr<model::KvHistoryStream> &&historyStream, bool spillAlways,
     model::VerifyRows verifyRows)
     : persistentCache_(std::move(persistentCache)),
-      backend_(std::move(backend)), readers_(std::move(readers)), model_(std::move(model)),
-      operators_(std::move(operators)),
+      backend_(std::move(backend)), readers_(std::move(readers)),
       memoryPlan_(std::move(memoryPlan)),
       cacheIdentity_(std::move(cacheIdentity)),
-      memoryGovernor_(std::move(memoryGovernor)), startClaim_(startClaim), startScope_(std::move(startScope)),
+      memoryGovernor_(std::move(memoryGovernor)),
+      // The Owner interval of this graph's resource domain, bound to the
+      // thread assembling it.
+      startClaim_(startClaim), startScope_(std::move(startScope)),
+      resourceAuthority_(ResourceDomainLease::acquireForOwner()),
       kvPages_(std::move(kvPages)),
       stateStorage_(std::move(stateStorage)), kvTier_(std::move(kvTier)),
       diskSpace_(std::move(diskSpace)), kvPool_(std::move(kvPool)),
-      cache_(std::move(cache)), aneFfn_(std::move(aneFfn.split)),
+      cache_(std::move(cache)), writeBehind_(std::move(writeBehind)),
       blockCache_(std::move(blockCache)), historyStream_(std::move(historyStream)),
-      // The split serves from the start or once set up (finishAneFfn), until
-      // the engine ends.
-      releasableMemory_({model_.images.get(), model_.expertStore()},
-                        ReleasableMemory::Split{[this] { return aneFfn_ && aneFfn_->release(); },
-                                                [this] {
-                                                  if (aneFfn_) aneFfn_->restore();
-                                                }}),
-      aneFfnOutcome_(aneFfn.outcome), kvFormat_(kvFormat), buildId_(std::move(buildId)),
-      cancelled_(std::move(cancelled)), spillAlways_(spillAlways), verifyRows_(verifyRows) {
-  if (aneFfn.outcome.kind == AneFfnOutcome::Kind::Pending) aneFfnPending_ = std::move(aneFfn);
+      residency_(std::move(residency)), aneFfnOutcome_(std::move(aneFfnOutcome)),
+      spillAlways_(spillAlways), verifyRows_(verifyRows) {
+  // Both mutation surfaces of the domain answer to the Owner lease from here
+  // on: submit/allocate/prepare/release and the governor's mutations and
+  // admission callbacks demand this thread until a handoff transfers the
+  // lease; passive reads never do.
+  resourceAuthority_.attach(*backend_);
+  resourceAuthority_.attach(*memoryGovernor_);
 }
 
-void RuntimeResources::finishAneFfn(double prefillMilliseconds, model::RuntimeModel &runtime) {
-  if (!aneFfnPending_) throw std::logic_error("the Neural Engine split was not left to set up");
-  AneFfnTiming timing;
-  timing.cancelled = cancelled_;
-  timing.buffers = [&runtime](const AneFfnTiming::Use &use) { runtime.withPrefillFfn(use); };
-  AneFfnFinished finished =
-      engine::finishAneFfn(aneFfnModel(*backend_, model_, operators_, kvFormat_, buildId_, std::move(timing)),
-                           *aneFfnPending_, prefillMilliseconds, cancelled_);
-  aneFfnPending_.reset();
-  aneFfn_ = std::move(finished.split);
-  aneFfnOutcome_ = std::move(finished.outcome);
-  runtime.setAneFfn(aneFfn_.get());
-}
+// [T031 prerequisite] The model-bound stratum of one construction: the loaded
+// model (its images and streamed stores as loaded), the execution plans, the
+// prefill FFN's Neural Engine split and the plan/identity that sized them,
+// plus what a FIRST assembly opens its SSD cache tier with. Declaration order
+// is the destruction order reversed (split -> plans -> model), so a failure
+// anywhere in the loader retires exactly what it allocated, in the order
+// ModelResidency's own Storage gives back nothing it does not own.
+struct ModelStratum final {
+  std::shared_ptr<model::SsdReaders> readers;
+  model::LoadedModel loaded;
+  std::optional<ops::ExecutionPlans> operators;
+  std::unique_ptr<ops::AneFfn> split;
+  std::optional<AneFfnStart> pending;
+  AneFfnOutcome outcome;
+  std::optional<EngineMemoryPlan> plan;
+  RuntimeCacheIdentity identity;
+  DiskTier disk;
+  kv::Layout kvLayout;
+  uint64_t stateStagingBytes = 0;
+  model::ModelLoadOptions options;
+};
 
-std::unique_ptr<RuntimeResources>
-RuntimeResources::create(const RuntimeResourcesConfig &config,
-                         uint32_t requestedContextTokens) {
-  if (config.metallibPath.empty() || config.modelRoot.empty() ||
-      !kv::validFormat(config.kvFormat) || !ops::validFormat(config.stateFormat) ||
-      !config.model.valid() || !config.hostMemory || !config.diskVolume ||
-      config.buildId.empty() || !config.maximumImagePatches ||
-      config.maximumImagePatches % 4 ||
-      config.maximumImagePatches > ops::kMaximumImagePatches) {
-    throw RuntimeResourcesError(
-        RuntimeResourceStage::Configuration,
-        "metallib path, model root, a valid model layout, KV and state format, "
-        "host memory and volume probes, build id and a merge-aligned image "
-        "patch limit no larger than the protocol's are required");
-  }
-  std::unique_ptr<metal::MetalBackend> backend;
-  try {
-    backend = std::make_unique<metal::MetalBackend>(config.metallibPath.string(),
-                                                    config.idleReleaseSeconds);
-  } catch (const metal::MetalAllocationError &error) {
-    throw RuntimeResourcesError(RuntimeResourceStage::BackendCreation,
-                                error.what(), {},
-                                resourceAllocationFailure(error.failure()));
-  } catch (const std::exception &error) {
-    throw RuntimeResourcesError(RuntimeResourceStage::BackendCreation,
-                                error.what());
-  }
-
-  const DeviceCapabilities &device = backend->capabilities();
+// [T031 prerequisite] The ONE model-bound phase: the streamed-store plan, the
+// load (once, or again where the arenas give a part another store), the plan
+// with the parts as loaded, the cache identity and the split. create() runs it
+// with `retained` null to assemble a graph for the first time; RuntimeResources-
+// :buildModelResidency runs the SAME loader against a RETAINED graph, which
+// reuses that graph's backend and SSD readers, reports its already-open tier
+// instead of opening another, and allocates nothing retained and no governor.
+// Nothing here mutates the retained graph's residency, admission or serving
+// state; allocations it performs answer to the calling thread's authority over
+// that domain, exactly as a first assembly's answer to its Owner interval.
+ModelStratum RuntimeResources::loadModelStratum(metal::MetalBackend &backend,
+                                                const RuntimeResourcesConfig &config,
+                                                uint32_t requestedContextTokens,
+                                                const std::function<bool()> &cancelled,
+                                                const RuntimeResources *retained) {
+  ModelStratum stratum;
+  const DeviceCapabilities &device = backend.capabilities();
   if (auto error = device.validationError()) {
     throw RuntimeResourcesError(RuntimeResourceStage::CapabilityValidation,
                                 *error);
@@ -690,9 +783,10 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
   const uint64_t hostReserveBytes =
       EngineMemoryPolicy::hostAvailableReserveBytes(device.physicalMemoryBytes);
   // Startup work stops on cancellation and keeps its reserve of host memory.
-  const auto throwIfCancelled = [cancelled = config.cancelled] {
+  const auto throwIfCancelled = [cancelled, retained] {
     if (cancelled && cancelled())
-      throw metal::MetalBackendError("startup cancelled");
+      throw metal::MetalBackendError(retained ? "recovery construction cancelled"
+                                              : "startup cancelled");
   };
   const auto currentPressure = [pressure = config.memoryPressure] {
     return pressure ? pressure() : MemoryPressure::Normal;
@@ -702,10 +796,20 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
     throwIfCancelled();
     requireStartupHeadroom(hostMemory, hostReserveBytes, currentPressure());
   };
-  backend->setOperationGuard(admitMetalOperation);
-  // A synchronous command wait gives up when the process shuts down, also
-  // after startup.
-  backend->setWaitInterrupt(config.cancelled);
+  if (!retained) {
+    backend.setOperationGuard(admitMetalOperation);
+    // A synchronous command wait gives up when the process shuts down, also
+    // after startup.
+    backend.setWaitInterrupt(config.cancelled);
+  } else {
+    // The rebuild runs on the RETAINED backend, whose per-operation startup
+    // guard the lifecycle cleared at Ready: the operation's cooperative
+    // cancellation fences its command waits for the construction (the caller
+    // restores the graph's own predicate), and the boundaries below keep
+    // checking the host's reserve as the residency grows.
+    backend.setWaitInterrupt(cancelled);
+    backend.setOperationGuard(admitMetalOperation);
+  }
   // One disk quota serves KV pages and states. Without room for a state,
   // disk KV cannot preserve a restorable prefix, so the tier stays off, and
   // no state's write needs the staging buffer the plan would set aside. The
@@ -744,7 +848,8 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
   // The one pool of SSD readers, which the model's streamed weights and the
   // reads of the KV the tier holds share. It goes after the model and the
   // tier, which read on it.
-  auto readers = std::make_shared<model::SsdReaders>(model::kSsdReaders);
+  auto readers = retained ? retained->readers_
+                          : std::make_shared<model::SsdReaders>(model::kSsdReaders);
 
   // One plan (planStreamedMemory) sizes the parts of the weights that may
   // stream from the SSD, a MoE target's routed experts and a GGUF's PLE
@@ -781,7 +886,7 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
   // the tier's, else the temporary files'; the room the open measures then
   // bounds it, so that the floors the stores were sized beside only shrink.
   uint64_t activeLimitBytes = cacheDiskBytes;
-  if (kvMaySpill) {
+  if (kvMaySpill && !retained) {
     std::error_code ignored;
     const bool root = config.persistentCache && !config.cacheRoot.empty();
     uint64_t heldBytes = 0;
@@ -870,8 +975,10 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
         return streamed.sharedPrefillPlannedAllocatedBytes + streamed.sharedDecodePlannedAllocatedBytes;
       };
       for (const bool table : {false, true}) {
+        if (retained && table != (retained->placement_->tableBytes != 0)) continue;
         const uint64_t tableRowBytes = table ? streamable.tableRowBytes : 0;
         for (const bool experts : {false, true}) {
+          if (retained && experts != (retained->placement_->expertBytes != 0)) continue;
           model::StreamedParts parts{.experts = experts && streamable.expertBytes, .tableRowBytes = tableRowBytes};
           arenaBytes[experts][table] = arenas(parts);
           parts.kv = true;
@@ -912,18 +1019,34 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
                          "routed experts", "load with their layers");
     // A table that may stream streams through its smallest row cache while
     // the target's files give its geometry.
-    plannedTarget = model::plannedTargetGeometry(*backend, config.modelRoot, config.model,
-                                                 streamable.tableBytes ? streamable.tableMinimumBytes : 0, readers);
+    const uint64_t plannedTable = retained ? retained->placement_->tableBytes
+                                           : (streamable.tableBytes ? streamable.tableMinimumBytes : 0);
+    plannedTarget = model::plannedTargetGeometry(backend, config.modelRoot, config.model, plannedTable, readers);
     planArenas(plannedTarget);
     // Refuse a model that cannot fit before loading its weights: beside them
     // the plan needs at least their arenas, the runtime reserves, one lane's
     // state, the KV runway, the streamed stores at their smallest or at the
     // size --expert-memory or --ple-memory sets, the floors of KV on the SSD
     // cache and any SSD cache state staging.
-    const StreamedMemoryResult planned = storesPlan();
-    if (!planned.plan)
-      throw planRefusal(planned, config.maximumMemoryBytes, hardBudgetBytes, streamable, config.model, lanes);
-    loadOptions = storesOf(*planned.plan);
+    if (retained) {
+      const auto &placement = *retained->placement_;
+      if (lanes != retained->memoryPlan_.breakdown().maximumBatchWidth ||
+          config.verifyRows != retained->verifyRows_ ||
+          config.int8Activations != placement.int8Activations ||
+          config.cacheDisk.automatic != placement.cacheDisk.automatic ||
+          config.cacheDisk.bytes != placement.cacheDisk.bytes)
+        throw std::invalid_argument("recovery execution settings differ from the retained graph");
+      loadOptions = {.streamedTableBytes = placement.tableBytes,
+                     .expertMemoryBytes = placement.expertBytes,
+                     .expertFloorBytes = placement.explicitFloorBytes,
+                     .expertFloorShare = placement.floorShare,
+                     .readers = readers};
+    } else {
+      const StreamedMemoryResult planned = storesPlan();
+      if (!planned.plan)
+        throw planRefusal(planned, config.maximumMemoryBytes, hardBudgetBytes, streamable, config.model, lanes);
+      loadOptions = storesOf(*planned.plan);
+    }
     // Fail before loading the model when the machine has no headroom at
     // all; the guard installed above keeps checking as residency grows.
     admitMetalOperation();
@@ -958,8 +1081,8 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
       // and the backend's peaks start again: the memory audit holds the load
       // that serves to its plan.
       loaded = {};
-      backend->restartPeaks();
-      loaded = model::loadModel(*backend, config.modelRoot, config.model, loadOptions);
+      backend.restartPeaks();
+      loaded = model::loadModel(backend, config.modelRoot, config.model, loadOptions);
       requireLoadedModel(loaded);
       const std::chrono::duration<double> loading = AwakeClock::now() - started;
       logLine("Weights loaded ", again ? "again " : "", "in ", std::fixed, std::setprecision(2), loading.count(),
@@ -1002,6 +1125,47 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
                      "a runtime whose K/V spills");
   };
   load(false);
+  throwIfCancelled();
+
+  if (retained) {
+    const auto &placement = *retained->placement_;
+    const auto *experts = loaded.expertStore();
+    auto *table = loaded.streamedTable();
+    const auto expertStats = experts ? experts->stats() : model::ExpertStoreStats{};
+    if (table) table->commit();
+    const auto &budget = retained->memoryPlan_.breakdown();
+    const auto actualLayout = loaded.stateLayout(config.stateFormat, !config.exactCachedStates);
+    const auto &actualMemory = budget.kvSpill.enabled ? spillModelMemoryPlan : modelMemoryPlan;
+    const auto geometry = model::RuntimeGeometry::from(
+        loaded, config.kvFormat, actualLayout.target,
+        model::StreamedParts::loaded(loaded, budget.kvSpill.enabled), lanes);
+    if (static_cast<const model::QwenTargetDimensions &>(geometry.target) != placement.geometry.target ||
+        geometry.draft != placement.geometry.draft ||
+        geometry.target.captureLayerValues != placement.geometry.target.captureLayerValues ||
+        geometry.target.captureLayerCount != placement.geometry.target.captureLayerCount ||
+        geometry.target.stepRows() != placement.geometry.target.stepRows() ||
+        geometry.prefillChunks != placement.geometry.prefillChunks ||
+        geometry.prefillChunkRows != placement.geometry.prefillChunkRows ||
+        actualLayout != retained->stateStorage_->layout() ||
+        (experts != nullptr) != (placement.expertBytes != 0) ||
+        (table != nullptr) != (placement.tableBytes != 0) ||
+        expertStats.capBytes != placement.capBytes || expertStats.floorBytes != placement.floorBytes ||
+        (table ? table->committedBytes() : 0) != placement.tableCharge ||
+        actualMemory.sharedPrefillPlannedAllocatedBytes != budget.sharedPrefillBytes ||
+        actualMemory.sharedDecodePlannedAllocatedBytes != budget.sharedDecodeBytes)
+      throw std::runtime_error("rebuilt placement or model geometry differs from the retained graph");
+    stratum.identity = makeRuntimeCacheIdentity(
+        loaded.manifestFingerprintSha256, loaded.targetManifestFingerprint(), config.buildId,
+        loaded.targetKvLayout(config.kvFormat), loaded.descriptor.ropeScaling);
+    stratum.plan = retained->memoryPlan_;
+    stratum.loaded = std::move(loaded);
+    stratum.operators = std::make_optional(std::move(operators));
+    if (retained->calibration_)
+      stratum.outcome = retained->calibration_->outcome;
+    else if (retained->aneFfnOutcome().kind != AneFfnOutcome::Kind::Pending)
+      stratum.outcome = retained->aneFfnOutcome();
+    return stratum;
+  }
 
   // The engine's memory plan, with `stagingBytes` set aside for the disk
   // tier's state staging and `aneFfnBytes` for the prefill FFN's Neural Engine
@@ -1068,7 +1232,7 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
     }
     if (model::SparseRowStore *table = loaded.streamedTable())
       table->commit();
-    splitModel = aneFfnModel(*backend, loaded, operators, config.kvFormat, config.buildId, {config.cancelled, {}});
+    splitModel = aneFfnModel(backend, loaded, operators, config.kvFormat, config.buildId, {cancelled, {}});
   };
 
   ready();
@@ -1158,12 +1322,17 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
     const model::SlotFile::Options kvFileOptions{.segments = kvFormat.segments(),
                                                  .deferWrites = readers->criticalBusyProbe()};
     const model::SlotFile::Options stateFileOptions{.deferWrites = readers->criticalBusyProbe()};
-    DiskTier disk = openDiskTier(config, cacheNamespace, stateStagingBytes ? cacheDiskBytes : 0, kvSlotBytes,
-                                 kvSlotLabelBytes(kvLayout.windowedLayers != 0), kvFileOptions, stateBytes,
-                                 stateFileOptions, config.relaunchContext && memoryPlan.breakdown().kvSpill.enabled);
+    DiskTier disk;
+    if (!retained)
+      disk = openDiskTier(config, cacheNamespace, stateStagingBytes ? cacheDiskBytes : 0, kvSlotBytes,
+                          kvSlotLabelBytes(kvLayout.windowedLayers != 0), kvFileOptions, stateBytes,
+                          stateFileOptions, config.relaunchContext && memoryPlan.breakdown().kvSpill.enabled);
     if (memoryPlan.breakdown().kvSpill.enabled) {
-      kvFileOpen = disk.kv != nullptr;
-      if (disk.budget)
+      // A rebuild reports the RETAINED tier as it already stands: a plan that
+      // spills was assembled where its KV file opened, and the graph it was
+      // assembled for still holds that file; no second tier opens here.
+      kvFileOpen = retained ? retained->kvTier_ != nullptr : disk.kv != nullptr;
+      if (!retained && disk.budget)
         activeLimitBytes = std::min(activeLimitBytes, disk.budget->activeLimitBytes());
       memoryPlan = requirePlan();
     }
@@ -1188,17 +1357,6 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
     // allocator reserves, so memory outside the backend's buffers is charged
     // only beyond them, and elastic state and KV never grow into them. The
     // split only moves bytes from KV to fixed runtime memory, so the governor
-    // is the same with it or without.
-    auto memoryGovernor = std::make_unique<MemoryGovernor>(*backend, memoryPlan.breakdown(), config.hostMemory);
-    if (config.memoryPressure)
-      memoryGovernor->setPressure(config.memoryPressure());
-    // What the start allocates, the KV runway, the arenas and the warmup, is
-    // the start's one Floor claim until serving begins (beginServing): like
-    // loading, it needs only the reserve macOS keeps short of critical
-    // pressure, which every Metal operation checks. The host's margin and
-    // macOS's warning hold back only what serving adds.
-    const ClaimId startClaim = memoryGovernor->ledger().open({.cls = ClaimClass::Floor});
-    auto startScope = std::make_unique<MemoryGovernor::Scope>(*memoryGovernor, startClaim);
     logLine("Kernel policy for GPU family ", device.appleGpuFamily,
             " with ", device.gpuCoreCount, " cores.");
     if (const model::RopeScaling &rope = config.model.ropeScaling; rope.yarn())
@@ -1211,7 +1369,8 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
         requestedContextTokens ? RequestedContext{.tokens = requestedContextTokens}
                                : RequestedContext{.tokens = config.relaunchContext,
                                                   .relaunch = config.relaunchContext != 0};
-    AneFfnStart aneFfn = startAneFfn(splitModel, config.aneFfn, splitContext, planMemory, config.cancelled);
+    throwIfCancelled();
+    AneFfnStart aneFfn = startAneFfn(splitModel, config.aneFfn, splitContext, planMemory, cancelled);
     if (aneFfn.plan)
       memoryPlan = std::move(*aneFfn.plan);
     // What lanes past the default's cost against a start of the default's
@@ -1261,7 +1420,107 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
       if (config.sparseKvMemory)
         logLine("--sparse-kv-memory ignored: ", config.model.name, " keeps its KV in memory, ", spillOff, ".");
     }
+    stratum.readers = std::move(readers);
+    stratum.loaded = std::move(loaded);
+    stratum.operators = std::make_optional(std::move(operators));
+    stratum.split = std::move(aneFfn.split);
+    stratum.outcome = aneFfn.outcome;
+    if (aneFfn.outcome.kind == AneFfnOutcome::Kind::Pending)
+      stratum.pending.emplace(std::move(aneFfn));
+    if (disk.offReason.empty()) disk.offReason = diskOffReason;
+    stratum.plan = std::make_optional(std::move(memoryPlan));
+    stratum.identity = std::move(cacheIdentity);
+    stratum.disk = std::move(disk);
+    stratum.kvLayout = kvLayout;
+    stratum.stateStagingBytes = stateStagingBytes;
+    stratum.options = loadOptions;
+    return stratum;
+  } catch (const RuntimeResourcesError &) {
+    throw;
+  } catch (const metal::MetalAllocationError &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::StorageAllocation,
+                                error.what(),
+                                memoryPlan.breakdown().describe(),
+                                resourceAllocationFailure(error.failure()));
+  } catch (const metal::MetalBackendError &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::StorageAllocation, error,
+                                memoryPlan.breakdown().describe());
+  } catch (const std::exception &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::StorageAllocation,
+                                error.what(),
+                                memoryPlan.breakdown().describe());
+  }
+}
 
+std::unique_ptr<RuntimeResources>
+RuntimeResources::create(const RuntimeResourcesConfig &config,
+                         uint32_t requestedContextTokens) {
+  if (config.metallibPath.empty() || config.modelRoot.empty() ||
+      !kv::validFormat(config.kvFormat) || !ops::validFormat(config.stateFormat) ||
+      !config.model.valid() || !config.hostMemory || !config.diskVolume ||
+      config.buildId.empty() || !config.maximumImagePatches ||
+      config.maximumImagePatches % 4 ||
+      config.maximumImagePatches > ops::kMaximumImagePatches) {
+    throw RuntimeResourcesError(
+        RuntimeResourceStage::Configuration,
+        "metallib path, model root, a valid model layout, KV and state format, "
+        "host memory and volume probes, build id and a merge-aligned image "
+        "patch limit no larger than the protocol's are required");
+  }
+  std::unique_ptr<metal::MetalBackend> backend;
+  try {
+    backend = std::make_unique<metal::MetalBackend>(config.metallibPath.string(),
+                                                    config.idleReleaseSeconds);
+  } catch (const metal::MetalAllocationError &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::BackendCreation,
+                                error.what(), {},
+                                resourceAllocationFailure(error.failure()));
+  } catch (const std::exception &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::BackendCreation,
+                                error.what());
+  }
+
+  ModelStratum stratum;
+  try {
+    stratum = loadModelStratum(*backend, config, requestedContextTokens, config.cancelled, nullptr);
+  } catch (const RuntimeResourcesError &) {
+    throw;
+  } catch (const metal::MetalAllocationError &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::ModelLoading, error.what(), {},
+                                resourceAllocationFailure(error.failure()));
+  } catch (const std::exception &error) {
+    throw RuntimeResourcesError(RuntimeResourceStage::ModelLoading, error.what());
+  }
+
+  // What a first assembly allocates around its stratum. These locals keep the
+  // names this phase already reads: the graph borrows them until the constructor
+  // below takes ownership, exactly as before the phase was shared with recovery.
+  EngineMemoryPlan memoryPlan = std::move(*stratum.plan);
+  const kv::Layout kvLayout = stratum.kvLayout;
+  const kv::SlotFormat kvFormat(kvLayout);
+  auto readers = std::move(stratum.readers);
+  DiskTier &disk = stratum.disk;
+  model::LoadedModel &loaded = stratum.loaded;
+  const EngineMemoryBreakdown &budget = memoryPlan.breakdown();
+  const KvSpillPlan &spill = budget.kvSpill;
+  std::unique_ptr<MemoryGovernor> memoryGovernor;
+  try {
+    // The governor holds the complete Metal footprint to the hard budget. The
+    // plan budgets pipelines and driver allocations inside the pipeline and
+    // allocator reserves, so memory outside the backend's buffers is charged
+    // only beyond them, and elastic state and KV never grow into them. The
+    // split only moves bytes from KV to fixed runtime memory, so the governor
+    // is the same with it or without.
+    memoryGovernor = std::make_unique<MemoryGovernor>(*backend, budget, config.hostMemory);
+    if (config.memoryPressure)
+      memoryGovernor->setPressure(config.memoryPressure());
+    // What the start allocates, the KV runway, the arenas and the warmup, is
+    // memory a request in service needs: like loading, it needs only the
+    // reserve macOS keeps short of critical pressure, which every Metal
+    // operation checks. The host's margins and macOS's warning hold back
+    // only what serving adds (beginServing).
+    const ClaimId startClaim = memoryGovernor->ledger().open({.cls = ClaimClass::Floor});
+    auto startScope = std::make_unique<MemoryGovernor::Scope>(*memoryGovernor, startClaim);
     // Page ids for every extent the hard budget could hold, of the smallest
     // pages the pool takes: Index pages where spilled pages hold only their
     // index, Slim ones where pages every window has passed hold the layers
@@ -1295,10 +1554,13 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
                                        .trim = kvLayout.slimmable() && config.kvWindowTrim,
                                        .floorPages = budget.kvWindowFloorPages};
     auto cache = std::make_unique<engine::Cache>(*kvPool, kvTier.get(), disk.budget, spillPolicy, windowPolicy);
+    // Allocate the queue before any retained ownership transfer: its containers
+    // may throw on construction. The owner then moves only the unique_ptr.
+    auto writeBehind = std::make_unique<WriteBehind>(*cache);
     if (disk.space)
       cache->setDiskMeasure([space = disk.space.get()] { space->measure(); });
-    if (!disk.budget && cacheDiskBytes)
-      cache->setDiskOff(disk.offReason.empty() ? diskOffReason : disk.offReason);
+    if (!disk.budget && (config.cacheDisk.automatic || config.cacheDisk.bytes))
+      cache->setDiskOff(disk.offReason);
     // A target that can spill holds one empty Index extent from the start
     // (the plan's indexRunwayBytes, one extent): a lane's first conversion
     // lands its pages there at the memory wall, where no allocation is
@@ -1346,13 +1608,37 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
           "base Metal allocation exceeds immutable hard budget");
     }
 
+    // Finish every throwing model/callback allocation while all retained
+    // locals are still owned here. The constructor below only transfers
+    // ownership after its synchronization primitives construct. Arguments
+    // borrow locals until then, including on allocation failure of its new.
+    // The residency takes the split with the model and plans it borrows and
+    // builds ReleasableMemory over them inside its Storage: a later failure
+    // or teardown destroys that as one unit, callbacks before program,
+    // plans and model images/stores/writers.
+    ModelResidency residency(std::move(stratum.loaded), std::move(*stratum.operators),
+                             std::move(stratum.split));
+    residency.storage_->pending = std::move(stratum.pending);
+    residency.storage_->outcome = stratum.outcome;
+    residency.storage_->cancelled = config.cancelled;
     auto result = std::unique_ptr<RuntimeResources>(new RuntimeResources(
-        std::move(disk.persistent), std::move(backend), std::move(readers), std::move(loaded),
-        std::move(operators), std::move(memoryPlan), std::move(cacheIdentity),
+        std::move(disk.persistent), std::move(backend), std::move(readers),
+        std::move(residency), std::move(memoryPlan), std::move(stratum.identity),
         std::move(memoryGovernor), startClaim, std::move(startScope), std::move(kvPages), std::move(stateStorage),
         std::move(kvTier), std::move(disk.space), std::move(kvPool), std::move(cache),
-        std::move(aneFfn), config.kvFormat, config.buildId, config.cancelled, std::move(blockCache),
+        std::move(writeBehind), std::move(stratum.outcome), std::move(blockCache),
         std::move(historyStream), config.kvSpillAlways, config.verifyRows));
+    const auto *experts = result->residency_.model().expertStore();
+    const auto *table = result->residency_.model().streamedTable();
+    const auto stats = experts ? experts->stats() : model::ExpertStoreStats{};
+    const auto &options = stratum.options;
+    result->placement_ = std::make_unique<ResolvedPlacement>(ResolvedPlacement{
+        options.streamedTableBytes, options.expertMemoryBytes, options.expertFloorBytes,
+        options.expertFloorShare, stats.capBytes, stats.floorBytes,
+        table ? table->committedBytes() : 0, config.int8Activations,
+        model::RuntimeGeometry::from(result->residency_.model(), config.kvFormat, result->stateStorage_->layout().target,
+                                     model::StreamedParts::loaded(result->residency_.model(), spill.enabled),
+                                     budget.maximumBatchWidth), config.cacheDisk});
     result->adoptPersistentCache();
     return result;
   } catch (const RuntimeResourcesError &) {
@@ -1392,6 +1678,10 @@ void RuntimeResources::adoptPersistentCache() {
   for (const model::SlotRecord &record : persistentCache_.kv->records())
     blocks.push_back({record.label, [this, record] { return kvTier_->adopt(record); }});
   std::vector<PersistedState> states;
+  // T006's state adoption still reads synchronously through existing staging
+  // before finishAdoption(). T035 must validate SlotFile-adoption ordering,
+  // staging/write sequencing and failed/cancelled restores; T007 changes none
+  // of those semantics and its ownership tests do not establish their safety.
   for (const model::SlotRecord &record : persistentCache_.states->records())
     states.push_back({record.label, [this, record](uint32_t tokens) {
                         return stateStorage_->adopt(record, tokens);
@@ -1408,6 +1698,7 @@ void RuntimeResources::adoptPersistentCache() {
 void RuntimeResources::beginServing() {
   startScope_.reset();
   memoryGovernor_->ledger().close(startClaim_);
+  if (beginServingTest_) beginServingTest_();
   CacheDirectory *directory = persistentCache_.directory.get();
   if (!directory)
     return;
@@ -1476,15 +1767,80 @@ bool RuntimeResources::closePersistentCache() {
   return true;
 }
 
-model::RuntimeContext RuntimeResources::modelContext() {
-  // A start's measured step costs stay beside the split's calibrations.
-  const std::string key =
-      model::stepCostsKey(model_, *kvPages_, *stateStorage_, operators_, *backend_, cacheIdentity_.buildId);
-  return {*backend_, model_, *kvPages_, *stateStorage_, operators_, aneFfn_.get(), blockCache_.get(),
-          historyStream_.get(), verifyRows_, [key](uint32_t lanes) { return ane::recall(key + std::to_string(lanes)); },
-          [key](uint32_t lanes, std::string_view line) { ane::remember(key + std::to_string(lanes), line); },
-          [key](uint32_t lanes) { ane::forget(key + std::to_string(lanes)); },
-          memoryPlan_.breakdown().maximumBatchWidth};
+const AneFfnOutcome &RuntimeResources::aneFfnOutcome() const noexcept {
+  if (residency_.storage_) return residency_.storage_->outcome;
+  return calibration_ ? calibration_->outcome : aneFfnOutcome_;
+}
+
+bool RuntimeResources::aneFfnPending() const noexcept {
+  return residency_.storage_ && residency_.storage_->pending.has_value();
+}
+
+void RuntimeResources::finishAneFfn(double prefillMilliseconds, model::RuntimeModel &runtime) {
+  if (!aneFfnPending()) throw std::logic_error("the Neural Engine split was not left to set up");
+  auto &storage = *residency_.storage_;
+  AneFfnTiming timing;
+  timing.cancelled = storage.cancelled;
+  timing.buffers = [&runtime](const AneFfnTiming::Use &use) { runtime.withPrefillFfn(use); };
+  AneFfnFinished finished = engine::finishAneFfn(
+      aneFfnModel(*backend_, storage.model, storage.operators, cacheIdentity_.kvLayout.format,
+                  cacheIdentity_.buildId, std::move(timing)),
+      *storage.pending, prefillMilliseconds, storage.cancelled);
+  // Install in the existing stable owner; never replace ReleasableMemory.
+  runtime.setAneFfn(finished.split.get());
+  storage.aneFfn = std::move(finished.split);
+  storage.outcome = std::move(finished.outcome);
+  storage.pending.reset();
+}
+
+std::optional<model::RuntimeContext> RuntimeResources::modelContext() {
+  return modelContext(residency_);
+}
+
+ReleasableMemory *RuntimeResources::releasableMemory() noexcept {
+  return residency_.releasableMemory();
+}
+
+std::pair<uint64_t, uint64_t> RuntimeResources::retainedMemoryBytes() const {
+  resourceAuthority_.check("sample retained backing");
+  return {kvPages_->actualAllocatedBytes(), stateStorage_->actualAllocatedBytes()};
+}
+
+// [T031 prerequisite] The same RuntimeContext over one private residency this
+// owner does not hold: ONLY the model, plans and ANE split are the candidate's;
+// the backend, KV pages, state storage, block cache, history stream, verify
+// rows and the retained governor's growth admission stay this graph's, so a
+// RuntimeModel built here executes against the retained storage exactly as
+// the published one does. Absent private residency reports absence.
+std::optional<model::RuntimeContext>
+RuntimeResources::modelContext(ModelResidency &privateResidency) {
+  if (!privateResidency.storage_)
+    return std::nullopt;
+  const std::string key = model::stepCostsKey(privateResidency.model(), *kvPages_, *stateStorage_,
+      privateResidency.operators(), *backend_, cacheIdentity_.buildId);
+  const bool warm = &privateResidency != &residency_;
+  const auto *accepted = warm ? calibration_.get() : nullptr;
+  if (accepted && accepted->key != key)
+    throw std::invalid_argument("accepted StepCosts key differs from the rebuilt runtime");
+  return model::RuntimeContext{
+      *backend_,
+      privateResidency.model(),
+      *kvPages_,
+      *stateStorage_,
+      privateResidency.operators(),
+      privateResidency.aneFfn(),
+      blockCache_.get(),
+      historyStream_.get(),
+      verifyRows_,
+      [key, warm, accepted](uint32_t lanes) -> std::optional<std::string> {
+        if (!warm) return ane::recall(key + std::to_string(lanes));
+        if (!accepted || !lanes || lanes > accepted->tables.size()) return std::nullopt;
+        return accepted->tables[lanes - 1];
+      },
+      [key](uint32_t lanes, std::string_view line) { ane::remember(key + std::to_string(lanes), line); },
+      [key](uint32_t lanes) { ane::forget(key + std::to_string(lanes)); },
+      memoryPlan_.breakdown().maximumBatchWidth,
+  };
 }
 
 EngineSpillConfig RuntimeResources::spillConfig() const noexcept {
@@ -1512,35 +1868,220 @@ std::optional<model::KvHistoryStreamStats> RuntimeResources::kvHistoryStreamStat
 }
 
 std::optional<model::SparseRowStats> RuntimeResources::streamedTableStats() const {
-  if (const model::SparseRowStore *table = model_.streamedTable()) return table->stats();
+  // Absent residency is reported as "no table", like modelResident() being
+  // false; a present one distinguishes a genuine no-table model (also nullopt)
+  // via modelResident().
+  if (!residency_.storage_)
+    return std::nullopt;
+  if (const model::SparseRowStore *table = residency_.model().streamedTable()) return table->stats();
   return std::nullopt;
 }
 
 std::optional<model::ExpertStoreStats> RuntimeResources::streamedExpertStats() const {
-  if (const model::ExpertStore *experts = model_.expertStore()) return experts->stats();
+  if (!residency_.storage_)
+    return std::nullopt;
+  if (const model::ExpertStore *experts = residency_.model().expertStore()) return experts->stats();
   return std::nullopt;
 }
 
+// [T024] The lifecycle safe point's hand-off to the designated disposal path:
+// the model-bound stratum (loaded model, plans, ANE split, idle-weight
+// callbacks) moves out as one unit, in the same reverse-destruction order the
+// class comment gives (callbacks -> ANE program -> plans -> model), and this
+// residency keeps reporting absence (the T009 absence contract) until the
+// recovery adoption protocol establishes one again. Only the residency-worker
+// disposal destroys what came out, under its claimed Worker interval; nothing
+// here drains, destroys or adopts anything by itself.
+void RuntimeResources::captureRecoveryCalibration(const model::RuntimeModel &runtime) {
+  if (!residency_.storage_ || aneFfnPending())
+    throw std::logic_error("cannot capture an unfinished residency's calibration");
+  auto accepted = std::make_unique<AcceptedCalibration>();
+  accepted->key = model::stepCostsKey(residency_.model(), *kvPages_, *stateStorage_,
+                                     residency_.operators(), *backend_, cacheIdentity_.buildId);
+  accepted->tables = runtime.acceptedStepCosts();
+  accepted->prefillRows = runtime.prefillRowClasses();
+  accepted->outcome = aneFfnOutcome();
+  if (const auto *split = residency_.aneFfn())
+    accepted->split = split->operatingState();
+  else if (calibration_ && calibration_->split && calibration_->split->stopped)
+    accepted->split = calibration_->split;
+  calibration_ = std::move(accepted);
+}
+
+void RuntimeResources::prepareWarmRecovery(ModelResidency &residency, model::RuntimeModel &runtime) {
+  if (!calibration_) return;
+  if (runtime.acceptedStepCosts() != calibration_->tables ||
+      runtime.prefillRowClasses() != calibration_->prefillRows)
+    throw std::runtime_error("rebuilt runtime cannot use the accepted calibration");
+  if (!calibration_->split || calibration_->split->stopped) return;
+  auto &storage = *residency.storage_;
+  const auto &accepted = *calibration_->split;
+  AneFfnTiming timing{
+      .cancelled = storage.cancelled,
+      .buffers = [&runtime](const AneFfnTiming::Use &use) { runtime.withPrefillFfn(use); }};
+  const auto model = aneFfnModel(*backend_, storage.model, storage.operators, cacheIdentity_.kvLayout.format,
+                                 cacheIdentity_.buildId, std::move(timing));
+  if (!model.prepare)
+    throw std::runtime_error("rebuilt model cannot prepare its accepted Neural Engine split");
+  if (storage.cancelled && storage.cancelled())
+    throw std::runtime_error("warm recovery cancelled");
+  AneFfnPrepared prepared;
+  const auto admitted = memoryGovernor_->allocationAdmission()(
+      ops::AneFfn::plannedBytes(model::aneFfnLayers(storage.model), accepted.shares),
+      [&] { prepared = model.prepare(accepted.shares, accepted.rows, false); });
+  if (!admitted)
+    throw metal::MetalAllocationError("unable to admit the accepted Neural Engine split", admitted.failure);
+  if (!prepared.split)
+    throw std::runtime_error("accepted Neural Engine split preparation produced no program");
+  prepared.split->restoreOperatingState(accepted);
+  runtime.setAneFfn(prepared.split.get());
+  storage.aneFfn = std::move(prepared.split);
+  if (storage.cancelled && storage.cancelled())
+    throw std::runtime_error("warm recovery cancelled");
+}
+
+ModelResidency RuntimeResources::releaseModelResidency() noexcept {
+  return std::move(residency_);
+}
+
+// [T031 prerequisite] The private residency a recovery assembles against this
+// retained graph, for a candidate to carry while the published slot stays
+// empty. The backend and governor demand this thread's authority over the
+// domain, so the construction runs only under a claimed interval of this
+// graph's lease (Worker, when a residency operation built it); a first
+// construction's own Owner interval is the only other lawful holder, and that
+// path belongs to create(). The shared loader reports the RETAINED tier rather
+// than opening another, reuses the retained SSD readers, and allocates only
+// this stratum: any failure retires exactly what it allocated, in the split
+// -> plans -> model order, with every retained object untouched. The gate below
+// REFUSES a rebuild whose model/KV/state identity does not match this graph's
+// before anything can move anywhere: recovery never rebuilds retained storage.
+ModelResidency RuntimeResources::buildModelResidency(const RuntimeResourcesConfig &config,
+                                                     uint32_t requestedContextTokens,
+                                                     const std::function<bool()> &cancelled,
+                                                     bool keepWorkerInterrupt) {
+  ModelStratum stratum;
+  const auto claim = memoryGovernor_->ledger().open({.cls = ClaimClass::Floor});
+  struct CloseClaim {
+    MemoryLedger &ledger;
+    ClaimId id;
+    ~CloseClaim() { ledger.close(id); }
+  } close{memoryGovernor_->ledger(), claim};
+  const MemoryGovernor::Scope floor(*memoryGovernor_, claim);
+  const auto &budget = memoryPlan_.breakdown();
+  try {
+    const auto admitted = memoryGovernor_->allocationAdmission()(
+        budget.targetWeightsBytes + budget.draftWeightsBytes + budget.visionWeightsBytes,
+        [&] { stratum = loadModelStratum(*backend_, config, requestedContextTokens, cancelled, this); });
+    if (!admitted)
+      throw metal::MetalAllocationError("unable to admit the resolved recovery weights", admitted.failure);
+  } catch (...) {
+    ops::AneFfn::waitForPreparation(*backend_);
+    // The construction's cooperative wait interrupt goes back to the graph's
+    // own startup predicate, whatever the load, plan or split threw.
+    backend_->setWaitInterrupt(config.cancelled);
+    backend_->setOperationGuard({});
+    throw;
+  }
+  if (!keepWorkerInterrupt) {
+    backend_->setWaitInterrupt(config.cancelled);
+    backend_->setOperationGuard({});
+  }
+  const EngineMemoryBreakdown &kept = memoryPlan_.breakdown();
+  // The gate a rebuild must pass before it exists as anything: this graph's
+  // identity (model manifests, build, KV layout, RoPE) and the retained
+  // geometry the plan was assembled with -- one lane's state, the KV page and
+  // extent geometry, the SSD cache's state staging, the streamed table's charge
+  // and the spill policy. A mismatch fails closed here; recovery never rebuilds
+  // retained storage, and the disposable stratum retires in the loader's own
+  // order.
+  if (!stratum.plan)
+    throw RuntimeResourcesError(RuntimeResourceStage::MemoryPlanning,
+                                "a recovery residency built without a memory plan",
+                                kept.describe(), RuntimeResourceFailure::EngineCapacity);
+  const EngineMemoryBreakdown &made = stratum.plan->breakdown();
+  if (!(stratum.identity == cacheIdentity_) || made.laneStateBytes != kept.laneStateBytes ||
+      made.kvPageBytes != kept.kvPageBytes || made.kvExtentPages != kept.kvExtentPages ||
+      made.kvExtentBytes != kept.kvExtentBytes || made.stateStagingBytes != kept.stateStagingBytes ||
+      made.streamedTableBytes != kept.streamedTableBytes ||
+      made.kvSpill.enabled != kept.kvSpill.enabled) {
+    throw RuntimeResourcesError(
+        RuntimeResourceStage::MemoryPlanning,
+        "a recovery residency is incompatible with this graph: its rebuilt model identity or "
+        "KV/state geometry does not match the retained one",
+        kept.describe(), RuntimeResourceFailure::EngineCapacity);
+  }
+  ModelResidency result(std::move(stratum.loaded), std::move(*stratum.operators),
+                        std::move(stratum.split));
+  result.storage_->pending = std::move(stratum.pending);
+  result.storage_->outcome = std::move(stratum.outcome);
+  result.storage_->cancelled = cancelled;
+  return result;
+}
+
+// [T031 prerequisite] The checked gate before a residency move into this
+// owner's EMPTY slot: the candidate must hold a stratum, that stratum's loaded
+// model must carry `expectedIdentity` -- the identity its own construction
+// reported against -- and this graph must agree with that identity; the slot
+// must be empty, since an adoption never replaces a live stratum. Non-throwing:
+// a malformed candidate, an unknown identity or a live slot all refuse, and the
+// caller's residency stays intact for the rollback path.
+bool RuntimeResources::canAdoptModelResidency(const ModelResidency &candidate,
+                                              const RuntimeCacheIdentity &expectedIdentity) const noexcept {
+  if (!candidate.storage_ || residency_.storage_)
+    return false;
+  try {
+    const model::LoadedModel &loaded = candidate.model();
+    requireLoadedModel(loaded);
+    const auto identity = makeRuntimeCacheIdentity(
+        loaded.manifestFingerprintSha256, loaded.targetManifestFingerprint(),
+        expectedIdentity.buildId, loaded.targetKvLayout(expectedIdentity.kvLayout.format),
+        loaded.descriptor.ropeScaling);
+    return identity == expectedIdentity && identity == cacheIdentity_ &&
+           loaded.stateLayout(stateStorage_->layout().target.format,
+                              stateStorage_->layout().target.cachedCodes) == stateStorage_->layout();
+  } catch (...) {
+    return false;
+  }
+}
+
+// Moves a private residency into the empty slot only through that gate: false
+// with the candidate untouched when it refuses. What an adoption rebinds or
+// announces beyond this move is T031/T033's; nothing is opened here.
+bool RuntimeResources::adoptModelResidency(ModelResidency &&candidate,
+                                           const RuntimeCacheIdentity &expectedIdentity) noexcept {
+  if (!canAdoptModelResidency(candidate, expectedIdentity))
+    return false;
+  residency_ = std::move(candidate);
+  return true;
+}
+
 AneFfnSnapshot RuntimeResources::aneFfnSnapshot() const {
-  if (!aneFfn_)
-    return {.reason = aneFfnOutcome_.reason};
-  const bool stopped = aneFfn_->retired();
-  const ops::AneFfn::Served &served = aneFfn_->served();
+  if (!residency_.aneFfn()) {
+    if (calibration_ && calibration_->split && calibration_->split->stopped)
+      return {.state = AneFfnSnapshot::State::Stopped, .reason = *calibration_->split->stopped};
+    return {.reason = aneFfnOutcome().reason};
+  }
+  const auto *split = residency_.aneFfn();
+  const bool stopped = split->retired();
+  const ops::AneFfn::Served &served = split->served();
   return {stopped ? AneFfnSnapshot::State::Stopped : AneFfnSnapshot::State::Split,
-          stopped ? aneFfn_->reason() : aneFfnOutcome_.reason,
+          stopped ? split->reason() : aneFfnOutcome().reason,
           aneFfnShare(),
-          aneFfn_->minimumRows(),
+          split->minimumRows(),
           served.commands,
           served.evaluations,
           served.milliseconds};
 }
 
-ActualMemoryReport RuntimeResources::actualMemoryReport(
-    const model::ModelMemoryActual &modelMemory) const {
+std::optional<ActualMemoryReport>
+RuntimeResources::actualMemoryReport(const model::ModelMemoryActual &modelMemory) const {
+  if (!residency_.storage_)
+    return std::nullopt;
   ActualMemoryReport report;
-  report.targetWeightsBytes = model_.targetActualAllocatedBytes();
-  report.draftWeightsBytes = model_.draft.actualAllocatedBytes;
-  report.visionWeightsBytes = model_.vision.actualAllocatedBytes;
+  report.targetWeightsBytes = residency_.model().targetActualAllocatedBytes();
+  report.draftWeightsBytes = residency_.model().draft.actualAllocatedBytes;
+  report.visionWeightsBytes = residency_.model().vision.actualAllocatedBytes;
   report.stateAllocatedBytes = modelMemory.stateActualAllocatedBytes;
   report.sharedPrefillBytes = modelMemory.sharedPrefillActualAllocatedBytes;
   report.sharedDecodeBytes = modelMemory.sharedDecodeActualAllocatedBytes;
@@ -1559,7 +2100,7 @@ ActualMemoryReport RuntimeResources::actualMemoryReport(
     report.spilledKvTableBytes += staging.tableBytes;
   }
   report.stateStagingBytes = modelMemory.stateStagingBytes;
-  report.aneFfnBytes = aneFfn_ ? aneFfn_->allocatedBytes() : 0;
+  if (const auto *split = residency_.aneFfn()) report.aneFfnBytes = split->allocatedBytes();
   if (const auto table = streamedTableStats()) report.streamedTableBytes = table->cacheBytes;
   // Optional warmup may end with a rolled-back allocation and no subsequent
   // command. Refresh the current counts after that rollback; peaks stay intact.
@@ -1618,15 +2159,21 @@ AneFfnModel aneFfnModel(metal::MetalBackend &backend, const model::LoadedModel &
   model.prepare = [&backend, &linear, layers, cancelled, on](ops::AneFfn::Shares shares, ops::AneFfn::Rows rows,
                                                              bool timeChunks) {
     AneFfnPrepared prepared;
-    on([&](const ops::PrefillFfnBuffers &ffn, const std::array<metal::MetalBuffer, 2> &hidden) {
-      // The chunks are timed on a split of their own, of the same program,
-      // before this one is made, so that no two splits are held at once.
-      if (timeChunks)
-        prepared.chunks =
-            ops::ane_ffn::Measurement(backend, linear, *layers, ffn, hidden, cancelled).chunks(shares);
-      prepared.split = std::make_unique<ops::AneFfn>(backend, linear, *layers, shares, rows, cancelled);
-      prepared.error = prepared.split->verify(*layers, ffn, hidden);
-    });
+    try {
+      on([&](const ops::PrefillFfnBuffers &ffn, const std::array<metal::MetalBuffer, 2> &hidden) {
+        // The chunks are timed on a split of their own before this one is
+        // made, so that no two splits are held at once.
+        if (timeChunks)
+          prepared.chunks =
+              ops::ane_ffn::Measurement(backend, linear, *layers, ffn, hidden, cancelled).chunks(shares);
+        prepared.split = std::make_unique<ops::AneFfn>(backend, linear, *layers, shares, rows, cancelled);
+        prepared.error = prepared.split->verify(*layers, ffn, hidden);
+      });
+    } catch (...) {
+      prepared.split.reset();
+      ops::AneFfn::waitForPreparation(backend);
+      throw;
+    }
     return prepared;
   };
   const std::string key = ops::AneFfn::calibrationKey(*layers, linear) + " device " +

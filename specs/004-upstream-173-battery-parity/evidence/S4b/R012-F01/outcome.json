@@ -1,0 +1,231 @@
+{
+  "exitCode": 0,
+  "attempts": [
+    {
+      "name": "elastic-kv-pool",
+      "command": [
+        "build/slice-s4b/engine-tests/elastic-kv-pool"
+      ],
+      "env": {},
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:04:24.751090+00:00",
+      "ended": "2026-11-27T11:04:25.012749+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/elastic-kv-pool": "827b8969effc3d8bdfae47b2f25c16348e1f0dd354379dedf87a44ad7ca7b65e"
+      },
+      "log": "elastic-kv-pool.log",
+      "logSha256": "e62ee86952dddd9e7e0ad0e63e636a0c3292018ae502bfd9e01ea43dd98b5df4",
+      "requiredMarker": "elastic KV pool tests passed",
+      "markerObserved": true
+    },
+    {
+      "name": "ane-ffn-breaker",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-breaker"
+      ],
+      "env": {},
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:04:25.013132+00:00",
+      "ended": "2026-11-27T11:04:25.247888+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn-breaker": "5eaa7834fb9ec0714f27283f49306d47da79ea2812cdd13fa15fcf413fcca591"
+      },
+      "log": "ane-ffn-breaker.log",
+      "logSha256": "b4a82f5e08dce4f986727812a29856a44294c3628568872a7e643b56513a3199",
+      "requiredMarker": "ane ffn breaker tests passed",
+      "markerObserved": true
+    },
+    {
+      "name": "ane-ffn-calibration",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-calibration"
+      ],
+      "env": {},
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:04:25.248354+00:00",
+      "ended": "2026-11-27T11:04:25.502984+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn-calibration": "2f4da22a554ee410c4559629084b52520fad96f59f44412eb16c72cf40160b41"
+      },
+      "log": "ane-ffn-calibration.log",
+      "logSha256": "30c0b7b93615d85a6f9f0871f0ee18b18196ac38023b333938b59c0fe82ed1bb",
+      "requiredMarker": "ane ffn calibration tests passed",
+      "markerObserved": true
+    },
+    {
+      "name": "native-arguments",
+      "command": [
+        "build/slice-s4b/engine-tests/native-arguments",
+        "dev/tests/engine/native_command_golden.txt",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {},
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:04:25.504367+00:00",
+      "ended": "2026-11-27T11:04:25.805779+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/native-arguments": "b66a0689c9b2ce69475b05675a1ebbaf7f52947a594dea040c2a5eea5f4df78f"
+      },
+      "log": "native-arguments.log",
+      "logSha256": "a2e0604b5dd8c112c6c291e139766c9bf163103f5a0b65e58e68b2e1bb0108b1",
+      "requiredMarker": "native arguments tests passed",
+      "markerObserved": true
+    },
+    {
+      "name": "model-configuration",
+      "command": [
+        "build/slice-s4b/engine-tests/model-configuration",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {},
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:04:25.806864+00:00",
+      "ended": "2026-11-27T11:04:26.277620+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/model-configuration": "69b1abc06c1accebff7d47b6eb757130a5321c38ce4f67997cf1cdedbb9b5c04"
+      },
+      "log": "model-configuration.log",
+      "logSha256": "5e0fa4020f4bc1be978eea2cb7e2883f8373bf4b888dccc20ff6bf7ba5542f9e",
+      "requiredMarker": "Inkling-2-Mini PASS",
+      "markerObserved": true
+    },
+    {
+      "name": "qwen-state-storage",
+      "command": [
+        "build/slice-s4b/engine-tests/qwen-state-storage",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:04:26.311132+00:00",
+      "ended": "2026-11-27T11:05:26.282774+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/qwen-state-storage": "d22711cfbd962816a47be2b2347d7a86872bdafab4d4eb7e2c412a68c1aa3991",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+        "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d"
+      },
+      "log": "qwen-state-storage.log",
+      "logSha256": "8870453b09b73bc250538d718347d7826cbf106f3fdf63c78f1b73af41e0cb26",
+      "requiredMarker": "qwen state storage tests passed",
+      "markerObserved": true
+    },
+    {
+      "name": "ane-program-faults",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-program-faults",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {},
+      "removedInheritedSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY",
+        "MTL_SHADER_VALIDATION"
+      ],
+      "started": "2026-11-27T11:05:26.312367+00:00",
+      "ended": "2026-11-27T11:05:28.087845+00:00",
+      "exitCode": 0,
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-program-faults": "e40052f3cdb2548fe2d7396de3ca1f19660e2d85d97d5935867950815750e0c2",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+        "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d"
+      },
+      "log": "ane-program-faults.log",
+      "logSha256": "94a02c173d1282c9b73912593a9f192fdf755717f70249fef2e16a0e7474fe1f",
+      "requiredMarker": "ane-program-faults: all checks passed",
+      "markerObserved": true
+    }
+  ],
+  "sourceEdits": [],
+  "buildExecutions": [],
+  "gitExecutions": [],
+  "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+  "verifiedSourceCount": 950,
+  "verifiedArtifactCount": 24,
+  "finalArtifacts": {
+    "build/slice-s4b/splash": "3d51b9b9a95ac7e6261b3f9b79d677d413c66aa91945421aaefd4694e39c2cce",
+    "build/slice-s4b/engine/libsplash.a": "d8c567f10c9e9d28271b00cb824b991707057b58f5668bdd83b6d46d8e467024",
+    "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+    "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d",
+    "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+    "build/slice-s4b/engine-tests/runtime-bootstrap": "2295cd40495585b1feebb40205dae83121b4f79074233fe84983dad041b80e64",
+    "build/slice-s4b/engine-tests/runtime-resources": "e0b6a83f046bc6073d4755fc6cc24e36ef9be04169fc135ecd67fcf3dd3cfa05",
+    "build/slice-s4b/engine-tests/native-main": "2f3da65ed21765528830fcaf01f68542d4de81ab81ccfd055e8c649a1bbf89bd",
+    "build/slice-s4b/engine-tests/native-arguments": "b66a0689c9b2ce69475b05675a1ebbaf7f52947a594dea040c2a5eea5f4df78f",
+    "build/slice-s4b/engine-tests/model-configuration": "69b1abc06c1accebff7d47b6eb757130a5321c38ce4f67997cf1cdedbb9b5c04",
+    "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+    "build/slice-s4b/engine-tests/ane-ffn-startup": "6b324e7bddeed297cd034899c2fdccd1a8e90a60043e08056e981cd3f3e217e8",
+    "build/slice-s4b/engine-tests/backend-benchmark": "26a5344b435fe4ae2827e8c5acaf2ccf57dbcca66a88a72cd6068dd787ceb2ce",
+    "build/slice-s4b/engine-tests/model-runtime-oracle": "8d9c4010f3bb82979fe47a448aa04334714c21681ece9fc2991a877a4f8a8f2a",
+    "build/slice-s4b/engine-tests/elastic-kv-pool": "827b8969effc3d8bdfae47b2f25c16348e1f0dd354379dedf87a44ad7ca7b65e",
+    "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+    "build/slice-s4b/engine-tests/ane-ffn-breaker": "5eaa7834fb9ec0714f27283f49306d47da79ea2812cdd13fa15fcf413fcca591",
+    "build/slice-s4b/engine-tests/ane-ffn-calibration": "2f4da22a554ee410c4559629084b52520fad96f59f44412eb16c72cf40160b41",
+    "build/slice-s4b/engine-tests/ane-program-faults": "e40052f3cdb2548fe2d7396de3ca1f19660e2d85d97d5935867950815750e0c2",
+    "build/slice-s4b/engine-tests/model-execution-plans": "eb3fa4482b4f53542f2bed7a755d435bdde84a035e9580c97663b3391902ca32",
+    "build/slice-s4b/engine-tests/qwen-state-storage": "d22711cfbd962816a47be2b2347d7a86872bdafab4d4eb7e2c412a68c1aa3991",
+    "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+    "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+    "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+  },
+  "passed": 7
+}

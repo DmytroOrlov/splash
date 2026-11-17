@@ -1,0 +1,22 @@
+{
+  "status": "ACCEPTED",
+  "review": "S4B-CLOSE-HOLD-013",
+  "sessionId": "ses_de3470947ffewv6CK6BCngiirH",
+  "reviewExportSha256": "2e8fb67bf9930f7e3952b0f477a356a9aa9dac2c967ae0486cfcf9a3250e8a07",
+  "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+  "finalGateApplicabilitySha256": "38c9c6ba24571fea474c4e2432c662da2856f31be945573cfefafef6e601a622",
+  "closedFindings": [
+    "S4B-R012-F01",
+    "S4B-R012-F02",
+    "S4B-R012-F03"
+  ],
+  "gateCount": 20,
+  "sourceCount": 950,
+  "artifactCount": 24,
+  "D06": {
+    "owner": "S6/T092",
+    "reconstructed_history_cost=PASS": "OPEN",
+    "installed_ane_recovery=verified_split_adopted": "OPEN"
+  },
+  "G4G5Accepted": false
+}

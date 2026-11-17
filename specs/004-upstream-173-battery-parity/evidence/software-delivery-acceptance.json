@@ -1,0 +1,22 @@
+{
+  "D06Witnesses": "OPEN",
+  "G4": "OPEN",
+  "G5": "OPEN",
+  "checkedTasks": 98,
+  "convergence": "CONVERGED_D07_019; successor applicability ACCEPT R021",
+  "decision": "ACCEPTED_D07_SOFTWARE_DELIVERY",
+  "functionalWaiver": false,
+  "gitAuthorization": "exact verified index; operator-run rebase --continue; no push",
+  "openTasks": [
+    "T092",
+    "T093",
+    "T094",
+    "T102"
+  ],
+  "operatorConfirmation": "DELIVER",
+  "physicalValidation": "DEFERRED_OPEN",
+  "review": "R021 ACCEPT",
+  "sourceManifestSha256": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+  "specKitIntegrationDisposition": "existing captured migration included; no new tool edits except separately approved archival attributes if required",
+  "timestamp": "2026-11-28T17:31:36.448570+00:00"
+}

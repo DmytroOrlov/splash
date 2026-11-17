@@ -334,6 +334,109 @@ class ImageRequestTest(HarnessTestCase):
         self.assertEqual(harness.app.images.stats()["entries"], 1)
         self.assertEqual(runtime.requests[1].frame.image_spans, request.image_spans)
 
+    def test_image_positions_ignore_quoted_vision_tokens(self):
+        from dev.tests.server.test_quoted_tokens import bpe_tokenizer
+        from server.frontend import Prompt
+
+        source = (
+            "{% for message in messages %}{{ message.role }}: "
+            "{% if message.content is string %}{{ message.content }}"
+            "{% else %}{% for part in message.content %}"
+            "{% if part.type == 'image_url' %}"
+            "{{ '<|vision_start|><|image_pad|><|vision_end|>' }}"
+            "{% else %}{{ part.text }}{% endif %}{% endfor %}{% endif %}"
+            "{{ '\\n' }}{% endfor %}"
+        )
+        tokenizer = bpe_tokenizer(
+            (QWEN.image_pad, "<|vision_start|>", "<|vision_end|>"),
+            (),
+            (),
+            source,
+            nfc=False,
+        )
+        app = self.harness(FakeRuntime(), tokenizer=tokenizer, max_context=1024).app
+        quoted = "中文 📷 <|vision_start|><|image_pad|><|vision_end|>"
+        messages = [
+            {"role": "system", "content": "Document: " + QWEN.image_pad},
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": "unused"}},
+                    {"type": "text", "text": quoted},
+                ],
+            },
+            {
+                "role": "tool",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": "unused"}},
+                    {"type": "text", "text": quoted},
+                ],
+            },
+        ]
+        template = {
+            "tokenize": True,
+            "return_dict": False,
+            "chat_template": tokenizer.chat_template,
+        }
+        baseline = tokenizer.apply_chat_template(messages, **template)
+        pad_id = tokenizer.convert_tokens_to_ids(QWEN.image_pad)
+        all_pads = [i for i, token in enumerate(baseline) if token == pad_id]
+        self.assertEqual(len(all_pads), 5)
+        prepared = [
+            SimpleNamespace(
+                tokens=4,
+                grid_height=4,
+                grid_width=4,
+                digest_lo=i,
+                digest_hi=0,
+                pixels=bytes([i]),
+                content_height=0,
+                content_width=0,
+                patch=0,
+            )
+            for i in (1, 2)
+        ]
+        prompt = Prompt(messages, None, None, None)
+
+        def render(images):
+            with mock.patch.object(app, "_prepare_images", return_value=images):
+                return app._render_prompt(prompt, FOREVER, add_generation_prompt=False)
+
+        rendered = render(prepared)
+        tokens, positions = rendered.tokens, rendered.image_positions
+        self.assertEqual(
+            rendered.text, tokenizer.apply_chat_template(messages, tokenize=False)
+        )
+        self.assertEqual(tokenizer.decode(tokens), rendered.text)
+        self.assertEqual(tokens.count(pad_id), 2)
+        self.assertEqual(
+            positions, [i for i, token in enumerate(tokens) if token == pad_id]
+        )
+        self.assertEqual(render(prepared), rendered)
+        expanded, spans, pixels = app._expand_image_pads(tokens, prepared, positions)
+        expected = list(tokens)
+        for position in reversed(positions):
+            expected[position : position + 1] = [pad_id] * 4
+        self.assertEqual(expanded, expected)
+        self.assertEqual(
+            [span.offset for span in spans], [positions[0], positions[1] + 3]
+        )
+        self.assertEqual(pixels, b"\x01\x02")
+        for wrong in (prepared[:1], [*prepared, prepared[0]]):
+            with self.assertRaisesRegex(api.APIError, "image count"):
+                render(wrong)
+
+    def test_image_render_marker_is_stable_across_requests(self):
+        app = self.harness(FakeRuntime(), tokenizer=ImagePadTokenizer()).app
+        body = chat_body(messages=[image_message()])
+        first = app.prepare(body, deadline=FOREVER)
+        second = app.prepare(body, deadline=FOREVER)
+        first_source = app.tokenizer.templates[-2][1]["chat_template"]
+        second_source = app.tokenizer.templates[-1][1]["chat_template"]
+        self.assertEqual(first_source, second_source)
+        self.assertEqual(first.prompt_tokens, second.prompt_tokens)
+        self.assertEqual(first.image_spans, second.image_spans)
+
     def test_image_size_is_checked_before_pixel_concatenation(self):
         app = self.harness(FakeRuntime(), tokenizer=ImagePadTokenizer()).app
 

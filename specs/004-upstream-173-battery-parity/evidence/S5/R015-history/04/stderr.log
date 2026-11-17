@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 461, in <module>
+  File "<stdin>", line 446, in execute
+  File "<stdin>", line 36, in require
+RuntimeError: swift-drawer: failed

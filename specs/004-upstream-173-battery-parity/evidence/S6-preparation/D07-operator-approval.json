@@ -1,0 +1,11 @@
+{
+  "decision": "D07",
+  "approved": true,
+  "softwareRebaseCompletionAllowedAfterSoftwareGatesAndReviews": true,
+  "physicalAvailabilityBlocksSoftwareAuthorization": false,
+  "physicalValidation": "DEFERRED_OPEN",
+  "D06Witnesses": "DEFERRED_OPEN",
+  "fullG4G5Acceptance": "OPEN",
+  "functionalRequirementsWaived": false,
+  "staticCorrectionScopeApproved": true
+}

@@ -18,7 +18,7 @@
 // pins the bytes both sides agree on.
 namespace splash::protocol {
 
-inline constexpr uint16_t kProtocolVersion = 16;
+inline constexpr uint16_t kProtocolVersion = 17;
 // A frame is its header, the magic "SPLH", the u16 protocol version, the
 // u16 FrameType and the u64 payload length, then the payload.
 inline constexpr size_t kFrameHeaderBytes = 16;
@@ -208,7 +208,8 @@ struct RequestFrame {
 //                  u32 vocabularySize, u32 maskRows, u32 stop token count,
 //                  u32 stop tokens
 //   Start          u64 requestId, u32 lane, u32 matchedPromptTokens,
-//                  u32 prefixTokens, u8 stateSource, u8 lostState
+//                  u32 capacityTokens, u32 prefixTokens, u8 stateSource,
+//                  u8 lostState
 //   PromptProgress u64 requestId, u32 processedTokens, u64 elapsedMicros
 //   Tokens         u64 requestId, u32 sequenceOffset, u32 count, u32 tokens
 //   MaskRequest    u64 requestId, u64 maskRequestId, u32 wordsPerMask,
@@ -281,8 +282,7 @@ struct WarmingEvent {
 
 struct ReadyEvent {
   uint32_t maxConcurrentRequests = 0;
-  // The context this start serves: the one asked for, or what its plan holds;
-  // a relaunch may serve less than the first engine did.
+  // Context advertised at initial readiness; current request capacity is in StartEvent.
   uint32_t maxContextTokens = 0;
   // Requests may carry image spans. A model serving without vision rejects
   // each image request with a request error.
@@ -303,6 +303,8 @@ struct StartEvent {
   uint32_t lane = 0;
   // What the request found in the cache (engine::StartFound).
   uint32_t matchedPromptTokens = 0;
+  // Capacity of the Engine serving this request, independent of Ready.
+  uint32_t capacityTokens = 0;
   uint32_t prefixTokens = 0;
   engine::StateSource stateSource = engine::StateSource::None;
   bool lostState = false;

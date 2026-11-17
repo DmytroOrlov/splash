@@ -1,0 +1,73 @@
+{
+  "exitCode": 1,
+  "productionEdits": [],
+  "attempts": [
+    {
+      "name": "build-host-step",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4b",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4b/engine-tests/host-step.metallib"
+      ],
+      "env": {},
+      "started": "2026-11-27T09:14:27.504355+00:00",
+      "ended": "2026-11-27T09:14:30.572448+00:00",
+      "exitCode": 0,
+      "logSha256": "1f89e392e6de7e4a616cb50a73ab24423595430f3e1a89103f4e157f648dd20e",
+      "artifactIdentities": {},
+      "log": "specs/004-upstream-173-battery-parity/evidence/S4b/shader-correction-build-host-step.log"
+    },
+    {
+      "name": "metal-backend",
+      "command": [
+        "build/slice-s4b/engine-tests/metal-backend",
+        "build/slice-s4b/engine-tests/metal-backend.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "started": "2026-11-27T09:14:30.572999+00:00",
+      "ended": "2026-11-27T09:15:02.174077+00:00",
+      "exitCode": 1,
+      "logSha256": "643b871f832dbe5329c596dd22cc14df2635598685fed1cfcb70b3a3eb798771",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+        "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+        "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+      },
+      "log": "specs/004-upstream-173-battery-parity/evidence/S4b/shader-correction-metal-backend.log"
+    },
+    {
+      "name": "handoff",
+      "command": [
+        "build/slice-s4b/engine-tests/handoff",
+        "build/slice-s4b/engine-tests/metal-backend.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "started": "2026-11-27T09:15:02.174772+00:00",
+      "ended": "2026-11-27T09:15:06.710011+00:00",
+      "exitCode": 0,
+      "logSha256": "b782a6471caaed8fec5009161f81709cae0b6dd8c3226fba0b53e88b9967dbc8",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+        "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+        "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+      },
+      "log": "specs/004-upstream-173-battery-parity/evidence/S4b/shader-correction-handoff.log"
+    }
+  ],
+  "shaderSha256": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e",
+  "matchesAcceptedS4aShader": true,
+  "sourceManifestSha256": "c7dff8710fd3cfc149d7a96c55ab1d97a7e7dba3a29595e920bf851594a7a939",
+  "gateCommandsSha256": "61722a1846554a8e414ad400bf0d970d5fa233176c4f54333b61180b2f0bd78d"
+}

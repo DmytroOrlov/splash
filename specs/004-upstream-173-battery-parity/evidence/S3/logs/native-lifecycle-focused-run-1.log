@@ -1,0 +1,9 @@
+17:36:24 Weights released on request; the next request restores them
+17:36:24 Weights restored in 0.00 s
+17:36:24 Weights released on request; the next request restores them
+17:36:24 Weights restored in 0.00 s
+17:36:24 Weights released on request; the next request restores them
+17:36:24 Weights released on request; the next request restores them
+17:36:24 Weights restored in 0.00 s
+17:36:24 TTFT of request 1: 0.009 ms: own prefill 0.001, claim wait 0, decode 0.001, other prefill 0, unit wait 0, rest 0.007
+native lifecycle/ledger: PASS

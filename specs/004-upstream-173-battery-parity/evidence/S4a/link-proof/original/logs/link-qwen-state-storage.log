@@ -1,0 +1,13 @@
+python3 dev/tools/build_config.py record --output 'build/engine-tests/qwen-state-storage' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/tests/engine/qwen_state_storage_test.mm build/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load -o build/engine-tests/qwen-state-storage
+dev/tests/engine/qwen_state_storage_test.mm:306:7: error: abstract class is marked 'final' [-Werror,-Wabstract-final-class]
+  306 | class QwenEngineTestRuntimeModel final : public model::RuntimeModel {
+      |       ^
+runtime/model/Model.hpp:1045:47: note: unimplemented pure virtual method 'prefillRowClasses' in 'QwenEngineTestRuntimeModel'
+ 1045 |   [[nodiscard]] virtual std::vector<uint32_t> prefillRowClasses() const = 0;
+      |                                               ^
+dev/tests/engine/qwen_state_storage_test.mm:1232:30: error: variable type 'QwenEngineTestRuntimeModel' is an abstract class
+ 1232 |   QwenEngineTestRuntimeModel model(storage);
+      |                              ^
+2 errors generated.
+make: *** [build/engine-tests/qwen-state-storage] Error 1

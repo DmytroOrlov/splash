@@ -30,7 +30,7 @@ constexpr uint64_t kMaskResponseFixedBytes = 24;
 constexpr uint64_t kStatusRequestFixedBytes = 8;
 constexpr uint64_t kReleaseRequestFixedBytes = 8;
 constexpr uint64_t kReadyFixedBytes = 21;
-constexpr uint64_t kStartFixedBytes = 22;
+constexpr uint64_t kStartFixedBytes = 26;
 constexpr uint64_t kPromptProgressFixedBytes = 20;
 constexpr uint64_t kTokensFixedBytes = 16;
 constexpr uint64_t kMaskRequestFixedBytes = 24;
@@ -451,6 +451,13 @@ std::optional<ProtocolIssue> validateStart(const StartEvent &event) {
     return invalidEvent(IssueCode::InvalidCount, event.requestId,
                         "start event lane is invalid");
   }
+  if (!event.capacityTokens || event.matchedPromptTokens > event.capacityTokens)
+    return invalidEvent(IssueCode::InvalidCount, event.requestId,
+                        "start event capacity is invalid");
+  if (static_cast<uint8_t>(event.stateSource) >
+      static_cast<uint8_t>(engine::StateSource::Disk))
+    return invalidEvent(IssueCode::InvalidEnumValue, event.requestId,
+                        "start state source is invalid");
   return std::nullopt;
 }
 
@@ -651,6 +658,7 @@ EncodedEvent encodeStart(const StartEvent &event) {
   writer.u64(event.requestId);
   writer.u32(event.lane);
   writer.u32(event.matchedPromptTokens);
+  writer.u32(event.capacityTokens);
   writer.u32(event.prefixTokens);
   writer.u8(static_cast<uint8_t>(event.stateSource));
   writer.u8(event.lostState);

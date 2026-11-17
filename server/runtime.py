@@ -623,7 +623,24 @@ class MultiplexedRuntime:
             return self._latest_ready
 
     @property
+    def readiness(self) -> wire.ReadyEvent | None:
+        """Static ReadyEvent for the live process/control generation."""
+        with self._state_lock:
+            return self._latest_ready
+
+    def live_ready_binding(self) -> tuple[int, wire.ReadyEvent] | None:
+        with self._state_lock:
+            if self.ready:
+                return max(0, self._generation - 1), self._ready_message
+            return None
+
+    @property
     def ready(self) -> bool:
+        """Whether the native process is live and completed its one handshake.
+
+        Inference residency may suspend and recover within this generation;
+        callers read that changing state from passive lifecycle status instead.
+        """
         with self._state_lock:
             process = self._process
             return (

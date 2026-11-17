@@ -1,0 +1,532 @@
+2026-11-27 18:21:41.775 expert-store[68547:14208665] Metal GPU Validation Enabled
+18:21:41 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:42 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:42 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:42 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:43 Expert store took back a chunk of 3 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:43 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:43 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:44 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:44 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:44 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:44 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:45 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:45 Expert store took back a chunk of 4 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:45 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:46 Expert store took back a chunk of 3 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:46 Expert store took back a chunk of 5 MiB, its slots empty; 2 of 2 chunks hold 35 slots.
+18:21:46 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:46 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+18:21:47 Expert store took back a chunk of 2 MiB, its slots empty; 3 of 3 chunks hold 35 slots.
+18:21:47 Expert store took back a chunk of 4 MiB, its slots empty; 2 of 2 chunks hold 32 slots.
+18:21:47 Expert store took back a chunk of 3 MiB, its slots empty; 2 of 5 chunks hold 20 slots.
+18:21:47 Expert store took back a chunk of 3 MiB, its slots empty; 3 of 5 chunks hold 24 slots.
+18:21:47 Expert store took back a chunk of 3 MiB, its slots empty; 4 of 5 chunks hold 28 slots.
+18:21:47 Expert store took back a chunk of 3 MiB, its slots empty; 5 of 5 chunks hold 32 slots.
+18:21:47 Expert store gave back a chunk of 3 MiB while memory is short, in 0.3 ms: 4 experts moved below it and 0 evicted; 4 of 5 chunks hold 28 slots.
+18:21:47 Expert store gave back a chunk of 3 MiB while memory is short, in 0.3 ms: 4 experts moved below it and 0 evicted; 3 of 5 chunks hold 24 slots.
+18:21:47 Expert store took back a chunk of 4 MiB, its slots empty; 2 of 2 chunks hold 32 slots.
+18:21:48 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 4 chunks hold 26 slots.
+18:21:48 Expert store took back a chunk of 1 MiB, its slots empty; 3 of 4 chunks hold 28 slots.
+18:21:48 Expert store took back a chunk of 0 MiB, its slots empty; 4 of 4 chunks hold 29 slots.
+18:21:48 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 4 chunks hold 26 slots.
+18:21:48 Expert store took back a chunk of 1 MiB, its slots empty; 3 of 4 chunks hold 28 slots.
+18:21:48 Expert store took back a chunk of 0 MiB, its slots empty; 4 of 4 chunks hold 29 slots.
+18:21:48 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 6 chunks hold 19 slots.
+18:21:48 Expert store took back a chunk of 2 MiB, its slots empty; 3 of 6 chunks hold 22 slots.
+18:21:48 Expert store took back a chunk of 2 MiB, its slots empty; 4 of 6 chunks hold 25 slots.
+18:21:48 Expert store took back a chunk of 2 MiB, its slots empty; 5 of 6 chunks hold 28 slots.
+18:21:48 Expert store took back a chunk of 1 MiB, its slots empty; 6 of 6 chunks hold 30 slots.
+18:21:48 Expert store gave back a chunk of 1 MiB while memory is short, in 0.1 ms: 2 experts moved below it and 2 evicted; 5 of 6 chunks hold 28 slots.
+18:21:48 Expert store gave back a chunk of 2 MiB while memory is short, in 0.2 ms: 3 experts moved below it and 3 evicted; 4 of 6 chunks hold 25 slots.
+18:21:49 Expert store gave back a chunk of 2 MiB while memory is short, in 0.1 ms: 3 experts moved below it and 3 evicted; 3 of 6 chunks hold 22 slots.
+18:21:49 Expert store gave back a chunk of 2 MiB while memory is short, in 0.1 ms: 3 experts moved below it and 3 evicted; 2 of 6 chunks hold 19 slots.
+18:21:49 Expert store gave back a chunk of 2 MiB while memory is short, in 0.2 ms: 3 experts moved below it and 3 evicted; 1 of 6 chunks hold 16 slots.
+18:21:49 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 6 chunks hold 19 slots.
+18:21:49 Expert store took back a chunk of 2 MiB, its slots empty; 3 of 6 chunks hold 22 slots.
+18:21:49 Expert store took back a chunk of 2 MiB, its slots empty; 4 of 6 chunks hold 25 slots.
+18:21:49 Expert store took back a chunk of 2 MiB, its slots empty; 5 of 6 chunks hold 28 slots.
+18:21:49 Expert store took back a chunk of 1 MiB, its slots empty; 6 of 6 chunks hold 30 slots.
+18:21:49 Expert store gave back a chunk of 1 MiB while memory is short, in 0.2 ms: 2 experts moved below it and 0 evicted; 5 of 6 chunks hold 28 slots.
+18:21:49 Expert store gave back a chunk of 2 MiB while memory is short, in 0.3 ms: 3 experts moved below it and 3 evicted; 4 of 6 chunks hold 25 slots.
+18:21:50 Expert store took back a chunk of 2 MiB, its slots empty; 5 of 6 chunks hold 28 slots.
+18:21:50 Expert store took back a chunk of 1 MiB, its slots empty; 6 of 6 chunks hold 30 slots.
+18:21:50 Expert store gave back 5 chunks of 12 MiB while memory is short, in 0.1 ms: 4 experts moved below them and 14 evicted; 1 of 6 chunks hold 16 slots.
+18:21:50 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 6 chunks hold 19 slots.
+18:21:50 Expert store took back a chunk of 2 MiB, its slots empty; 3 of 6 chunks hold 22 slots.
+18:21:50 Expert store took back a chunk of 2 MiB, its slots empty; 4 of 6 chunks hold 25 slots.
+18:21:50 Expert store took back a chunk of 2 MiB, its slots empty; 5 of 6 chunks hold 28 slots.
+18:21:50 Expert store took back a chunk of 1 MiB, its slots empty; 6 of 6 chunks hold 30 slots.
+18:21:50 Expert store gave back 4 chunks of 10 MiB while memory is short, in 0.9 ms: 12 experts moved below them and 0 evicted; 1 of 6 chunks hold 16 slots.
+18:21:50 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 6 chunks hold 19 slots.
+18:21:51 Expert store took back a chunk of 2 MiB, its slots empty; 17 of 24 chunks hold 60 slots.
+18:21:51 Expert store took back a chunk of 2 MiB, its slots empty; 18 of 24 chunks hold 63 slots.
+18:21:51 Expert store took back a chunk of 2 MiB, its slots empty; 19 of 24 chunks hold 65 slots.
+18:21:51 Expert store took back a chunk of 2 MiB, its slots empty; 20 of 24 chunks hold 68 slots.
+18:21:51 Expert store took back a chunk of 2 MiB, its slots empty; 21 of 24 chunks hold 70 slots.
+18:21:51 Expert store took back a chunk of 2 MiB, its slots empty; 22 of 24 chunks hold 72 slots.
+18:21:51 Expert store took back a chunk of 0 MiB, its slots empty; 23 of 24 chunks hold 73 slots.
+18:21:51 Expert store took back a chunk of 1 MiB, its slots empty; 24 of 24 chunks hold 74 slots.
+18:21:51 Expert store gave back a chunk of 1 MiB while memory is short, in 0.1 ms: 1 experts moved below it and 1 evicted; 23 of 24 chunks hold 73 slots.
+18:21:51 Expert store gave back a chunk of 2 MiB while memory is short, in 0.2 ms: 2 experts moved below it and 2 evicted; 22 of 24 chunks hold 71 slots.
+18:21:51 Expert store gave back a chunk of 0 MiB while memory is short, in 0.2 ms: 1 experts moved below it and 1 evicted; 21 of 24 chunks hold 70 slots.
+18:21:52 Expert store gave back a chunk of 2 MiB while memory is short, in 0.2 ms: 2 experts moved below it and 2 evicted; 20 of 24 chunks hold 68 slots.
+18:21:52 Expert store gave back a chunk of 2 MiB while memory is short, in 0.2 ms: 3 experts moved below it and 3 evicted; 19 of 24 chunks hold 65 slots.
+18:21:52 Expert store gave back a chunk of 2 MiB while memory is short, in 0.2 ms: 2 experts moved below it and 2 evicted; 18 of 24 chunks hold 63 slots.
+18:21:53 Expert store gave back a chunk of 2 MiB while memory is short, in 0.3 ms: 3 experts moved below it and 3 evicted; 17 of 24 chunks hold 60 slots.
+18:21:53 Expert store gave back a chunk of 2 MiB while memory is short, in 0.0 ms: 0 experts moved below it and 2 evicted; 16 of 24 chunks hold 58 slots.
+18:21:53 Expert store took back a chunk of 2 MiB, its slots empty; 17 of 24 chunks hold 60 slots.
+18:21:53 Expert store took back a chunk of 2 MiB, its slots empty; 18 of 24 chunks hold 63 slots.
+18:21:53 Expert store took back a chunk of 2 MiB, its slots empty; 19 of 24 chunks hold 65 slots.
+18:21:53 Expert store took back a chunk of 2 MiB, its slots empty; 20 of 24 chunks hold 68 slots.
+18:21:53 Expert store took back a chunk of 2 MiB, its slots empty; 21 of 24 chunks hold 70 slots.
+18:21:53 Expert store took back a chunk of 2 MiB, its slots empty; 22 of 24 chunks hold 72 slots.
+18:21:53 Expert store took back a chunk of 0 MiB, its slots empty; 23 of 24 chunks hold 73 slots.
+18:21:53 Expert store took back a chunk of 1 MiB, its slots empty; 24 of 24 chunks hold 74 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 17 of 24 chunks hold 60 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 18 of 24 chunks hold 63 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 19 of 24 chunks hold 65 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 20 of 24 chunks hold 68 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 21 of 24 chunks hold 70 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 22 of 24 chunks hold 72 slots.
+18:21:54 Expert store took back a chunk of 0 MiB, its slots empty; 23 of 24 chunks hold 73 slots.
+18:21:54 Expert store took back a chunk of 1 MiB, its slots empty; 24 of 24 chunks hold 74 slots.
+18:21:54 Expert store took back a chunk of 1 MiB, its slots empty; 3 of 4 chunks hold 35 slots.
+18:21:54 Expert store took back a chunk of 2 MiB, its slots empty; 4 of 4 chunks hold 38 slots.
+18:21:55 Expert store took back a chunk of 2 MiB, its slots empty; 2 of 6 chunks hold 19 slots.
+18:21:55 Expert store took back a chunk of 2 MiB, its slots empty; 3 of 6 chunks hold 22 slots.
+18:21:55 Expert store took back a chunk of 2 MiB, its slots empty; 4 of 6 chunks hold 25 slots.
+18:21:55 Expert store took back a chunk of 2 MiB, its slots empty; 5 of 6 chunks hold 28 slots.
+18:21:55 Expert store took back a chunk of 0 MiB, its slots empty; 6 of 6 chunks hold 29 slots.
+18:21:55 Expert store gave back 5 chunks of 10 MiB while memory is short, in 1.0 ms: 13 experts moved below them and 13 evicted; 1 of 6 chunks hold 16 slots.
+18:21:55 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:55 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:56 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:56 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:57 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:57 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:58 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:59 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:21:59 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:00 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:01 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:01 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:02 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:03 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:03 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:04 Expert store took back a chunk of 11 MiB, its slots empty; 2 of 2 chunks hold 360 slots.
+18:22:04 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:05 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:22:06 Expert store took back a chunk of 0 MiB, its slots empty; 3 of 3 chunks hold 515 slots.
+18:22:06 Expert store took back a chunk of 16 MiB, its slots empty; 2 of 2 chunks hold 512 slots.
+18:22:07 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 320 slots.
+18:22:07 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 384 slots.
+18:22:07 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 448 slots.
+18:22:07 Expert store took back a chunk of 13 MiB, its slots empty; 5 of 5 chunks hold 512 slots.
+18:22:07 Expert store gave back a chunk of 13 MiB while memory is short, in 1.3 ms: 64 experts moved below it and 0 evicted; 4 of 5 chunks hold 448 slots.
+18:22:07 Expert store gave back a chunk of 13 MiB while memory is short, in 0.9 ms: 51 experts moved below it and 0 evicted; 3 of 5 chunks hold 384 slots.
+18:22:07 Expert store took back a chunk of 16 MiB, its slots empty; 2 of 2 chunks hold 512 slots.
+18:22:08 Expert store took back a chunk of 8 MiB, its slots empty; 2 of 4 chunks hold 468 slots.
+18:22:08 Expert store took back a chunk of 8 MiB, its slots empty; 3 of 4 chunks hold 504 slots.
+18:22:08 Expert store took back a chunk of 1 MiB, its slots empty; 4 of 4 chunks hold 509 slots.
+18:22:08 Expert store took back a chunk of 8 MiB, its slots empty; 2 of 4 chunks hold 468 slots.
+18:22:08 Expert store took back a chunk of 8 MiB, its slots empty; 3 of 4 chunks hold 504 slots.
+18:22:08 Expert store took back a chunk of 1 MiB, its slots empty; 4 of 4 chunks hold 509 slots.
+18:22:09 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:22:09 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 376 slots.
+18:22:09 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:22:09 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:22:09 Expert store gave back a chunk of 9 MiB while memory is short, in 0.6 ms: 31 experts moved below it and 44 evicted; 4 of 5 chunks hold 436 slots.
+18:22:09 Expert store gave back a chunk of 13 MiB while memory is short, in 0.8 ms: 56 experts moved below it and 60 evicted; 3 of 5 chunks hold 376 slots.
+18:22:09 Expert store gave back a chunk of 13 MiB while memory is short, in 0.8 ms: 50 experts moved below it and 60 evicted; 2 of 5 chunks hold 316 slots.
+18:22:09 Expert store gave back a chunk of 13 MiB while memory is short, in 0.7 ms: 50 experts moved below it and 60 evicted; 1 of 5 chunks hold 256 slots.
+18:22:09 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:22:09 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 376 slots.
+18:22:09 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:22:09 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:22:09 Expert store gave back a chunk of 9 MiB while memory is short, in 1.1 ms: 44 experts moved below it and 0 evicted; 4 of 5 chunks hold 436 slots.
+18:22:10 Expert store gave back a chunk of 13 MiB while memory is short, in 1.2 ms: 56 experts moved below it and 60 evicted; 3 of 5 chunks hold 376 slots.
+18:22:10 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:22:10 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:22:10 Expert store gave back 4 chunks of 50 MiB while memory is short, in 1.7 ms: 106 experts moved below them and 224 evicted; 1 of 5 chunks hold 256 slots.
+18:22:11 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:22:11 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 376 slots.
+18:22:11 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:22:11 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:22:11 Expert store gave back 3 chunks of 40 MiB while memory is short, in 3.9 ms: 180 experts moved below them and 0 evicted; 1 of 5 chunks hold 256 slots.
+18:22:11 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:22:12 Expert store took back a chunk of 12 MiB, its slots empty; 14 of 21 chunks hold 984 slots.
+18:22:12 Expert store took back a chunk of 13 MiB, its slots empty; 15 of 21 chunks hold 1044 slots.
+18:22:12 Expert store took back a chunk of 12 MiB, its slots empty; 16 of 21 chunks hold 1084 slots.
+18:22:12 Expert store took back a chunk of 13 MiB, its slots empty; 17 of 21 chunks hold 1144 slots.
+18:22:12 Expert store took back a chunk of 12 MiB, its slots empty; 18 of 21 chunks hold 1184 slots.
+18:22:12 Expert store took back a chunk of 12 MiB, its slots empty; 19 of 21 chunks hold 1224 slots.
+18:22:12 Expert store took back a chunk of 6 MiB, its slots empty; 20 of 21 chunks hold 1253 slots.
+18:22:12 Expert store took back a chunk of 6 MiB, its slots empty; 21 of 21 chunks hold 1274 slots.
+18:22:12 Expert store gave back a chunk of 6 MiB while memory is short, in 0.5 ms: 21 experts moved below it and 21 evicted; 20 of 21 chunks hold 1253 slots.
+18:22:12 Expert store gave back a chunk of 12 MiB while memory is short, in 1.0 ms: 37 experts moved below it and 40 evicted; 19 of 21 chunks hold 1213 slots.
+18:22:12 Expert store gave back a chunk of 6 MiB while memory is short, in 0.8 ms: 27 experts moved below it and 29 evicted; 18 of 21 chunks hold 1184 slots.
+18:22:13 Expert store gave back a chunk of 12 MiB while memory is short, in 0.8 ms: 40 experts moved below it and 40 evicted; 17 of 21 chunks hold 1144 slots.
+18:22:13 Expert store gave back a chunk of 13 MiB while memory is short, in 1.3 ms: 57 experts moved below it and 60 evicted; 16 of 21 chunks hold 1084 slots.
+18:22:13 Expert store gave back a chunk of 12 MiB while memory is short, in 0.8 ms: 38 experts moved below it and 40 evicted; 15 of 21 chunks hold 1044 slots.
+18:22:13 Expert store gave back a chunk of 13 MiB while memory is short, in 1.0 ms: 53 experts moved below it and 60 evicted; 14 of 21 chunks hold 984 slots.
+18:22:14 Expert store gave back a chunk of 12 MiB while memory is short, in 0.8 ms: 39 experts moved below it and 40 evicted; 13 of 21 chunks hold 944 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 14 of 21 chunks hold 984 slots.
+18:22:14 Expert store took back a chunk of 13 MiB, its slots empty; 15 of 21 chunks hold 1044 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 16 of 21 chunks hold 1084 slots.
+18:22:14 Expert store took back a chunk of 13 MiB, its slots empty; 17 of 21 chunks hold 1144 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 18 of 21 chunks hold 1184 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 19 of 21 chunks hold 1224 slots.
+18:22:14 Expert store took back a chunk of 6 MiB, its slots empty; 20 of 21 chunks hold 1253 slots.
+18:22:14 Expert store took back a chunk of 6 MiB, its slots empty; 21 of 21 chunks hold 1274 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 14 of 21 chunks hold 984 slots.
+18:22:14 Expert store took back a chunk of 13 MiB, its slots empty; 15 of 21 chunks hold 1044 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 16 of 21 chunks hold 1084 slots.
+18:22:14 Expert store took back a chunk of 13 MiB, its slots empty; 17 of 21 chunks hold 1144 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 18 of 21 chunks hold 1184 slots.
+18:22:14 Expert store took back a chunk of 12 MiB, its slots empty; 19 of 21 chunks hold 1224 slots.
+18:22:14 Expert store took back a chunk of 6 MiB, its slots empty; 20 of 21 chunks hold 1253 slots.
+18:22:14 Expert store took back a chunk of 6 MiB, its slots empty; 21 of 21 chunks hold 1274 slots.
+18:22:15 Expert store took back a chunk of 0 MiB, its slots empty; 3 of 4 chunks hold 515 slots.
+18:22:15 Expert store took back a chunk of 0 MiB, its slots empty; 4 of 4 chunks hold 518 slots.
+18:22:16 Expert store took back a chunk of 7 MiB, its slots empty; 2 of 4 chunks hold 440 slots.
+18:22:16 Expert store took back a chunk of 7 MiB, its slots empty; 3 of 4 chunks hold 472 slots.
+18:22:16 Expert store took back a chunk of 1 MiB, its slots empty; 4 of 4 chunks hold 480 slots.
+18:22:16 Expert store gave back 3 chunks of 16 MiB while memory is short, in 1.1 ms: 51 experts moved below them and 72 evicted; 1 of 4 chunks hold 408 slots.
+18:22:17 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 6 chunks hold 318 slots.
+18:22:17 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 6 chunks hold 380 slots.
+18:22:17 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 6 chunks hold 442 slots.
+18:22:17 Expert store took back a chunk of 13 MiB, its slots empty; 5 of 6 chunks hold 504 slots.
+18:22:17 Expert store took back a chunk of 1 MiB, its slots empty; 6 of 6 chunks hold 509 slots.
+18:22:17 Expert store gave back 5 chunks of 53 MiB while memory is short, in 4.8 ms: 253 experts moved below them and 253 evicted; 1 of 6 chunks hold 256 slots.
+18:22:18 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:19 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:20 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:21 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:23 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:24 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:25 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:27 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:28 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:29 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:31 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:32 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:33 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:34 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:36 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:37 Expert store took back a chunk of 26 MiB, its slots empty; 2 of 2 chunks hold 652 slots.
+18:22:38 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:39 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 515 slots.
+18:22:41 Expert store took back a chunk of 0 MiB, its slots empty; 3 of 3 chunks hold 1027 slots.
+18:22:42 Expert store took back a chunk of 42 MiB, its slots empty; 2 of 2 chunks hold 1024 slots.
+18:22:43 Expert store took back a chunk of 33 MiB, its slots empty; 2 of 5 chunks hold 640 slots.
+18:22:43 Expert store took back a chunk of 33 MiB, its slots empty; 3 of 5 chunks hold 768 slots.
+18:22:43 Expert store took back a chunk of 33 MiB, its slots empty; 4 of 5 chunks hold 896 slots.
+18:22:43 Expert store took back a chunk of 33 MiB, its slots empty; 5 of 5 chunks hold 1024 slots.
+18:22:43 Expert store gave back a chunk of 33 MiB while memory is short, in 3.5 ms: 128 experts moved below it and 0 evicted; 4 of 5 chunks hold 896 slots.
+18:22:43 Expert store gave back a chunk of 33 MiB while memory is short, in 0.7 ms: 25 experts moved below it and 0 evicted; 3 of 5 chunks hold 768 slots.
+18:22:44 Expert store took back a chunk of 42 MiB, its slots empty; 2 of 2 chunks hold 1024 slots.
+18:22:46 Expert store took back a chunk of 27 MiB, its slots empty; 2 of 4 chunks hold 936 slots.
+18:22:46 Expert store took back a chunk of 27 MiB, its slots empty; 3 of 4 chunks hold 1008 slots.
+18:22:46 Expert store took back a chunk of 5 MiB, its slots empty; 4 of 4 chunks hold 1021 slots.
+18:22:46 Expert store took back a chunk of 27 MiB, its slots empty; 2 of 4 chunks hold 936 slots.
+18:22:46 Expert store took back a chunk of 27 MiB, its slots empty; 3 of 4 chunks hold 1008 slots.
+18:22:46 Expert store took back a chunk of 5 MiB, its slots empty; 4 of 4 chunks hold 1021 slots.
+16 experts, top 4, hidden 1024, 512 wide:
+iq2s/iq2s/iq1m/q40/q40/mxfp4 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 235 of 285 routed experts read in 34 rounds (ahead: prefill 52, decode 76 of 132), 109.8 MiB read, bitwise the resident experts' ok
+iq3s/iq3s/iq3xxs/iq2xxs/iq2xxs/iq2s streamed decode B1-4, prefill 9/27/64/263 over two blocks: 228 of 280 routed experts read in 34 rounds (ahead: prefill 52, decode 72 of 124), 158.0 MiB read, bitwise the resident experts' ok
+iq3xxs/iq3xxs/iq2xs/iq2s/iq2s/iq1m streamed decode B1-4, prefill 9/27/64/263 over two blocks: 234 of 285 routed experts read in 34 rounds (ahead: prefill 53, decode 78 of 135), 134.8 MiB read, bitwise the resident experts' ok
+q4k/q4k/iq4nl/q5k/q5k/q3k  streamed decode B1-4, prefill 9/27/64/263 over two blocks: 238 of 287 routed experts read in 34 rounds (ahead: prefill 51, decode 78 of 135), 210.1 MiB read, bitwise the resident experts' ok
+q80/q80/q2k/iq3xxs/iq3xxs/iq2xs streamed decode B1-4, prefill 9/27/64/263 over two blocks: 230 of 283 routed experts read in 34 rounds (ahead: prefill 54, decode 76 of 131), 299.3 MiB read, bitwise the resident experts' ok
+iq4nl/iq4nl/q6k/q3k/q3k/iq3s streamed decode B1-4, prefill 9/27/64/263 over two blocks: 236 of 285 routed experts read in 34 rounds (ahead: prefill 54, decode 78 of 136), 240.2 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 240 of 288 routed experts read in 34 rounds (ahead: prefill 52, decode 78 of 136), 179.0 MiB read, bitwise the resident experts' ok
+q20/q20/mxfp8/q4k/q4k/iq4nl streamed decode B1-4, prefill 9/27/64/263 over two blocks: 232 of 283 routed experts read in 34 rounds (ahead: prefill 53, decode 76 of 131), 195.2 MiB read, bitwise the resident experts' ok
+af4g32/af4g32/af4g128/af5g32/af5g32/af5g128 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 238 of 287 routed experts read in 34 rounds (ahead: prefill 53, decode 78 of 136), 222.4 MiB read, bitwise the resident experts' ok
+af4g64/af4g64/af5g32/af5g64/af5g64/af6g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 230 of 283 routed experts read in 34 rounds (ahead: prefill 52, decode 74 of 127), 230.6 MiB read, bitwise the resident experts' ok
+af3g64/af3g64/af4g32/af4g64/af4g64/af5g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 230 of 283 routed experts read in 34 rounds (ahead: prefill 53, decode 76 of 130), 183.0 MiB read, bitwise the resident experts' ok
+af2g64/af2g64/af3g32/af3g64/af3g64/af4g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 227 of 280 routed experts read in 34 rounds (ahead: prefill 53, decode 73 of 125), 137.8 MiB read, bitwise the resident experts' ok
+af8g32/af8g32/af8g128/nvfp4/nvfp4/q50 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 230 of 283 routed experts read in 34 rounds (ahead: prefill 53, decode 74 of 128), 404.5 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 223 of 278 routed experts read in 34 rounds (ahead: prefill 52, decode 71 of 122), 174.7 MiB read, bitwise the resident experts' ok
+mxfp8/mxfp8/iq4xs/iq4nl/iq4nl/q6k (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 236 of 286 routed experts read in 34 rounds (ahead: prefill 52, decode 76 of 132), 321.6 MiB read, bitwise the resident experts' ok
+streamed experts: a decode step's 16 experts outlive two long chunks of other blocks in 35 slots ok
+q4k                  streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+iq3xxs               streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+streamed experts beside a size of one block, which holds every expert and loads none, before and after a restore: bitwise the resident experts' ok
+streamed experts loading long chunks in 2 rounds through a staging of 14592 KiB, across a release, and a decode step of 128 rows in 3: bitwise the resident experts' ok
+streamed experts: a failed read ahead of an expert no load routes fails nothing; a failed read of a routed expert fails its command, and the store keeps its failure ok
+streamed experts: a buffer that fails before a load's first round fails its command alone, the load's 2 rounds not run ok
+streamed experts: memory a byte short of a block's slots is refused, exactly enough taken ok
+streamed experts in a floor of 24 slots and 4 chunks in all of 2, the last of fewer: bitwise the resident experts', through a restore ok
+streamed experts in 6 chunks, a floor of 16 slots and 3-slot elastic chunks: given back down to the floor and taken back, through a release, a restore of the floor and refused regrows, bitwise the resident experts' ok
+streamed experts as a pool: state, release by unit and to the floor and grow ok
+streamed experts of two sizes in 14 and 9 chunks, their floors in 9 and 6, beside a size of one block: given back and taken back by their shares above their floors, through a restore at the floors, bitwise the resident experts' ok
+MLX af2g64/af4g64          streamed decode B1-4, prefill 9/27/64 over four blocks of two layouts, bitwise the resident experts' ok
+streamed experts: a load whose host steps do not run after a shrink repacks nothing ok
+streamed experts: a size of more than 48 chunks of the largest buffer is refused ok
+streamed experts: a load of a written source fails its command, and the store reports it ok
+256 experts, top 8, hidden 256, 512 wide:
+iq2s/iq2s/iq1m/q40/q40/mxfp4 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2141 of 2879 routed experts read in 27 rounds (ahead: prefill 396, decode 407 of 1132), 291.2 MiB read, bitwise the resident experts' ok
+iq3s/iq3s/iq3xxs/iq2xxs/iq2xxs/iq2s streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2162 of 2842 routed experts read in 27 rounds (ahead: prefill 428, decode 373 of 1117), 406.6 MiB read, bitwise the resident experts' ok
+iq3xxs/iq3xxs/iq2xs/iq2s/iq2s/iq1m streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2207 of 2871 routed experts read in 27 rounds (ahead: prefill 424, decode 416 of 1157), 365.2 MiB read, bitwise the resident experts' ok
+q4k/q4k/iq4nl/q5k/q5k/q3k  streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2166 of 2857 routed experts read in 27 rounds (ahead: prefill 404, decode 423 of 1155), 501.8 MiB read, bitwise the resident experts' ok
+q80/q80/q2k/iq3xxs/iq3xxs/iq2xs streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2269 of 2887 routed experts read in 27 rounds (ahead: prefill 430, decode 450 of 1202), 756.7 MiB read, bitwise the resident experts' ok
+iq4nl/iq4nl/q6k/q3k/q3k/iq3s streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2183 of 2855 routed experts read in 27 rounds (ahead: prefill 424, decode 405 of 1147), 587.8 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2084 of 2799 routed experts read in 27 rounds (ahead: prefill 398, decode 338 of 1078), 414.9 MiB read, bitwise the resident experts' ok
+q20/q20/mxfp8/q4k/q4k/iq4nl streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2154 of 2835 routed experts read in 27 rounds (ahead: prefill 416, decode 379 of 1118), 492.1 MiB read, bitwise the resident experts' ok
+af4g32/af4g32/af4g128/af5g32/af5g32/af5g128 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2117 of 2811 routed experts read in 27 rounds (ahead: prefill 418, decode 345 of 1081), 564.8 MiB read, bitwise the resident experts' ok
+af4g64/af4g64/af5g32/af5g64/af5g64/af6g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2150 of 2860 routed experts read in 27 rounds (ahead: prefill 385, decode 411 of 1146), 605.0 MiB read, bitwise the resident experts' ok
+af3g64/af3g64/af4g32/af4g64/af4g64/af5g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2168 of 2858 routed experts read in 27 rounds (ahead: prefill 414, decode 397 of 1140), 510.0 MiB read, bitwise the resident experts' ok
+af2g64/af2g64/af3g32/af3g64/af3g64/af4g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2144 of 2824 routed experts read in 27 rounds (ahead: prefill 431, decode 374 of 1112), 401.0 MiB read, bitwise the resident experts' ok
+af8g32/af8g32/af8g128/nvfp4/nvfp4/q50 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2132 of 2832 routed experts read in 27 rounds (ahead: prefill 406, decode 392 of 1122), 980.4 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2128 of 2871 routed experts read in 27 rounds (ahead: prefill 388, decode 401 of 1129), 446.7 MiB read, bitwise the resident experts' ok
+mxfp8/mxfp8/iq4xs/iq4nl/iq4nl/q6k (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 2175 of 2848 routed experts read in 27 rounds (ahead: prefill 428, decode 388 of 1133), 779.0 MiB read, bitwise the resident experts' ok
+streamed experts: a decode step's 101 experts outlive two long chunks of other blocks in 360 slots ok
+q4k                  streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+iq3xxs               streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+streamed experts beside a size of one block, which holds every expert and loads none, before and after a restore: bitwise the resident experts' ok
+streamed experts loading long chunks in 2 rounds through a staging of 73728 KiB, across a release, and a decode step of 128 rows in 3: bitwise the resident experts' ok
+streamed experts: a failed read ahead of an expert no load routes fails nothing; a failed read of a routed expert fails its command, and the store keeps its failure ok
+streamed experts: a buffer that fails before a load's first round fails its command alone, the load's 2 rounds not run ok
+streamed experts: memory a byte short of a block's slots is refused, exactly enough taken ok
+streamed experts in a floor of 432 slots and 4 chunks in all of 36, the last of fewer: bitwise the resident experts', through a restore ok
+streamed experts in 5 chunks, a floor of 256 slots and 60-slot elastic chunks: given back down to the floor and taken back, through a release, a restore of the floor and refused regrows, bitwise the resident experts' ok
+streamed experts as a pool: state, release by unit and to the floor and grow ok
+streamed experts of two sizes in 12 and 8 chunks, their floors in 7 and 5, beside a size of one block: given back and taken back by their shares above their floors, through a restore at the floors, bitwise the resident experts' ok
+MLX af2g64/af4g64          streamed decode B1-4, prefill 9/27/64 over four blocks of two layouts, bitwise the resident experts' ok
+a store starting at its floor of 408 of 480 slots in 1 of 4 chunks, taken back to its cap, a floor share of 1.0 at its cap, a floor given kept: ok
+streamed experts: a load whose host steps do not run after a shrink repacks nothing ok
+streamed experts: a size of more than 48 chunks of the largest buffer is refused ok
+streamed experts: a load of a written source fails its command, and the store reports it ok
+512 experts, top 10, hidden 256, 640 wide:
+iq2s/iq2s/q40/q40/q40/mxfp4 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3231 of 4592 routed experts read in 41 rounds (ahead: prefill 641, decode 711 of 1663), 733.8 MiB read, bitwise the resident experts' ok
+iq3s/iq3s/q40/iq2xxs/iq2xxs/q40 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3123 of 4522 routed experts read in 41 rounds (ahead: prefill 590, decode 681 of 1618), 821.8 MiB read, bitwise the resident experts' ok
+iq3xxs/iq3xxs/q40/iq2s/iq2s/q40 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3181 of 4504 routed experts read in 41 rounds (ahead: prefill 627, decode 673 of 1619), 786.5 MiB read, bitwise the resident experts' ok
+q4k/q4k/iq4nl/q5k/q5k/q80  streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3177 of 4546 routed experts read in 41 rounds (ahead: prefill 641, decode 674 of 1632), 959.4 MiB read, bitwise the resident experts' ok
+q80/q80/q40/iq3xxs/iq3xxs/q40 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3205 of 4568 routed experts read in 41 rounds (ahead: prefill 637, decode 691 of 1646), 1480.4 MiB read, bitwise the resident experts' ok
+iq4nl/iq4nl/q80/q3k/q3k/q40 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3253 of 4605 routed experts read in 41 rounds (ahead: prefill 671, decode 710 of 1668), 1239.2 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3193 of 4600 routed experts read in 41 rounds (ahead: prefill 635, decode 688 of 1645), 832.4 MiB read, bitwise the resident experts' ok
+q20/q20/mxfp8/q4k/q4k/iq4nl streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3224 of 4603 routed experts read in 41 rounds (ahead: prefill 634, decode 736 of 1680), 926.8 MiB read, bitwise the resident experts' ok
+af4g32/af4g32/af5g32/af5g32/af5g32/af6g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3134 of 4556 routed experts read in 41 rounds (ahead: prefill 569, decode 718 of 1659), 1236.1 MiB read, bitwise the resident experts' ok
+af4g64/af4g64/af5g32/af5g64/af5g64/af6g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3220 of 4587 routed experts read in 41 rounds (ahead: prefill 681, decode 680 of 1627), 1210.7 MiB read, bitwise the resident experts' ok
+af3g64/af3g64/af4g32/af4g64/af4g64/af5g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3113 of 4514 routed experts read in 41 rounds (ahead: prefill 592, decode 679 of 1615), 1007.0 MiB read, bitwise the resident experts' ok
+af2g64/af2g64/af3g32/af3g64/af3g64/af4g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3165 of 4523 routed experts read in 41 rounds (ahead: prefill 612, decode 680 of 1636), 841.0 MiB read, bitwise the resident experts' ok
+af8g32/af8g32/q50/nvfp4/nvfp4/q50 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3134 of 4497 routed experts read in 41 rounds (ahead: prefill 641, decode 640 of 1567), 1645.0 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3098 of 4513 routed experts read in 41 rounds (ahead: prefill 582, decode 665 of 1610), 865.8 MiB read, bitwise the resident experts' ok
+mxfp8/mxfp8/iq4nl/iq4nl/iq4nl/q80 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 3169 of 4551 routed experts read in 41 rounds (ahead: prefill 628, decode 680 of 1636), 1439.4 MiB read, bitwise the resident experts' ok
+streamed experts: a decode step's 137 experts outlive two long chunks of other blocks in 652 slots ok
+q4k                  streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+iq3xxs               streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+streamed experts beside a size of one block, which holds every expert and loads none, before and after a restore: bitwise the resident experts' ok
+streamed experts loading long chunks in 4 rounds through a staging of 107520 KiB, across a release, and a decode step of 128 rows in 4: bitwise the resident experts' ok
+streamed experts: a failed read ahead of an expert no load routes fails nothing; a failed read of a routed expert fails its command, and the store keeps its failure ok
+streamed experts: a buffer that fails before a load's first round fails its command alone, the load's 4 rounds not run ok
+streamed experts: memory a byte short of a block's slots is refused, exactly enough taken ok
+streamed experts in a floor of 864 slots and 4 chunks in all of 72, the last of fewer: bitwise the18:22:48 Expert store took back a chunk of 45 MiB, its slots empty; 2 of 5 chunks hold 632 slots.
+18:22:48 Expert store took back a chunk of 45 MiB, its slots empty; 3 of 5 chunks hold 752 slots.
+18:22:48 Expert store took back a chunk of 45 MiB, its slots empty; 4 of 5 chunks hold 872 slots.
+18:22:48 Expert store took back a chunk of 33 MiB, its slots empty; 5 of 5 chunks hold 960 slots.
+18:22:48 Expert store gave back a chunk of 33 MiB while memory is short, in 2.6 ms: 78 experts moved below it and 88 evicted; 4 of 5 chunks hold 872 slots.
+18:22:48 Expert store gave back a chunk of 45 MiB while memory is short, in 3.1 ms: 102 experts moved below it and 120 evicted; 3 of 5 chunks hold 752 slots.
+18:22:48 Expert store gave back a chunk of 45 MiB while memory is short, in 2.2 ms: 95 experts moved below it and 120 evicted; 2 of 5 chunks hold 632 slots.
+18:22:48 Expert store gave back a chunk of 45 MiB while memory is short, in 1.9 ms: 94 experts moved below it and 120 evicted; 1 of 5 chunks hold 512 slots.
+18:22:49 Expert store took back a chunk of 45 MiB, its slots empty; 2 of 5 chunks hold 632 slots.
+18:22:49 Expert store took back a chunk of 45 MiB, its slots empty; 3 of 5 chunks hold 752 slots.
+18:22:49 Expert store took back a chunk of 45 MiB, its slots empty; 4 of 5 chunks hold 872 slots.
+18:22:49 Expert store took back a chunk of 33 MiB, its slots empty; 5 of 5 chunks hold 960 slots.
+18:22:49 Expert store gave back a chunk of 33 MiB while memory is short, in 3.3 ms: 88 experts moved below it and 0 evicted; 4 of 5 chunks hold 872 slots.
+18:22:49 Expert store gave back a chunk of 45 MiB while memory is short, in 3.2 ms: 102 experts moved below it and 120 evicted; 3 of 5 chunks hold 752 slots.
+18:22:49 Expert store took back a chunk of 45 MiB, its slots empty; 4 of 5 chunks hold 872 slots.
+18:22:50 Expert store took back a chunk of 33 MiB, its slots empty; 5 of 5 chunks hold 960 slots.
+18:22:50 Expert store gave back 4 chunks of 170 MiB while memory is short, in 4.8 ms: 213 experts moved below them and 448 evicted; 1 of 5 chunks hold 512 slots.
+18:22:51 Expert store took back a chunk of 45 MiB, its slots empty; 2 of 5 chunks hold 632 slots.
+18:22:51 Expert store took back a chunk of 45 MiB, its slots empty; 3 of 5 chunks hold 752 slots.
+18:22:51 Expert store took back a chunk of 45 MiB, its slots empty; 4 of 5 chunks hold 872 slots.
+18:22:51 Expert store took back a chunk of 33 MiB, its slots empty; 5 of 5 chunks hold 960 slots.
+18:22:51 Expert store gave back 3 chunks of 137 MiB while memory is short, in 13.1 ms: 360 experts moved below them and 0 evicted; 1 of 5 chunks hold 512 slots.
+18:22:51 Expert store took back a chunk of 45 MiB, its slots empty; 2 of 5 chunks hold 632 slots.
+18:22:54 Expert store took back a chunk of 47 MiB, its slots empty; 12 of 18 chunks hold 2024 slots.
+18:22:54 Expert store took back a chunk of 45 MiB, its slots empty; 13 of 18 chunks hold 2144 slots.
+18:22:54 Expert store took back a chunk of 47 MiB, its slots empty; 14 of 18 chunks hold 2256 slots.
+18:22:54 Expert store took back a chunk of 45 MiB, its slots empty; 15 of 18 chunks hold 2376 slots.
+18:22:54 Expert store took back a chunk of 47 MiB, its slots empty; 16 of 18 chunks hold 2488 slots.
+18:22:54 Expert store took back a chunk of 20 MiB, its slots empty; 17 of 18 chunks hold 2541 slots.
+18:22:54 Expert store took back a chunk of 5 MiB, its slots empty; 18 of 18 chunks hold 2554 slots.
+18:22:54 Expert store gave back a chunk of 5 MiB while memory is short, in 0.4 ms: 13 experts moved below it and 13 evicted; 17 of 18 chunks hold 2541 slots.
+18:22:55 Expert store gave back a chunk of 47 MiB while memory is short, in 3.1 ms: 106 experts moved below it and 112 evicted; 16 of 18 chunks hold 2429 slots.
+18:22:55 Expert store gave back a chunk of 20 MiB while memory is short, in 1.5 ms: 49 experts moved below it and 53 evicted; 15 of 18 chunks hold 2376 slots.
+18:22:55 Expert store gave back a chunk of 45 MiB while memory is short, in 3.6 ms: 104 experts moved below it and 120 evicted; 14 of 18 chunks hold 2256 slots.
+18:22:56 Expert store gave back a chunk of 47 MiB while memory is short, in 2.6 ms: 99 experts moved below it and 112 evicted; 13 of 18 chunks hold 2144 slots.
+18:22:56 Expert store gave back a chunk of 45 MiB while memory is short, in 2.3 ms: 95 experts moved below it and 120 evicted; 12 of 18 chunks hold 2024 slots.
+18:22:57 Expert store gave back a chunk of 47 MiB while memory is short, in 2.4 ms: 105 experts moved below it and 112 evicted; 11 of 18 chunks hold 1912 slots.
+18:22:57 Expert store took back a chunk of 47 MiB, its slots empty; 12 of 18 chunks hold 2024 slots.
+18:22:57 Expert store took back a chunk of 45 MiB, its slots empty; 13 of 18 chunks hold 2144 slots.
+18:22:57 Expert store took back a chunk of 47 MiB, its slots empty; 14 of 18 chunks hold 2256 slots.
+18:22:57 Expert store took back a chunk of 45 MiB, its slots empty; 15 of 18 chunks hold 2376 slots.
+18:22:57 Expert store took back a chunk of 47 MiB, its slots empty; 16 of 18 chunks hold 2488 slots.
+18:22:57 Expert store took back a chunk of 20 MiB, its slots empty; 17 of 18 chunks hold 2541 slots.
+18:22:57 Expert store took back a chunk of 5 MiB, its slots empty; 18 of 18 chunks hold 2554 slots.
+18:22:58 Expert store took back a chunk of 47 MiB, its slots empty; 12 of 18 chunks hold 2024 slots.
+18:22:58 Expert store took back a chunk of 45 MiB, its slots empty; 13 of 18 chunks hold 2144 slots.
+18:22:58 Expert store took back a chunk of 47 MiB, its slots empty; 14 of 18 chunks hold 2256 slots.
+18:22:58 Expert store took back a chunk of 45 MiB, its slots empty; 15 of 18 chunks hold 2376 slots.
+18:22:58 Expert store took back a chunk of 47 MiB, its slots empty; 16 of 18 chunks hold 2488 slots.
+18:22:58 Expert store took back a chunk of 20 MiB, its slots empty; 17 of 18 chunks hold 2541 slots.
+18:22:58 Expert store took back a chunk of 5 MiB, its slots empty; 18 of 18 chunks hold 2554 slots.
+18:23:00 Expert store took back a chunk of 0 MiB, its slots empty; 3 of 4 chunks hold 1027 slots.
+18:23:00 Expert store took back a chunk of 0 MiB, its slots empty; 4 of 4 chunks hold 1030 slots.
+18:23:01 Expert store took back a chunk of 24 MiB, its slots empty; 2 of 4 chunks hold 880 slots.
+18:23:01 Expert store took back a chunk of 24 MiB, its slots empty; 3 of 4 chunks hold 944 slots.
+18:23:01 Expert store took back a chunk of 6 MiB, its slots empty; 4 of 4 chunks hold 960 slots.
+18:23:02 Expert store gave back 3 chunks of 54 MiB while memory is short, in 3.7 ms: 138 experts moved below them and 144 evicted; 1 of 4 chunks hold 816 slots.
+18:23:02 Expert store took back a chunk of 31 MiB, its slots empty; 2 of 6 chunks hold 632 slots.
+18:23:02 Expert store took back a chunk of 31 MiB, its slots empty; 3 of 6 chunks hold 752 slots.
+18:23:02 Expert store took back a chunk of 31 MiB, its slots empty; 4 of 6 chunks hold 872 slots.
+18:23:02 Expert store took back a chunk of 31 MiB, its slots empty; 5 of 6 chunks hold 992 slots.
+18:23:02 Expert store took back a chunk of 7 MiB, its slots empty; 6 of 6 chunks hold 1021 slots.
+18:23:02 Expert store gave back 5 chunks of 134 MiB while memory is short, in 12.8 ms: 509 experts moved below them and 498 evicted; 1 of 6 chunks hold 512 slots.
+18:23:04 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:05 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:05 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:05 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:06 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:07 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:07 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:08 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:08 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:10 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:12 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:14 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:16 Expert store took back a chunk of 1 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:17 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:18 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:20 Expert store took back a chunk of 11 MiB, its slots empty; 2 of 2 chunks hold 341 slots.
+18:23:20 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:21 Expert store took back a chunk of 0 MiB, its slots empty; 2 of 2 chunks hold 259 slots.
+18:23:21 Expert store took back a chunk of 0 MiB, its slots empty; 3 of 3 chunks hold 515 slots.
+18:23:22 Expert store took back a chunk of 16 MiB, its slots empty; 2 of 2 chunks hold 512 slots.
+18:23:22 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 320 slots.
+18:23:22 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 384 slots.
+18:23:22 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 448 slots.
+18:23:22 Expert store took back a chunk of 13 MiB, its slots empty; 5 of 5 chunks hold 512 slots.
+18:23:22 Expert store gave back a chunk of 13 MiB while memory is short, in 1.3 ms: 64 experts moved below it and 0 evicted; 4 of 5 chunks hold 448 slots.
+18:23:22 Expert store gave back a chunk of 13 MiB while memory is short, in 0.4 ms: 21 experts moved below it and 0 evicted; 3 of 5 chunks hold 384 slots.
+18:23:23 Expert store took back a chunk of 16 MiB, its slots empty; 2 of 2 chunks hold 512 slots.
+18:23:23 Expert store took back a chunk of 8 MiB, its slots empty; 2 of 4 chunks hold 468 slots.
+18:23:23 Expert store took back a chunk of 8 MiB, its slots empty; 3 of 4 chunks hold 504 slots.
+18:23:23 Expert store took back a chunk of 1 MiB, its slots empty; 4 of 4 chunks hold 509 slots.
+18:23:25 Expert store took back a chunk of 8 MiB, its slots empty; 2 of 4 chunks hold 468 slots.
+18:23:25 Expert store took back a chunk of 8 MiB, its slots empty; 3 of 4 chunks hold 504 slots.
+18:23:25 Expert store took back a chunk of 1 MiB, its slots empty; 4 of 4 chunks hold 509 slots.
+18:23:25 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:23:25 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 376 slots.
+18:23:25 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:23:25 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:23:26 Expert store gave back a chunk of 9 MiB while memory is short, in 1.1 ms: 40 experts moved below it and 44 evicted; 4 of 5 chunks hold 436 slots.
+18:23:26 Expert store gave back a chunk of 13 MiB while memory is short, in 1.0 ms: 58 experts moved below it and 60 evicted; 3 of 5 chunks hold 376 slots.
+18:23:26 Expert store gave back a chunk of 13 MiB while memory is short, in 0.8 ms: 54 experts moved below it and 60 evicted; 2 of 5 chunks hold 316 slots.
+18:23:26 Expert store gave back a chunk of 13 MiB while memory is short, in 0.8 ms: 43 experts moved below it and 60 evicted; 1 of 5 chunks hold 256 slots.
+18:23:26 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:23:26 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 376 slots.
+18:23:26 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:23:26 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:23:26 Expert store gave back a chunk of 9 MiB while memory is short, in 1.0 ms: 44 experts moved below it and 0 evicted; 4 of 5 chunks hold 436 slots.
+18:23:26 Expert store gave back a chunk of 13 MiB while memory is short, in 0.5 ms: 22 experts moved below it and 60 evicted; 3 of 5 chunks hold 376 slots.
+18:23:26 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:23:27 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:23:27 Expert store gave back 4 chunks of 50 MiB while memory is short, in 1.8 ms: 112 experts moved below them and 224 evicted; 1 of 5 chunks hold 256 slots.
+18:23:27 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:23:27 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 5 chunks hold 376 slots.
+18:23:27 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 5 chunks hold 436 slots.
+18:23:27 Expert store took back a chunk of 9 MiB, its slots empty; 5 of 5 chunks hold 480 slots.
+18:23:27 Expert store gave back 3 chunks of 40 MiB while memory is short, in 3.7 ms: 180 experts moved below them and 0 evicted; 1 of 5 chunks hold 256 slots.
+18:23:27 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 5 chunks hold 316 slots.
+18:23:28 Expert store took back a chunk of 12 MiB, its slots empty; 14 of 21 chunks hold 984 slots.
+18:23:28 Expert store took back a chunk of 13 MiB, its slots empty; 15 of 21 chunks hold 1044 slots.
+18:23:28 Expert store took back a chunk of 12 MiB, its slots empty; 16 of 21 chunks hold 1084 slots.
+18:23:28 Expert store took back a chunk of 13 MiB, its slots empty; 17 of 21 chunks hold 1144 slots.
+18:23:28 Expert store took back a chunk of 12 MiB, its slots empty; 18 of 21 chunks hold 1184 slots.
+18:23:28 Expert store took back a chunk of 12 MiB, its slots empty; 19 of 21 chunks hold 1224 slots.
+18:23:28 Expert store took back a chunk of 6 MiB, its slots empty; 20 of 21 chunks hold 1253 slots.
+18:23:28 Expert store took back a chunk of 6 MiB, its slots empty; 21 of 21 chunks hold 1274 slots.
+18:23:28 Expert store gave back a chunk of 6 MiB while memory is short, in 0.5 ms: 21 experts moved below it and 21 evicted; 20 of 21 chunks hold 1253 slots.
+18:23:28 Expert store gave back a chunk of 12 MiB while memory is short, in 0.9 ms: 35 experts moved below it and 40 evicted; 19 of 21 chunks hold 1213 slots.
+18:23:29 Expert store gave back a chunk of 6 MiB while memory is short, in 0.6 ms: 25 experts moved below it and 29 evicted; 18 of 21 chunks hold 1184 slots.
+18:23:29 Expert store gave back a chunk of 12 MiB while memory is short, in 0.8 ms: 35 experts moved below it and 40 evicted; 17 of 21 chunks hold 1144 slots.
+18:23:29 Expert store gave back a chunk of 13 MiB while memory is short, in 1.1 ms: 51 experts moved below it and 60 evicted; 16 of 21 chunks hold 1084 slots.
+18:23:29 Expert store gave back a chunk of 12 MiB while memory is short, in 0.7 ms: 37 experts moved below it and 40 evicted; 15 of 21 chunks hold 1044 slots.
+18:23:29 Expert store gave back a chunk of 13 MiB while memory is short, in 0.8 ms: 48 experts moved below it and 60 evicted; 14 of 21 chunks hold 984 slots.
+18:23:30 Expert store gave back a chunk of 12 MiB while memory is short, in 0.8 ms: 34 experts moved below it and 40 evicted; 13 of 21 chunks hold 944 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 14 of 21 chunks hold 984 slots.
+18:23:30 Expert store took back a chunk of 13 MiB, its slots empty; 15 of 21 chunks hold 1044 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 16 of 21 chunks hold 1084 slots.
+18:23:30 Expert store took back a chunk of 13 MiB, its slots empty; 17 of 21 chunks hold 1144 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 18 of 21 chunks hold 1184 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 19 of 21 chunks hold 1224 slots.
+18:23:30 Expert store took back a chunk of 6 MiB, its slots empty; 20 of 21 chunks hold 1253 slots.
+18:23:30 Expert store took back a chunk of 6 MiB, its slots empty; 21 of 21 chunks hold 1274 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 14 of 21 chunks hold 984 slots.
+18:23:30 Expert store took back a chunk of 13 MiB, its slots empty; 15 of 21 chunks hold 1044 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 16 of 21 chunks hold 1084 slots.
+18:23:30 Expert store took back a chunk of 13 MiB, its slots empty; 17 of 21 chunks hold 1144 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 18 of 21 chunks hold 1184 slots.
+18:23:30 Expert store took back a chunk of 12 MiB, its slots empty; 19 of 21 chunks hold 1224 slots.
+18:23:30 Expert store took back a chunk of 6 MiB, its slots empty; 20 of 21 chunks hold 1253 slots.
+18:23:30 Expert store took back a chunk of 6 MiB, its slots empty; 21 of 21 chunks hold 1274 slots.
+18:23:31 Expert store took back a chunk of 0 MiB, its slots empty; 3 of 4 chunks hold 515 slots.
+18:23:31 Expert store took back a chunk of 0 MiB, its slots empty; 4 of 4 chunks hold 518 slots.
+18:23:32 Expert store took back a chunk of 7 MiB, its slots empty; 2 of 4 chunks hold 440 slots.
+18:23:32 Expert store took back a chunk of 7 MiB, its slots empty; 3 of 4 chunks hold 472 slots.
+18:23:32 Expert store took back a chunk of 1 MiB, its slots empty; 4 of 4 chunks hold 480 slots.
+18:23:32 Expert store gave back 3 chunks of 16 MiB while memory is short, in 1.3 ms: 63 experts moved below them and 72 evicted; 1 of 4 chunks hold 408 slots.
+18:23:32 Expert store took back a chunk of 13 MiB, its slots empty; 2 of 6 chunks hold 318 slots.
+18:23:32 Expert store took back a chunk of 13 MiB, its slots empty; 3 of 6 chunks hold 380 slots.
+18:23:32 Expert store took back a chunk of 13 MiB, its slots empty; 4 of 6 chunks hold 442 slots.
+18:23:32 Expert store took back a chunk of 13 MiB, its slots empty; 5 of 6 chunks hold 504 slots.
+18:23:32 Expert store took back a chunk of 1 MiB, its slots empty; 6 of 6 chunks hold 509 slots.
+18:23:32 Expert store gave back 5 chunks of 53 MiB while memory is short, in 5.0 ms: 253 experts moved below them and 253 evicted; 1 of 6 chunks hold 256 slots.
+18:23:33 Expert store took back a chunk of 7 MiB, its slots empty; 2 of 2 chunks hold 19 slots.
+ resident experts', through a restore ok
+streamed experts in 5 chunks, a floor of 512 slots and 120-slot elastic chunks: given back down to the floor and taken back, through a release, a restore of the floor and refused regrows, bitwise the resident experts' ok
+streamed experts as a pool: state, release by unit and to the floor and grow ok
+streamed experts of two sizes in 9 and 8 chunks, their floors in 5 and 5, beside a size of one block: given back and taken back by their shares above their floors, through a restore at the floors, bitwise the resident experts' ok
+MLX af2g64/af4g64          streamed decode B1-4, prefill 9/27/64 over four blocks of two layouts, bitwise the resident experts' ok
+a store starting at its floor of 816 of 960 slots in 1 of 4 chunks, taken back to its cap, a floor share of 1.0 at its cap, a floor given kept: ok
+streamed experts: a load whose host steps do not run after a shrink repacks nothing ok
+streamed experts: a size of more than 48 chunks of the largest buffer is refused ok
+streamed experts: a load of a written source fails its command, and the store reports it ok
+256 experts, top 6, hidden 256, 512 wide:
+iq2s/iq2s/iq1m/q40/q40/mxfp4 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1835 of 2522 routed experts read in 35 rounds (ahead: prefill 354, decode 388 of 956), 256.9 MiB read, bitwise the resident experts' ok
+iq3s/iq3s/iq3xxs/iq2xxs/iq2xxs/iq2s streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1787 of 2482 routed experts read in 35 rounds (ahead: prefill 346, decode 360 of 920), 342.4 MiB read, bitwise the resident experts' ok
+iq3xxs/iq3xxs/iq2xs/iq2s/iq2s/iq1m streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1830 of 2491 routed experts read in 35 rounds (ahead: prefill 361, decode 384 of 946), 303.7 MiB read, bitwise the resident experts' ok
+q4k/q4k/iq4nl/q5k/q5k/q3k  streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1827 of 2502 routed experts read in 35 rounds (ahead: prefill 362, decode 353 of 950), 425.2 MiB read, bitwise the resident experts' ok
+q80/q80/q2k/iq3xxs/iq3xxs/iq2xs streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1815 of 2507 routed experts read in 35 rounds (ahead: prefill 360, decode 342 of 927), 609.8 MiB read, bitwise the resident experts' ok
+iq4nl/iq4nl/q6k/q3k/q3k/iq3s streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1813 of 2515 routed experts read in 35 rounds (ahead: prefill 353, decode 349 of 929), 491.9 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1787 of 2520 routed experts read in 35 rounds (ahead: prefill 335, decode 376 of 946), 358.1 MiB read, bitwise the resident experts' ok
+q20/q20/mxfp8/q4k/q4k/iq4nl streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1777 of 2469 routed experts read in 35 rounds (ahead: prefill 359, decode 335 of 905), 407.4 MiB read, bitwise the resident experts' ok
+af4g32/af4g32/af4g128/af5g32/af5g32/af5g128 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1799 of 2494 routed experts read in 35 rounds (ahead: prefill 348, decode 342 of 924), 488.9 MiB read, bitwise the resident experts' ok
+af4g64/af4g64/af5g32/af5g64/af5g64/af6g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1846 of 2506 routed experts read in 35 rounds (ahead: prefill 368, decode 378 of 960), 528.4 MiB read, bitwise the resident experts' ok
+af3g64/af3g64/af4g32/af4g64/af4g64/af5g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1836 of 2493 routed experts read in 35 rounds (ahead: prefill 353, decode 394 of 967), 435.4 MiB read, bitwise the resident experts' ok
+af2g64/af2g64/af3g32/af3g64/af3g64/af4g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1836 of 2506 routed experts read in 35 rounds (ahead: prefill 361, decode 378 of 960), 348.4 MiB read, bitwise the resident experts' ok
+af8g32/af8g32/af8g128/nvfp4/nvfp4/q50 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1771 of 2493 routed experts read in 35 rounds (ahead: prefill 338, decode 361 of 923), 822.5 MiB read, bitwise the resident experts' ok
+mxfp4/mxfp4/af2g32/af2g64/af2g64/af3g32 (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1827 of 2516 routed experts read in 35 rounds (ahead: prefill 360, decode 389 of 961), 385.2 MiB read, bitwise the resident experts' ok
+mxfp8/mxfp8/iq4xs/iq4nl/iq4nl/q6k (MLX) streamed decode B1-4, prefill 9/27/64/263 over two blocks: 1822 of 2508 routed experts read in 35 rounds (ahead: prefill 368, decode 351 of 927), 655.1 MiB read, bitwise the resident experts' ok
+streamed experts: a decode step's 82 experts outlive two long chunks of other blocks in 341 slots ok
+q4k                  streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+iq3xxs               streamed union loads of three steps (263/27/9 rows) over shared expert scratch, two blocks in turn, one load each: bitwise the resident experts' ok
+streamed experts beside a size of one block, which holds every expert and loads none, before and after a restore: bitwise the resident experts' ok
+streamed experts loading long chunks in 3 rounds through a staging of 55296 KiB, across a release, and a decode step of 128 rows in 4: bitwise the resident experts' ok
+streamed experts: a failed read ahead of an expert no load routes fails nothing; a failed read of a routed expert fails its command, and the store keeps its failure ok
+streamed experts: a buffer that fails before a load's first round fails its command alone, the load's 3 rounds not run ok
+streamed experts: memory a byte short of a block's slots is refused, exactly enough taken ok
+streamed experts in a floor of 432 slots and 4 chunks in all of 36, the last of fewer: bitwise the resident experts', through a restore ok
+streamed experts in 5 chunks, a floor of 256 slots and 60-slot elastic chunks: given back down to the floor and taken back, through a release, a restore of the floor and refused regrows, bitwise the resident experts' ok
+streamed experts as a pool: state, release by unit and to the floor and grow ok
+streamed experts of two sizes in 12 and 8 chunks, their floors in 7 and 5, beside a size of one block: given back and taken back by their shares above their floors, through a restore at the floors, bitwise the resident experts' ok
+MLX af2g64/af4g64          streamed decode B1-4, prefill 9/27/64 over four blocks of two layouts, bitwise the resident experts' ok
+a store starting at its floor of 408 of 480 slots in 1 of 4 chunks, taken back to its cap, a floor share of 1.0 at its cap, a floor given kept: ok
+streamed experts: a load whose host steps do not run after a shrink repacks nothing ok
+streamed experts: a size of more than 48 chunks of the largest buffer is refused ok
+streamed experts: a load of a written source fails its command, and the store reports it ok
+16 experts, top 4, hidden 2560, 640 wide:
+q20/q20/mxfp8/q4k/q4k/iq4nl streamed decode B1-4, prefill 9/27/64/263 over two blocks: 226 of 281 routed experts read in 34 rounds (ahead: prefill 51, decode 78 of 132), 611.5 MiB read, bitwise the resident experts' ok
+expert_store_test: PASS

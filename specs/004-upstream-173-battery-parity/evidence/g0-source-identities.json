@@ -1,0 +1,1274 @@
+{
+  "refs": [
+    "7ce3469396c820bb2b101f0b6c388f5ece3d0411",
+    "88ddfcf83b4742f5e5aa5d85058d6df96c618ac8",
+    "d40c250ff248938edebdb91fb6124514e32daeaa"
+  ],
+  "captures": {
+    "splash-rebase-88ddfcf8-to-d40c250f.zip": "fac32365676cc5e5a2414b440d56e174cabaeabccde97bf2ae5be7c1d3ec9873",
+    "splash-rebase-active.zip": "82b5a4b39e90e5f5c56ffa299889813d6836d9a37361d971a2b7129d983ee9a4",
+    "splash-004-planning-dependencies.zip": "a16f5899a4027cd1055c6e7d8a76e1b99e1250b5c412252ed35aff4b99c3f004",
+    "splash-004-test-union.zip": "061062d0b4478f08746566443a83487a00f14489c20ad6d413bc101728fcc240",
+    "splash-004-final-planning-input.zip": "d157fb0c6b59eb94b57944771490efc04f99e94b5c1545a559a0ffcec67f61ec"
+  },
+  "columns": [
+    "base",
+    "battery",
+    "upstream",
+    "captured_worktree"
+  ],
+  "paths": {
+    "Makefile": [
+      "64ea354796515abe64c7d30a5c001f39378b982a",
+      "b0588d162a63fcee001b59965d2a9621cde8812f",
+      "0ccfe07447403c7c5ba55f0a9db0185954b46324",
+      "9dac953785aa0adae0445c165d23c9cb517dc18a"
+    ],
+    "app/Sources/Splash/Chats.swift": [
+      "77e4387ac06d86877d0edc35f9eed73274a05883",
+      "e6fafeab91918465b684d59f41e783cb86a88a22",
+      "d2bf101a5ce30d6facb533501d9f391d00f08147",
+      "35286c75522a67bb0620988163b9f4ed4ce97443"
+    ],
+    "app/Sources/Splash/MainView.swift": [
+      "49fdd999a0c37095e9c163ac330d0cd4797647e5",
+      "b309dc2d5a49cb055a35147428bb6eacb8296a8e",
+      "f948048f7b69ade0586103b1a9b8dec157bddcd3",
+      "2d1e84274f99aa89fbecd47067f8d576a356341e"
+    ],
+    "app/Sources/Splash/Menus.swift": [
+      "a3a914e0314003e07f9d69eb3a2e48db2c24fade",
+      "af3750c0edb428f8859f8cf165a5d14dd6b47efb",
+      "d082fc8229a4fe42c8054b94d76d7e893daf37ec",
+      "52cd554cd0c657343e1d03069a0287c95f87ab84"
+    ],
+    "app/Sources/Splash/Preferences.swift": [
+      "6501949270e0fe35a1d4c5fd690b521c042ab4ca",
+      "312422536a69eba5872a2dc53a98539aebed27eb",
+      "3a0aabbf61d3a0dcaa8b4c1b5550cb9ab2a78f5b",
+      "ecdc7d8717cdba352c3923b04d3573a27d73e143"
+    ],
+    "app/Sources/Splash/Server.swift": [
+      "c6caf5924a478c0b5b084172d3b5d31659c787e1",
+      "087b063e9f016dd7aceb21fe2d588d7fa7832223",
+      "b8da8163be60487391135514f4bf17fe2b8c668d",
+      "6446863e7b726069a5fa37c27dfc07e2b5caafbd"
+    ],
+    "app/Sources/Splash/ServerView.swift": [
+      "57a9d7d291be304ff1991324b3201315d54534ef",
+      "81c9581e071dd330d6181bbd93365309647364a7",
+      "eb6ec8aab1e54aadc97855189537a03bf3cba26f",
+      "85b543465f1a87dd820f5e03e4d0519287cb9680"
+    ],
+    "app/Sources/Splash/Transcript.swift": [
+      "bd0c5aa5b51618cf9b47aa455fbd8553830d8f8f",
+      "ae5372738110a65c31f4491e47d3627318f03c7e",
+      "bd0c5aa5b51618cf9b47aa455fbd8553830d8f8f",
+      "ae5372738110a65c31f4491e47d3627318f03c7e"
+    ],
+    "app/Tests/SplashTests/DrawerTests.swift": [
+      "c08d9012f5516f32b9b20612ee4678898438e71c",
+      "21ae372247aa98e368b1bbf4073f005d1bbe0388",
+      "69942c1ad867e3987283b63c9e6a7a99612e9aa0",
+      "a85bc5de2c4ea9b812d879d2f637fb9d2ca6c234"
+    ],
+    "app/Tests/SplashTests/SplashTests.swift": [
+      "de5c171d29e466cf98dbcceb07da2ad804643487",
+      "22d238f478ad9df96183756e0a1304bb5b03704a",
+      "1ea96ef3f87e4ffc39b0c9940437afa9cbfebfe8",
+      "8bb5bd8a0cecdcef9cabb0e9e197dfc794000e7b"
+    ],
+    "app/Tests/SplashTests/TranscriptTests.swift": [
+      "4d91ba11cf8e737a73b4b66a736a3ab1bdaec9d5",
+      "8fa779cc2f8fc85533a151ba4b775faa35b2af71",
+      "d914c30fc1075266d64680d622646ad74710b7d4",
+      "a289f85478dfd93b407d578ba20bb4863230c587"
+    ],
+    "dev/Makefile": [
+      "b41621a2ba21ca04b2e6c4c9e183d5846334f968",
+      "da790f47f1d32782223700220009ed7e84f0ed51",
+      "0a0db155c9c78203a82afbd3b4300d2325652ead",
+      "51772e1dc27d9e7d4283ad5c24951b83e52ea04e"
+    ],
+    "dev/benchmarks/backend_benchmark.mm": [
+      "b56e7692bc8b86987a631a7326fdf7b64c3ab386",
+      "3812cab5ce61c3e9c6debcc33e0bb4d75d56b389",
+      "0ec77b9bcd1b8941b7a1a103f047e2a5531e8fd0",
+      "cb7d6c8fee708004a348e49a5f83be84e7c07f2c"
+    ],
+    "dev/native.mk": [
+      "8aeb80bc5f66216a99dc77f1f5c98c605e3addaa",
+      "543eb05bd7fce089684d9878743a3cec5f3fc7cf",
+      "a762bdd8748f079dcd4bcf5c96ef82d382a7c589",
+      "a67cd84e8323c0f690f3df97fedffd519bd45b49"
+    ],
+    "dev/tests/engine/EngineHarness.hpp": [
+      "3aa6d7f1d56ce4cb2894c79ba53ac9471913a3b4",
+      "d6196292698d6ef6cdf6887fbb50db65ed85a502",
+      "3aa6d7f1d56ce4cb2894c79ba53ac9471913a3b4",
+      "d6196292698d6ef6cdf6887fbb50db65ed85a502"
+    ],
+    "dev/tests/engine/EngineTestSupport.hpp": [
+      "9d6f079992d5ebc709ff3d3ee1ffd7a95dae8bc8",
+      "17741838f2e04dd32935ff6a9aa10181f2f71c3b",
+      "171a9e80f8da00d3f7ef30787e7c62d0a9d0ded3",
+      "5cb0df583c1348b9389d6ad2252830507a0b754a"
+    ],
+    "dev/tests/engine/GovernedHost.hpp": [
+      "c914103e9fe5c9f63ff6fdaa34fa0eeda6bf5204",
+      "16349ca50e21b280c6b60d383d1d22eee78ea32f",
+      "c914103e9fe5c9f63ff6fdaa34fa0eeda6bf5204",
+      "16349ca50e21b280c6b60d383d1d22eee78ea32f"
+    ],
+    "dev/tests/engine/LoopFixture.hpp": [
+      "f7991984643738cc79accb161031f9f6874ec818",
+      "babcf1f1669de053513ad750caec3d837df368d8",
+      "ab03625c8e04ae3c516d899497c794edcde82320",
+      "a664d4a2d0bf0ce2e61ef4e38a3facd5231366fc"
+    ],
+    "dev/tests/engine/ProtocolPeer.cpp": [
+      "bb0cfff16b749b120cae37e8d7daa4c9d482deb2",
+      "1c760f8e3a1365bef6b0efeb976d4f9e44fcaa34",
+      "193220fd54e72d2cf4f3e0c5cf8f0e832ea58b5a",
+      "a9834f01f20cf5130d18d47cf54cbc2f43fd64b6"
+    ],
+    "dev/tests/engine/TestEngine.hpp": [
+      "edef06b31b4e06ebd2323001fe81f2062fdcd7f9",
+      "5292c3408862e28e085a77d875a74492b5b07395",
+      "edef06b31b4e06ebd2323001fe81f2062fdcd7f9",
+      "5292c3408862e28e085a77d875a74492b5b07395"
+    ],
+    "dev/tests/engine/TestExecutor.hpp": [
+      "de931c34c0ae2c10b5092f067a8f9ff64d5ba951",
+      "e5f3bd5e3d28e7399f005de5b5912324bce51d2e",
+      "a033a7d60aa1f8b7b9c1bb75f90149424bf372c1",
+      "cbc939c1da8a401c9c9cb95dc23546744a4edcfe"
+    ],
+    "dev/tests/engine/TestKvTier.hpp": [
+      "5935dea883a73c3b4a83cc485f61ffb4bb89d96f",
+      "b096e7ffa42dd8ba95434552e40eff357bff0a7b",
+      "a4e2bdba53183632570b088f0234d16b581fc015",
+      "705b6d59910fa67cfbc080c9e2f4a332476e78f7"
+    ],
+    "dev/tests/engine/TestWriterPort.hpp": [
+      "-",
+      "53c0ff0e4a56d974965135b56001041f98cb1db7",
+      "-",
+      "53c0ff0e4a56d974965135b56001041f98cb1db7"
+    ],
+    "dev/tests/engine/ane_ffn_test.mm": [
+      "dd492424b358df8d59ca83ee52e3bea34d27915d",
+      "3086b7d028dee1b3ad55a74f8c8755663d2abf90",
+      "99a22bceab18cc646221508a8d3627cc4d524e9e",
+      "1ecde49c89be09ffcc026e73de5b6243948bdcaf"
+    ],
+    "dev/tests/engine/engine_cache_test.cpp": [
+      "067db9559e57c9a1c06ee902561e458194c7838c",
+      "6cf26f8d7e1bb7b8a9d7740234ab16589ad7b293",
+      "925efb02c819aa49cca797bf52513841ffd168ce",
+      "1331f24f3690f8201108a9a776e1d619b31c735c"
+    ],
+    "dev/tests/engine/engine_checkpoints_test.cpp": [
+      "04e4cc6d3e21f3359112fc5f6a770744d8588202",
+      "2ea4d50eabf41c28f4c6bbd48ae87b93e9bba14b",
+      "549bed7ba6e2d1dd53023509fdf957a1097c8f74",
+      "daa9874cafdeabc2f199a074bca0f5432fb501bc"
+    ],
+    "dev/tests/engine/engine_commands_test.cpp": [
+      "9a6d1cbd5c0a95119a6483f60d82a0e1ef47a33f",
+      "858e5540863271b51fe517c19011ec8f7e21596a",
+      "010195309bcf42ac06d4eff6ddd18b760dd881b5",
+      "e8f2029cf8250b2089745e9db9a5b23cd90d65cf"
+    ],
+    "dev/tests/engine/engine_disk_test.cpp": [
+      "e86ef34a078995f1f36dc18125d7f92278829bb8",
+      "c8d76c33809d5860028e823ca2e780e812661871",
+      "22a46f1cf816d07583cc1feaf7f8220ef25e60e2",
+      "437cffafe78bb1e8b9b26142f2b277353de50af6"
+    ],
+    "dev/tests/engine/engine_memory_rules_test.cpp": [
+      "a6092752947766487b8f4cf9b3ace8a43dd3c32b",
+      "86afb5dbdecf834ecff23462f4cbeab695d3c052",
+      "0ae358253b3758051ec89f073dea9d49036367d5",
+      "9fc3d1a3e420206f58839210d0c9d9a24ce92d5a"
+    ],
+    "dev/tests/engine/engine_memory_test.cpp": [
+      "11476dfaa669e2b1b6eb1d7b7679371b5dc430e6",
+      "2edfdcae382130bf2d89897dd8d2d42cfa79a9eb",
+      "46b7a2c1b21846e736a263a31d7a117eedcddb76",
+      "b45eafd39f4ad78f30d66b978efdc85bce3589b8"
+    ],
+    "dev/tests/engine/engine_release_property_test.cpp": [
+      "1d46db46cc8f4347ff588d39ee107eda2f3fc409",
+      "e1d0f1b15f32d2fa5f755731bd6a5571b4a9df48",
+      "bea0d4c2607addb93ea8307f5146d3d72923af5f",
+      "ad06fded1cece2e7d2b952f75cfc4c00be1b70f0"
+    ],
+    "dev/tests/engine/engine_requests_test.cpp": [
+      "58dbcacca08a034342e6148544a4e330bb1ff30b",
+      "6a000d3cd5c5e4c42cb772995328baef029558c5",
+      "9c4afdfbe5cf1ce620241b69cf9fe56aa3e57370",
+      "2b2d4cfdc14b9f15422041fdcb6aad22aac28491"
+    ],
+    "dev/tests/engine/engine_spill_test.cpp": [
+      "909c91295d526af687c0eb42a5e7ac975b7db61e",
+      "9c6eb3622f49629a0819155cd898a9c1fc3f0a90",
+      "66fea29fd719d3d40e1e30bc3daf3ce9df2b0aff",
+      "e8cd564249f4e5523bd2f6f51abce6db6a793db8"
+    ],
+    "dev/tests/engine/engine_writer_test.cpp": [
+      "-",
+      "bcf4993aeef327a32b1bde3fef1487aff9cf2a92",
+      "-",
+      "bcf4993aeef327a32b1bde3fef1487aff9cf2a92"
+    ],
+    "dev/tests/engine/fake_memory_test.cpp": [
+      "cf51871490313139a99daacca08632750c6ee0f6",
+      "95adee697b14937425be957edf4b0822e6fe2f59",
+      "cf51871490313139a99daacca08632750c6ee0f6",
+      "95adee697b14937425be957edf4b0822e6fe2f59"
+    ],
+    "dev/tests/engine/handoff_test.mm": [
+      "846d8510853077f0294eaff9089025cfa0dd5382",
+      "5fe737f032873ca7c25b9327d7780b1c0eb5fe2b",
+      "cf27e39294b39305bc4fc02ddd89fe307e2f6bf0",
+      "6b15a3642005c6bf85e0b4fc490a5cd3c2800969"
+    ],
+    "dev/tests/engine/kv_page_tier_host_test.cpp": [
+      "bb38f938b36c0f155b6b44ad39973cb01de2b89f",
+      "b842f14769326daeb52a1dd6d4deccc31e6f2a64",
+      "152e543114729e08ccf11fb45b198c9c79576efa",
+      "4404b05fd3ce2fb74494422d48ddfcc557f7667d"
+    ],
+    "dev/tests/engine/memory_governor_test.cpp": [
+      "4b3ba0f22d52fe0a26fd1fa0e2283ad87bd46e76",
+      "a79f3db30827e508437838dffd3f524b265d46e5",
+      "4b3ba0f22d52fe0a26fd1fa0e2283ad87bd46e76",
+      "a79f3db30827e508437838dffd3f524b265d46e5"
+    ],
+    "dev/tests/engine/memory_ledger_test.cpp": [
+      "db3f310dda8073561e2c0870ded55af494078454",
+      "019ff482df15e4060ac14cebcf7b172c8349f8af",
+      "98a0db8a85b6b57fb4790cb35be3d72a20f69c2e",
+      "a3f10582d66639cd73159c0048975814ddd6a1d5"
+    ],
+    "dev/tests/engine/memory_snapshot_publication_test.cpp": [
+      "-",
+      "64294cef0a36fada4f419b1da28e20bbfc69b9af",
+      "-",
+      "64294cef0a36fada4f419b1da28e20bbfc69b9af"
+    ],
+    "dev/tests/engine/metal_backend_test.mm": [
+      "7f22ffab8051074ecd0fc1d4721861def9e7731c",
+      "4560c618aebd6790a1b9ae1c26a3002e9aac7caa",
+      "ee3196e8d879d48e00627b60fce608249f7ebd8f",
+      "b5bafaa8748efddb9bfb25ab2a98d9b76116cd08"
+    ],
+    "dev/tests/engine/model_configuration_test.mm": [
+      "f71beb6e00b514d43840033123c9e6e25e94c496",
+      "c84d2e4bd1051c880408473471df275e16839473",
+      "930d800b20347dfaafe181456be5e3c7aa4c1fad",
+      "27872bbb6d6e47edefe6418e16dcc4273f621d83"
+    ],
+    "dev/tests/engine/native_arguments_test.cpp": [
+      "f536382c8b2ba05b89fc4bd7f50a06de1d761af7",
+      "29fe1966a182b890cad679c0222c7d5ec831ddbf",
+      "004b2215026752efd5f36425efb40902b5109aa1",
+      "26598c25ff5b4fc832d2a0d4c8984b530878e24e"
+    ],
+    "dev/tests/engine/native_command_golden.txt": [
+      "450b383c11752e0e0048b9368cd8f3343f76bc94",
+      "a45669cd5bba40455463e2e6474475ca571abc53",
+      "7ad43ecf06a664358ebc6fdb5bee0c5e145341ee",
+      "5fe8e19ad21b2583b7f349902c0d15ad463ed5ff"
+    ],
+    "dev/tests/engine/native_fd_transport_test.cpp": [
+      "310f2cc9586728f4a10c2bad9eb924cf5f57d3e2",
+      "c97c7b44b84761c63f30f37d8e79fa1895faee42",
+      "310f2cc9586728f4a10c2bad9eb924cf5f57d3e2",
+      "c97c7b44b84761c63f30f37d8e79fa1895faee42"
+    ],
+    "dev/tests/engine/native_lifecycle_ledger_test.cpp": [
+      "-",
+      "6a05988d332f7e024693450c9c2ec5cdb84a9d09",
+      "-",
+      "6a05988d332f7e024693450c9c2ec5cdb84a9d09"
+    ],
+    "dev/tests/engine/native_loop_battery_test.cpp": [
+      "-",
+      "46c0cabd55fc0852b530375c428cb7021cf78da3",
+      "-",
+      "46c0cabd55fc0852b530375c428cb7021cf78da3"
+    ],
+    "dev/tests/engine/native_loop_test_main.cpp": [
+      "251ca5c05bb0d70f32ae8a658fac9a6b064a2836",
+      "20fe313f6644da9edd87c6ee34fc7ac82919a8e7",
+      "251ca5c05bb0d70f32ae8a658fac9a6b064a2836",
+      "20fe313f6644da9edd87c6ee34fc7ac82919a8e7"
+    ],
+    "dev/tests/engine/native_loop_weights_test.cpp": [
+      "561427156ae58e913dcaf7b45d4d4720c5d2cd29",
+      "8942f6bf8f12a6e234a87375a963871fe65db053",
+      "561427156ae58e913dcaf7b45d4d4720c5d2cd29",
+      "8942f6bf8f12a6e234a87375a963871fe65db053"
+    ],
+    "dev/tests/engine/native_loop_wire_test.cpp": [
+      "0335a351b10910d50d90f06ba3e99dd418dc1204",
+      "90101bfa821173b4580666a076c89773c444478c",
+      "59f5fbbba861061f036e5b731a0b1b217a2e14a6",
+      "ed8e5e273b11ef39a1d7c14f866c73302db34bd4"
+    ],
+    "dev/tests/engine/native_main_test.mm": [
+      "-",
+      "55132c00eff2fdb9d0a61d30b61b28bfa9271860",
+      "-",
+      "55132c00eff2fdb9d0a61d30b61b28bfa9271860"
+    ],
+    "dev/tests/engine/persistent_cache_test.cpp": [
+      "989c75ff761b21399eb23e42b5a9b9c64ad51b45",
+      "7b72dd27da14e0197c0bd666f3d06ef2c2bf74b6",
+      "92b42683ff24b39caac3f2e8aef4bfdf4615d302",
+      "aad9a9f29856bafc8f2c8240c66801148b9901f7"
+    ],
+    "dev/tests/engine/pressure_serving_test.mm": [
+      "e0b82b0f3f180906bae3ef7d053611dafdc9bac6",
+      "10db622c779ddf7911c115398f915af96d9d88d5",
+      "e0b82b0f3f180906bae3ef7d053611dafdc9bac6",
+      "10db622c779ddf7911c115398f915af96d9d88d5"
+    ],
+    "dev/tests/engine/protocol_golden.txt": [
+      "f569587cabd1d46598416f73606c3f1b3cb93ff5",
+      "e7ad5f9e1f6d6b51e89d09bf496b2be0103d10d4",
+      "47a12b8d9ac56b083a3a4e4231535ab9c062481c",
+      "c231faa18cea43a25c1b2022bbae4302a18430bb"
+    ],
+    "dev/tests/engine/protocol_test.cpp": [
+      "0a179e6a195a6ff8f36bce7a65f5810aeca61118",
+      "d0778087804d24dd862cb6bdb1442bb6839b7d37",
+      "f17ab7377fabf77f1308e6dc0b4e3e3c8c1f6d2f",
+      "dedba32745d8323ed6a6246d2f2ecb8159d8af17"
+    ],
+    "dev/tests/engine/qwen_state_storage_test.mm": [
+      "9f8cd991f251fc51d73c9771c65a800daeec36c1",
+      "bfb6910e699ba2c6ac79a9c3a8f203a72e30d961",
+      "7dda21b65966e02cf8a7ef4222bdc3c4c91cbd59",
+      "34c0e0467fbd7d8b1cc1d293ba36ae60fdee9498"
+    ],
+    "dev/tests/engine/resource_domain_governor_scope_test.cpp": [
+      "-",
+      "1ebc8aa31a7c4ceee476e463de9803b1692179c3",
+      "-",
+      "1ebc8aa31a7c4ceee476e463de9803b1692179c3"
+    ],
+    "dev/tests/engine/runtime_bootstrap_test.mm": [
+      "d484d2ab885db12e1e6d7a39fb8f70974d7d7ce3",
+      "298984c2b48d245d773e20af97796bbbd734b07f",
+      "c87ad8afd91998026c6297e26f819b09a4cf9464",
+      "34825f6b18fd2500c799f2c811d3c6adc616316f"
+    ],
+    "dev/tests/engine/runtime_metrics_test.cpp": [
+      "bdcafd0f74f87411b70fc2ccbfd9861b40b57030",
+      "28f8e5e940eb2522b69969fae7141a788a8a45e8",
+      "bdcafd0f74f87411b70fc2ccbfd9861b40b57030",
+      "28f8e5e940eb2522b69969fae7141a788a8a45e8"
+    ],
+    "dev/tests/engine/runtime_resources_test.mm": [
+      "e9646e55504592103282e4ec6ea034f90ce97040",
+      "c15f87b5ba14e54ef0218b1728c2a2a34e2647c3",
+      "4a8b8ecd59fab6381a84bcc5548d3a3908af0695",
+      "61fbeddcca085b1a9f5fae4cf68874ffb52bcaee"
+    ],
+    "dev/tests/engine/runtime_status_test.cpp": [
+      "eefd49ccd92a0eeb4b8b79168a2194ae02ae6920",
+      "5dc228559556eccd0079277b230395e8829f0307",
+      "063f2ccefda72e8083972b73a652c57a0069fd82",
+      "fe3697fb16e8f45caa378b1828b36752bb070f89"
+    ],
+    "dev/tests/engine/slot_file_test.cpp": [
+      "f2062f9674017bf1631853286e1ce34a5946d71d",
+      "48ea5b991c43fd933f7e863dd6c1230c0b4a835d",
+      "aac0c0bd69f5ff41727669d5a2c528949a015d62",
+      "1e760d6e287e0f7fde76d8225d3c8fd10ace2886"
+    ],
+    "dev/tests/engine/weight_images_writer_test.cpp": [
+      "-",
+      "9e8097e615da72a9461d3634ce0f3b3dc0c4bd75",
+      "-",
+      "9e8097e615da72a9461d3634ce0f3b3dc0c4bd75"
+    ],
+    "dev/tests/engine/weight_residency_test.cpp": [
+      "2901e3ea36e80eb5dc913040406129f466429922",
+      "7c085b61dcf277bac1eb686aef7cc50c7120b9fa",
+      "2901e3ea36e80eb5dc913040406129f466429922",
+      "7c085b61dcf277bac1eb686aef7cc50c7120b9fa"
+    ],
+    "dev/tests/engine/writer_authority_test.cpp": [
+      "-",
+      "e574440d1c0d1284cd5db2ac26bd16f1b061e01d",
+      "-",
+      "e574440d1c0d1284cd5db2ac26bd16f1b061e01d"
+    ],
+    "dev/tests/evidence/baseline-a8a74e6.md": [
+      "-",
+      "e24be9596bebd5ea75405740654996af32a820f3",
+      "-",
+      "e24be9596bebd5ea75405740654996af32a820f3"
+    ],
+    "dev/tests/evidence/battery-161-native-parity-closeout.md": [
+      "-",
+      "08339e86ff21b0537e282d03ae9d974526dc7fce",
+      "-",
+      "08339e86ff21b0537e282d03ae9d974526dc7fce"
+    ],
+    "dev/tests/evidence/bootstrap-fd-161-integration.md": [
+      "-",
+      "a5d6d347214f2f5071df0a2e1b56879ce0cae9a0",
+      "-",
+      "a5d6d347214f2f5071df0a2e1b56879ce0cae9a0"
+    ],
+    "dev/tests/evidence/compatibility-axes.md": [
+      "-",
+      "69aba136d29192a5f407b88aed505fdd35569893",
+      "-",
+      "69aba136d29192a5f407b88aed505fdd35569893"
+    ],
+    "dev/tests/evidence/disabled-mode-baseline.md": [
+      "-",
+      "cafaa61d5c5a7a8b829832e1c2dcd195a3539b1d",
+      "-",
+      "cafaa61d5c5a7a8b829832e1c2dcd195a3539b1d"
+    ],
+    "dev/tests/evidence/splash-161-integration-preflight.md": [
+      "-",
+      "b8b4a42beb0aa6e86e41554dc018ca32aaef3837",
+      "-",
+      "b8b4a42beb0aa6e86e41554dc018ca32aaef3837"
+    ],
+    "dev/tests/install/test_launcher.py": [
+      "ab014aac906ab87f015847f37ea809ee96265216",
+      "0d451a205e633345bbb3cb9436fa49a869aa36f9",
+      "5a22025e1cae6409c9375329afa6dcbaec5f03a4",
+      "3f10fc59665b6fa30fcbf2f08561912596a376a0"
+    ],
+    "dev/tests/integration/README.md": [
+      "-",
+      "f121d6644fed2763a3d60415f048b575e44b367a",
+      "-",
+      "f121d6644fed2763a3d60415f048b575e44b367a"
+    ],
+    "dev/tests/integration/full_server_recovery.py": [
+      "-",
+      "39f90f636ad6b9b605a65e8bc641a4252ebaa2cb",
+      "-",
+      "39f90f636ad6b9b605a65e8bc641a4252ebaa2cb"
+    ],
+    "dev/tests/integration/test_full_server_recovery.py": [
+      "-",
+      "76fb7e912c98584e774d7ed33edfacdfe14287ef",
+      "-",
+      "76fb7e912c98584e774d7ed33edfacdfe14287ef"
+    ],
+    "dev/tests/integration/test_power_source.hpp": [
+      "-",
+      "147901bf715c9de372e799b071d8a743c117f6aa",
+      "-",
+      "147901bf715c9de372e799b071d8a743c117f6aa"
+    ],
+    "dev/tests/native_peer.py": [
+      "68d11d8c7ea0bc4454d6d92845a6dd343be5d9f8",
+      "07c25f5c2f391aceeef0020eee2a0b579b13f80f",
+      "c07ff14793f144c49940ab0557dcd0b33d092c77",
+      "9ada8bb22d9cd46d31dc01147a8047b68893691d"
+    ],
+    "dev/tests/server/test_chat_completions.py": [
+      "4d33606afdb8120e64eb5b96ac73f9220e02c8b3",
+      "dd49f1633832124fc70e58e1a415acd8e573c75a",
+      "100899f07fc73feddafaa989089d2ae999b238c3",
+      "2a38ea87f828cb96f0e9817be5452861e8e3b317"
+    ],
+    "dev/tests/server/test_images.py": [
+      "313da86bd71805a0c3f3b1f709e0983f28c56fb2",
+      "c84c21860cd0dde6872f95afc35315da4530e052",
+      "a77126a979db41161c83581e9f533759136f77d0",
+      "748f343c32c673bba0c0e94b2d97c33ba180b3df"
+    ],
+    "dev/tests/server/test_json_responses.py": [
+      "53aa59702c141ea85e5fb6108b5c5af84f1586c1",
+      "3526fc278e404a52992a5636108a19c11b8683c7",
+      "53aa59702c141ea85e5fb6108b5c5af84f1586c1",
+      "3526fc278e404a52992a5636108a19c11b8683c7"
+    ],
+    "dev/tests/server/test_native_backend.py": [
+      "2b52c10d5d80f12b687ed1258bfe0de4ebe28c84",
+      "51879b5c69cd3852c755a9d27822bbf9ea7d663d",
+      "49ecf256a2f9028ab974d2f21f7e8642735b848d",
+      "b14c070e5165e482dfa0ba4a0ec93677ddeec3c7"
+    ],
+    "dev/tests/server/test_prompt_progress.py": [
+      "d93b0ecce2c01392b58f2d1bf702c36da68c3d45",
+      "6d065da3db330e939799f4cecef6f455c4906662",
+      "d93b0ecce2c01392b58f2d1bf702c36da68c3d45",
+      "6d065da3db330e939799f4cecef6f455c4906662"
+    ],
+    "dev/tests/server/test_protocol_python.py": [
+      "d97690ca1742adba4e8e6066f84543ddf1c67ee1",
+      "c0a537b0a88894e9af712c6af578d522ac2c37d3",
+      "86772b303ae87833e89415f3a06cf62bd7100386",
+      "d4710b490140a54001e2a59f71b4fd8143bb73c7"
+    ],
+    "dev/tests/server/test_protocol_recovery.py": [
+      "fee0495bcd6589d72bd71259844fcb7410521c41",
+      "9b85bb0888e856b1050b4a2718c4568cbf30b20e",
+      "fee0495bcd6589d72bd71259844fcb7410521c41",
+      "9b85bb0888e856b1050b4a2718c4568cbf30b20e"
+    ],
+    "dev/tests/server/test_request_lifetime.py": [
+      "8f9c1a61af47781c9b817ce1bae111e843040f19",
+      "d1c3b999bd52fb26e1d3e982784cbcc67569a12c",
+      "b3bcb4f56f6334948e7fcb9c415174ea3e1c68ac",
+      "f31ba55aeda82302ffceee4b5fbfc3144fb208b6"
+    ],
+    "dev/tests/server/test_response_lifecycle.py": [
+      "3cc92e81872ab57eb5a87093928c730bc4a21a26",
+      "a42c2acd899626d13f8b8a53bd7090f0721baddb",
+      "3cc92e81872ab57eb5a87093928c730bc4a21a26",
+      "a42c2acd899626d13f8b8a53bd7090f0721baddb"
+    ],
+    "dev/tests/server/test_runtime.py": [
+      "d551f5bd371b687e8a9238d1fbd9bb9bc98caad0",
+      "1d8e593ac88e4f7ee313e87d1be5dd6c9191f6fa",
+      "787cbc84f34de1f2f7a61b9a7fc64eb688e2efa3",
+      "ed9f141ad6c00c30bc216b2aeb1ff8f015e77d48"
+    ],
+    "dev/tests/server/test_serve_options.py": [
+      "24a2e5246eeee61fdb531211b1e250329658054d",
+      "aa786fe4c53b6c7028cef1f4cf3d592234225cc9",
+      "2cc55bd622ff5829adff9908f582aa74cae92fea",
+      "616193098afc27b564a387757915f0871d9293ba"
+    ],
+    "dev/tests/server/test_server_recovery.py": [
+      "3f80bf1608a2d09e92044a364a7f0929c7ec3264",
+      "6773e00ebbbd1199afe4ee794e493566b4a3bdd6",
+      "f680876485142343a7c9f5576513a787bc46629d",
+      "2a51e827d296ccfeb896eecfd59b072dbdc44c07"
+    ],
+    "dev/tests/server/test_status_contract.py": [
+      "50d32c9eb20ffccf3969436d9a99bc829dfe1c6d",
+      "89ab719db6e798fbf734024967df40f2cae5a8ad",
+      "be136fcf0fe147e9861cf1ac30901f9b7b95be2c",
+      "57ebca3d8853864139874f9fbdc9fd69e8278ffc"
+    ],
+    "dev/tests/server/test_text_completions.py": [
+      "a55f37c6d15e1328586eaaed168cfdbdc87a8583",
+      "0074e92e76c4662c31c64ff5e6b44a6d78b1ca2e",
+      "a55f37c6d15e1328586eaaed168cfdbdc87a8583",
+      "0074e92e76c4662c31c64ff5e6b44a6d78b1ca2e"
+    ],
+    "dev/tests/server_fixtures.py": [
+      "6913e0f13847cf2c93339d0f9f488da31a715616",
+      "a69882ecb3c98ad5f78b9b2ddddc3e9e7355e6ed",
+      "7bd52d7c7bd110c5b3019772cbfa3e0b518fad21",
+      "7108d6e807f7ac658f730625b773c40881f8a43e"
+    ],
+    "dev/tests/tools/test_architecture.py": [
+      "9383e234af9aa553d81d7a07eccdb201ccef24a0",
+      "313b2d209f7ee1a40f95ef067473f9ab7e903024",
+      "9383e234af9aa553d81d7a07eccdb201ccef24a0",
+      "313b2d209f7ee1a40f95ef067473f9ab7e903024"
+    ],
+    "dev/tests/tools/test_makefile.py": [
+      "7aa694069eefa769e22cbc0de0bcd2ef77352398",
+      "822abf35c82ac8ed7c860deae1ed14603cc2adb7",
+      "dc935b27467e3c53b628e5e479b9b5d9543c3295",
+      "54666d586bbac3d01bb927f71b586c070b1c9ab1"
+    ],
+    "dev/tools/check_architecture.py": [
+      "c5156c6c342ca3fd598f95daafc51cc6656db4d8",
+      "0563cb1fa1422249d4df3ce63686530f0b9adf35",
+      "a55e2c314d9c1d5433fd68a0d83581a2f7a3a9ba",
+      "c947ba17f21b567ae7e4032f987c35883d1b9936"
+    ],
+    "runtime/ResourceAuthority.hpp": [
+      "-",
+      "9280f8c74281cc616ea4bce924ff166a03413498",
+      "-",
+      "9280f8c74281cc616ea4bce924ff166a03413498"
+    ],
+    "runtime/ane/Handoff.hpp": [
+      "789cb1ec5b79d5236a2f8f6b7ef3385af6710abc",
+      "347b6fc6259f67ce9ef147909fd8266b1b36eec2",
+      "e8af6713f608d539c0c6f052473dcdb92c9b54d5",
+      "23e48926e21d411eadb8802f275cbc628e2e7736"
+    ],
+    "runtime/ane/Handoff.mm": [
+      "8b692761c2471bccc86e24fc5482ddc0ebed511c",
+      "2f95bcb0e0c8479daa94431736b73fc1fcf2b74d",
+      "3d897ba3e488699a9712f9b1d37b6ea895b19b86",
+      "0c3492b2f580d74c7fe639f931224c95f23b37d2"
+    ],
+    "runtime/ane/Program.hpp": [
+      "2d21ed8e031d4bac32c13ffa93abd8f9e9a078ac",
+      "fa924d0f88b10778cef5ed3b944c39df34ecac49",
+      "a1cc205687cfa1b7c6c4b4ce001befcf0d2c5844",
+      "ceeaffd77d45821ed5ed4fddd70ca8cb8963a7e3"
+    ],
+    "runtime/ane/Program.mm": [
+      "3840533cc9e0d5f71146ed3e892bad230740e272",
+      "81a25835ad0bc67b5eee1282cf38b7f56338181a",
+      "3f76cd7fdb17612eff4d4db171765a3a0a9457aa",
+      "5d1a9c6413127ea35f0d93c425a7926aa175b106"
+    ],
+    "runtime/engine/Bootstrap.hpp": [
+      "04f03c690d1d6a17d5cbea747a25e8dbaaf784db",
+      "f8920cc926df83a7d04ef9d92058b3e58eeeef1d",
+      "ced9ec1970c8b18dee1c1a131cef5c6cf40063e5",
+      "703d76a6a12467dc170b25586bf6235246a183a2"
+    ],
+    "runtime/engine/Bootstrap.mm": [
+      "8c98d1cbda8ce79982eb0cc8978b7ba922897e05",
+      "ede1add195f33cffb802f60a6a95cedac466fb53",
+      "218f421392c439f133d437bf3eae4afa563f1e4b",
+      "e3a43f3b18365163484c2fc614937692386b0416"
+    ],
+    "runtime/engine/Cache.cpp": [
+      "892d5522190ef0e42224f5a17e2146d48c08ed5a",
+      "656d8f24a4b2db4bbbd2a49ca300519ed2ef996f",
+      "c720a6a2a4d3ae7a3a34bf56084b499ccd4150ed",
+      "40658ebdde6d52587e81fe037e4181078ddaed5a"
+    ],
+    "runtime/engine/Cache.hpp": [
+      "1a2974a7369147b67c8729391c29d45d0badd9b4",
+      "0323eee7076cb795bf91e40c23316022989151c9",
+      "b0166a544c3a936ea9638584c3fe137f9252a0db",
+      "89c25497e78e68ef573df683a831f1bb9e8a4037"
+    ],
+    "runtime/engine/Engine.cpp": [
+      "b9ed9f4220e60be9a0897baa26a429a157c0ab59",
+      "820fcadaa9a8a4d696af24348a212c711a054e1e",
+      "50ccdd1e92cbe860f619c2bb3bfb16d401efaf21",
+      "1ef1fbb8765ff5413c527aec43c1a43363dd3365"
+    ],
+    "runtime/engine/Engine.hpp": [
+      "4325f75c45de7664a3279f0a1669e28c97311dc5",
+      "680071aa74f2eff13330b4fb486bdfaee4d13c58",
+      "55d7a50d04e0df66ba2f9aa950dae0a0056c7811",
+      "e5df1b9ea1b4a533802417e0b722b3e0f1b20033"
+    ],
+    "runtime/engine/FdTransport.cpp": [
+      "6af27a73ae7f82de073265213f683e7323f876d2",
+      "61a8b0884bcbc403e17841917b4c9122afba258f",
+      "6af27a73ae7f82de073265213f683e7323f876d2",
+      "61a8b0884bcbc403e17841917b4c9122afba258f"
+    ],
+    "runtime/engine/KvPageTier.hpp": [
+      "5b11808088bdd45e3680ac6001f84cf68d891fde",
+      "52958f22ae23c4b6a72691ecd1776b8f35159e0d",
+      "169759bb20bf153ed8ffa9abb40b0bf4c0956c6e",
+      "4a4afe74c9ca4d0aa6516a3aac5fb27b3a069c5b"
+    ],
+    "runtime/engine/KvTier.hpp": [
+      "10a29d29127fdeb6f83cc47422f438f027e36fef",
+      "fc4443324ebdf7f2b86a8130ed7a34ee8a34ceb8",
+      "6a502813eb4ecd7b2af77ee8cfe3343ea739e0ed",
+      "3395e7ef45d6d6aed6dadf65526651784d7fd366"
+    ],
+    "runtime/engine/MemoryGovernor.cpp": [
+      "bf1516570b593006ccbcba83d0e480903431428d",
+      "ff8924fdd18222cd743b0e3dc9c1aa8cca1d4553",
+      "aa2842b847750e0686799cd32f3aa049a6695ae5",
+      "5142723f6018123f4f3edc651a7672c4baac4095"
+    ],
+    "runtime/engine/MemoryGovernor.hpp": [
+      "9c7da729d54a2af551272f28ccabcc41919873a0",
+      "6853308d1c8867fb986547ebcf4b40315621982c",
+      "87d63ef0c91bcce02c6c5eeef1026764f31bbeea",
+      "79d1674898fbe0c9dd98ba7c7f441ce0823e0bbe"
+    ],
+    "runtime/engine/MemoryLedger.cpp": [
+      "e915a69044d7f21bb1fc85153d20a82d31cd324f",
+      "e51f6fbc2abd71d4fecb63d6945b9e183f58aceb",
+      "eca5e612b4f3b6857833d0125b36bf3400c3b8d4",
+      "1b7a34c32536d4afacabff30f11ac028f506dd77"
+    ],
+    "runtime/engine/MemoryLedger.hpp": [
+      "da35fb989524bbe8353c046232ef2a90c99760bd",
+      "ad905d8812e86784e85d652483753b80905ed41d",
+      "081f38fbb13ca1fa7b5edcfbe1f0f7b4b6ec395a",
+      "ea1ab776cc3ed51d2d626be07888d064c101d8a7"
+    ],
+    "runtime/engine/ModelResidency.hpp": [
+      "-",
+      "374184550ec9cfce44cad2df122475fc52fc7676",
+      "-",
+      "374184550ec9cfce44cad2df122475fc52fc7676"
+    ],
+    "runtime/engine/NativeArguments.cpp": [
+      "f55c54b1947cb81bbcc9dc7c0e7155ec8690f044",
+      "275b208ad8b717216553679e74211195653bdf56",
+      "e9ef4ff9561ca146fe9f8d0031c9dc8665efaa31",
+      "a1125521431be23e3d6a07e957ffb95fb4590cf6"
+    ],
+    "runtime/engine/NativeArguments.hpp": [
+      "f76cf9bab7baa8cb9fc3dc6b0da76561e3286ab4",
+      "5c6aefc5ad472112ac4ba081cc0dbbf9c700ed0c",
+      "4fe1970b54765931d910ae158bb7db1cfb329d2f",
+      "16e0c0af9bc58e2733869766e9d28cbf30cf521d"
+    ],
+    "runtime/engine/NativeRuntime.cpp": [
+      "c99c7975cbd88f8895f01cf26e742d825f56b556",
+      "82bf0b71dfbd8870c9f47946a23a70d308c84767",
+      "3c14927dff7002017f0c847766d8e44a39f12c13",
+      "1b60531c9ada358ff6a6bb628b647582809efd56"
+    ],
+    "runtime/engine/NativeRuntime.hpp": [
+      "7a9553a88e79bfc565f2bc131c59d20fef0099fc",
+      "5cfdc8b64ba2a0d20f1c34f9e62087ce3be988cd",
+      "2049862549f3f205029f7fab5f347be9e3b413f2",
+      "f6a6784c44c0aa03649371fe49dc3985eca43498"
+    ],
+    "runtime/engine/PowerSource.hpp": [
+      "-",
+      "bd23e6116ae4d237539c5764f417cecd99c55631",
+      "-",
+      "bd23e6116ae4d237539c5764f417cecd99c55631"
+    ],
+    "runtime/engine/PowerSource.mm": [
+      "-",
+      "cf6addee76f0980ab9affa5131dc84570dd101c1",
+      "-",
+      "cf6addee76f0980ab9affa5131dc84570dd101c1"
+    ],
+    "runtime/engine/Protocol.cpp": [
+      "7696335f8b768568a943a8bd07bee71ef5513be2",
+      "08095ec935fbe70cc9016ad7d02f4cd5e1babef6",
+      "a91111f9f35b31a3161f5e40d66417166ee591c7",
+      "1047ab74e4be21941a63ddaa62ce39e56b61d09d"
+    ],
+    "runtime/engine/Protocol.hpp": [
+      "b5db05ce6074f3da73d8136318c82aca94c44645",
+      "9d4b9b164ec628203636ec086770e70557596fdc",
+      "2a2afbd2912be61ddf0c261307001efc7fbe44e6",
+      "19c9c8004a511595d6b2c8707b04fadfbbdcab2b"
+    ],
+    "runtime/engine/RecoveryCandidate.hpp": [
+      "-",
+      "284d80713a72c2ba419ba56edf00aade1b132c7e",
+      "-",
+      "284d80713a72c2ba419ba56edf00aade1b132c7e"
+    ],
+    "runtime/engine/ReleasableMemory.hpp": [
+      "2fc26e794088004ad6c5e33b2a7c21169d4949a6",
+      "dde0218158fe0c0342419cb84e848af90ba9662f",
+      "2fc26e794088004ad6c5e33b2a7c21169d4949a6",
+      "dde0218158fe0c0342419cb84e848af90ba9662f"
+    ],
+    "runtime/engine/ResourceDomainLease.cpp": [
+      "-",
+      "7ca2691f90b23a333b287ae7cd6d26e4f24c9b34",
+      "-",
+      "7ca2691f90b23a333b287ae7cd6d26e4f24c9b34"
+    ],
+    "runtime/engine/ResourceDomainLease.hpp": [
+      "-",
+      "5f2ac6a5e55edb2b2ea1bf77e39565c4086cd704",
+      "-",
+      "5f2ac6a5e55edb2b2ea1bf77e39565c4086cd704"
+    ],
+    "runtime/engine/RuntimeResources.hpp": [
+      "92c725fb57698ee8988af3be8cf873165bcb7c33",
+      "19992472c71f9d96cd8ccae010eedc93855147c7",
+      "641b216f9f9672c360178c55be296a76a59b7c09",
+      "eaae726f7132751d35daa8d4520546dc770de22b"
+    ],
+    "runtime/engine/RuntimeResources.mm": [
+      "fda609ea28fc2af13180955e9db3208814b534ac",
+      "ccfaf73a83d06c2e716b336494111963593d6e9d",
+      "a3f32cbd1295501fc91eeee0ff3032df85b5f34c",
+      "f0680f33bdb8674cc22f0f9f417044d7303f714d"
+    ],
+    "runtime/engine/StateCache.cpp": [
+      "7cb6ad2385df58a540d729f945dd53711964c40d",
+      "557d34f48ee5d802efc19729edebb0a99fcca79f",
+      "6440aeb80adb8dec71851ef97d92617619f66a18",
+      "0e7f9aaa057f4965ee7a8866e2c38cde1e78d7d9"
+    ],
+    "runtime/engine/StateCache.hpp": [
+      "7a76855290016d2fd8755d71b7e75ad90b1a6c44",
+      "a7fa2fa8a615341258a6f6401271bbad15c1846d",
+      "758af7ca3fea0e03170a22f36b5f7b298a10bfc3",
+      "97c0eaac76ccfc670164fd3fd50abc144cb09698"
+    ],
+    "runtime/engine/Status.cpp": [
+      "58689e554e983f3b6b3a1f0faed43f7d4d35f140",
+      "1792bc95d6d9e43e0ea2e85602c1989fab9704ea",
+      "eb8c15246d745bb6e5306ea867498d553a51ad3b",
+      "ab6ab6494a531e303b2cd43e6c0cc7bee001ae3e"
+    ],
+    "runtime/engine/Status.hpp": [
+      "8d31e14a71656a00154d8c255775a2c4a502794d",
+      "961fd84755ea857f8ad8eeb173997e56275144a2",
+      "8d31e14a71656a00154d8c255775a2c4a502794d",
+      "961fd84755ea857f8ad8eeb173997e56275144a2"
+    ],
+    "runtime/engine/WeightResidency.cpp": [
+      "11fde17dfe21c7753998123eba15c8e91c5f0e55",
+      "5ab704408458d981ad43ab0339156cdadf3c8de0",
+      "11fde17dfe21c7753998123eba15c8e91c5f0e55",
+      "5ab704408458d981ad43ab0339156cdadf3c8de0"
+    ],
+    "runtime/engine/WeightResidency.hpp": [
+      "b2ca521de42a9e559f3296f88c26f120544d1bcc",
+      "c07d5007fec7f2ea75a4a90115bd620588228322",
+      "b2ca521de42a9e559f3296f88c26f120544d1bcc",
+      "c07d5007fec7f2ea75a4a90115bd620588228322"
+    ],
+    "runtime/main.mm": [
+      "bea6c73504cb1e864ae2598514cba762eec3dc75",
+      "1d01e1972c70709a61cd45bcf19b3a96de94183b",
+      "665ccd17dbec9b3dd17dbca6402c129bc2315001",
+      "2454af02fcf6b9b3106fa5f706081ec587dba689"
+    ],
+    "runtime/metal/MetalBackend.hpp": [
+      "3e88827f42abf6efc89b10ffd938b64863e491c4",
+      "13dd7e669ec35c6b6b0f2cbb2c54a867072b79e5",
+      "89a36a2ce984996b9795526ec9685a08741f7e2e",
+      "31b1f7695b1d82941588c89cc393252c1d057413"
+    ],
+    "runtime/metal/MetalBackend.mm": [
+      "a8543228752032a43066613f53efa3c39bbf45b5",
+      "a5e081ac84c226d572b40ceddd9055e89090ad53",
+      "1fce749e84e33c60ae3098523881f9a167b71ce7",
+      "c200643930eb766b8bb955961b3944eb2951d012"
+    ],
+    "runtime/model/Model.hpp": [
+      "be94aa2120535221a0046fa4e1a4bdbabfcb3d51",
+      "7a3d5246e712bc74fde297be69b1610bb1b0ce89",
+      "058763f0880f5fa71cf247612bb24af5b58c04f5",
+      "598ac109ae6fd03eca0f0ea963a920d3c9f744d3"
+    ],
+    "runtime/model/QwenState.cpp": [
+      "f85fc943759ba9466370a6754137a1e8c514d8ba",
+      "749b33b006378ea3a4d876a05c719eb28b2c5420",
+      "4d645d70e8b7a39913c73aad925edaf4473ceef7",
+      "d1e2f04b19511bd34e0c1cd59afe92886ca6534c"
+    ],
+    "runtime/model/QwenState.hpp": [
+      "93989f000f5512b9be2edf55bdf4e2d94c9f4aa1",
+      "cd52f7bd5096554cd0ad6022930b327ba25e6f84",
+      "a08872d24714da22b4a81b4df7fb2a924b87c9ca",
+      "1891034544a120440edba931169c25d36b5b9a48"
+    ],
+    "runtime/model/Runtime.cpp": [
+      "802e626fc5a9379c6c7b10b83fbe3e0263795b59",
+      "cbb62d8535ecf144549d84934a6f1b2b500af12b",
+      "038f110ed517dd9f15d08d73f7436dffca870701",
+      "206d288b3955490f3782f1fb0abd6d2cc90a7f28"
+    ],
+    "runtime/model/Runtime.hpp": [
+      "793467f5a84ab29a1e3e14efe4285bf3c2a14422",
+      "4e2791c2c652a3d4e8d07d66411da6a13187b3e4",
+      "1db4135eb3b593d23ee0104a690449ed0741e31c",
+      "3a6220a9b951876a73fb4bb94ef5fe44c48c52c8"
+    ],
+    "runtime/model/WeightImages.cpp": [
+      "61e9c05094556a62000abd910272468fcc78a872",
+      "362990ca0909ffb8f63f601b5c3a42cf1775ca6b",
+      "7d9f4205de8c6ed833819eeb910c6db269339b6e",
+      "6dadc385962daf8f909d72f90adfabb8d3f6bad0"
+    ],
+    "runtime/model/WeightImages.hpp": [
+      "e0703d152121487b7df66f1cbe82846bdd14f507",
+      "a9cfe4fc684f293f818b23911b65a0cee3c38ea4",
+      "8b2d59538dd581089277ab783952e8affc1b2c6f",
+      "bbce31cbf38649e1b259e0156b10670b6769d727"
+    ],
+    "runtime/model/WeightMemory.hpp": [
+      "d765411e42ca885def049fc5274160f28f00193f",
+      "7ca8f8e2b8eb2cb5f13e45e5b84b3c4aebfbd98e",
+      "d765411e42ca885def049fc5274160f28f00193f",
+      "7ca8f8e2b8eb2cb5f13e45e5b84b3c4aebfbd98e"
+    ],
+    "runtime/ops/AneFfn.hpp": [
+      "f82220c67c62d02d8ca8adfc0b7ab8f567e42e5a",
+      "3bf799885011064521c540c8fc08f3406144c5dd",
+      "206caf66aaf42f883e55d0c5492f7892c89687f9",
+      "d6a1301f1dc4c659f3ce7750a31ecfd2928dd24c"
+    ],
+    "server/backend.py": [
+      "88900ea5e9f6d5acb024bae595c0322d34cdf676",
+      "a9b5016d64324a4ff7be925ff8bb1e00bcd2b098",
+      "951330e05087a8f6f0c6555acc6dfb37781a14cc",
+      "581d0f6ec960f9981ee800e3be1131bbc5e6600b"
+    ],
+    "server/dialects/scoring.py": [
+      "a1803a8d00578834689e1307c53aa98b96d6a1c6",
+      "4fa239e04c4adf943973f47c08bcba8a593097c0",
+      "ce9cb5ac320f7e7b6c846093a8e85f03b05b6892",
+      "a321a1f7d4726bbbaf1bdd6203eb1f2ec192aee5"
+    ],
+    "server/frontend.py": [
+      "9bd07b775048223ed676f587c427dc265e5a81a8",
+      "16cf96feed160a56de3f37d31f36bb389dcdd902",
+      "01aac5d2a591f94320cb2ab554f152fd399d54d3",
+      "cc5f8e8a4b04db7c826ec4328c4fe4d1abafaa67"
+    ],
+    "server/metrics.py": [
+      "1098f3fb583fa3d0d8a7ae5caa376a72f6eb7472",
+      "12ea138c31a7139f222483018eb6668dd3888423",
+      "293707bdcae14279b68b34adb309e60356175830",
+      "81fa30602b9c51f770b625875778bb276c02f6d7"
+    ],
+    "server/protocol.py": [
+      "b0e9944786d33a9a9014afef48d98924b403cabf",
+      "0cc63b2b73837ef5b39e6ec91c1a78445c6b8b4b",
+      "9143e9440e4df38a2eb76f2d248565538358bd44",
+      "50ab6dd4ca79f65cd0e41c9e70ffccf69170933b"
+    ],
+    "server/runtime.py": [
+      "cf3e078dd33b618369656bf514419d9dcfb02e77",
+      "b423ec1de995e1bc089d60032e434400c2857684",
+      "7cae4834adc52077c2ae065eae97db7d801d0216",
+      "e03a50751113cbb290e11a989a96600fe3e9cf83"
+    ],
+    "server/serve_options.py": [
+      "d4a17d123fb796b5ab756043b4fb6c3029550b2f",
+      "9ec501d9060d688fc14a4c69e6249605b523293a",
+      "ff3f9150d61cbbf49d03dabd50ffd3fb6413e0e5",
+      "017644baa7a8c500f40e8aec8fbfc2596b05659b"
+    ],
+    "server/server.py": [
+      "e05f3262d327122e2cba5fdbdf62e1e77f150f26",
+      "ae2854120e306474384d51c24867ceed5614cae8",
+      "7430f2dd46580e25084558be22d784095d202eff",
+      "05cbfdd6779442756ef9f7186dc35f5fef988587"
+    ]
+  },
+  "conflict_stages": {
+    "app/Sources/Splash/Server.swift": {
+      "1": "c6caf5924a478c0b5b084172d3b5d31659c787e1",
+      "2": "b8da8163be60487391135514f4bf17fe2b8c668d",
+      "3": "087b063e9f016dd7aceb21fe2d588d7fa7832223"
+    },
+    "dev/native.mk": {
+      "1": "8aeb80bc5f66216a99dc77f1f5c98c605e3addaa",
+      "2": "a762bdd8748f079dcd4bcf5c96ef82d382a7c589",
+      "3": "543eb05bd7fce089684d9878743a3cec5f3fc7cf"
+    },
+    "dev/tests/engine/ProtocolPeer.cpp": {
+      "1": "bb0cfff16b749b120cae37e8d7daa4c9d482deb2",
+      "2": "193220fd54e72d2cf4f3e0c5cf8f0e832ea58b5a",
+      "3": "1c760f8e3a1365bef6b0efeb976d4f9e44fcaa34"
+    },
+    "dev/tests/engine/engine_disk_test.cpp": {
+      "1": "e86ef34a078995f1f36dc18125d7f92278829bb8",
+      "2": "22a46f1cf816d07583cc1feaf7f8220ef25e60e2",
+      "3": "c8d76c33809d5860028e823ca2e780e812661871"
+    },
+    "dev/tests/engine/native_arguments_test.cpp": {
+      "1": "f536382c8b2ba05b89fc4bd7f50a06de1d761af7",
+      "2": "004b2215026752efd5f36425efb40902b5109aa1",
+      "3": "29fe1966a182b890cad679c0222c7d5ec831ddbf"
+    },
+    "dev/tests/engine/protocol_golden.txt": {
+      "1": "f569587cabd1d46598416f73606c3f1b3cb93ff5",
+      "2": "47a12b8d9ac56b083a3a4e4231535ab9c062481c",
+      "3": "e7ad5f9e1f6d6b51e89d09bf496b2be0103d10d4"
+    },
+    "dev/tests/engine/protocol_test.cpp": {
+      "1": "0a179e6a195a6ff8f36bce7a65f5810aeca61118",
+      "2": "f17ab7377fabf77f1308e6dc0b4e3e3c8c1f6d2f",
+      "3": "d0778087804d24dd862cb6bdb1442bb6839b7d37"
+    },
+    "dev/tests/engine/qwen_state_storage_test.mm": {
+      "1": "9f8cd991f251fc51d73c9771c65a800daeec36c1",
+      "2": "7dda21b65966e02cf8a7ef4222bdc3c4c91cbd59",
+      "3": "bfb6910e699ba2c6ac79a9c3a8f203a72e30d961"
+    },
+    "dev/tests/engine/runtime_bootstrap_test.mm": {
+      "1": "d484d2ab885db12e1e6d7a39fb8f70974d7d7ce3",
+      "2": "c87ad8afd91998026c6297e26f819b09a4cf9464",
+      "3": "298984c2b48d245d773e20af97796bbbd734b07f"
+    },
+    "dev/tests/engine/runtime_resources_test.mm": {
+      "1": "e9646e55504592103282e4ec6ea034f90ce97040",
+      "2": "4a8b8ecd59fab6381a84bcc5548d3a3908af0695",
+      "3": "c15f87b5ba14e54ef0218b1728c2a2a34e2647c3"
+    },
+    "dev/tests/engine/slot_file_test.cpp": {
+      "1": "f2062f9674017bf1631853286e1ce34a5946d71d",
+      "2": "aac0c0bd69f5ff41727669d5a2c528949a015d62",
+      "3": "48ea5b991c43fd933f7e863dd6c1230c0b4a835d"
+    },
+    "dev/tests/native_peer.py": {
+      "1": "68d11d8c7ea0bc4454d6d92845a6dd343be5d9f8",
+      "2": "c07ff14793f144c49940ab0557dcd0b33d092c77",
+      "3": "07c25f5c2f391aceeef0020eee2a0b579b13f80f"
+    },
+    "dev/tests/server/test_images.py": {
+      "1": "313da86bd71805a0c3f3b1f709e0983f28c56fb2",
+      "2": "a77126a979db41161c83581e9f533759136f77d0",
+      "3": "c84c21860cd0dde6872f95afc35315da4530e052"
+    },
+    "dev/tests/server/test_protocol_python.py": {
+      "1": "d97690ca1742adba4e8e6066f84543ddf1c67ee1",
+      "2": "86772b303ae87833e89415f3a06cf62bd7100386",
+      "3": "c0a537b0a88894e9af712c6af578d522ac2c37d3"
+    },
+    "dev/tests/server/test_request_lifetime.py": {
+      "1": "8f9c1a61af47781c9b817ce1bae111e843040f19",
+      "2": "b3bcb4f56f6334948e7fcb9c415174ea3e1c68ac",
+      "3": "d1c3b999bd52fb26e1d3e982784cbcc67569a12c"
+    },
+    "dev/tests/server/test_runtime.py": {
+      "1": "d551f5bd371b687e8a9238d1fbd9bb9bc98caad0",
+      "2": "787cbc84f34de1f2f7a61b9a7fc64eb688e2efa3",
+      "3": "1d8e593ac88e4f7ee313e87d1be5dd6c9191f6fa"
+    },
+    "dev/tests/server/test_serve_options.py": {
+      "1": "24a2e5246eeee61fdb531211b1e250329658054d",
+      "2": "2cc55bd622ff5829adff9908f582aa74cae92fea",
+      "3": "aa786fe4c53b6c7028cef1f4cf3d592234225cc9"
+    },
+    "dev/tests/server_fixtures.py": {
+      "1": "6913e0f13847cf2c93339d0f9f488da31a715616",
+      "2": "7bd52d7c7bd110c5b3019772cbfa3e0b518fad21",
+      "3": "a69882ecb3c98ad5f78b9b2ddddc3e9e7355e6ed"
+    },
+    "dev/tools/check_architecture.py": {
+      "1": "c5156c6c342ca3fd598f95daafc51cc6656db4d8",
+      "2": "a55e2c314d9c1d5433fd68a0d83581a2f7a3a9ba",
+      "3": "0563cb1fa1422249d4df3ce63686530f0b9adf35"
+    },
+    "runtime/engine/Bootstrap.mm": {
+      "1": "8c98d1cbda8ce79982eb0cc8978b7ba922897e05",
+      "2": "218f421392c439f133d437bf3eae4afa563f1e4b",
+      "3": "ede1add195f33cffb802f60a6a95cedac466fb53"
+    },
+    "runtime/engine/Cache.hpp": {
+      "1": "1a2974a7369147b67c8729391c29d45d0badd9b4",
+      "2": "b0166a544c3a936ea9638584c3fe137f9252a0db",
+      "3": "0323eee7076cb795bf91e40c23316022989151c9"
+    },
+    "runtime/engine/Engine.hpp": {
+      "1": "4325f75c45de7664a3279f0a1669e28c97311dc5",
+      "2": "55d7a50d04e0df66ba2f9aa950dae0a0056c7811",
+      "3": "680071aa74f2eff13330b4fb486bdfaee4d13c58"
+    },
+    "runtime/engine/KvTier.hpp": {
+      "1": "10a29d29127fdeb6f83cc47422f438f027e36fef",
+      "2": "6a502813eb4ecd7b2af77ee8cfe3343ea739e0ed",
+      "3": "fc4443324ebdf7f2b86a8130ed7a34ee8a34ceb8"
+    },
+    "runtime/engine/NativeRuntime.cpp": {
+      "1": "c99c7975cbd88f8895f01cf26e742d825f56b556",
+      "2": "3c14927dff7002017f0c847766d8e44a39f12c13",
+      "3": "82bf0b71dfbd8870c9f47946a23a70d308c84767"
+    },
+    "runtime/engine/Protocol.cpp": {
+      "1": "7696335f8b768568a943a8bd07bee71ef5513be2",
+      "2": "a91111f9f35b31a3161f5e40d66417166ee591c7",
+      "3": "08095ec935fbe70cc9016ad7d02f4cd5e1babef6"
+    },
+    "runtime/engine/Protocol.hpp": {
+      "1": "b5db05ce6074f3da73d8136318c82aca94c44645",
+      "2": "2a2afbd2912be61ddf0c261307001efc7fbe44e6",
+      "3": "9d4b9b164ec628203636ec086770e70557596fdc"
+    },
+    "runtime/engine/RuntimeResources.hpp": {
+      "1": "92c725fb57698ee8988af3be8cf873165bcb7c33",
+      "2": "641b216f9f9672c360178c55be296a76a59b7c09",
+      "3": "19992472c71f9d96cd8ccae010eedc93855147c7"
+    },
+    "runtime/engine/RuntimeResources.mm": {
+      "1": "fda609ea28fc2af13180955e9db3208814b534ac",
+      "2": "a3f32cbd1295501fc91eeee0ff3032df85b5f34c",
+      "3": "ccfaf73a83d06c2e716b336494111963593d6e9d"
+    },
+    "runtime/main.mm": {
+      "1": "bea6c73504cb1e864ae2598514cba762eec3dc75",
+      "2": "665ccd17dbec9b3dd17dbca6402c129bc2315001",
+      "3": "1d01e1972c70709a61cd45bcf19b3a96de94183b"
+    },
+    "runtime/metal/MetalBackend.mm": {
+      "1": "a8543228752032a43066613f53efa3c39bbf45b5",
+      "2": "1fce749e84e33c60ae3098523881f9a167b71ce7",
+      "3": "a5e081ac84c226d572b40ceddd9055e89090ad53"
+    },
+    "runtime/model/QwenState.cpp": {
+      "1": "f85fc943759ba9466370a6754137a1e8c514d8ba",
+      "2": "4d645d70e8b7a39913c73aad925edaf4473ceef7",
+      "3": "749b33b006378ea3a4d876a05c719eb28b2c5420"
+    },
+    "runtime/model/QwenState.hpp": {
+      "1": "93989f000f5512b9be2edf55bdf4e2d94c9f4aa1",
+      "2": "a08872d24714da22b4a81b4df7fb2a924b87c9ca",
+      "3": "cd52f7bd5096554cd0ad6022930b327ba25e6f84"
+    },
+    "runtime/model/WeightImages.cpp": {
+      "1": "61e9c05094556a62000abd910272468fcc78a872",
+      "2": "7d9f4205de8c6ed833819eeb910c6db269339b6e",
+      "3": "362990ca0909ffb8f63f601b5c3a42cf1775ca6b"
+    },
+    "server/protocol.py": {
+      "1": "b0e9944786d33a9a9014afef48d98924b403cabf",
+      "2": "9143e9440e4df38a2eb76f2d248565538358bd44",
+      "3": "0cc63b2b73837ef5b39e6ec91c1a78445c6b8b4b"
+    }
+  },
+  "classes": {
+    "Makefile": "combined auto-merge",
+    "app/Sources/Splash/Chats.swift": "combined auto-merge",
+    "app/Sources/Splash/MainView.swift": "combined auto-merge",
+    "app/Sources/Splash/Menus.swift": "combined auto-merge",
+    "app/Sources/Splash/Preferences.swift": "combined auto-merge",
+    "app/Sources/Splash/Server.swift": "conflict",
+    "app/Sources/Splash/ServerView.swift": "combined auto-merge",
+    "app/Sources/Splash/Transcript.swift": "Battery exact / upstream unchanged",
+    "app/Tests/SplashTests/DrawerTests.swift": "combined auto-merge",
+    "app/Tests/SplashTests/SplashTests.swift": "combined auto-merge",
+    "app/Tests/SplashTests/TranscriptTests.swift": "combined auto-merge",
+    "dev/Makefile": "combined auto-merge",
+    "dev/benchmarks/backend_benchmark.mm": "combined auto-merge",
+    "dev/native.mk": "conflict",
+    "dev/tests/engine/EngineHarness.hpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/EngineTestSupport.hpp": "combined auto-merge",
+    "dev/tests/engine/GovernedHost.hpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/LoopFixture.hpp": "combined auto-merge",
+    "dev/tests/engine/ProtocolPeer.cpp": "conflict",
+    "dev/tests/engine/TestEngine.hpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/TestExecutor.hpp": "combined auto-merge",
+    "dev/tests/engine/TestKvTier.hpp": "combined auto-merge",
+    "dev/tests/engine/TestWriterPort.hpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/ane_ffn_test.mm": "combined auto-merge",
+    "dev/tests/engine/engine_cache_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_checkpoints_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_commands_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_disk_test.cpp": "conflict",
+    "dev/tests/engine/engine_memory_rules_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_memory_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_release_property_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_requests_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_spill_test.cpp": "combined auto-merge",
+    "dev/tests/engine/engine_writer_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/fake_memory_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/handoff_test.mm": "combined auto-merge",
+    "dev/tests/engine/kv_page_tier_host_test.cpp": "combined auto-merge",
+    "dev/tests/engine/memory_governor_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/memory_ledger_test.cpp": "combined auto-merge",
+    "dev/tests/engine/memory_snapshot_publication_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/metal_backend_test.mm": "combined auto-merge",
+    "dev/tests/engine/model_configuration_test.mm": "combined auto-merge",
+    "dev/tests/engine/native_arguments_test.cpp": "conflict",
+    "dev/tests/engine/native_command_golden.txt": "combined auto-merge",
+    "dev/tests/engine/native_fd_transport_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/native_lifecycle_ledger_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/native_loop_battery_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/native_loop_test_main.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/native_loop_weights_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/native_loop_wire_test.cpp": "combined auto-merge",
+    "dev/tests/engine/native_main_test.mm": "Battery exact / upstream unchanged",
+    "dev/tests/engine/persistent_cache_test.cpp": "combined auto-merge",
+    "dev/tests/engine/pressure_serving_test.mm": "Battery exact / upstream unchanged",
+    "dev/tests/engine/protocol_golden.txt": "conflict",
+    "dev/tests/engine/protocol_test.cpp": "conflict",
+    "dev/tests/engine/qwen_state_storage_test.mm": "conflict",
+    "dev/tests/engine/resource_domain_governor_scope_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/runtime_bootstrap_test.mm": "conflict",
+    "dev/tests/engine/runtime_metrics_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/runtime_resources_test.mm": "conflict",
+    "dev/tests/engine/runtime_status_test.cpp": "combined auto-merge",
+    "dev/tests/engine/slot_file_test.cpp": "conflict",
+    "dev/tests/engine/weight_images_writer_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/weight_residency_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/engine/writer_authority_test.cpp": "Battery exact / upstream unchanged",
+    "dev/tests/evidence/baseline-a8a74e6.md": "historical evidence",
+    "dev/tests/evidence/battery-161-native-parity-closeout.md": "historical evidence",
+    "dev/tests/evidence/bootstrap-fd-161-integration.md": "historical evidence",
+    "dev/tests/evidence/compatibility-axes.md": "historical evidence",
+    "dev/tests/evidence/disabled-mode-baseline.md": "historical evidence",
+    "dev/tests/evidence/splash-161-integration-preflight.md": "historical evidence",
+    "dev/tests/install/test_launcher.py": "combined auto-merge",
+    "dev/tests/integration/README.md": "Battery exact / upstream unchanged",
+    "dev/tests/integration/full_server_recovery.py": "Battery exact / upstream unchanged",
+    "dev/tests/integration/test_full_server_recovery.py": "Battery exact / upstream unchanged",
+    "dev/tests/integration/test_power_source.hpp": "Battery exact / upstream unchanged",
+    "dev/tests/native_peer.py": "conflict",
+    "dev/tests/server/test_chat_completions.py": "combined auto-merge",
+    "dev/tests/server/test_images.py": "conflict",
+    "dev/tests/server/test_json_responses.py": "Battery exact / upstream unchanged",
+    "dev/tests/server/test_native_backend.py": "combined auto-merge",
+    "dev/tests/server/test_prompt_progress.py": "Battery exact / upstream unchanged",
+    "dev/tests/server/test_protocol_python.py": "conflict",
+    "dev/tests/server/test_protocol_recovery.py": "Battery exact / upstream unchanged",
+    "dev/tests/server/test_request_lifetime.py": "conflict",
+    "dev/tests/server/test_response_lifecycle.py": "Battery exact / upstream unchanged",
+    "dev/tests/server/test_runtime.py": "conflict",
+    "dev/tests/server/test_serve_options.py": "conflict",
+    "dev/tests/server/test_server_recovery.py": "combined auto-merge",
+    "dev/tests/server/test_status_contract.py": "combined auto-merge",
+    "dev/tests/server/test_text_completions.py": "Battery exact / upstream unchanged",
+    "dev/tests/server_fixtures.py": "conflict",
+    "dev/tests/tools/test_architecture.py": "Battery exact / upstream unchanged",
+    "dev/tests/tools/test_makefile.py": "combined auto-merge",
+    "dev/tools/check_architecture.py": "conflict",
+    "runtime/ResourceAuthority.hpp": "Battery exact / upstream unchanged",
+    "runtime/ane/Handoff.hpp": "combined auto-merge",
+    "runtime/ane/Handoff.mm": "combined auto-merge",
+    "runtime/ane/Program.hpp": "combined auto-merge",
+    "runtime/ane/Program.mm": "combined auto-merge",
+    "runtime/engine/Bootstrap.hpp": "combined auto-merge",
+    "runtime/engine/Bootstrap.mm": "conflict",
+    "runtime/engine/Cache.cpp": "combined auto-merge",
+    "runtime/engine/Cache.hpp": "conflict",
+    "runtime/engine/Engine.cpp": "combined auto-merge",
+    "runtime/engine/Engine.hpp": "conflict",
+    "runtime/engine/FdTransport.cpp": "Battery exact / upstream unchanged",
+    "runtime/engine/KvPageTier.hpp": "combined auto-merge",
+    "runtime/engine/KvTier.hpp": "conflict",
+    "runtime/engine/MemoryGovernor.cpp": "combined auto-merge",
+    "runtime/engine/MemoryGovernor.hpp": "combined auto-merge",
+    "runtime/engine/MemoryLedger.cpp": "combined auto-merge",
+    "runtime/engine/MemoryLedger.hpp": "combined auto-merge",
+    "runtime/engine/ModelResidency.hpp": "Battery exact / upstream unchanged",
+    "runtime/engine/NativeArguments.cpp": "combined auto-merge",
+    "runtime/engine/NativeArguments.hpp": "combined auto-merge",
+    "runtime/engine/NativeRuntime.cpp": "conflict",
+    "runtime/engine/NativeRuntime.hpp": "combined auto-merge",
+    "runtime/engine/PowerSource.hpp": "Battery exact / upstream unchanged",
+    "runtime/engine/PowerSource.mm": "Battery exact / upstream unchanged",
+    "runtime/engine/Protocol.cpp": "conflict",
+    "runtime/engine/Protocol.hpp": "conflict",
+    "runtime/engine/RecoveryCandidate.hpp": "Battery exact / upstream unchanged",
+    "runtime/engine/ReleasableMemory.hpp": "Battery exact / upstream unchanged",
+    "runtime/engine/ResourceDomainLease.cpp": "Battery exact / upstream unchanged",
+    "runtime/engine/ResourceDomainLease.hpp": "Battery exact / upstream unchanged",
+    "runtime/engine/RuntimeResources.hpp": "conflict",
+    "runtime/engine/RuntimeResources.mm": "conflict",
+    "runtime/engine/StateCache.cpp": "combined auto-merge",
+    "runtime/engine/StateCache.hpp": "combined auto-merge",
+    "runtime/engine/Status.cpp": "combined auto-merge",
+    "runtime/engine/Status.hpp": "Battery exact / upstream unchanged",
+    "runtime/engine/WeightResidency.cpp": "Battery exact / upstream unchanged",
+    "runtime/engine/WeightResidency.hpp": "Battery exact / upstream unchanged",
+    "runtime/main.mm": "conflict",
+    "runtime/metal/MetalBackend.hpp": "combined auto-merge",
+    "runtime/metal/MetalBackend.mm": "conflict",
+    "runtime/model/Model.hpp": "combined auto-merge",
+    "runtime/model/QwenState.cpp": "conflict",
+    "runtime/model/QwenState.hpp": "conflict",
+    "runtime/model/Runtime.cpp": "combined auto-merge",
+    "runtime/model/Runtime.hpp": "combined auto-merge",
+    "runtime/model/WeightImages.cpp": "conflict",
+    "runtime/model/WeightImages.hpp": "combined auto-merge",
+    "runtime/model/WeightMemory.hpp": "Battery exact / upstream unchanged",
+    "runtime/ops/AneFfn.hpp": "combined auto-merge",
+    "server/backend.py": "combined auto-merge",
+    "server/dialects/scoring.py": "combined auto-merge",
+    "server/frontend.py": "combined auto-merge",
+    "server/metrics.py": "combined auto-merge",
+    "server/protocol.py": "conflict",
+    "server/runtime.py": "combined auto-merge",
+    "server/serve_options.py": "combined auto-merge",
+    "server/server.py": "combined auto-merge"
+  }
+}

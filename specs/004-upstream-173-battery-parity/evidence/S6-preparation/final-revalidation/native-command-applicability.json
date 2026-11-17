@@ -1,0 +1,2200 @@
+[
+  {
+    "argv": [
+      "build/engine-tests/slot-file"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/slot-file",
+    "explicitArtifacts": [
+      "build/engine-tests/slot-file"
+    ],
+    "originalCommand": "build/engine-tests/slot-file",
+    "group": "cpu",
+    "index": 1,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kv-slot-format"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/kv-slot-format",
+    "explicitArtifacts": [
+      "build/engine-tests/kv-slot-format"
+    ],
+    "originalCommand": "build/engine-tests/kv-slot-format",
+    "group": "cpu",
+    "index": 2,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kv-page-tier-host"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/kv-page-tier-host",
+    "explicitArtifacts": [
+      "build/engine-tests/kv-page-tier-host"
+    ],
+    "originalCommand": "build/engine-tests/kv-page-tier-host",
+    "group": "cpu",
+    "index": 3,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/sparse-row-store"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/sparse-row-store",
+    "explicitArtifacts": [
+      "build/engine-tests/sparse-row-store"
+    ],
+    "originalCommand": "build/engine-tests/sparse-row-store",
+    "group": "cpu",
+    "index": 4,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/ssd-readers"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ssd-readers",
+    "explicitArtifacts": [
+      "build/engine-tests/ssd-readers"
+    ],
+    "originalCommand": "build/engine-tests/ssd-readers",
+    "group": "cpu",
+    "index": 5,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/slot-recycler"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/slot-recycler",
+    "explicitArtifacts": [
+      "build/engine-tests/slot-recycler"
+    ],
+    "originalCommand": "build/engine-tests/slot-recycler",
+    "group": "cpu",
+    "index": 6,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/expert-chunk-layout"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/expert-chunk-layout",
+    "explicitArtifacts": [
+      "build/engine-tests/expert-chunk-layout"
+    ],
+    "originalCommand": "build/engine-tests/expert-chunk-layout",
+    "group": "cpu",
+    "index": 7,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/verify-budget"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/verify-budget",
+    "explicitArtifacts": [
+      "build/engine-tests/verify-budget"
+    ],
+    "originalCommand": "build/engine-tests/verify-budget",
+    "group": "cpu",
+    "index": 8,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/lookup-proposals",
+      "dev/tests/engine/lookup_replay_fixture.txt"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/lookup-proposals",
+    "explicitArtifacts": [
+      "build/engine-tests/lookup-proposals"
+    ],
+    "originalCommand": "build/engine-tests/lookup-proposals dev/tests/engine/lookup_replay_fixture.txt",
+    "group": "cpu",
+    "index": 9,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/cache-directory"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/cache-directory",
+    "explicitArtifacts": [
+      "build/engine-tests/cache-directory"
+    ],
+    "originalCommand": "build/engine-tests/cache-directory",
+    "group": "cpu",
+    "index": 10,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/disk-space"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/disk-space",
+    "explicitArtifacts": [
+      "build/engine-tests/disk-space"
+    ],
+    "originalCommand": "build/engine-tests/disk-space",
+    "group": "cpu",
+    "index": 11,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/legacy-weight-cache"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/legacy-weight-cache",
+    "explicitArtifacts": [
+      "build/engine-tests/legacy-weight-cache"
+    ],
+    "originalCommand": "build/engine-tests/legacy-weight-cache",
+    "group": "cpu",
+    "index": 12,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "python3",
+      "dev/tests/engine/run_vision_preparation.py",
+      "build/engine-tests/vision-preparation",
+      "dev/tests/fixtures/weight-goldens/goldens.json"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/vision-preparation",
+    "explicitArtifacts": [
+      "build/engine-tests/vision-preparation"
+    ],
+    "originalCommand": "python3 dev/tests/engine/run_vision_preparation.py build/engine-tests/vision-preparation dev/tests/fixtures/weight-goldens/goldens.json",
+    "group": "cpu",
+    "index": 13,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/vision-preparation"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-13-vision-preparation.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/safetensors-checkpoint"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/safetensors-checkpoint",
+    "explicitArtifacts": [
+      "build/engine-tests/safetensors-checkpoint"
+    ],
+    "originalCommand": "build/engine-tests/safetensors-checkpoint",
+    "group": "cpu",
+    "index": 14,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/model-configuration",
+      "dev/tests/fixtures/model-configs"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/model-configuration",
+    "explicitArtifacts": [
+      "build/engine-tests/model-configuration"
+    ],
+    "originalCommand": "build/engine-tests/model-configuration dev/tests/fixtures/model-configs",
+    "group": "cpu",
+    "index": 15,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/model-configuration"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-15-model-configuration.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/family-values",
+      "dev/tests/engine/family_values_golden.txt"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/family-values",
+    "explicitArtifacts": [
+      "build/engine-tests/family-values"
+    ],
+    "originalCommand": "build/engine-tests/family-values dev/tests/engine/family_values_golden.txt",
+    "group": "cpu",
+    "index": 16,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/family-values"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-16-family-values.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/weight-source"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/weight-source",
+    "explicitArtifacts": [
+      "build/engine-tests/weight-source"
+    ],
+    "originalCommand": "build/engine-tests/weight-source",
+    "group": "cpu",
+    "index": 17,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-file"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/gguf-file",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-file"
+    ],
+    "originalCommand": "build/engine-tests/gguf-file",
+    "group": "cpu",
+    "index": 18,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-reference",
+      "dev/tests/fixtures/weight-goldens/goldens.json",
+      "dev/tests/fixtures/mlx-quantization/fixture.json"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/gguf-reference",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-reference"
+    ],
+    "originalCommand": "build/engine-tests/gguf-reference dev/tests/fixtures/weight-goldens/goldens.json dev/tests/fixtures/mlx-quantization/fixture.json",
+    "group": "cpu",
+    "index": 19,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-reference"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-19-gguf-reference.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-planner"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/gguf-planner",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-planner"
+    ],
+    "originalCommand": "build/engine-tests/gguf-planner",
+    "group": "cpu",
+    "index": 20,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-planner"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-20-gguf-planner.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/linear-plan",
+      "--cpu"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/linear-plan",
+    "explicitArtifacts": [
+      "build/engine-tests/linear-plan"
+    ],
+    "originalCommand": "build/engine-tests/linear-plan --cpu",
+    "group": "cpu",
+    "index": 21,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/linear-plan"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-21-linear-plan.log"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "dev/tests/attention_sweep_cli.sh",
+      "build/engine-tests/attention-sweep"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/attention-sweep",
+    "explicitArtifacts": [
+      "build/engine-tests/attention-sweep"
+    ],
+    "originalCommand": "/bin/sh dev/tests/attention_sweep_cli.sh build/engine-tests/attention-sweep",
+    "group": "cpu",
+    "index": 22,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/attention-sweep"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-22-attention-sweep.log"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "dev/tests/backend_benchmark_cli.sh",
+      "build/engine-tests/backend-benchmark",
+      "dev/tests/fixtures/model-configs"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/backend-benchmark",
+    "explicitArtifacts": [
+      "build/engine-tests/backend-benchmark"
+    ],
+    "originalCommand": "/bin/sh dev/tests/backend_benchmark_cli.sh build/engine-tests/backend-benchmark dev/tests/fixtures/model-configs",
+    "group": "cpu",
+    "index": 23,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/backend-benchmark"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-23-backend-benchmark.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/operator-workspace"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/operator-workspace",
+    "explicitArtifacts": [
+      "build/engine-tests/operator-workspace"
+    ],
+    "originalCommand": "build/engine-tests/operator-workspace",
+    "group": "cpu",
+    "index": 24,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/operator-workspace"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-24-operator-workspace.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn-calibration"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-ffn-calibration",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn-calibration"
+    ],
+    "originalCommand": "build/engine-tests/ane-ffn-calibration",
+    "group": "cpu",
+    "index": 25,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn-breaker"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-ffn-breaker",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn-breaker"
+    ],
+    "originalCommand": "build/engine-tests/ane-ffn-breaker",
+    "group": "cpu",
+    "index": 26,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn-startup"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-ffn-startup",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn-startup"
+    ],
+    "originalCommand": "build/engine-tests/ane-ffn-startup",
+    "group": "cpu",
+    "index": 27,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/ane-ffn-startup"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-27-ane-ffn-startup.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/execution-plans"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/execution-plans",
+    "explicitArtifacts": [
+      "build/engine-tests/execution-plans"
+    ],
+    "originalCommand": "build/engine-tests/execution-plans",
+    "group": "cpu",
+    "index": 28,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/execution-plans"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-28-execution-plans.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kernel-selection",
+      "dev/tests/engine/kernel_selection_golden.txt"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/kernel-selection",
+    "explicitArtifacts": [
+      "build/engine-tests/kernel-selection"
+    ],
+    "originalCommand": "build/engine-tests/kernel-selection dev/tests/engine/kernel_selection_golden.txt",
+    "group": "cpu",
+    "index": 29,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/kernel-selection"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-29-kernel-selection.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/model-execution-plans"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/model-execution-plans",
+    "explicitArtifacts": [
+      "build/engine-tests/model-execution-plans"
+    ],
+    "originalCommand": "build/engine-tests/model-execution-plans",
+    "group": "cpu",
+    "index": 30,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/model-execution-plans"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-30-model-execution-plans.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/draft-vocabulary"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/draft-vocabulary",
+    "explicitArtifacts": [
+      "build/engine-tests/draft-vocabulary"
+    ],
+    "originalCommand": "build/engine-tests/draft-vocabulary",
+    "group": "cpu",
+    "index": 31,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/draft-vocabulary"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-31-draft-vocabulary.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/command-limits"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/command-limits",
+    "explicitArtifacts": [
+      "build/engine-tests/command-limits"
+    ],
+    "originalCommand": "build/engine-tests/command-limits",
+    "group": "cpu",
+    "index": 32,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/engine-memory-plan"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/engine-memory-plan",
+    "explicitArtifacts": [
+      "build/engine-tests/engine-memory-plan"
+    ],
+    "originalCommand": "build/engine-tests/engine-memory-plan",
+    "group": "cpu",
+    "index": 33,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kv-page-cache"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/kv-page-cache",
+    "explicitArtifacts": [
+      "build/engine-tests/kv-page-cache"
+    ],
+    "originalCommand": "build/engine-tests/kv-page-cache",
+    "group": "cpu",
+    "index": 34,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/engine-cache"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/engine-cache",
+    "explicitArtifacts": [
+      "build/engine-tests/engine-cache"
+    ],
+    "originalCommand": "build/engine-tests/engine-cache",
+    "group": "cpu",
+    "index": 35,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/cache-property"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/cache-property",
+    "explicitArtifacts": [
+      "build/engine-tests/cache-property"
+    ],
+    "originalCommand": "build/engine-tests/cache-property",
+    "group": "cpu",
+    "index": 36,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/persistent-cache"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/persistent-cache",
+    "explicitArtifacts": [
+      "build/engine-tests/persistent-cache"
+    ],
+    "originalCommand": "build/engine-tests/persistent-cache",
+    "group": "cpu",
+    "index": 37,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/draft-context-plan"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/draft-context-plan",
+    "explicitArtifacts": [
+      "build/engine-tests/draft-context-plan"
+    ],
+    "originalCommand": "build/engine-tests/draft-context-plan",
+    "group": "cpu",
+    "index": 38,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/ragged-scheduler"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ragged-scheduler",
+    "explicitArtifacts": [
+      "build/engine-tests/ragged-scheduler"
+    ],
+    "originalCommand": "build/engine-tests/ragged-scheduler",
+    "group": "cpu",
+    "index": 39,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/model-boundary"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/model-boundary",
+    "explicitArtifacts": [
+      "build/engine-tests/model-boundary"
+    ],
+    "originalCommand": "build/engine-tests/model-boundary",
+    "group": "cpu",
+    "index": 40,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/weight-residency"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/weight-residency",
+    "explicitArtifacts": [
+      "build/engine-tests/weight-residency"
+    ],
+    "originalCommand": "build/engine-tests/weight-residency",
+    "group": "cpu",
+    "index": 41,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/fake-memory"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/fake-memory",
+    "explicitArtifacts": [
+      "build/engine-tests/fake-memory"
+    ],
+    "originalCommand": "build/engine-tests/fake-memory",
+    "group": "cpu",
+    "index": 42,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/timing-profile"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/timing-profile",
+    "explicitArtifacts": [
+      "build/engine-tests/timing-profile"
+    ],
+    "originalCommand": "build/engine-tests/timing-profile",
+    "group": "cpu",
+    "index": 43,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/engine"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/engine",
+    "explicitArtifacts": [
+      "build/engine-tests/engine"
+    ],
+    "originalCommand": "build/engine-tests/engine",
+    "group": "cpu",
+    "index": 44,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/elastic-kv-pool"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/elastic-kv-pool",
+    "explicitArtifacts": [
+      "build/engine-tests/elastic-kv-pool"
+    ],
+    "originalCommand": "build/engine-tests/elastic-kv-pool",
+    "group": "cpu",
+    "index": 45,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/protocol",
+      "dev/tests/engine/protocol_golden.txt"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/protocol",
+    "explicitArtifacts": [
+      "build/engine-tests/protocol"
+    ],
+    "originalCommand": "build/engine-tests/protocol dev/tests/engine/protocol_golden.txt",
+    "group": "cpu",
+    "index": 46,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/native-engine-loop"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/native-engine-loop",
+    "explicitArtifacts": [
+      "build/engine-tests/native-engine-loop"
+    ],
+    "originalCommand": "build/engine-tests/native-engine-loop",
+    "group": "cpu",
+    "index": 47,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/native-lifecycle-focused"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/native-lifecycle-focused",
+    "explicitArtifacts": [
+      "build/engine-tests/native-lifecycle-focused"
+    ],
+    "originalCommand": "build/engine-tests/native-lifecycle-focused",
+    "group": "cpu",
+    "index": 48,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/writer-authority"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/writer-authority",
+    "explicitArtifacts": [
+      "build/engine-tests/writer-authority"
+    ],
+    "originalCommand": "build/engine-tests/writer-authority",
+    "group": "cpu",
+    "index": 49,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/domain-governor-scope"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/domain-governor-scope",
+    "explicitArtifacts": [
+      "build/engine-tests/domain-governor-scope"
+    ],
+    "originalCommand": "build/engine-tests/domain-governor-scope",
+    "group": "cpu",
+    "index": 50,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/memory-snapshot-publication"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/memory-snapshot-publication",
+    "explicitArtifacts": [
+      "build/engine-tests/memory-snapshot-publication"
+    ],
+    "originalCommand": "build/engine-tests/memory-snapshot-publication",
+    "group": "cpu",
+    "index": 51,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/engine-writer"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/engine-writer",
+    "explicitArtifacts": [
+      "build/engine-tests/engine-writer"
+    ],
+    "originalCommand": "build/engine-tests/engine-writer",
+    "group": "cpu",
+    "index": 52,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/native-fd-transport"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/native-fd-transport",
+    "explicitArtifacts": [
+      "build/engine-tests/native-fd-transport"
+    ],
+    "originalCommand": "build/engine-tests/native-fd-transport",
+    "group": "cpu",
+    "index": 53,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/runtime-bootstrap"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/runtime-bootstrap",
+    "explicitArtifacts": [
+      "build/engine-tests/runtime-bootstrap"
+    ],
+    "originalCommand": "build/engine-tests/runtime-bootstrap",
+    "group": "cpu",
+    "index": 54,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/runtime-bootstrap"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-54-runtime-bootstrap.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/native-arguments",
+      "dev/tests/engine/native_command_golden.txt",
+      "dev/tests/fixtures/model-configs"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/native-arguments",
+    "explicitArtifacts": [
+      "build/engine-tests/native-arguments"
+    ],
+    "originalCommand": "build/engine-tests/native-arguments dev/tests/engine/native_command_golden.txt dev/tests/fixtures/model-configs",
+    "group": "cpu",
+    "index": 55,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/native-arguments"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-55-native-arguments.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/native-main"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/native-main",
+    "explicitArtifacts": [
+      "build/engine-tests/native-main"
+    ],
+    "originalCommand": "build/engine-tests/native-main",
+    "group": "cpu",
+    "index": 56,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/native-main"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/cpu-56-native-main.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/runtime-metrics"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/runtime-metrics",
+    "explicitArtifacts": [
+      "build/engine-tests/runtime-metrics"
+    ],
+    "originalCommand": "build/engine-tests/runtime-metrics",
+    "group": "cpu",
+    "index": 57,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/memory-audit"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/memory-audit",
+    "explicitArtifacts": [
+      "build/engine-tests/memory-audit"
+    ],
+    "originalCommand": "build/engine-tests/memory-audit",
+    "group": "cpu",
+    "index": 58,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/memory-governor"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/memory-governor",
+    "explicitArtifacts": [
+      "build/engine-tests/memory-governor"
+    ],
+    "originalCommand": "build/engine-tests/memory-governor",
+    "group": "cpu",
+    "index": 59,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/memory-ledger"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/memory-ledger",
+    "explicitArtifacts": [
+      "build/engine-tests/memory-ledger"
+    ],
+    "originalCommand": "build/engine-tests/memory-ledger",
+    "group": "cpu",
+    "index": 60,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/runtime-status",
+      "dev/tests/engine/status_golden.json",
+      "dev/tests/engine/status_variants_golden.jsonl"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/runtime-status",
+    "explicitArtifacts": [
+      "build/engine-tests/runtime-status"
+    ],
+    "originalCommand": "build/engine-tests/runtime-status dev/tests/engine/status_golden.json dev/tests/engine/status_variants_golden.jsonl",
+    "group": "cpu",
+    "index": 61,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/json-writer"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/json-writer",
+    "explicitArtifacts": [
+      "build/engine-tests/json-writer"
+    ],
+    "originalCommand": "build/engine-tests/json-writer",
+    "group": "cpu",
+    "index": 62,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/q8-paged-kv"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/q8-paged-kv",
+    "explicitArtifacts": [
+      "build/engine-tests/q8-paged-kv"
+    ],
+    "originalCommand": "build/engine-tests/q8-paged-kv",
+    "group": "cpu",
+    "index": 63,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/engine-sim"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/engine-sim",
+    "explicitArtifacts": [
+      "build/engine-tests/engine-sim"
+    ],
+    "originalCommand": "build/engine-tests/engine-sim",
+    "group": "cpu",
+    "index": 64,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/weight-images-writer",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/weight-images-writer",
+    "explicitArtifacts": [
+      "build/engine-tests/weight-images-writer",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/weight-images-writer build/splash.metallib",
+    "group": "metal",
+    "index": 1,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/weight-images-writer"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "python3",
+      "dev/tests/engine/run_draft_preparation.py",
+      "build/engine-tests/draft-preparation",
+      "build/splash.metallib",
+      "dev/tests/fixtures/weight-goldens/goldens.json"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/draft-preparation",
+    "explicitArtifacts": [
+      "build/engine-tests/draft-preparation",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 python3 dev/tests/engine/run_draft_preparation.py build/engine-tests/draft-preparation build/splash.metallib dev/tests/fixtures/weight-goldens/goldens.json",
+    "group": "metal",
+    "index": 2,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/draft-preparation"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-preparation",
+      "build/splash.metallib",
+      "dev/tests/fixtures/weight-goldens/goldens.json",
+      "dev/tests/fixtures/mlx-quantization/fixture.json"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-preparation",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-preparation",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-preparation build/splash.metallib dev/tests/fixtures/weight-goldens/goldens.json dev/tests/fixtures/mlx-quantization/fixture.json",
+    "group": "metal",
+    "index": 3,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-preparation"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-dequant",
+      "build/engine-tests/gguf-dequant.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-dequant",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-dequant",
+      "build/engine-tests/gguf-dequant.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-dequant build/engine-tests/gguf-dequant.metallib",
+    "group": "metal",
+    "index": 4,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-dequant"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-rotation",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-rotation",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-rotation",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-rotation build/splash.metallib",
+    "group": "metal",
+    "index": 5,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-rotation"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-projection",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-projection",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-projection",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-projection build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 6,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-projection"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib",
+      "kernels"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/ane-ffn",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/ane-ffn build/splash.metallib kernels",
+    "group": "metal",
+    "index": 7,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/ane-ffn"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib",
+      "split"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-ffn",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "build/engine-tests/ane-ffn build/splash.metallib split",
+    "group": "metal",
+    "index": 8,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/ane-ffn"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib",
+      "faults"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-ffn",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "build/engine-tests/ane-ffn build/splash.metallib faults",
+    "group": "metal",
+    "index": 9,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/ane-ffn"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib",
+      "program"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-ffn",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-ffn",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "build/engine-tests/ane-ffn build/splash.metallib program",
+    "group": "metal",
+    "index": 10,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/ane-ffn"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/ane-program-faults",
+      "build/splash.metallib"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/ane-program-faults",
+    "explicitArtifacts": [
+      "build/engine-tests/ane-program-faults",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "build/engine-tests/ane-program-faults build/splash.metallib",
+    "group": "metal",
+    "index": 11,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/ane-program-faults"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-moe",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-moe",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-moe",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-moe build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 12,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-moe"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-moe-e512",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-moe-e512",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-moe-e512",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-moe-e512 build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 13,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-moe-e512"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-moe-sigmoid",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-moe-sigmoid",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-moe-sigmoid",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-moe-sigmoid build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 14,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-moe-sigmoid"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gguf-moe-biased",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gguf-moe-biased",
+    "explicitArtifacts": [
+      "build/engine-tests/gguf-moe-biased",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gguf-moe-biased build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 15,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gguf-moe-biased"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/expert-store",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/expert-store",
+    "explicitArtifacts": [
+      "build/engine-tests/expert-store",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/expert-store build/splash.metallib",
+    "group": "metal",
+    "index": 16,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/expert-store"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/metal-16-expert-store.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kv-block-cache",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/kv-block-cache",
+    "explicitArtifacts": [
+      "build/engine-tests/kv-block-cache",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/kv-block-cache build/splash.metallib",
+    "group": "metal",
+    "index": 17,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/kv-block-cache"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/metal-17-kv-block-cache.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kv-history-stream",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/kv-history-stream",
+    "explicitArtifacts": [
+      "build/engine-tests/kv-history-stream",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/kv-history-stream build/splash.metallib",
+    "group": "metal",
+    "index": 18,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/kv-history-stream"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/metal-18-kv-history-stream.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/qwen4-kernels",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/qwen4-kernels",
+    "explicitArtifacts": [
+      "build/engine-tests/qwen4-kernels",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/qwen4-kernels build/splash.metallib",
+    "group": "metal",
+    "index": 19,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/qwen4-kernels"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/qwen4-kernels",
+      "build/splash.metallib",
+      "bitwise"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/qwen4-kernels",
+    "explicitArtifacts": [
+      "build/engine-tests/qwen4-kernels",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "build/engine-tests/qwen4-kernels build/splash.metallib bitwise",
+    "group": "metal",
+    "index": 20,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/qwen4-kernels"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/inkling2-target",
+      "build/splash.metallib",
+      "dev/tests/fixtures/inkling2-target"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/inkling2-target",
+    "explicitArtifacts": [
+      "build/engine-tests/inkling2-target",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/inkling2-target build/splash.metallib dev/tests/fixtures/inkling2-target",
+    "group": "metal",
+    "index": 21,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/inkling2-target"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/inkling2-target",
+      "build/splash.metallib",
+      "dev/tests/fixtures/inkling2-target",
+      "bitwise"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/inkling2-target",
+    "explicitArtifacts": [
+      "build/engine-tests/inkling2-target",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "build/engine-tests/inkling2-target build/splash.metallib dev/tests/fixtures/inkling2-target bitwise",
+    "group": "metal",
+    "index": 22,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/inkling2-target"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/convolution-mix-kernels",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/convolution-mix-kernels",
+    "explicitArtifacts": [
+      "build/engine-tests/convolution-mix-kernels",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/convolution-mix-kernels build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 23,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/convolution-mix-kernels"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/convolution-mix-kernels",
+      "build/engine-tests/production-and-test.metallib",
+      "bitwise"
+    ],
+    "env": {},
+    "binary": "build/engine-tests/convolution-mix-kernels",
+    "explicitArtifacts": [
+      "build/engine-tests/convolution-mix-kernels",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "build/engine-tests/convolution-mix-kernels build/engine-tests/production-and-test.metallib bitwise",
+    "group": "metal",
+    "index": 24,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/convolution-mix-kernels"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/paged-attention-plan",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/paged-attention-plan",
+    "explicitArtifacts": [
+      "build/engine-tests/paged-attention-plan",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/paged-attention-plan build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 25,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/paged-attention-plan"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/attention-variants",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/attention-variants",
+    "explicitArtifacts": [
+      "build/engine-tests/attention-variants",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/attention-variants build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 26,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/attention-variants"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/relative-attention",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/relative-attention",
+    "explicitArtifacts": [
+      "build/engine-tests/relative-attention",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/relative-attention build/splash.metallib",
+    "group": "metal",
+    "index": 27,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/relative-attention"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/kernel-selection",
+      "--library",
+      "build/splash.metallib",
+      "dev/tests/engine/kernel_selection_golden.txt"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/kernel-selection",
+    "explicitArtifacts": [
+      "build/engine-tests/kernel-selection",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/kernel-selection --library build/splash.metallib dev/tests/engine/kernel_selection_golden.txt",
+    "group": "metal",
+    "index": 28,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/kernel-selection"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/rope-tables",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/rope-tables",
+    "explicitArtifacts": [
+      "build/engine-tests/rope-tables",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/rope-tables build/splash.metallib",
+    "group": "metal",
+    "index": 29,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/rope-tables"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/linear-plan",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/linear-plan",
+    "explicitArtifacts": [
+      "build/engine-tests/linear-plan",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/linear-plan build/splash.metallib",
+    "group": "metal",
+    "index": 30,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/linear-plan"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/runtime-resources",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/runtime-resources",
+    "explicitArtifacts": [
+      "build/engine-tests/runtime-resources",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/runtime-resources build/splash.metallib",
+    "group": "metal",
+    "index": 31,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/runtime-resources"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/metal-31-runtime-resources.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/kv-page-tier",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/kv-page-tier",
+    "explicitArtifacts": [
+      "build/engine-tests/kv-page-tier",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/kv-page-tier build/engine-tests/metal-backend.metallib",
+    "group": "metal",
+    "index": 32,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/kv-page-tier"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/model-loading",
+      "build/engine-tests/metal-backend.metallib",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/model-loading",
+    "explicitArtifacts": [
+      "build/engine-tests/model-loading",
+      "build/engine-tests/metal-backend.metallib",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/model-loading build/engine-tests/metal-backend.metallib build/splash.metallib",
+    "group": "metal",
+    "index": 33,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/model-loading"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/qwen-state-storage",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/qwen-state-storage",
+    "explicitArtifacts": [
+      "build/engine-tests/qwen-state-storage",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/qwen-state-storage build/splash.metallib",
+    "group": "metal",
+    "index": 34,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/qwen-state-storage"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/q8-paged-kv-metal",
+      "build/engine-tests/q8-paged-kv.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/q8-paged-kv-metal",
+    "explicitArtifacts": [
+      "build/engine-tests/q8-paged-kv-metal",
+      "build/engine-tests/q8-paged-kv.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/q8-paged-kv-metal build/engine-tests/q8-paged-kv.metallib",
+    "group": "metal",
+    "index": 35,
+    "changedExplicitArtifacts": [],
+    "disposition": "IDENTICAL_EXPLICIT_ARTIFACTS_PENDING_DEPENDENCY_REVIEW"
+  },
+  {
+    "argv": [
+      "build/engine-tests/q8-page-storage",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/q8-page-storage",
+    "explicitArtifacts": [
+      "build/engine-tests/q8-page-storage",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/q8-page-storage build/engine-tests/metal-backend.metallib",
+    "group": "metal",
+    "index": 36,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/q8-page-storage"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/q8-flash-attention",
+      "build/engine-tests/q8-attention.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/q8-flash-attention",
+    "explicitArtifacts": [
+      "build/engine-tests/q8-flash-attention",
+      "build/engine-tests/q8-attention.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/q8-flash-attention build/engine-tests/q8-attention.metallib",
+    "group": "metal",
+    "index": 37,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/q8-flash-attention"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/q8-chunked-prefill",
+      "build/engine-tests/q8-attention.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/q8-chunked-prefill",
+    "explicitArtifacts": [
+      "build/engine-tests/q8-chunked-prefill",
+      "build/engine-tests/q8-attention.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/q8-chunked-prefill build/engine-tests/q8-attention.metallib",
+    "group": "metal",
+    "index": 38,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/q8-chunked-prefill"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gdn-metal",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gdn-metal",
+    "explicitArtifacts": [
+      "build/engine-tests/gdn-metal",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gdn-metal build/splash.metallib",
+    "group": "metal",
+    "index": 39,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gdn-metal"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/state-codec-metal",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/state-codec-metal",
+    "explicitArtifacts": [
+      "build/engine-tests/state-codec-metal",
+      "build/engine-tests/production-and-test.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/state-codec-metal build/engine-tests/production-and-test.metallib",
+    "group": "metal",
+    "index": 40,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/state-codec-metal"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/dflash-batch-control",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/dflash-batch-control",
+    "explicitArtifacts": [
+      "build/engine-tests/dflash-batch-control",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/dflash-batch-control build/splash.metallib",
+    "group": "metal",
+    "index": 41,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/dflash-batch-control"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/draft-attention",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/draft-attention",
+    "explicitArtifacts": [
+      "build/engine-tests/draft-attention",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/draft-attention build/splash.metallib",
+    "group": "metal",
+    "index": 42,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/draft-attention"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/gdn-decode",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/gdn-decode",
+    "explicitArtifacts": [
+      "build/engine-tests/gdn-decode",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/gdn-decode build/splash.metallib",
+    "group": "metal",
+    "index": 43,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/gdn-decode"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/draft-selector",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/draft-selector",
+    "explicitArtifacts": [
+      "build/engine-tests/draft-selector",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/draft-selector build/splash.metallib",
+    "group": "metal",
+    "index": 44,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/draft-selector"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/target-sampling",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/target-sampling",
+    "explicitArtifacts": [
+      "build/engine-tests/target-sampling",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/target-sampling build/splash.metallib",
+    "group": "metal",
+    "index": 45,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/target-sampling"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/target-sampling-16",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/target-sampling-16",
+    "explicitArtifacts": [
+      "build/engine-tests/target-sampling-16",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/target-sampling-16 build/splash.metallib",
+    "group": "metal",
+    "index": 46,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/target-sampling-16"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/vision-metal",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/vision-metal",
+    "explicitArtifacts": [
+      "build/engine-tests/vision-metal",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/vision-metal build/splash.metallib",
+    "group": "metal",
+    "index": 47,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/vision-metal"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/dense-attention",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/dense-attention",
+    "explicitArtifacts": [
+      "build/engine-tests/dense-attention",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/dense-attention build/splash.metallib",
+    "group": "metal",
+    "index": 48,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/dense-attention"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/dense-linear",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/dense-linear",
+    "explicitArtifacts": [
+      "build/engine-tests/dense-linear",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/dense-linear build/splash.metallib",
+    "group": "metal",
+    "index": 49,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/dense-linear"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/inkling-vision-metal",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/inkling-vision-metal",
+    "explicitArtifacts": [
+      "build/engine-tests/inkling-vision-metal",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/inkling-vision-metal build/splash.metallib",
+    "group": "metal",
+    "index": 50,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/inkling-vision-metal"
+    ],
+    "disposition": "DELTA_APPLICABILITY_REVIEW_REQUIRED",
+    "reason": "Original full ordinary invocation passed; changed common Metal completion publication; corrected full Metal TSAN and backend behaviour+latency plus focused integration; not an identical final-source execution."
+  },
+  {
+    "argv": [
+      "build/engine-tests/metal-backend",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/metal-backend",
+    "explicitArtifacts": [
+      "build/engine-tests/metal-backend",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/metal-backend build/engine-tests/metal-backend.metallib",
+    "group": "metal",
+    "index": 51,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/metal-backend"
+    ],
+    "disposition": "F01_ORDINARY_RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/metal-tsan-correction/metal-backend.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/handoff",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/handoff",
+    "explicitArtifacts": [
+      "build/engine-tests/handoff",
+      "build/engine-tests/metal-backend.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/handoff build/engine-tests/metal-backend.metallib",
+    "group": "metal",
+    "index": 52,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/handoff"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/metal-52-handoff.log"
+  },
+  {
+    "argv": [
+      "build/engine-tests/pressure-serving",
+      "build/splash.metallib"
+    ],
+    "env": {
+      "MTL_SHADER_VALIDATION": "1"
+    },
+    "binary": "build/engine-tests/pressure-serving",
+    "explicitArtifacts": [
+      "build/engine-tests/pressure-serving",
+      "build/splash.metallib"
+    ],
+    "originalCommand": "MTL_SHADER_VALIDATION=1 build/engine-tests/pressure-serving build/splash.metallib",
+    "group": "metal",
+    "index": 53,
+    "changedExplicitArtifacts": [
+      "build/engine-tests/pressure-serving"
+    ],
+    "disposition": "RERUN_PASS",
+    "receipt": "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/metal-53-pressure-serving.log"
+  }
+]

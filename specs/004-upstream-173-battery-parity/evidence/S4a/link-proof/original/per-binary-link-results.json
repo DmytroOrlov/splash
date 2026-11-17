@@ -1,0 +1,72 @@
+[
+  {
+    "binary": "metal-backend",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "4847748d7784efbdb2a1a84436db66da97b02c5247858e171463464e073cd5fe",
+    "testExecution": false
+  },
+  {
+    "binary": "handoff",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "01deaf58d0fd8034135be0ce973fba8c1436e658f40b7511cd88703339c02406",
+    "testExecution": false
+  },
+  {
+    "binary": "ane-ffn",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "43be20439d0dc43a00dd84d0188bcafee30b5bfb8009d3c43315ac719aef3c3f",
+    "testExecution": false
+  },
+  {
+    "binary": "ane-program-faults",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "beb0264e7f4ac04e8bb4647c6cf275d463e63d6998d5570c2fcfa7fea481e1e0",
+    "testExecution": false
+  },
+  {
+    "binary": "weight-images-writer",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "7d0d93e9e6570ce400f541f9b671555f45d27d0fe5a975496e8b24ad4817b445",
+    "testExecution": false
+  },
+  {
+    "binary": "writer-authority",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "260d24cd1621117633bb2b1732554bd61eb584faf75d80f71ee58555eb942e46",
+    "testExecution": false
+  },
+  {
+    "binary": "qwen-state-storage",
+    "compileLinkExitCode": 2,
+    "result": "HOLD",
+    "binarySha256": null,
+    "testExecution": false
+  },
+  {
+    "binary": "state-codec-metal",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "e3f3edb6859c04aeec742e42934dcf23bde675dfa3255050107f2ff45843bbdc",
+    "testExecution": false
+  },
+  {
+    "binary": "model-execution-plans",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "8c4ba42b159a80fdacd6ec42a50b85eb2f2b946b4a04688d08a4c276e5114f05",
+    "testExecution": false
+  },
+  {
+    "binary": "slot-file",
+    "compileLinkExitCode": 0,
+    "result": "PASS",
+    "binarySha256": "7bec25f4edfc34204b4d725e899f02f6f58145b49110dc1af86d44f73b33bc86",
+    "testExecution": false
+  }
+]

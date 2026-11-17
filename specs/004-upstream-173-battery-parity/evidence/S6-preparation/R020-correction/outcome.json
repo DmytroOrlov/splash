@@ -1,0 +1,159 @@
+{
+  "status": "R020_CORRECTED_PENDING_FINDING_SCOPED_CLOSE",
+  "exitCode": 0,
+  "physicalValidation": "DEFERRED_OPEN",
+  "G4": "OPEN",
+  "G5": "OPEN",
+  "softwareAccepted": false,
+  "sourceManifestSha256": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+  "verifiedSources": 950,
+  "changedSourcePaths": [
+    "dev/tests/server/test_status_contract.py"
+  ],
+  "repositoryGatesSha256": "9d07fd3009fa97c31ebda74d17145cfd81f32fc2b30a02c248e9d42f634b8298",
+  "historicalMeasuredCommands": 55,
+  "nativeRows": 117,
+  "currentCommands": 6,
+  "focused": 5,
+  "statusOwner": 15,
+  "approvedD04TestOnlyEquivalence": true,
+  "productionBinarySha256": "7f06bdcf4a7cdebdf350af2bb5e95d41fc0c5a52e8e486530bd4ca5afbb5b5cb",
+  "receipts": [
+    {
+      "id": "Z/ruff-format",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--config",
+        "dev/ruff.toml",
+        "dev/tests/server/test_status_contract.py"
+      ],
+      "exit": 0,
+      "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+      "started": "2026-11-28T10:20:35.178717+00:00",
+      "ended": "2026-11-28T10:20:35.263761+00:00",
+      "receipt": "Z: execution-receipts.zip",
+      "log": "ruff-format.log",
+      "logSha": "413a709001976657cb743636fd34e48fc41d8d302d665460d3f874b3313da127",
+      "env": {
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+      },
+      "skip": []
+    },
+    {
+      "id": "Z/focused-five",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_conflict_cannot_advertise_old_serving_authority",
+        "dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_uses_one_view_across_newer_order_or_generation",
+        "dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_discards_old_record_if_child_replaces_before_projection",
+        "dev.tests.server.test_runtime.RuntimeTests.test_slow_process_factory_does_not_hold_a_waiter",
+        "dev.tests.server.test_runtime.RuntimeTests.test_submit_on_a_not_ready_runtime_fails_fast_and_launches_nothing"
+      ],
+      "exit": 0,
+      "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+      "started": "2026-11-28T10:20:35.306115+00:00",
+      "ended": "2026-11-28T10:20:39.162193+00:00",
+      "receipt": "Z: execution-receipts.zip",
+      "log": "focused-five.log",
+      "logSha": "385d29e4801e9511682851c4117704e7f3f4af83c8e74f70144c84c42fab7e50",
+      "env": {
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+      },
+      "skip": []
+    },
+    {
+      "id": "Z/status-owner",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "dev.tests.server.test_status_contract"
+      ],
+      "exit": 0,
+      "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+      "started": "2026-11-28T10:20:39.162460+00:00",
+      "ended": "2026-11-28T10:20:48.366999+00:00",
+      "receipt": "Z: execution-receipts.zip",
+      "log": "status-owner.log",
+      "logSha": "a18215316ff7ccb69f1e6e7055a391d1fc20a625b7345c59e2fe52aa9fa8cd48",
+      "env": {
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+      },
+      "skip": []
+    },
+    {
+      "id": "Z/ruff-check",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--config",
+        "dev/ruff.toml",
+        "dev/tests/server/test_status_contract.py"
+      ],
+      "exit": 0,
+      "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+      "started": "2026-11-28T10:20:48.367267+00:00",
+      "ended": "2026-11-28T10:20:48.425515+00:00",
+      "receipt": "Z: execution-receipts.zip",
+      "log": "ruff-check.log",
+      "logSha": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "env": {
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+      },
+      "skip": []
+    },
+    {
+      "id": "Z/ruff-format-check",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--config",
+        "dev/ruff.toml",
+        "dev/tests/server/test_status_contract.py"
+      ],
+      "exit": 0,
+      "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+      "started": "2026-11-28T10:20:48.425635+00:00",
+      "ended": "2026-11-28T10:20:48.473066+00:00",
+      "receipt": "Z: execution-receipts.zip",
+      "log": "ruff-format-check.log",
+      "logSha": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+      "env": {
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+      },
+      "skip": []
+    },
+    {
+      "id": "Z/operator-check-source",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "check-source"
+      ],
+      "exit": 0,
+      "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+      "started": "2026-11-28T10:20:48.476308+00:00",
+      "ended": "2026-11-28T10:20:54.506945+00:00",
+      "receipt": "Z: execution-receipts.zip",
+      "log": "operator-check-source.log",
+      "logSha": "995873092a88efc0068b63c80e38ba6044e8351a4a8552efbbc0698704cc2bcd",
+      "env": {
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+      },
+      "skip": [],
+      "documentSha256": "9d07fd3009fa97c31ebda74d17145cfd81f32fc2b30a02c248e9d42f634b8298"
+    }
+  ]
+}

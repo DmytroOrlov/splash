@@ -1,0 +1,139 @@
+{
+  "baselineManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+  "nativeMainBuild": {
+    "command": [
+      "/usr/bin/make",
+      "--no-print-directory",
+      "-f",
+      "Makefile",
+      "BUILD=build/slice-s4b",
+      "MODEL=",
+      "MODEL_ROOT=",
+      "RELEASE_VERSION=1.7.3",
+      "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+      "-j4",
+      "build/slice-s4b/engine-tests/native-main"
+    ],
+    "env": {},
+    "owner": "agent",
+    "reason": "T082 explicit AC case; only native-main test target may rebuild"
+  },
+  "runs": [
+    {
+      "name": "native-main",
+      "command": [
+        "build/slice-s4b/engine-tests/native-main"
+      ],
+      "env": {},
+      "owner": "agent"
+    },
+    {
+      "name": "server-union",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "dev/tests/server",
+        "-t",
+        "."
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/slice-s4b/splash"
+      },
+      "owner": "agent"
+    },
+    {
+      "name": "launcher",
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "dev.tests.install.test_launcher"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/slice-s4b/splash"
+      },
+      "owner": "agent"
+    },
+    {
+      "name": "swift",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "app",
+        "--no-parallel"
+      ],
+      "env": {},
+      "owner": "operator",
+      "reason": "SwiftPM dependency resolution may invoke Git; no agent invocation"
+    }
+  ],
+  "unchangedNativeWitnesses": {
+    "runtime-bootstrap": {
+      "name": "runtime-bootstrap",
+      "command": [
+        "build/slice-s4b/engine-tests/runtime-bootstrap"
+      ],
+      "env": {},
+      "removedTestSelectors": [
+        "SPLASH_INSTALLED_RECOVERY_MODEL",
+        "SPLASH_BLOCKED_GATE_FAILURE",
+        "SPLASH_COLD_CONTEXT_ONLY",
+        "SPLASH_COLD_CANCEL_ONLY",
+        "SPLASH_T053_ONLY"
+      ],
+      "started": "2026-11-27T09:54:24.921823+00:00",
+      "ended": "2026-11-27T09:54:38.701872+00:00",
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S4b/D06-nogain-runtime-bootstrap.log",
+      "logSha256": "e7cbaa715942592f22d9986956a7d41106e466b5d231f1d904c74de2380a8d51",
+      "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/runtime-bootstrap": "2295cd40495585b1feebb40205dae83121b4f79074233fe84983dad041b80e64",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+        "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d"
+      },
+      "receipt": "specs/004-upstream-173-battery-parity/evidence/S4b/D06-nogain-execution.json",
+      "appliesBy": "successor full suite, 28 PASS including NoGain"
+    },
+    "pressure-serving": {
+      "name": "pressure-serving",
+      "command": [
+        "build/slice-s4b/engine-tests/pressure-serving",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "started": "2026-11-27T09:04:48.838875+00:00",
+      "ended": "2026-11-27T09:05:20.780210+00:00",
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770288838896000-pressure-serving.log",
+      "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+      "logSha256": "97f04cd10f4cf4a4326633c750de3d356500f4728b7c042c0d6bed323d236866",
+      "artifacts": {
+        "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "outputs": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "receipt": "specs/004-upstream-173-battery-parity/evidence/S4b/gate-results.json",
+      "appliesBy": "historical execution with identical final input artifacts",
+      "additionalArtifactIdentities": {
+        "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d"
+      },
+      "additionalArtifactEvidence": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770226188752000-build.log"
+    }
+  },
+  "rules": "Actual argv/env, full logs, exit code, source and relevant artifacts before/after, skip reasons; no automatic gate waiver. No make check/test, dependency install, downloads or Git by agents. Full server discovery is one union gate, not an extra repeat of targeted modules."
+}

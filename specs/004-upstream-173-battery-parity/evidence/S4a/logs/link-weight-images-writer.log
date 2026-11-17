@@ -1,0 +1,11 @@
+python3 dev/tools/build_config.py record --output 'build/slice-s4a/engine-tests/weight-images-writer' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 dev/tests/engine/weight_images_writer_test.cpp build/slice-s4a/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load -o build/slice-s4a/engine-tests/weight-images-writer
+'__ZN6splash5metal12MetalBackendC1ENSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEdd' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[113](MetalBackend.o)
+'__ZN6splash5model10WeightFileD1Ev' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[62](WeightStore.o)
+'__ZN6splash5model12WeightImages20cancelPreparedWriterEv' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[72](WeightImages.o)
+'__ZN6splash6engine16WriterRetirement4joinEv' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[47](ResourceDomainLease.o)
+'__ZN6splash3ops10StoredRowsC1ENS_5metal11MetalBufferEj' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[9](Embedding.o)
+'__ZN6splash3ops16QuantizedSegment4rowsEjjjNS_5metal11MetalBufferE' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[14](LinearGguf.o)
+'__ZNK6splash18DeviceCapabilities17validationMessageEv' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[34](DeviceCapabilities.o)
+'__ZN6splash3ops10LinearPlanC1ENS0_14LinearWorkloadENS0_12LinearConfigENS0_11FloatOutputE' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[13](Linear.o)
+'__ZN6splash3ops11unitFormatsENSt3__14spanIKPKNS0_10ProjectionELm18446744073709551615EEE' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[15](KernelSelection.o)

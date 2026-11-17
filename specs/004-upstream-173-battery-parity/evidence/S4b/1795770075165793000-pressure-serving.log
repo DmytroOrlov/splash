@@ -1,0 +1,44 @@
+10:01:17 Memory: in-service claim of request 1 needs 5.7 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)
+10:01:17 Memory: growth paused; waiting=0; suspended=0
+10:01:17 Memory: start claim of request 10 needs 42.8 MiB, a state buffer no cached state holds: short (0.0 MiB now, 0.0 later)
+10:01:17 Memory: growth paused; waiting=1; suspended=0; held=2
+10:01:17 TTFT of request 1: 53.0149 ms: own prefill 51.0186, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.99629
+10:01:21 Expert store gave back a chunk of 185 MiB while memory is short, in 0.0 ms: 0 experts moved below it and 0 evicted; 1 of 2 chunks hold 621 slots.
+10:01:21 Memory: host claim needs 191.3 MiB: met, took experts unit 185.6 cache in use 0.0 (191.3 MiB now, 0.0 later)
+10:01:25 Memory: growth available; waiting=1; suspended=0; held=2
+10:01:25 Memory: start claim of request 10: granted
+10:01:25 Memory: growth available; resource wait cleared
+10:01:25 TTFT of request 10: 8399.34 ms: own prefill 248.539, claim wait 8030.38, decode 106.241, other prefill 6.97054, unit wait 0, rest 7.21288
+10:01:25 Metal created pipeline gguf_decode_sg_af4g64_l2_g while serving, in 0.29775 ms
+10:01:27 TTFT of request 11: 10200.7 ms: own prefill 1175.27, claim wait 0, decode 8338.81, other prefill 296.431, unit wait 0, rest 390.186
+10:01:27 TTFT of request 12: 10200.8 ms: own prefill 1175.27, claim wait 0, decode 8338.81, other prefill 296.431, unit wait 0, rest 390.247
+10:01:27 Metal created pipeline gguf_decode_sg_af4g64_l3_g while serving, in 0.316625 ms
+10:01:27 Metal created pipeline gguf_decode_sg_af4g64_l3_a_f32 while serving, in 0.319709 ms
+10:01:29 Memory: host claim needs 22.9 MiB: met, took cache 0.0 (22.9 MiB now, 0.0 later)
+10:01:29 Memory: growth paused; waiting=0; suspended=0
+10:01:31 TTFT of request 13: 4788.6 ms: own prefill 2078.49, claim wait 0, decode 1641.44, other prefill 995.257, unit wait 0, rest 73.419
+10:01:31 TTFT of request 14: 3168.31 ms: own prefill 2078.49, claim wait 0, decode 1041.68, other prefill 0, unit wait 0, rest 48.1488
+10:01:31 Memory: host claim needs 91.3 MiB: met, took cache 0.0 (91.3 MiB now, 0.0 later)
+10:01:31 Memory: start claim of request 16 needs 42.8 MiB, a state buffer no cached state holds: short (0.0 MiB now, 0.0 later)
+10:01:31 Memory: growth paused; waiting=1; suspended=0
+10:01:32 Memory: host claim needs 5.7 MiB: met, took cache 0.0 (5.7 MiB now, 0.0 later)
+10:01:33 TTFT of request 15: 5242.56 ms: own prefill 1376.31, claim wait 0, decode 1710.04, other prefill 2078.49, unit wait 0, rest 77.7181
+10:01:33 Memory: start claim of request 16: granted
+10:01:33 Memory: growth paused; waiting=0; suspended=0
+10:01:33 Memory: start claim of request 17 needs 42.8 MiB, a state buffer no cached state holds: short (0.0 MiB now, 0.0 later)
+10:01:33 Memory: growth paused; waiting=1; suspended=0
+10:01:35 TTFT of request 16: 4250.42 ms: own prefill 1615.07, claim wait 1853.05, decode 746.509, other prefill 0, unit wait 0, rest 35.789
+10:01:35 Memory: start claim of request 17: granted
+10:01:35 Memory: growth paused; waiting=0; suspended=0
+10:01:36 Memory: start claim of request 18 needs 42.8 MiB, a state buffer no cached state holds: short (0.0 MiB now, 0.0 later)
+10:01:36 Memory: growth paused; waiting=1; suspended=0
+10:01:37 Memory: growth available; waiting=1; suspended=0
+10:01:37 Memory: start claim of request 18: granted
+10:01:37 Memory: growth available; resource wait cleared
+10:01:38 TTFT of request 17: 7222.98 ms: own prefill 1823.85, claim wait 2226.65, decode 1678.31, other prefill 1417.54, unit wait 0, rest 76.6351
+10:01:41 TTFT of request 18: 8642.33 ms: own prefill 2097.37, claim wait 1530.33, decode 2441.51, other prefill 2461.2, unit wait 0, rest 111.916
+10:01:44 TTFT of request 19: 8771.07 ms: own prefill 2370.11, claim wait 0, decode 2370.21, other prefill 3921.22, unit wait 0, rest 109.53
+10:01:47 TTFT of request 20: 8437.77 ms: own prefill 2572.09, claim wait 0, decode 1330.8, other prefill 4467.48, unit wait 0, rest 67.3986
+10:01:49 Expert store took back a chunk of 185 MiB, its slots empty; 2 of 2 chunks hold 731 slots.
+10:01:49 Memory: experts grew 185.6 MiB
+pressure-serving: 2 passed, 0 failed

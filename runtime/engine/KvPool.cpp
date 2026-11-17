@@ -39,8 +39,18 @@ void KvPool::allocateRunwayExtent(uint32_t extent) {
   }
 }
 
-KvPool::RunwayHold::RunwayHold(KvPool &pool, std::optional<uint32_t> pages)
+KvPool::RunwayHold::RunwayHold(KvPool &pool, std::optional<uint32_t> pages, bool exclusive)
     : pool_(pool), pages_(pages.value_or(pool.runwayPages_)) {
+  if (exclusive) {
+    if (pages_ > pool_.pages_.size())
+      throw std::logic_error("exclusive KV runway exceeds the page pool");
+    for (uint32_t page = 0; page < pages_; ++page) {
+      const auto &extent = pool_.extents_[pool_.extentOf(page)];
+      if (!pool_.pageFree(page) ||
+          (extent.allocated ? extent.form != kv::PageForm::Full : !pages))
+        throw std::logic_error("exclusive KV runway is not free Full scratch");
+    }
+  }
   for (uint32_t page = 0; page < pages_; ++page) {
     try {
       if (const uint32_t extent = pool_.extentOf(page); pages && !pool_.extents_[extent].allocated)

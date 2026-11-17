@@ -108,12 +108,12 @@ final class Installer {
     /// figures, where the check before the download found it: what it needs and how much more than
     /// is free, two figures that read apart however they round; without, where the disk filled
     /// during it.
-    nonisolated static func problem(_ failure: Failure, model: String) -> String {
+    nonisolated static func problem(_ failure: Failure, model: String, locale: Locale = .current) -> String {
         let name = model.split(separator: ":")[0]
         switch failure.kind {
         case "disk":
             if let needed = failure.needed, let available = failure.available {
-                return "It needs \(Format.size(needed)) of disk space, \(Format.size(needed - available)) more than is free. "
+                return "It needs \(Format.size(needed, locale: locale)) of disk space, \(Format.size(needed - available, locale: locale)) more than is free. "
                     + "Free some space, then try again."
             }
             return "The disk is full. Free some space, then try again."

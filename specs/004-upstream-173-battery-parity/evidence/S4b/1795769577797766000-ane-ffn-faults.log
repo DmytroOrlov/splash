@@ -1,0 +1,63 @@
+09:52:58 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:52:58 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:52:59 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:52:59 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:52:59 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:52:59 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:00 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:00 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:00 Warning · Neural Engine FFN split stopped (an evaluation could not start: ANE enqueue failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:01 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:01 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:01 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:01 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:01 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:02 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:02 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:02 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:02 Warning · Neural Engine FFN split stopped (an evaluation failed); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:05 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:09 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:14 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:18 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:22 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:27 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:31 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:35 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:40 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:44 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:47 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:50 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:54 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:53:57 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:00 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:03 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:06 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:09 Warning · Neural Engine FFN split stopped (an evaluation did not complete within 2 s); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:10 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:11 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:11 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:11 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:11 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:12 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:12 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:12 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:12 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:13 Neural Engine FFN program unloaded while idle
+09:54:13 Warning · Neural Engine FFN split stopped (its program did not load again: ANE load failed: an injected fault); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:13 Neural Engine FFN program unloaded while idle
+09:54:14 Warning · Neural Engine FFN split paused (losing to the GPU alone (240.4 ms on the Neural Engine per 2048-row layer against 54.2 ms on the GPU alone)); the GPU runs the prefill FFN alone for 0 min, then the split tries again.
+09:54:15 Warning · Neural Engine FFN split stopped (losing to the GPU alone (241.3 ms on the Neural Engine per 2048-row layer against 54.2 ms on the GPU alone)); the GPU runs the prefill FFN alone until the engine restarts.
+09:54:15 Neural Engine FFN program unloaded while idle
+faults: a throwing enqueue at each layer of chunks of 512, 700 and 2048 rows ok
+faults: a failed evaluation at each layer of chunks of 512, 700 and 2048 rows ok
+faults: a stalled evaluation at each layer of chunks of 512, 700 and 2048 rows ok
+faults: a late evaluation at each layer of chunks of 512, 700 and 2048 rows ok
+faults: an infinite output at each layer of chunks of 512, 700 and 2048 rows ok
+faults: a program that does not load again stops the split, and the GPU alone then computes what it computes on its own ok
+  a lag of 109 ms, the Neural Engine's own evaluation 6.32165 ms: stopped for losing to the GPU alone (241.3 ms on the Neural Engine per 2048-row layer against 54.2 ms on the GPU alone)
+faults: a Neural Engine slower than the GPU alone pauses the split at its first usable command, the GPU alone runs the next, and the probe after the pause stops the split ok
+faults: a command whose submission throws starts no evaluation and stops the split ok
+faults: an evaluation's signal below the event's value leaves it there ok
+faults: notification refusal preserves debt through an actual Neural Engine report ok
+ane-ffn faults: all checks passed

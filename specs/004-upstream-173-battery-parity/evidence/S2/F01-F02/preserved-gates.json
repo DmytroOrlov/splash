@@ -1,0 +1,37 @@
+[
+  {
+    "name": "engine-cache",
+    "binarySha256": "2a49bdeff417143f0279cc6210bad590a1a40213d4f36757928f6a27e68b5bf3",
+    "originalEvidence": "specs/004-upstream-173-battery-parity/evidence/S2/gate-results.json",
+    "sourceManifest": "specs/004-upstream-173-battery-parity/evidence/S2/source-manifest-after.json",
+    "reason": "No corrected path in transitive source closure"
+  },
+  {
+    "name": "cache-property",
+    "binarySha256": "19378af843b1d62befb838a2a8fd085367e716d3206eabca7c0bcafd59d9719c",
+    "originalEvidence": "specs/004-upstream-173-battery-parity/evidence/S2/gate-results.json",
+    "sourceManifest": "specs/004-upstream-173-battery-parity/evidence/S2/source-manifest-after.json",
+    "reason": "No corrected path in transitive source closure"
+  },
+  {
+    "name": "kv-page-cache",
+    "binarySha256": "0952b8b25742e6730fecf89a7d24d745a2bf340871f50476eef447d7e7dd2ad9",
+    "originalEvidence": "specs/004-upstream-173-battery-parity/evidence/S2/gate-results.json",
+    "sourceManifest": "specs/004-upstream-173-battery-parity/evidence/S2/source-manifest-after.json",
+    "reason": "No corrected path in transitive source closure"
+  },
+  {
+    "name": "kv-page-tier-host",
+    "binarySha256": "a8b858a8a0d64336cbd158a35a06fbccc1601218fc8d090026ced61665cd6fc1",
+    "originalEvidence": "specs/004-upstream-173-battery-parity/evidence/S2/gate-results.json",
+    "sourceManifest": "specs/004-upstream-173-battery-parity/evidence/S2/source-manifest-after.json",
+    "reason": "No corrected path in transitive source closure"
+  },
+  {
+    "name": "writer-authority",
+    "binarySha256": "ce597f30dd4bd21b8dde2361d73d82fd5f3831b423c6c179bf121c3e5a2e600d",
+    "originalEvidence": "specs/004-upstream-173-battery-parity/evidence/S2/gate-results.json",
+    "sourceManifest": "specs/004-upstream-173-battery-parity/evidence/S2/source-manifest-after.json",
+    "reason": "No corrected path in transitive source closure"
+  }
+]

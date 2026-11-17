@@ -1,0 +1,47 @@
+{
+  "label": "09-compileall",
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "compileall",
+    "-q",
+    "server",
+    "install/__init__.py",
+    "install/assembly.py",
+    "install/cached.py",
+    "install/clients.py",
+    "install/families.py",
+    "install/gguf.py",
+    "install/hub.py",
+    "install/launcher.py",
+    "install/local.py",
+    "install/models.py",
+    "install/paths.py",
+    "install/upstream.py",
+    "dev/tools",
+    "dev/tests",
+    "dev/benchmarks"
+  ],
+  "cwd": "/Users/do/git/splash",
+  "started_utc": "2026-11-28T09:04:28.205910+00:00",
+  "ended_utc": "2026-11-28T09:04:28.298220+00:00",
+  "exit_code": 0,
+  "log": "09-compileall.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_sha256": {
+    "server/backend.py": "2427dd32854c5eb632f22f8b3b3a8fa445f3662b9690ce0fe2879896dfe24a1c",
+    "server/frontend.py": "f0b896f876d2681dd8c01edd7d85132a27a8bef5f77107ecba3c69592383b5e7",
+    "dev/tests/server_fixtures.py": "8e22090379bc2b2b3dc047e35dd2c9fa4619c216355f2250fa9cc538cb17cddb",
+    "dev/tests/server/test_status_contract.py": "6d3e5b7d39dbf43c59c34f14b7bef45bcc59a218abaca1a831e4634dbb52ed83",
+    "dev/tools/check_architecture.py": "e2870d3906bbd66dcd272f177eb1494c7f737652406df2da1b6c85853987bb52",
+    "dev/tests/tools/test_architecture.py": "79f603e69e86d94667a5b95398702f1fcd3366940dfd7fbf0ba00c6f5207ba9c",
+    "dev/tests/server/test_runtime.py": "d819ebe8227af500d9a874fb2be2b8ac12ed0539bb18bef02505c682210af142",
+    "dev/tests/engine/runtime_bootstrap_test.mm": "84430835d2ead59702a97b910788c9b41e21c6ac64970483fb582554757cd83e"
+  },
+  "environment": {
+    "SET": {
+      "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+    },
+    "REMOVED": {}
+  }
+}

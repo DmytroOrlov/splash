@@ -1,0 +1,39 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{
+  "registered": 1888,
+  "declaredSkipsNow": [
+    {
+      "id": "dev.tests.install.test_clients.InstalledCodexTests.test_config_overrides_keep_requests_on_the_local_provider",
+      "reason": "set SPLASH_CODEX_BINARY for CLI routing test"
+    },
+    {
+      "id": "dev.tests.install.test_clients.InstalledCodexTests.test_truncated_response_has_a_bounded_client_outcome",
+      "reason": "set SPLASH_CODEX_BINARY for CLI routing test"
+    },
+    {
+      "id": "dev.tests.install.test_clients.InstalledOpenCodeTests.test_private_server_configuration_is_isolated_from_the_existing_service",
+      "reason": "set SPLASH_OPENCODE_BINARY for private-server configuration test"
+    },
+    {
+      "id": "dev.tests.install.test_clients.InstalledPiTests.test_text_tools_and_session_resume_against_splash_http",
+      "reason": "set SPLASH_PI_BINARY for Pi HTTP test"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_actual_fish_completion",
+      "reason": "fish is not installed"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_fish_autoload_through_global_symlink_survives_upgrade",
+      "reason": "fish is not installed"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_fish_completes_local_model_paths_with_spaces",
+      "reason": "fish is not installed"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_fish_loaded_completion_survives_release_upgrade",
+      "reason": "fish is not installed"
+    }
+  ],
+  "notAnExecutionReceipt": true
+}

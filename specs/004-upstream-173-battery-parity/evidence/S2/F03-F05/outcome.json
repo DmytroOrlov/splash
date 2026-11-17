@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "failure": null,
+  "correctionPaths": [
+    "dev/tests/engine/engine_commands_test.cpp"
+  ],
+  "productionDelta": [],
+  "freshGates": [
+    "engine"
+  ],
+  "preservedGates": [
+    "cache-property",
+    "domain-governor-scope",
+    "engine-cache",
+    "engine-writer",
+    "kv-page-cache",
+    "kv-page-tier-host",
+    "memory-governor",
+    "memory-ledger",
+    "memory-snapshot-publication",
+    "weight-residency",
+    "writer-authority"
+  ],
+  "finalManifestSha256": "2457aca915a209b33777e8b610228041903847b3ee16a305463b864ead76a661",
+  "independentClosure": "CLOSED",
+  "timestamp": "2026-11-26T16:11:07.917349+00:00",
+  "finalDisposition": "ACCEPTED",
+  "closureTimestamp": "2026-11-26T16:23:00.418456+00:00",
+  "closureEvidence": "specs/004-upstream-173-battery-parity/evidence/S2/slice-close-hold.md"
+}

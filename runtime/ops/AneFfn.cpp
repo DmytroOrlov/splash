@@ -18,6 +18,7 @@
 #include <random>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <utility>
 
 namespace splash::ops {
@@ -535,7 +536,7 @@ AneFfn::AneFfn(metal::MetalBackend &backend, const Linear &linear, std::span<con
                Shares shares, std::function<bool()> interrupted,
                const std::array<std::vector<uint32_t>, 2> &functionRows, std::optional<bool> blocks)
     : backend_(backend), linear_(linear), shape_(shapeOf(layers, shares.most())),
-      rows_{shares.oneStep ? kMinimumRows : 0, shares.twoSteps ? 2 * kMinimumRows : 0},
+      configuredShares_(shares), rows_{shares.oneStep ? kMinimumRows : 0, shares.twoSteps ? 2 * kMinimumRows : 0},
       steps_(shares.oneStep ? Steps::One : Steps::Two), handoff_(backend, kHandoffBound) {
   if (shares.twoSteps && !fits(static_cast<uint32_t>(layers.size()), Steps::Two))
     throw std::invalid_argument("ANE FFN split of " + std::to_string(layers.size()) +
@@ -618,7 +619,23 @@ AneFfn::AneFfn(metal::MetalBackend &backend, const Linear &linear, std::span<con
       add(Matrix::Up, channels.gpu, 0, channels.hidden, channels.ane, Rotation::Inputs);
       add(Matrix::Down, 0, channels.gpu, channels.ane, channels.hidden, Rotation::Intermediate);
     }
-  static_cast<void>(backend_.submitCommandAsync(graph.dispatches()).wait());
+  try {
+    static_cast<void>(backend_.submitCommandAsync(graph.dispatches()).wait());
+  } catch (...) {
+    waitForPreparation(backend_);
+    throw;
+  }
+  waitForPreparation(backend_);
+}
+
+AneFfn::OperatingState AneFfn::operatingState() const {
+  return {configuredShares_, rows_, breaker_, pause_,
+          retired() ? std::optional(reason()) : std::nullopt};
+}
+
+void AneFfn::restoreOperatingState(const OperatingState &state) {
+  breaker_ = state.breaker;
+  pause_ = state.pause;
 }
 
 double AneFfn::share(Steps steps) const noexcept {
@@ -777,6 +794,8 @@ metal::CommandTicket AneFfn::commit(const metal::CommandGraph &graph, metal::Com
   if (jobs_.size() > kMostInFlight)
     throw std::logic_error("ANE FFN command queues " + std::to_string(jobs_.size()) +
                            " evaluations, more than the Neural Engine holds in flight");
+  std::string metalFailure = "its Metal command was not submitted";
+  std::string queueFailure = "its Neural Engine evaluations could not be submitted";
   const std::vector<Job> jobs = std::exchange(jobs_, {});
   unfinished_ = !jobs.empty();
   committedLayers_ = jobs.empty() ? 0 : layersAdded_;
@@ -784,27 +803,53 @@ metal::CommandTicket AneFfn::commit(const metal::CommandGraph &graph, metal::Com
   committedRows_ = 0;
   for (const Job &job : jobs) committedRows_ += share().evaluations[job.evaluation].rows;
   if (committedLayers_) committedRows_ /= committedLayers_;
-  const auto cancel = [&](const std::string &reason) {
-    if (!std::exchange(unfinished_, false)) return;
-    handoff_.cancel(reason);
-    warnStopped();
-  };
   metal::CommandTicket ticket;
+  bool submitted = false;
   try {
     ticket = backend_.submitCommandAsync(graph.command(), std::move(completion));
-  } catch (const std::exception &error) {
-    cancel(std::string("its Metal command was not submitted: ") + error.what());
-    throw;
+    submitted = true;
+    // Queue after submission so program reload overlaps the GPU's work up
+    // to its first event wait.
+    for (const Job &job : jobs) queue(job);
   } catch (...) {
-    cancel("its Metal command was not submitted");
+    if (std::exchange(unfinished_, false))
+      handoff_.retire(submitted ? std::move(queueFailure) : std::move(metalFailure));
     throw;
   }
-  // Queued once the command is submitted: after an idle the first request
-  // waits for the Neural Engine to power on and load the program again, which
-  // the GPU's work up to its first wait then overlaps. An evaluation queued
-  // after the GPU raised its `ready` starts at once, its bound from then.
-  for (const Job &job : jobs) queue(job);
   return ticket;
+}
+
+void AneFfn::waitForPreparation(metal::MetalBackend &backend, const AneFfn *split) {
+  while (!backend.callbacksRetired() || (split && split->agentJobs()) || ane::serviceQueueWork())
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+}
+
+void AneFfn::abandonPreparation(std::string reason) {
+  unfinished_ = false;
+  handoff_.retire(std::move(reason));
+}
+
+double AneFfn::runPreparation(const metal::CommandGraph &graph, uint32_t splitRows) {
+  std::string failure = "a synchronous preparation command failed";
+  const auto start = AwakeClock::now();
+  double elapsed;
+  try {
+    if (splitRows) {
+      static_cast<void>(commit(graph, {}).wait());
+      if (!completed())
+        throw ane::Refused("ANE FFN split of " + std::to_string(splitRows) + " rows failed (" + reason() + ")");
+    } else {
+      static_cast<void>(backend_.submitCommandAsync(graph.command()).wait());
+    }
+    elapsed = millisecondsSince(start);
+  } catch (...) {
+    if (splitRows)
+      abandonPreparation(std::move(failure));
+    waitForPreparation(backend_, this);
+    throw;
+  }
+  waitForPreparation(backend_, this);
+  return elapsed;
 }
 
 bool AneFfn::finish(const metal::CommandTiming &timing) {
@@ -945,13 +990,7 @@ double AneFfn::verify(std::span<const SwiGluProjections> layers, const PrefillFf
         join(graph);
       }
     }
-    if (way == Way::Split) {
-      static_cast<void>(commit(graph, {}).wait());
-      if (!completed())
-        throw ane::Refused("ANE FFN split of " + std::to_string(rows) + " rows failed (" + reason() + ")");
-    } else {
-      static_cast<void>(backend_.submitCommandAsync(graph.command()).wait());
-    }
+    static_cast<void>(runPreparation(graph, way == Way::Split ? rows : 0));
     return bf16Values(hidden[count & 1], uint64_t{rows} * shape_.hidden);
   };
   // What the ANE adds over the GPU's part, the GPU alone's output less the

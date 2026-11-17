@@ -1,0 +1,13 @@
+{
+  "operatorApproval": "SPLASH_APPROVE_INSTALLER_LOCALE_SCOPE=1",
+  "originalScopeCount": 35,
+  "successorScopeCount": 36,
+  "addedPath": "app/Sources/Splash/Installer.swift",
+  "reason": "T080 explicit locale regression correction",
+  "allowedSourceChanges": [
+    "app/Sources/Splash/Installer.swift",
+    "app/Tests/SplashTests/SplashTests.swift"
+  ],
+  "productionDefault": "Locale.current unchanged",
+  "noAssertionRelaxation": true
+}

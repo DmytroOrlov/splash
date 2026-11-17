@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "python": {
+      "argv": [
+        ".venv/bin/python",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Python 3.13.16\n",
+      "stderr": ""
+    },
+    "swift": {
+      "argv": [
+        "swift",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    }
+  },
+  "swiftExecution": "PENDING_OPERATOR_ONLY",
+  "swiftPackageResolutionVerified": false,
+  "skipApproval": false,
+  "note": "Tool availability verified; actual Swift package/test execution remains mandatory. No implicit dependency fetch by agent."
+}

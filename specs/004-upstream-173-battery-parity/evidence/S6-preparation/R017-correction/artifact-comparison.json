@@ -1,0 +1,34 @@
+{
+  "baseline": "source-manifest-after-F01 currentOrdinaryArtifacts (final-revalidation/collection-outcome.json)",
+  "currentOrdinaryArtifacts": {
+    "currentOrdinaryArtifacts": 298,
+    "currentOrdinaryChanged": [
+      "build/engine-tests/runtime-bootstrap"
+    ],
+    "preF01SanitizerOutputs": 51,
+    "sanitizerChanged": [],
+    "ordinaryConfigRecords": 298,
+    "ordinaryConfigChanged": [],
+    "sanitizerConfigRecords": 51,
+    "sanitizerConfigChanged": [],
+    "f01MetalTsanArtifacts": 8,
+    "metalTsanChanged": [],
+    "f01NativeArtifacts": 6,
+    "nativeChanged": [],
+    "preF01MetalTsanOutputs": 9,
+    "preF01MetalTsanChangedSinceF01": [
+      "build/metal-tsan/engine-tests/expert-store",
+      "build/metal-tsan/engine-tests/kv-block-cache",
+      "build/metal-tsan/engine-tests/kv-history-stream",
+      "build/metal-tsan/engine-tests/metal-backend",
+      "build/metal-tsan/engine/libsplash.a"
+    ]
+  },
+  "expected_ordinary_change": "build/engine-tests/runtime-bootstrap only",
+  "production_native_host_metal_tsan_unchanged": true,
+  "f01_metal_tsan_unchanged": true,
+  "f01_native_unchanged": true,
+  "pre_f01_sanitizer_unchanged": true,
+  "configuration_records_unchanged": true,
+  "pre_f01_metal_tsan_note": "Five pre-F01 metal-tsan outputs differ because F01 corrected MetalBackend; the F01 outcome eight TSAN and six native artifacts are all unchanged."
+}

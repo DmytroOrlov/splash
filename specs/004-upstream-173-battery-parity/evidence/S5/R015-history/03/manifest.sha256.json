@@ -1,0 +1,14 @@
+{
+  "checkout/app/Sources/Splash/Installer.swift": "0a5d4bd2f99379052dc286d6ec981314cfde45bec77653e6356e4565b0c6fca1",
+  "before/app/Sources/Splash/Installer.swift": "1d908c3ee2ab1af097c821d8721dd8a8dba00e60347844907c8e24bd9e8e67dd",
+  "checkout/app/Tests/SplashTests/SplashTests.swift": "1dab3e4bd77924beb906a9a6bce87c9197f8ac91511b85b3e609441764844f26",
+  "before/app/Tests/SplashTests/SplashTests.swift": "322fff1f364b64e1a61a06714729b65ca98c12c782426a730d5fbb8615b7e419",
+  "checkout/specs/004-upstream-173-battery-parity/evidence/S5/test-union-acceptance.md": "79eebc1c11a71e7f18957a8b4cbf9925653326c6ddb2460a542714e8e61e2273",
+  "before/specs/004-upstream-173-battery-parity/evidence/S5/test-union-acceptance.md": "f46111daf5eda48f21acd10547c40a136d77bd623030706559e91440da16484d",
+  "checkout/specs/004-upstream-173-battery-parity/evidence/S5/R015-correction-scope.json": "2f8a83dc79a344aa75d83032ebe64ed2220242a37a32547d3baa0ce43dd2371a",
+  "checkout/specs/004-upstream-173-battery-parity/evidence/S5/source-manifest-after-R015.json": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "swift-three-failures.log": "ae669f65bb72ed7a19c56ec8c17e7031853717b4663b3a6657952f241ddc6a3c",
+  "outcome.json": "c8cdd0c396cba6704cc7df488c83c2faf55806c7d2fedf53966f1eae9588891b",
+  "stdout.log": "c8cdd0c396cba6704cc7df488c83c2faf55806c7d2fedf53966f1eae9588891b",
+  "stderr.log": "4747ea8c10ccf5e657535c58226557987b85aa1f478ba0c56589ae435c823b22"
+}

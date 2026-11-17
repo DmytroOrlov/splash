@@ -1,0 +1,10 @@
+python3 dev/tools/build_config.py record --output 'build/engine-tests/ane-ffn' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/tests/engine/ane_ffn_test.mm build/engine/ane/ProgramInstrumented.o build/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load -o build/engine-tests/ane-ffn
+'__ZN6splash3ane7HandoffD1Ev' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[107](Handoff.o)
+'__ZN6splash3ops16QuantizedSegment6planesEjjjNS_5metal11MetalBufferES3_S3_' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[14](LinearGguf.o)
+'__ZN6splash3ops6AneFfn11programRowsENS1_6SharesE' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[2](AneFfn.o)
+'__ZN6splash3ops6LinearC1ERKNS_18DeviceCapabilitiesENS0_15Int8ActivationsENS0_8StepKindE' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[13](Linear.o)
+'__ZN6splash3ops7ane_ffn7BreakerC1ERKNSt3__15arrayINS1_12ChunkTimings3GpuELm2EEEd' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[3](AneFfnCalibration.o)
+'__ZN6splash5metal11MetalBufferC1EOS1_' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[113](MetalBackend.o)
+'__ZN6splash3ops11unitFormatsENSt3__14spanIKPKNS0_10ProjectionELm18446744073709551615EEE' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[15](KernelSelection.o)
+'__ZNK6splash18DeviceCapabilities17validationMessageEv' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[34](DeviceCapabilities.o)

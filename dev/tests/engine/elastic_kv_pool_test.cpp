@@ -72,6 +72,44 @@ void testRunwayIsAllocatedThroughThePool() {
 
 // A runway hold holds the runway's pages (extents active) until it ends; one over a released extent
 // holds none.
+void testExclusiveRunway() {
+    TestKvStorage storage(16, 100, 4, 10, 20);
+    KvPool pool(storage, 6);
+    constexpr int sentinel = 123;
+    storage.content[5] = sentinel;
+    const auto implicitHold = [&] { const KvPool::RunwayHold hold(pool, std::nullopt, true); };
+
+    pool.retainPage(5, true);
+    rejects(implicitHold, "not free Full scratch", "exclusive runway accepted a prefix owner");
+    require(storage.content[5] == sentinel && pool.snapshot().pagesActive == 0,
+            "prefix refusal changed scratch or acquired active references");
+    pool.releasePage(5, true);
+
+    pool.retainPage(5, false);
+    rejects(implicitHold, "not free Full scratch", "exclusive runway accepted an active owner");
+    require(storage.content[5] == sentinel && pool.snapshot().pagesActive == 1 && pool.pageActive(5),
+            "active refusal changed scratch or acquired additional pages");
+    pool.releasePage(5, false);
+
+    {
+        const KvPool::RunwayHold hold(pool, std::nullopt, true);
+        require(pool.snapshot().pagesActive == 6, "implicit exclusive hold missed runway pages");
+    }
+    require(pool.snapshot().pagesActive == 0, "implicit exclusive hold leaked active pages");
+    require(reclaimEvery(pool, false) == 2 * extentBytes, "the empty runway did not reclaim both extents");
+
+    rejects(implicitHold, "not free Full scratch", "implicit exclusive hold accepted absent backing");
+    require(pool.snapshot().pagesActive == 0, "absent backing refusal acquired pages");
+    {
+        const KvPool::RunwayHold hold(pool, 6, true);
+        require(pool.snapshot().pagesActive == 6, "explicit exclusive hold did not replenish scratch");
+    }
+    require(pool.snapshot().pagesActive == 0, "explicit exclusive hold leaked active pages");
+    rejects([&] { const KvPool::RunwayHold hold(pool, 17, true); },
+            "exceeds the page pool", "oversized exclusive hold was accepted");
+    require(pool.snapshot().pagesActive == 0, "oversized exclusive hold acquired pages");
+}
+
 void testRunwayHoldHoldsTheRunway() {
     TestKvStorage storage(16, 100, 4);
     KvPool pool(storage, 6);
@@ -795,6 +833,7 @@ int main() {
     try {
         testRunwayIsAllocatedThroughThePool();
         testRunwayHoldHoldsTheRunway();
+        testExclusiveRunway();
         testRunningOutOfPageIdsIsTheBudgetsRefusal();
         testFailedGrowthKeepsItsExtentsForTheRetry();
         testPressureReusesFreePagesAndDeniesGrowth();

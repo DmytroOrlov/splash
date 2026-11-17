@@ -22,6 +22,7 @@
 #include <condition_variable>
 #include <cstring>
 #include <deque>
+#include <list>
 #include <filesystem>
 #include <iomanip>
 #include <limits>
@@ -465,6 +466,51 @@ struct SharedEvent::Impl {
     __strong MTLSharedEventListener *listener = nil;
 };
 
+// [Gate 4 / U-01] One owed callback of BackendAsyncState's retirement counters
+// (MetalBackend::callbackRetirement): armed when a submission or an encoded
+// host step takes the obligation on, and let go when that callback has returned,
+// was skipped, or was dropped without ever running - a command whose encoding
+// failed after its first buffers committed, a step behind a halt. Either way
+// the closure can borrow nothing further from the domain once the seat leaves,
+// and it leaves with the holder: what holds a seat holds the BackendAsyncState
+// whose cell it names (CommandTicket::State::backend and HostSteps::backend are
+// declared before the members holding the seats, so they outlive them).
+class CallbackSeat final {
+public:
+    CallbackSeat() = default;
+    ~CallbackSeat() { release(); }
+    CallbackSeat(const CallbackSeat &) = delete;
+    CallbackSeat &operator=(const CallbackSeat &) = delete;
+    CallbackSeat(CallbackSeat &&other) noexcept
+        : cell_(std::exchange(other.cell_, nullptr)),
+          aggregate_(std::exchange(other.aggregate_, nullptr)) {}
+    CallbackSeat &operator=(CallbackSeat &&other) noexcept {
+        release();
+        cell_ = std::exchange(other.cell_, nullptr);
+        aggregate_ = std::exchange(other.aggregate_, nullptr);
+        return *this;
+    }
+
+    void arm(std::atomic<uint32_t> &cell, std::atomic<uint32_t> &aggregate) {
+        release();
+        aggregate_ = &aggregate;
+        cell_ = &cell;
+        ++aggregate;
+        ++cell;
+    }
+    void release() noexcept {
+        if (!cell_)
+            return;
+        --*cell_;
+        cell_ = nullptr;
+        --*std::exchange(aggregate_, nullptr);
+    }
+
+private:
+    std::atomic<uint32_t> *cell_ = nullptr;
+    std::atomic<uint32_t> *aggregate_ = nullptr;
+};
+
 struct BackendAsyncState {
     explicit BackendAsyncState(double commandTimeoutSeconds)
         : commandWatchdog(commandTimeoutSeconds) {}
@@ -485,6 +531,33 @@ struct BackendAsyncState {
     bool stopping = false;
     // MetalBackend::setWaitInterrupt's predicate.
     std::function<bool()> waitInterrupt;
+
+    // [Gate 4 / U-01] One seat per owed callback (CallbackSeat): the command's
+    // CommandCompletion, and each encoded host step's `work`, `then` and `timed`
+    // report. Armed by the submission and by encodeHostStep, released by the
+    // holder when the callback returned, was skipped or dropped unrun.
+    std::atomic<uint32_t> gpuCallbacksOwed{0};
+    std::atomic<uint32_t> hostWorkOwed{0};
+    std::atomic<uint32_t> hostThenOwed{0};
+    std::atomic<uint32_t> hostTimingOwed{0};
+    std::atomic<uint32_t> gpuBuffersOwed{0};
+    std::atomic<uint32_t> driverHandlersOwed{0};
+    std::atomic<uint32_t> hostRunnersOwed{0};
+    std::atomic<uint32_t> obligations{0};
+
+    // The receipt of those seats (MetalBackend::callbackRetirement). Passive:
+    // no lock the callbacks take, and it never waits for, starts or interrupts
+    // any of them. Sample the aggregate last to cover counter transfers.
+    CallbackRetirement retirement() const noexcept {
+        return {gpuCallbacksOwed.load(std::memory_order_relaxed),
+                hostWorkOwed.load(std::memory_order_relaxed),
+                hostThenOwed.load(std::memory_order_relaxed),
+                hostTimingOwed.load(std::memory_order_relaxed),
+                gpuBuffersOwed.load(std::memory_order_relaxed),
+                driverHandlersOwed.load(std::memory_order_relaxed),
+                hostRunnersOwed.load(std::memory_order_relaxed),
+                obligations.load(std::memory_order_acquire)};
+    }
 
     void sampleDeviceMemory() const noexcept {
         if (!device) return;
@@ -508,6 +581,15 @@ struct BackendAsyncState {
             if (healthReason.empty()) healthReason = std::move(reason);
         }
         healthy.store(false, std::memory_order_release);
+    }
+
+    // Error recording must not prevent terminal delivery under allocation failure.
+    void markUnhealthyBestEffort(std::string_view reason) noexcept {
+        try {
+            markUnhealthy(std::string(reason));
+        } catch (...) {
+            healthy.store(false, std::memory_order_release);
+        }
     }
 
     uint64_t beginSubmission() {
@@ -618,6 +700,96 @@ struct BackendAsyncState {
     }
 };
 
+struct DriverReceipt final : std::enable_shared_from_this<DriverReceipt> {
+    enum class Phase { Unaccepted, Held, HandedOn, Terminal, Discarded };
+    // Metal publishes completion blocks across its own
+    // threads. Make the capture publication visible to
+    // C++ synchronization before the callback reads it.
+    inline static std::mutex handlerPublication;
+    std::shared_ptr<BackendAsyncState> backend;
+    CallbackSeat bufferSeat;
+    CallbackSeat driverSeat;
+    std::function<void(id<MTLCommandBuffer>)> body;
+    std::atomic<Phase> phase{Phase::Unaccepted};
+    // An attempted commit cannot be assumed refused, even if it throws.
+    std::shared_ptr<DriverReceipt> pendingDriver;
+
+    bool accepted() const noexcept {
+        const Phase current = phase.load();
+        return current == Phase::Held || current == Phase::HandedOn ||
+               current == Phase::Terminal;
+    }
+
+    static std::shared_ptr<DriverReceipt> track(
+        id<MTLCommandBuffer> buffer, const std::shared_ptr<BackendAsyncState> &backend,
+        std::function<void(id<MTLCommandBuffer>)> body = {}) {
+        auto receipt = std::make_shared<DriverReceipt>();
+        receipt->backend = backend;
+        receipt->body = std::move(body);
+        receipt->bufferSeat.arm(backend->gpuBuffersOwed, backend->obligations);
+        receipt->driverSeat.arm(backend->driverHandlersOwed, backend->obligations);
+        try {
+            std::lock_guard registration(handlerPublication);
+            [buffer addCompletedHandler:^(id<MTLCommandBuffer> ended) {
+                {
+                    std::lock_guard publication(handlerPublication);
+                }
+                receipt->completed(ended);
+            }];
+        } catch (...) {
+            receipt->discard();
+            throw;
+        }
+        return receipt;
+    }
+
+    void commit(id<MTLCommandBuffer> buffer) {
+        pendingDriver = shared_from_this();
+        phase.store(Phase::HandedOn);
+        [buffer commit];
+    }
+
+    void discard() noexcept {
+        phase.store(Phase::Discarded);
+        body = {};
+        bufferSeat.release();
+        driverSeat.release();
+    }
+
+    void completed(id<MTLCommandBuffer> buffer) noexcept {
+        auto expected = Phase::HandedOn;
+        if (!phase.compare_exchange_strong(expected, Phase::Terminal)) return;
+        bufferSeat.release();
+        try {
+            if (body) body(buffer);
+        } catch (...) {
+            backend->markUnhealthyBestEffort("Metal driver completion failed");
+        }
+        body = {};
+        pendingDriver.reset();
+        driverSeat.release();
+    }
+
+    template <class Handoff>
+    void accept(const Handoff &handoff, std::vector<id<MTLCommandBuffer>> *leading,
+                id<MTLCommandBuffer> buffer) {
+        bool appended = false;
+        try {
+            if (leading) {
+                leading->push_back(buffer);
+                appended = true;
+            }
+            handoff();
+        } catch (...) {
+            if (phase.load() == Phase::Unaccepted) {
+                if (appended) leading->pop_back();
+                discard();
+            }
+            throw;
+        }
+    }
+};
+
 // The host steps of one command (EventStep::Kind::Host). The GPU raises
 // readyEvent to i + 1 once the work before step i has completed, which the
 // runner waits for, and the buffers after the step are committed once the
@@ -666,6 +838,11 @@ struct HostSteps {
         std::optional<uint32_t> release;
         // The last buffer of an earlier step's beside dispatches, if any.
         __weak id<MTLCommandBuffer> besideBefore = nil;
+        // [Gate 4 / U-01] This step's owed closures (BackendAsyncState's
+        // counters): `work` and `timed` armed by the step's encoding, `then`
+        // armed only once its work returned, and armed again before the work's
+        // seat leaves, so no instant shows the command retired between them.
+        CallbackSeat workSeat, thenSeat, timingSeat;
     };
     __strong id<MTLSharedEvent> readyEvent = nil;
     // The last buffer of beside dispatches handed on (the encoder's alone).
@@ -692,22 +869,45 @@ struct HostSteps {
     // the steps that returned: both under commitMutex, which orders every
     // commit of the command.
     std::mutex commitMutex;
-    std::deque<std::pair<uint64_t, id<MTLCommandBuffer>>> held;
+    struct Held {
+        uint64_t after;
+        __strong id<MTLCommandBuffer> buffer;
+        std::shared_ptr<DriverReceipt> receipt;
+    };
+    std::deque<Held> held;
     uint64_t returnedSteps = 0;
+
+    ~HostSteps() {
+        for (auto &entry : held)
+            entry.receipt->discard();
+    }
 
     // Commits `buffer` once the command's first `after` steps returned, and
     // after every buffer handed here before it.
-    void commitAfter(id<MTLCommandBuffer> buffer, uint64_t after) {
+    void commitAfter(id<MTLCommandBuffer> buffer, uint64_t after,
+                     const std::shared_ptr<DriverReceipt> &receipt) {
         std::lock_guard lock(commitMutex);
-        if (held.empty() && after <= returnedSteps) [buffer commit];
-        else held.emplace_back(after, buffer);
+        if (held.empty() && after <= returnedSteps) {
+            receipt->commit(buffer);
+        } else {
+            held.push_back({after, buffer, receipt});
+            receipt->phase.store(DriverReceipt::Phase::Held);
+        }
     }
     // The runner's, once step `ready` (its value) ran or was skipped: commits
     // the buffers that waited for it.
     void stepReturned(uint64_t ready) {
         std::lock_guard lock(commitMutex);
         returnedSteps = ready;
-        for (; !held.empty() && held.front().first <= ready; held.pop_front()) [held.front().second commit];
+        while (!held.empty() && held.front().after <= ready) {
+            Held entry = std::move(held.front());
+            held.pop_front();
+            try {
+                entry.receipt->commit(entry.buffer);
+            } catch (...) {
+                backend->markUnhealthy("Metal held commit failed");
+            }
+        }
     }
 
     void fail(std::string message) {
@@ -729,15 +929,33 @@ struct HostSteps {
         std::lock_guard lock(mutex);
         if (reported) return;
         reported = true;
-        for (const Step &step : steps) {
+        for (Step &step : steps) {
             id<MTLCommandBuffer> before = step.before, after = step.after;
-            if (!step.done || !before || !after || !step.timed) continue;
+            if (!step.done || !before || !after) {
+                // A step that never ran reports nothing later either: its
+                // `timed` closure can borrow nothing further from here on.
+                step.timingSeat.release();
+                continue;
+            }
+            if (!step.timed) {
+                step.timingSeat.release();
+                continue;
+            }
             HostStepTiming timing;
             timing.pickupSeconds = std::max(0.0, step.pickup - before.GPUEndTime);
             timing.workSeconds = step.done - step.pickup;
             timing.resumeSeconds = std::max(0.0, after.GPUStartTime - step.done);
             step.timed(timing);
+            step.timingSeat.release();
         }
+    }
+    // A command that ended with a failure never reports its steps (finishCommand
+    // takes the failure path instead), so those closures retire here: they
+    // will not run for that command.
+    void abandonTiming() {
+        std::lock_guard lock(mutex);
+        for (Step &step : steps)
+            step.timingSeat.release();
     }
     // A failed command's account of the steps that ran: how many, the longest
     // work, and the longest pickup (from the end of the GPU work before a
@@ -802,12 +1020,36 @@ public:
     HostStepRunner(const HostStepRunner &) = delete;
     HostStepRunner &operator=(const HostStepRunner &) = delete;
 
-    // Queues `step` of `steps` once the buffer before it is handed on.
-    void add(std::shared_ptr<HostSteps> steps, HostSteps::Step &step) {
-        {
+    struct Queued {
+        std::shared_ptr<BackendAsyncState> backend;
+        CallbackSeat runnerSeat;
+        std::shared_ptr<HostSteps> steps;
+        HostSteps::Step *step = nullptr;
+    };
+
+    // Allocate before the handoff; publish only once the buffer is accepted.
+    void add(const std::shared_ptr<HostSteps> &steps, HostSteps::Step &step,
+             const auto &handoff, const DriverReceipt &receipt) {
+        std::list<Queued> pending;
+        auto &entry = pending.emplace_back();
+        entry.backend = steps->backend;
+        entry.steps = steps;
+        entry.step = &step;
+        entry.runnerSeat.arm(entry.backend->hostRunnersOwed, entry.backend->obligations);
+        const auto publish = [&] {
             std::lock_guard lock(mutex_);
-            queue_.push_back({std::move(steps), &step});
+            queue_.splice(queue_.end(), pending);
+        };
+        try {
+            handoff();
+        } catch (...) {
+            if (receipt.accepted()) {
+                publish();
+                queued_.notify_one();
+            }
+            throw;
         }
+        publish();
         queued_.notify_one();
     }
 
@@ -835,15 +1077,15 @@ private:
     void run() {
         pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
         for (;;) {
-            Queued queued;
+            std::list<Queued> current;
             {
                 std::unique_lock lock(mutex_);
                 queued_.wait(lock, [&] { return stopping_ || !queue_.empty(); });
                 if (queue_.empty()) return;
-                queued = std::move(queue_.front());
-                queue_.pop_front();
+                current.splice(current.end(), queue_, queue_.begin());
             }
             @autoreleasepool {
+                const Queued &queued = current.front();
                 HostSteps &steps = *queued.steps;
                 HostSteps::Step &step = *queued.step;
                 id<MTLCommandBuffer> before = step.before, besideBefore = step.besideBefore;
@@ -869,35 +1111,45 @@ private:
                     }
                     returned = awakeSeconds();
                     steps.ran(step, pickup, *returned);
-                } else if (stopping_) {
-                    steps.fail("host step not run: the backend stopped");
+                } else {
+                    // [Gate 4 / U-01] A step that will not run its work (its
+                    // buffer failed, an earlier step halted it, or the backend
+                    // stopped) owes nothing further from here: the closure
+                    // retires truthfully rather than standing uncounted.
+                    step.workSeat.release();
+                    if (stopping_)
+                        steps.fail("host step not run: the backend stopped");
                 }
                 if (!worked) steps.halted = true;
-                // The work after the step is committed while the spin keeps
-                // the GPU awake.
+                // [Gate 4 / U-01] The `then` takes its seat, and the step's work
+                // seat is let go, before the step's event lets the work after it
+                // go: the seat pair changes as one, so no instant shows this
+                // command retired while its `then` was still about to run, and
+                // once the GPU could have completed the step's work is already
+                // accounted as returned.
+                const bool thenDue = worked && step.then;
+                if (thenDue)
+                    step.thenSeat.arm(steps.backend->hostThenOwed, steps.backend->obligations);
+                step.workSeat.release();
                 steps.stepReturned(step.ready);
                 if (step.release) release(steps.releases, *step.release);
                 // The step's return moves the deadline once the GPU went on.
                 if (returned) steps.backend->progressSubmission(steps.sequence, *returned);
-                if (worked && step.then) {
+                if (thenDue) {
                     try {
                         step.then();
                     } catch (...) {
                         steps.backend->markUnhealthy("Metal host step's then threw an exception");
                     }
+                    step.thenSeat.release();
                 }
             }
         }
     }
 
-    struct Queued {
-        std::shared_ptr<HostSteps> steps;
-        HostSteps::Step *step = nullptr;
-    };
-
     std::mutex mutex_;
     std::condition_variable queued_;
-    std::deque<Queued> queue_;
+    std::list<Queued> queue_;
     std::atomic<bool> stopping_{false};
     std::thread thread_; // last: it starts once the members it uses exist
 };
@@ -916,6 +1168,12 @@ struct CommandTicket::State {
     std::shared_ptr<BackendAsyncState> backend;
     std::vector<std::shared_ptr<MetalAllocation>> retainedAllocations;
     CommandCompletion completion;
+    // [Gate 4 / U-01] This command's owed completion callback: armed by the
+    // submission, released when the callback has returned, or when this state
+    // goes with the callback never run (an encoding failure that committed
+    // buffers, a discarded command). Declared after `backend`, so it is destroyed
+    // before the state whose counters its seat names.
+    CallbackSeat gpuSeat;
     mutable std::mutex mutex;
     std::condition_variable condition;
     uint64_t sequence = 0;
@@ -929,9 +1187,22 @@ struct CommandTicket::State {
     // The failure was a command buffer's want of GPU memory.
     bool outOfMemory = false;
     bool completed = false;
+    std::atomic<bool> finishing{false};
     bool released = false;
+    // Allocate before accepting any GPU work, not in the failure handler.
+    std::string completionFailure = "Metal command completion processing failed";
 
-    void finishCommand(id<MTLCommandBuffer> command) {
+    void finishCommand(id<MTLCommandBuffer> command) noexcept {
+        if (finishing.exchange(true)) return;
+        try {
+            finishCommandResult(command);
+        } catch (...) {
+            if (hostSteps) hostSteps->abandonTiming();
+            finish({}, std::move(completionFailure), false);
+        }
+    }
+
+    void finishCommandResult(id<MTLCommandBuffer> command) {
         auto wallEnd = AwakeClock::now();
         CommandTiming timing;
         const double gpuStart = leadingCommands.empty()
@@ -983,8 +1254,15 @@ struct CommandTicket::State {
             try {
                 hostSteps->report();
             } catch (...) {
-                backend->markUnhealthy("Metal host step timing callback threw an exception");
+                backend->markUnhealthyBestEffort("Metal host step timing callback threw an exception");
+                // A report that threw part-way leaves the later steps' `timed`
+                // closures never run: they retire here rather than standing
+                // forever.
+                hostSteps->abandonTiming();
             }
+        } else if (hostSteps) {
+            // The command failed: its steps' round trips are never reported.
+            hostSteps->abandonTiming();
         }
 
         finish(timing, std::move(error), host.empty() && failed && commandOutOfMemory(failed.error));
@@ -998,21 +1276,26 @@ struct CommandTicket::State {
             // this completion path; only the first result may publish or notify.
             if (completed) return;
             backend->completeSubmission(sequence);
-            if (!failure.empty()) backend->markUnhealthy(failure);
+            if (!failure.empty()) backend->markUnhealthyBestEffort(failure);
             timing = result;
             error = std::move(failure);
             outOfMemory = failedOutOfMemory;
             completed = true;
-            notify = completion;
+            notify = std::move(completion);
         }
         if (notify) {
             try {
                 notify();
             } catch (...) {
-                backend->markUnhealthy(
+                backend->markUnhealthyBestEffort(
                     "Metal completion callback threw an exception");
             }
+            // [Gate 4 / U-01] The callback has returned: only now does this
+            // command stop owing it, whatever `completed` and the ticket's own
+            // readiness already showed.
         }
+        notify = {};
+        gpuSeat.release();
         condition.notify_all();
     }
 
@@ -1745,12 +2028,26 @@ struct MetalBackend::Impl {
         made.next = [queue commandBuffer];
         if (!made.next) failEncoding("unable to create Metal command buffer");
         steps->steps.push_back(
-            {ready, step.work, step.timed, step.then, command, made.next, 0.0, 0.0, released, steps->lastBeside});
+            {ready, step.work, step.timed, step.then, command, made.next, 0.0, 0.0, released, steps->lastBeside,
+             {}, {}, {}});
+        std::shared_ptr<DriverReceipt> receipt;
+        try {
+            receipt = DriverReceipt::track(command, steps->backend);
+            auto &added = steps->steps.back();
+            added.workSeat.arm(steps->backend->hostWorkOwed, steps->backend->obligations);
+            if (step.timed)
+                added.timingSeat.arm(steps->backend->hostTimingOwed, steps->backend->obligations);
+            receipt->accept([&] {
+                hostStepRunner->add(steps, added, [&] {
+                    steps->commitAfter(command, ready - 1, receipt);
+                }, *receipt);
+            }, &leading, command);
+        } catch (...) {
+            if (!receipt || !receipt->accepted())
+                steps->steps.pop_back();
+            throw;
+        }
         if (made.beside) steps->lastBeside = made.beside;
-        // `leading` holds the buffers handed on, nothing failing in between.
-        leading.push_back(command);
-        steps->commitAfter(command, ready - 1);
-        hostStepRunner->add(steps, steps->steps.back());
         join = made;
         return made.beside ? made.beside : joinHostStep(join, leading, *steps);
     }
@@ -1762,8 +2059,10 @@ struct MetalBackend::Impl {
                                       HostSteps &steps) {
         for (id<MTLCommandBuffer> buffer : {join.beside, join.awake}) {
             if (!buffer) continue;
-            leading.push_back(buffer);
-            steps.commitAfter(buffer, steps.steps.size() - 1);
+            auto receipt = DriverReceipt::track(buffer, steps.backend);
+            receipt->accept([&] {
+                steps.commitAfter(buffer, steps.steps.size() - 1, receipt);
+            }, &leading, buffer);
         }
         id<MTLCommandBuffer> next = join.next;
         join = {};
@@ -1951,7 +2250,11 @@ struct MetalBackend::Impl {
             // keeps their command's state, with its allocations, and its
             // submission, which owners read as a command in flight before
             // they free memory the buffers may reach by address (KV pages).
+            std::shared_ptr<DriverReceipt> finalReceipt;
             try {
+                // The failure path must retain accepted leading work even if
+                // the exception was an allocation failure during encoding.
+                abandonedCommands.reserve(abandonedCommands.size() + 1);
                 id<MTLCommandBuffer> command = [queue commandBuffer];
                 if (!command) {
                     failEncoding("unable to create Metal command buffer");
@@ -1959,11 +2262,18 @@ struct MetalBackend::Impl {
                 ticketState->wallStart = wallStart;
                 // Commits a buffer whose encoding ended, once every host step
                 // before it returned (HostSteps).
+                const auto commitTracked = [&](id<MTLCommandBuffer> buffer,
+                                               const std::shared_ptr<DriverReceipt> &receipt,
+                                               bool isLeading) {
+                    receipt->accept([&] {
+                        if (const std::shared_ptr<HostSteps> &steps = ticketState->hostSteps)
+                            steps->commitAfter(buffer, steps->steps.size(), receipt);
+                        else
+                            receipt->commit(buffer);
+                    }, isLeading ? &leading : nullptr, buffer);
+                };
                 const auto commitEncoded = [&](id<MTLCommandBuffer> buffer) {
-                    if (const std::shared_ptr<HostSteps> &steps = ticketState->hostSteps)
-                        steps->commitAfter(buffer, steps->steps.size());
-                    else
-                        [buffer commit];
+                    commitTracked(buffer, finalReceipt, false);
                 };
                 // Encodes a part's dispatches, which index `tables`, and the
                 // event steps between them into `command` and the buffers the
@@ -2012,12 +2322,12 @@ struct MetalBackend::Impl {
                             // with the failure at once.
                             const SharedEvent signaled = step->event;
                             const uint64_t value = step->value;
-                            [command addCompletedHandler:^(id<MTLCommandBuffer> ended) {
+                            auto receipt = DriverReceipt::track(command, asyncState,
+                                [signaled, value](id<MTLCommandBuffer> ended) {
                                 if (ended.status == MTLCommandBufferStatusError)
                                     signaled.signal(value);
-                            }];
-                            leading.push_back(command);
-                            commitEncoded(command);
+                            });
+                            commitTracked(command, receipt, true);
                             command = [queue commandBuffer];
                             if (!command) {
                                 failEncoding("unable to create Metal command buffer");
@@ -2094,8 +2404,7 @@ struct MetalBackend::Impl {
                     // command's, as that of any buffer handed on.
                     const bool ahead = firstPartAhead();
                     if (ahead) {
-                        leading.push_back(command);
-                        commitEncoded(command);
+                        commitTracked(command, DriverReceipt::track(command, asyncState), true);
                     }
                     // A second part that cannot be built, or that is refused
                     // as a command is before any of it is encoded, leaves the
@@ -2139,9 +2448,12 @@ struct MetalBackend::Impl {
                 // handler holds the ticket's state strongly: once a waiter gives
                 // up on the command, it keeps the retained allocations until the
                 // GPU ends.
-                [command addCompletedHandler:^(id<MTLCommandBuffer> completed) {
+                if (ticketState->completion)
+                    ticketState->gpuSeat.arm(asyncState->gpuCallbacksOwed, asyncState->obligations);
+                finalReceipt = DriverReceipt::track(command, asyncState,
+                    [ticketState](id<MTLCommandBuffer> completed) {
                     ticketState->finishCommand(completed);
-                }];
+                });
                 asyncState->commitSubmission(ticketState->sequence, command, dispatchCount,
                     [weakTicket = std::weak_ptr(ticketState)](
                         id<MTLCommandBuffer> completed) {
@@ -2149,23 +2461,36 @@ struct MetalBackend::Impl {
                             ticket->finishCommand(completed);
                     }, commitEncoded);
             } catch (...) {
-                std::string reason = "Metal command encoding failed";
-                try {
-                    throw;
-                } catch (const std::exception &error) {
-                    reason += std::string(": ") + error.what();
-                } catch (...) {
-                }
-                markUnhealthy(std::move(reason));
+                const auto failure = std::current_exception();
+                const bool finalAccepted = finalReceipt && finalReceipt->accepted();
                 // The state holds the buffers handed on too: a host step's
                 // runner reaches the buffer before it only through that.
-                if (leading.empty()) {
-                    asyncState->releaseSubmission(ticketState->sequence);
-                } else {
-                    ticketState->leadingCommands = leading;
+                if (!finalAccepted) {
+                    if (finalReceipt) finalReceipt->discard();
+                    ticketState->completion = {};
+                    ticketState->gpuSeat.release();
+                    if (ticketState->hostSteps) ticketState->hostSteps->abandonTiming();
+                }
+                if (!leading.empty() || finalAccepted) {
+                    if (!finalAccepted)
+                        ticketState->leadingCommands = std::move(leading);
                     abandonedCommands.push_back(ticketState);
                 }
-                throw;
+                try {
+                    std::string reason = "Metal command encoding failed";
+                    try {
+                        std::rethrow_exception(failure);
+                    } catch (const std::exception &error) {
+                        reason += std::string(": ") + error.what();
+                    } catch (...) {
+                    }
+                    markUnhealthy(std::move(reason));
+                } catch (...) {
+                    asyncState->healthy.store(false, std::memory_order_release);
+                }
+                if (ticketState->leadingCommands.empty() && !finalAccepted)
+                    asyncState->releaseSubmission(ticketState->sequence);
+                std::rethrow_exception(failure);
             }
         }
         CommandTicket ticket(std::move(ticketState));
@@ -2192,8 +2517,17 @@ struct MetalBackend::Impl {
         auto step = events.begin();
         const auto runSteps = [&](size_t before) {
             for (; step != events.end() && step->before == before; ++step) {
+                // [Gate 4 / U-01] The replayed step is owed its closures here
+                // too: profiling is a caller of the same contract.
+                CallbackSeat workSeat, thenSeat;
+                workSeat.arm(asyncState->hostWorkOwed, asyncState->obligations);
                 step->work();
-                if (step->then) step->then();
+                if (step->then) {
+                    thenSeat.arm(asyncState->hostThenOwed, asyncState->obligations);
+                    workSeat.release();
+                    step->then();
+                    thenSeat.release();
+                }
             }
         };
         for (size_t index = 0; index < command.dispatches.size(); ++index) {
@@ -2212,7 +2546,13 @@ struct MetalBackend::Impl {
         ticketState->sequence = asyncState->beginSubmission();
         ticketState->timing = total;
         ticketState->completed = true;
-        if (completion) completion();
+        if (completion) {
+            // [Gate 4 / U-01] Owed while it runs on this thread.
+            CallbackSeat gpuSeat;
+            gpuSeat.arm(asyncState->gpuCallbacksOwed, asyncState->obligations);
+            completion();
+            gpuSeat.release();
+        }
         return CommandTicket(std::move(ticketState));
     }
 #endif
@@ -2438,6 +2778,10 @@ DeviceCapabilities probeDeviceCapabilities() {
 void MetalBackend::checkOperation() const {
     impl_->ensureHealthy();
     if (impl_->operationGuard) impl_->operationGuard();
+    // The per-operation guard is startup's own admission check; it is no
+    // authority. The lease's witness outlives whatever guard was set and
+    // whatever setOperationGuard({}) later clears.
+    if (authority()) authority()->check("Metal operation");
 }
 
 void MetalBackend::setOperationGuard(std::function<void()> guard) {
@@ -2519,6 +2863,10 @@ MetalBuffer MetalBackend::wrapSharedMemory(void *address, uint64_t bytes,
 }
 
 void MetalBackend::releaseMemory(const MetalBuffer &buffer) {
+    // A destructive resource operation: an authority-bound backend demands
+    // the holder thread even though releaseMemory never consulted the
+    // operation guard before.
+    if (authority()) authority()->check("Metal memory release");
     MetalAllocation &allocation = impl_->baseAllocation(buffer);
     if (allocation.owner)
         throw MetalBackendError("wrapped memory is its owner's to release");
@@ -2542,6 +2890,7 @@ void MetalBackend::restoreMemory(const MetalBuffer &buffer) {
 }
 
 void MetalBackend::setTableReach(const MetalBuffer &table, std::span<const MetalBuffer> reached) {
+    checkOperation();
     const auto owned = [&](const MetalBuffer &buffer) {
         return buffer.impl_ && buffer.impl_->allocation->accounting.get() == impl_->accounting.get();
     };
@@ -2710,6 +3059,17 @@ void MetalBackend::restartPeaks() noexcept {
 
 bool MetalBackend::commandInFlight() const noexcept {
     return impl_->asyncState->hasActiveSubmission();
+}
+
+// [Gate 4 / U-01] The obligations this backend's submitted
+// commands and host steps still hold (CallbackSeat arms and releases), read
+// without touching a submission gate, a ticket, the GPU or a callback.
+CallbackRetirement MetalBackend::callbackRetirement() const noexcept {
+    return impl_->asyncState->retirement();
+}
+
+bool MetalBackend::callbacksRetired() const noexcept {
+    return callbackRetirement().retired();
 }
 
 void MetalBackend::checkHealth() {

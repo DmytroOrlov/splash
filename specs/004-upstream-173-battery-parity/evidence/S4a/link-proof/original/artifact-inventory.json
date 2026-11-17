@@ -1,0 +1,2332 @@
+[
+  {
+    "path": "build/engine/ane/Handoff.d",
+    "bytes": 707,
+    "sha256": "ebb6c86e37ecc66431d61a737e5c298ecc66bf1969e9c9d52a1395c32ad92151"
+  },
+  {
+    "path": "build/engine/ane/Handoff.o",
+    "bytes": 36640,
+    "sha256": "e52ccd30d516763b5cdc5afb2dd40dfff0ba7d513bea74a02b71ed1554bc31ed"
+  },
+  {
+    "path": "build/engine/ane/Handoff.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ane/Program.d",
+    "bytes": 748,
+    "sha256": "ffea06e802dc0ad4d2c7708230c92fad4b813d6904c6a0287d9ba499063157de"
+  },
+  {
+    "path": "build/engine/ane/Program.o",
+    "bytes": 134968,
+    "sha256": "24ce9047507a5d5a0f1825edd9698af13e11f44a59bb959eb50fec793d1d4eff"
+  },
+  {
+    "path": "build/engine/ane/Program.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ane/ProgramInstrumented.d",
+    "bytes": 843,
+    "sha256": "cf6b96244bb1cebdf82735cdcf2b841eb958cede5ed41a6be7cf4d5db57b48dc"
+  },
+  {
+    "path": "build/engine/ane/ProgramInstrumented.o",
+    "bytes": 170832,
+    "sha256": "244f6d7f39369e1e54bd8af04fa7f8c1af2d4e938057584f8000003a2511c3b6"
+  },
+  {
+    "path": "build/engine/ane/ProgramInstrumented.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/AneFfnStartup.d",
+    "bytes": 2274,
+    "sha256": "f9b56038d8945626ed97a979cc4cfe6f9d38c140e3a578f8c28f979c18bd861c"
+  },
+  {
+    "path": "build/engine/engine/AneFfnStartup.o",
+    "bytes": 110384,
+    "sha256": "f5ab682f7b621e9d97a25fe43641f442eab095061d892001d8c6f83b8526cb50"
+  },
+  {
+    "path": "build/engine/engine/AneFfnStartup.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/Cache.d",
+    "bytes": 2652,
+    "sha256": "8dc1b0bf7f40b299d0ce1ec2c4d75892dd8501ad9243ee11b1e4ed654feb31c2"
+  },
+  {
+    "path": "build/engine/engine/Cache.o",
+    "bytes": 276328,
+    "sha256": "f0f5407a9872823d5f60b3fabdea13670d32d1845698b7a307f8462ff51b3799"
+  },
+  {
+    "path": "build/engine/engine/Cache.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/CacheDirectory.d",
+    "bytes": 490,
+    "sha256": "08520c2a78882ea8a06468b98f4f9e6109aa1d92525d96f1a0ab8072e29fd8de"
+  },
+  {
+    "path": "build/engine/engine/CacheDirectory.o",
+    "bytes": 45440,
+    "sha256": "d0545fc46b6759cb68d26da3387a9fd18354631776232e974cc7920cf6b6ae70"
+  },
+  {
+    "path": "build/engine/engine/CacheDirectory.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/DiskSpace.d",
+    "bytes": 629,
+    "sha256": "b4ae075309658538e16ffd0bae8e458b065adfdffd3931d780c4731a01e2bc19"
+  },
+  {
+    "path": "build/engine/engine/DiskSpace.o",
+    "bytes": 40048,
+    "sha256": "d13a0546dd2813a0afd0f4c778ffdc7c3664ed68a5969cf4fb4468170a88b674"
+  },
+  {
+    "path": "build/engine/engine/DiskSpace.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/Engine.d",
+    "bytes": 3367,
+    "sha256": "d4d5a8ecdf0fbb0f0bda717446982969ecd9d7fd0c294cbbf7fe59b06aab76af"
+  },
+  {
+    "path": "build/engine/engine/Engine.o",
+    "bytes": 240928,
+    "sha256": "60ff5f332a6367ee9332f4a8c94d233531ec21eb348bd9826e220b21f26a20ed"
+  },
+  {
+    "path": "build/engine/engine/Engine.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/EngineMemory.d",
+    "bytes": 3296,
+    "sha256": "a77af57732ce0e4b4425f9767a0073f45f373479bacd72f61fbe92ec794fefc2"
+  },
+  {
+    "path": "build/engine/engine/EngineMemory.o",
+    "bytes": 104600,
+    "sha256": "9e7f32dc649f33039eb92db804db5e3fb2cf75fb7fd88dfa179f4c4b99714894"
+  },
+  {
+    "path": "build/engine/engine/EngineMemory.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/FdTransport.d",
+    "bytes": 4371,
+    "sha256": "937357e21e66beffb1b84edd88a0e39029d8a2a7b83b25e54039a7a46aa8cacb"
+  },
+  {
+    "path": "build/engine/engine/FdTransport.o",
+    "bytes": 39048,
+    "sha256": "00b92ccae7607c93c15f9a2d4226da783b9ea31ef2bd3e861e4f476434814767"
+  },
+  {
+    "path": "build/engine/engine/FdTransport.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/KvCache.d",
+    "bytes": 2270,
+    "sha256": "b6eaa4d293040ea14357eab3cce887849952252b2234cf43e3d78a5abca7eda1"
+  },
+  {
+    "path": "build/engine/engine/KvCache.o",
+    "bytes": 107992,
+    "sha256": "3330b96726f69d214cf4bbd85d61db46981a2bb1e4a8f71ec1d207c3388fda75"
+  },
+  {
+    "path": "build/engine/engine/KvCache.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/KvPageTier.d",
+    "bytes": 2282,
+    "sha256": "bc026537ce7bc321cf710774b1318827c7c8bca500303046ad33a51be78d97e2"
+  },
+  {
+    "path": "build/engine/engine/KvPageTier.o",
+    "bytes": 61728,
+    "sha256": "1a978ba431718148f662ec203a7dcb0d591005be4326008566425c22c97733f9"
+  },
+  {
+    "path": "build/engine/engine/KvPageTier.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/KvPool.d",
+    "bytes": 791,
+    "sha256": "553f6333373a53918ded653ad5f264a48bc6388d71aeab6c3765604669b4093a"
+  },
+  {
+    "path": "build/engine/engine/KvPool.o",
+    "bytes": 41528,
+    "sha256": "ecba56a7284e3a13b3e2a17c33e4d5a57b84871930d4527dfbad93c567e79388"
+  },
+  {
+    "path": "build/engine/engine/KvPool.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/MemoryAudit.d",
+    "bytes": 2040,
+    "sha256": "9514569993a6b06862a26b24cca5e9b6a36360afd89fa1ff675c27a4e40bf0eb"
+  },
+  {
+    "path": "build/engine/engine/MemoryAudit.o",
+    "bytes": 24176,
+    "sha256": "1116a2cb54e7a0052121cb8b004429bd078c47ee1eee73d1733311e8ee498600"
+  },
+  {
+    "path": "build/engine/engine/MemoryAudit.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/MemoryControl.d",
+    "bytes": 4430,
+    "sha256": "7554186715d69696e55f248628e44ac2297ba1cff7f95ea3c335669700410377"
+  },
+  {
+    "path": "build/engine/engine/MemoryControl.o",
+    "bytes": 14176,
+    "sha256": "26573b6bee8a22016cede9c238fbc92bb6580d3f85aae3a6dd22305939b33174"
+  },
+  {
+    "path": "build/engine/engine/MemoryControl.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/MemoryGovernor.d",
+    "bytes": 3306,
+    "sha256": "6c3350f06f53b96385ca8045b6273e88a91a62c487a483c185f4389b49ae9c4a"
+  },
+  {
+    "path": "build/engine/engine/MemoryGovernor.o",
+    "bytes": 52328,
+    "sha256": "e493ee72549152be1e7fadee249eebc09dce7ce89b4ae0842f85f4b9d480bd5e"
+  },
+  {
+    "path": "build/engine/engine/MemoryGovernor.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/MemoryLedger.d",
+    "bytes": 2161,
+    "sha256": "3e4b5346775076fc79e6edff53cab28cd417a7956bf82922e7e363b339e97105"
+  },
+  {
+    "path": "build/engine/engine/MemoryLedger.o",
+    "bytes": 74296,
+    "sha256": "3903960e4bdf08fc7014a6686bc47ef47a0ed46a2c1bafa38f064d6098afe739"
+  },
+  {
+    "path": "build/engine/engine/MemoryLedger.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/MemoryPlan.d",
+    "bytes": 1971,
+    "sha256": "511473407d749272e3ad7f336314fa8d90dae8562cb8923034263d599fd11af8"
+  },
+  {
+    "path": "build/engine/engine/MemoryPlan.o",
+    "bytes": 62520,
+    "sha256": "941288abe2c1a8de00910282cba065d124e5ea14d5d97efae836f724a820e845"
+  },
+  {
+    "path": "build/engine/engine/MemoryPlan.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/NativeArguments.d",
+    "bytes": 7424,
+    "sha256": "c304450aba6699121c8b170d6e20c26f741b65297411742b08c1268d50d22f45"
+  },
+  {
+    "path": "build/engine/engine/NativeArguments.o",
+    "bytes": 40672,
+    "sha256": "8751f6d9287a97eece896dff439d92aab4b9acc91579ad0fa2670ae2f42068d7"
+  },
+  {
+    "path": "build/engine/engine/NativeArguments.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/NativeRuntime.d",
+    "bytes": 4363,
+    "sha256": "48bff19e26a045aa1c3c86171456b7edaaeb57a88257229566a307f1c0b10d61"
+  },
+  {
+    "path": "build/engine/engine/NativeRuntime.o",
+    "bytes": 148296,
+    "sha256": "f230b1d0018b172c1519adfb6e7b91f5c1b461b2736cb388f7c799fcc5760433"
+  },
+  {
+    "path": "build/engine/engine/NativeRuntime.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/PassCommand.d",
+    "bytes": 2084,
+    "sha256": "f08433ba1664adade06ccd127e6ed5064c370e981c4409fe91a576ad0be493ee"
+  },
+  {
+    "path": "build/engine/engine/PassCommand.o",
+    "bytes": 19144,
+    "sha256": "6e51b5d07610c2b7a82b7ec2d14b359774435268d90c8322b8e2ff87fb5f05f7"
+  },
+  {
+    "path": "build/engine/engine/PassCommand.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/PowerSource.d",
+    "bytes": 4096,
+    "sha256": "210d2fbb8a9314195817fba6c07be6bc71e14eb82e326f409df857a7e2434ef2"
+  },
+  {
+    "path": "build/engine/engine/PowerSource.o",
+    "bytes": 21952,
+    "sha256": "14bbb887f2fc2717342ade74351f7f5b693ce785f847170fadfb3df5a279486c"
+  },
+  {
+    "path": "build/engine/engine/PowerSource.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/Protocol.d",
+    "bytes": 1924,
+    "sha256": "9388986b145dbad87dfa3d9aef1aac77a9c9d6293985504d038517cdea8d2fcb"
+  },
+  {
+    "path": "build/engine/engine/Protocol.o",
+    "bytes": 80088,
+    "sha256": "d4e7be9f80d97748de5702f18d3edd979c6f963c433d9c7b929b9da7f67b8425"
+  },
+  {
+    "path": "build/engine/engine/Protocol.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/ResourceDomainLease.d",
+    "bytes": 2197,
+    "sha256": "dc734ccbc1a331d070100c5145d423810be546fed20befb1fd28f6a1e6bd74db"
+  },
+  {
+    "path": "build/engine/engine/ResourceDomainLease.o",
+    "bytes": 46800,
+    "sha256": "9ef7c4d03e41b8a96440ba03ab4ff104b2ce18216cc65e63999135d5ba721a32"
+  },
+  {
+    "path": "build/engine/engine/ResourceDomainLease.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/Scheduler.d",
+    "bytes": 1958,
+    "sha256": "2d201f178e42c2076a7dc12fe99032a40bfbeb8ec1b403df333367c2faf6e1fd"
+  },
+  {
+    "path": "build/engine/engine/Scheduler.o",
+    "bytes": 76320,
+    "sha256": "d1b2546b1b20797146ef96df90e895f030eb229e2d91b39cffb2d485b55b0665"
+  },
+  {
+    "path": "build/engine/engine/Scheduler.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/StateCache.d",
+    "bytes": 2406,
+    "sha256": "9f46b868ca106a7ac5828a6ea24c250dac10ef0d2d88999dad998d0a8c39c9be"
+  },
+  {
+    "path": "build/engine/engine/StateCache.o",
+    "bytes": 72440,
+    "sha256": "34e204b43c5f95f76b6efef7441d5fc91a97ca46760955045124dc0668b9fd53"
+  },
+  {
+    "path": "build/engine/engine/StateCache.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/Status.d",
+    "bytes": 7579,
+    "sha256": "a014361e25238de95b05393305dfa2082f169d0307338817e5f185221033c541"
+  },
+  {
+    "path": "build/engine/engine/Status.o",
+    "bytes": 146272,
+    "sha256": "13ad581f9a93821474f2a7cfb123c0b96336bb7f067ee7a1f4e5c8608df5e7a2"
+  },
+  {
+    "path": "build/engine/engine/Status.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/StreamedMemoryPlan.d",
+    "bytes": 2748,
+    "sha256": "642689c7ffb08144bed373411d69170217fc486eef9e77f36d425dd68024077a"
+  },
+  {
+    "path": "build/engine/engine/StreamedMemoryPlan.o",
+    "bytes": 19240,
+    "sha256": "d680649e60e36d185f3a7a7a593e0fd53eef7cdd1569fc209b582c4cca7ead4f"
+  },
+  {
+    "path": "build/engine/engine/StreamedMemoryPlan.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/ThermalState.d",
+    "bytes": 373,
+    "sha256": "5312763052c2408dca40f05311d117487a35ee74dbfb3814e3614608d0e41883"
+  },
+  {
+    "path": "build/engine/engine/ThermalState.o",
+    "bytes": 1696,
+    "sha256": "cf7705c145eee5d89b6caadae87cff6aceb2d69b4628ba3fc489687af56df20c"
+  },
+  {
+    "path": "build/engine/engine/ThermalState.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/WeightResidency.d",
+    "bytes": 563,
+    "sha256": "48c664b75a488b061d530aad6a1cfd739f153f728766d5b21498c5c457250306"
+  },
+  {
+    "path": "build/engine/engine/WeightResidency.o",
+    "bytes": 25920,
+    "sha256": "382b3bb397f0e053e1851dcf437bee9bcd5080fa28119b22e6e63b4648df672d"
+  },
+  {
+    "path": "build/engine/engine/WeightResidency.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/engine/WriteBehind.d",
+    "bytes": 2670,
+    "sha256": "bf012264aa640d344ed6043f597c2fd4ea9070c05ec4634649f117ec9fcc78f5"
+  },
+  {
+    "path": "build/engine/engine/WriteBehind.o",
+    "bytes": 20976,
+    "sha256": "3a8c0bac3f5ec1c12f8ff360272abfffaee12bc0ec56a3f1ad902dd46aac5946"
+  },
+  {
+    "path": "build/engine/engine/WriteBehind.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/libsplash.a",
+    "bytes": 8857064,
+    "sha256": "f01ac018b65cb88ffbbcfdcd9ac7e0437cee27658516fdfa82f14c8f8cb032c2"
+  },
+  {
+    "path": "build/engine/libsplash.a.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/metal/DeviceCapabilities.d",
+    "bytes": 479,
+    "sha256": "2f4139f1bf15dc39b1eafed2c8ec4274ce917690377276f63c6fb5d29e4aba0b"
+  },
+  {
+    "path": "build/engine/metal/DeviceCapabilities.o",
+    "bytes": 15528,
+    "sha256": "36125e83d213fe8f2d8545c51ec2f6292d596c01af08f525c6ae26d64f2e1641"
+  },
+  {
+    "path": "build/engine/metal/DeviceCapabilities.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/metal/MetalBackend.d",
+    "bytes": 849,
+    "sha256": "d8c3b88ad2d0c3aa3b36780bdf648937183953ea1f3993e6311003ff25fa46c2"
+  },
+  {
+    "path": "build/engine/metal/MetalBackend.o",
+    "bytes": 254400,
+    "sha256": "a003615936fa915e0d31aea383474d18371089b876e593ded964c79420b1ada2"
+  },
+  {
+    "path": "build/engine/metal/MetalBackend.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/metal/MetalBackendInstrumented.d",
+    "bytes": 948,
+    "sha256": "a2d99f45e5edacd642484a0dd4862501c9d3ee8da185ebab0fe8305d7c0efcf3"
+  },
+  {
+    "path": "build/engine/metal/MetalBackendInstrumented.o",
+    "bytes": 297392,
+    "sha256": "c3166eb877855a53587ca48feb6b774d90d05724e9a5f9f44d5be1a3d686407b"
+  },
+  {
+    "path": "build/engine/metal/MetalBackendInstrumented.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/DFlashDraft.d",
+    "bytes": 3978,
+    "sha256": "28e25efe571ec48495bf47b44e2b63e8930478ea3a874387b9e600f22f364094"
+  },
+  {
+    "path": "build/engine/model/DFlashDraft.o",
+    "bytes": 69464,
+    "sha256": "f7d31447629811fbd1222b02b77d0e138a059c09244888ce3f8dddd2df2612d2"
+  },
+  {
+    "path": "build/engine/model/DFlashDraft.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/DraftCheckpoint.d",
+    "bytes": 4006,
+    "sha256": "8718fbb5c755c41018ac15a4246e7a04f74a525d35623840941a178d305959fa"
+  },
+  {
+    "path": "build/engine/model/DraftCheckpoint.o",
+    "bytes": 33576,
+    "sha256": "e009f366c7ddcd8b5bcf80022f5f07cde9ab02bf84e24b0281606898c49fa2f9"
+  },
+  {
+    "path": "build/engine/model/DraftCheckpoint.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/DraftContextPlan.d",
+    "bytes": 1785,
+    "sha256": "370fde9886e8620fffadc7b181642fe7dbef7f8c6f6fb4a45d717e789eeb1077"
+  },
+  {
+    "path": "build/engine/model/DraftContextPlan.o",
+    "bytes": 8008,
+    "sha256": "f15a6a0977e2c0a089e5ebde37c495ee9d34d19c5b6f82222d7fa46f9560dc8f"
+  },
+  {
+    "path": "build/engine/model/DraftContextPlan.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/ExpertStore.d",
+    "bytes": 4092,
+    "sha256": "32f0771ee03c764f3248c31dc92a3d8d081f8251cc0e12d545d5ded11fa3cc88"
+  },
+  {
+    "path": "build/engine/model/ExpertStore.o",
+    "bytes": 206104,
+    "sha256": "40e643f5decfde695b326cab085132dfff3a9d998adeae90ef5640a193a8653d"
+  },
+  {
+    "path": "build/engine/model/ExpertStore.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Flint.d",
+    "bytes": 5064,
+    "sha256": "f64f120728b4badcd9ee1ac8919ba0199416461e4b42d5c1cb3754ecd5b26d66"
+  },
+  {
+    "path": "build/engine/model/Flint.o",
+    "bytes": 42192,
+    "sha256": "f81ddbee92887ec53036caddc87e027cc305860ffe8edd254a3de253892922fb"
+  },
+  {
+    "path": "build/engine/model/Flint.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/GgufFile.d",
+    "bytes": 582,
+    "sha256": "3ec757cc0bc7d65dd6397f6747fcf378fcaaface17586de2d8067398572e840e"
+  },
+  {
+    "path": "build/engine/model/GgufFile.o",
+    "bytes": 74992,
+    "sha256": "8815f678629c4b46afac74aa52cf6047f4ccc072cbc57c098be2634e87d2c395"
+  },
+  {
+    "path": "build/engine/model/GgufFile.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/GgufImage.d",
+    "bytes": 3072,
+    "sha256": "f00bc9fa22b49e4dfe29c160f7c03cc37bc7e1daf64a8ec060bc74b5f37e7455"
+  },
+  {
+    "path": "build/engine/model/GgufImage.o",
+    "bytes": 190648,
+    "sha256": "e6f450ff1acec28d61b82c4baa70052ddeccc461fd8cfe0e506eb1ac8e6d1976"
+  },
+  {
+    "path": "build/engine/model/GgufImage.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/GgufPreparation.d",
+    "bytes": 3470,
+    "sha256": "290504839cefba8cd22ca82711818ae5cf3083cb52da17c924dbfac871568f18"
+  },
+  {
+    "path": "build/engine/model/GgufPreparation.o",
+    "bytes": 109376,
+    "sha256": "6850af9e5e6a73bdf1b393dae508774bc10b44659abfd6178af9854b35b91912"
+  },
+  {
+    "path": "build/engine/model/GgufPreparation.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/GgufTarget.d",
+    "bytes": 3874,
+    "sha256": "81e34094ff88bd3024e6c1350f747ea1e750909cd5098ff24aa99bf2c3592951"
+  },
+  {
+    "path": "build/engine/model/GgufTarget.o",
+    "bytes": 154680,
+    "sha256": "bc70d1b0d7184bb6d43db4221c98bf6838553ad804395d587b8bc9c9d08a0f94"
+  },
+  {
+    "path": "build/engine/model/GgufTarget.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Inkling2Loop.d",
+    "bytes": 5092,
+    "sha256": "caa67c98b163cba06974a95c547662333caff56453d0ba44a7b501349927cabc"
+  },
+  {
+    "path": "build/engine/model/Inkling2Loop.o",
+    "bytes": 64120,
+    "sha256": "1d40f416c074e392fcf43668f35a2dc210bbc0b0fdc0f7a4a362428b7b9cc202"
+  },
+  {
+    "path": "build/engine/model/Inkling2Loop.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopGguf.d",
+    "bytes": 4875,
+    "sha256": "f2fd85a1f12e470c8edd977fdf2bafafbd06134bb4be52daa454293763f5076d"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopGguf.o",
+    "bytes": 57288,
+    "sha256": "fd96ab7aaac09d60f9e2bb27586eab53dc9c57ae7501af25742db3f1557531e2"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopGguf.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopSafetensors.d",
+    "bytes": 5059,
+    "sha256": "985cfc4d84266d081b04113043ac02d2c3cc19d8f84771327de0d09738a25925"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopSafetensors.o",
+    "bytes": 67464,
+    "sha256": "be45c9296c2050436050d7d45c4f28dd1038c37ca96b8f5b0b461ee19a69a754"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopSafetensors.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopSteps.d",
+    "bytes": 4136,
+    "sha256": "d23801ca3adc762d6235edf3a43da3687970cf647b23ddf203b3fee5920a06c4"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopSteps.o",
+    "bytes": 15872,
+    "sha256": "28728816f4ef45398524a9e47144b0ea0898aa90d9e6c93e4d93246bcdb2b640"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopSteps.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopTarget.d",
+    "bytes": 4685,
+    "sha256": "cbf44aa81134b49f783fb310b7172097adff9d7679dd6a2a2c8759dc9789cddd"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopTarget.o",
+    "bytes": 93176,
+    "sha256": "ffee18b95076f2637e89af565d567a0f82472e62345c8fe34017caac5081f409"
+  },
+  {
+    "path": "build/engine/model/Inkling2LoopTarget.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/InklingVision.d",
+    "bytes": 1807,
+    "sha256": "9f31ae82eeb63bdd9685b935a2fc6a743fd73065da33e938d66a12ac02fc7a5d"
+  },
+  {
+    "path": "build/engine/model/InklingVision.o",
+    "bytes": 88952,
+    "sha256": "337addfca9d7c2d4fa7ccd5047bf9449b49421dd8a3bff8c716bd9e825811198"
+  },
+  {
+    "path": "build/engine/model/InklingVision.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/KvBlockCache.d",
+    "bytes": 2444,
+    "sha256": "e0f4ef0bd139b977f4ae53275ff312ed019b09d63d8703df1ee00334cee3bc9e"
+  },
+  {
+    "path": "build/engine/model/KvBlockCache.o",
+    "bytes": 88048,
+    "sha256": "73967c8b349d5c474f742e9a9096e433474c4daf30f775ac03fbd7e094cf6470"
+  },
+  {
+    "path": "build/engine/model/KvBlockCache.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/KvCopyRead.d",
+    "bytes": 1936,
+    "sha256": "01eb92032e2b945625a96216b440a56e5f1498d44059229346ca80400145a207"
+  },
+  {
+    "path": "build/engine/model/KvCopyRead.o",
+    "bytes": 2856,
+    "sha256": "63a37576bdbf2d83baee3d4b92933f6990a161721101e8bcb61f88f2743a374a"
+  },
+  {
+    "path": "build/engine/model/KvCopyRead.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/KvHistoryStream.d",
+    "bytes": 2389,
+    "sha256": "f32a2207953f374b4cd0140de416331567fdb3e6bfc8d2fdfe076c5427989f8c"
+  },
+  {
+    "path": "build/engine/model/KvHistoryStream.o",
+    "bytes": 81144,
+    "sha256": "067a481c2abc752249901c74a2243d4433ef745567738b89b4e218dfca13f1d9"
+  },
+  {
+    "path": "build/engine/model/KvHistoryStream.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/LookupProposals.d",
+    "bytes": 581,
+    "sha256": "61b267b24339a10a19da137ba9deb9086f43f057f9035223bd7e4a3c92b581b8"
+  },
+  {
+    "path": "build/engine/model/LookupProposals.o",
+    "bytes": 15936,
+    "sha256": "04fae56b4fa3a79c4e2aabae7247cd401603d7e52af2f77613756829cf77aad4"
+  },
+  {
+    "path": "build/engine/model/LookupProposals.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/ModelDescriptor.d",
+    "bytes": 5691,
+    "sha256": "8b3e06eccd63408429e11131a422f73e0f4efed2df255fc1c1a516b6f85809e6"
+  },
+  {
+    "path": "build/engine/model/ModelDescriptor.o",
+    "bytes": 216440,
+    "sha256": "3bb27ecc3ec829fd7b21a61f89c6929b735bcd8c64f96c7f0b0f4b61dfb4639a"
+  },
+  {
+    "path": "build/engine/model/ModelDescriptor.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/ModelFactory.d",
+    "bytes": 6143,
+    "sha256": "be44c5605ad652cabb8b0d79c451bcee60e727712fa0e5a6bdfbec4247dbaed3"
+  },
+  {
+    "path": "build/engine/model/ModelFactory.o",
+    "bytes": 185432,
+    "sha256": "a9f23d095d0ba319ee13b90691f53a436c1735c53f2a3166a6179be1e168904a"
+  },
+  {
+    "path": "build/engine/model/ModelFactory.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/ModelSizing.d",
+    "bytes": 5964,
+    "sha256": "f43dc5ba6088c5262ca538feb394d302cd74f93c9d8dc490e92e88ac9b6c1ac5"
+  },
+  {
+    "path": "build/engine/model/ModelSizing.o",
+    "bytes": 111992,
+    "sha256": "fd2ec41cadd2642fd53b77b462841e0574e2b29ca00677dfa531a073370624c1"
+  },
+  {
+    "path": "build/engine/model/ModelSizing.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Qwen3_6Moe.d",
+    "bytes": 5135,
+    "sha256": "b4846187a2c3bb81c16eb1affe83873cb3318f63a029389c73a1554cc700b579"
+  },
+  {
+    "path": "build/engine/model/Qwen3_6Moe.o",
+    "bytes": 39248,
+    "sha256": "94b59db4aab7730079b0a5c9932e87e06094dfb160b93a06035f1a64db1092f0"
+  },
+  {
+    "path": "build/engine/model/Qwen3_6Moe.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Qwen3_8.d",
+    "bytes": 5123,
+    "sha256": "d20dc1c1df24db1d3eb95043cbad8787331bc8521c75eb5b373b9e50497a4752"
+  },
+  {
+    "path": "build/engine/model/Qwen3_8.o",
+    "bytes": 44176,
+    "sha256": "e5408280e952174c3b3d4f7537671162f5b705011776867eb4d85c1164d6f519"
+  },
+  {
+    "path": "build/engine/model/Qwen3_8.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Qwen4Exp.d",
+    "bytes": 5346,
+    "sha256": "4cb6b2723902d2364c9817640322bedf36b2ea2685a3af1ad4e45ba9c54e1624"
+  },
+  {
+    "path": "build/engine/model/Qwen4Exp.o",
+    "bytes": 78448,
+    "sha256": "a341c3fce954428899d37061f578dc5ac184a4988e2c933a1dc3e0de5c7fc33c"
+  },
+  {
+    "path": "build/engine/model/Qwen4Exp.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Qwen4ExpTarget.d",
+    "bytes": 5964,
+    "sha256": "e5f36f5e4eee48e474741e51257ce328ff340dbda653e54a7e426dd70dfb8b27"
+  },
+  {
+    "path": "build/engine/model/Qwen4ExpTarget.o",
+    "bytes": 79848,
+    "sha256": "df1d606666da2f20bb30cc782dc06645b8f081f887c2703979762a46e0646685"
+  },
+  {
+    "path": "build/engine/model/Qwen4ExpTarget.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Qwen4Steps.d",
+    "bytes": 4374,
+    "sha256": "61a3e43877aaaae8628800b3d4a4617e7036593b58f576378d56fe66048df75b"
+  },
+  {
+    "path": "build/engine/model/Qwen4Steps.o",
+    "bytes": 47264,
+    "sha256": "ba1fac1990dc9a86aebd2971917881310f1fca6b31e19980743be76546f080e0"
+  },
+  {
+    "path": "build/engine/model/Qwen4Steps.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/QwenState.d",
+    "bytes": 3353,
+    "sha256": "3d07df8c8c823a91dc498b87ed48d220be53db0626c72445c401c2cc9457e847"
+  },
+  {
+    "path": "build/engine/model/QwenState.o",
+    "bytes": 155824,
+    "sha256": "e3b160814d7cc1847ed50e84b5e06daced8dd58c1eb34ce049647a186e96e66f"
+  },
+  {
+    "path": "build/engine/model/QwenState.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/QwenTarget.d",
+    "bytes": 4508,
+    "sha256": "dc6f534acac3b3825a5aef68a6825650046a5c3c43d9d1e63612045d440ea807"
+  },
+  {
+    "path": "build/engine/model/QwenTarget.o",
+    "bytes": 142536,
+    "sha256": "6b6b8f9acb21f932688f2a0267e5c55adb9e92860aed8e9edfe0085c89b38589"
+  },
+  {
+    "path": "build/engine/model/QwenTarget.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/QwenTargetLoader.d",
+    "bytes": 5033,
+    "sha256": "e3b91160c55b95a757084f07cc604479219e3610eb15f0a894240db306143fb2"
+  },
+  {
+    "path": "build/engine/model/QwenTargetLoader.o",
+    "bytes": 34192,
+    "sha256": "f08dd36ca9d03ecc3cec0b618245305bf9e6cae226377be5fc6ded6cd65130e3"
+  },
+  {
+    "path": "build/engine/model/QwenTargetLoader.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/QwenVision.d",
+    "bytes": 1456,
+    "sha256": "5e86af4cc6940169202ba74bff7dc13729517e5e618423dc8e5c758aec215f5b"
+  },
+  {
+    "path": "build/engine/model/QwenVision.o",
+    "bytes": 14592,
+    "sha256": "5978ae2861d4339fad2ef61e3d612724422e9ec9eae5abc7f6ced9a9f10faff2"
+  },
+  {
+    "path": "build/engine/model/QwenVision.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/Runtime.d",
+    "bytes": 6414,
+    "sha256": "f50547e40dc012f423f83b57ce6258abedc23ec44e3a42c5a516c64b7ed5e659"
+  },
+  {
+    "path": "build/engine/model/Runtime.o",
+    "bytes": 556672,
+    "sha256": "dae111aeacdc14213ed262c9507f5c6202311d3fa4df2d413adc89d96a7290ac"
+  },
+  {
+    "path": "build/engine/model/Runtime.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/RuntimeArenas.d",
+    "bytes": 5293,
+    "sha256": "933ac9b3b9eb8b51018864b3e7eced5085fbe31eba7197f764d00ea91cdfdb12"
+  },
+  {
+    "path": "build/engine/model/RuntimeArenas.o",
+    "bytes": 28288,
+    "sha256": "4988216ef460b879a3369da3fc995faedbe29f9974e4b4e33ab78f4952896022"
+  },
+  {
+    "path": "build/engine/model/RuntimeArenas.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SafetensorsCheckpoint.d",
+    "bytes": 1458,
+    "sha256": "23f585b6a1317527ec079b3e77b9b32ae3d2e54da0b23b878b9a78ab19b083e1"
+  },
+  {
+    "path": "build/engine/model/SafetensorsCheckpoint.o",
+    "bytes": 49976,
+    "sha256": "d55fc05a8a60e5e6c75ee498373ec7fd69b939b4866bc0b8d7427b6ef2ec832b"
+  },
+  {
+    "path": "build/engine/model/SafetensorsCheckpoint.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SafetensorsImage.d",
+    "bytes": 3362,
+    "sha256": "42fd863de6e803630b7684116f51ea02d2e519302a418e76711406109601c422"
+  },
+  {
+    "path": "build/engine/model/SafetensorsImage.o",
+    "bytes": 129456,
+    "sha256": "7f8c642f73750ed5fbb2fc8499f4c90ef2e7f4b4ae3becad145a06b27e7bf1d3"
+  },
+  {
+    "path": "build/engine/model/SafetensorsImage.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SafetensorsTarget.d",
+    "bytes": 4062,
+    "sha256": "a7db772dfdf7dbe6c5fe3ee93954783380f574eae1348056719ddcae9c5505a3"
+  },
+  {
+    "path": "build/engine/model/SafetensorsTarget.o",
+    "bytes": 31936,
+    "sha256": "d9df21e74204e46382c1bbff5329b4c0d529651495843414fba65e816961423e"
+  },
+  {
+    "path": "build/engine/model/SafetensorsTarget.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SlotFile.d",
+    "bytes": 548,
+    "sha256": "898d6d51f9bca3eb20fb214649a1119847bfd2af63d3e65dc4622e396c16631e"
+  },
+  {
+    "path": "build/engine/model/SlotFile.o",
+    "bytes": 114648,
+    "sha256": "acf3ba0f89de9c6859171d8c7d81e5cd5258db69a02be6f941ebee14745f6982"
+  },
+  {
+    "path": "build/engine/model/SlotFile.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SlotRecycler.d",
+    "bytes": 370,
+    "sha256": "7a8dd54b3400609ae82c7f9b0cc9ddef63c38b58fcbd42990420f5ab283ee339"
+  },
+  {
+    "path": "build/engine/model/SlotRecycler.o",
+    "bytes": 33040,
+    "sha256": "89a0ed5df7595c3d96f6b10f9285a181ef7e369c3418a73b4a0820649248aa34"
+  },
+  {
+    "path": "build/engine/model/SlotRecycler.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SparseRowStore.d",
+    "bytes": 626,
+    "sha256": "6f475eae2a70e32d0288d4438bd6908350d3448c4257ba5240b9a389ecd9e71a"
+  },
+  {
+    "path": "build/engine/model/SparseRowStore.o",
+    "bytes": 55304,
+    "sha256": "99e8d9616ee93fbf54403b99ce5f7540e4956977ff1a7d6f1e3bce796f5f4120"
+  },
+  {
+    "path": "build/engine/model/SparseRowStore.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SpilledKvReads.d",
+    "bytes": 2350,
+    "sha256": "8c85ce5a15425c9945fcba38e1f502dee6c87ff62bc8ca1266be74c4c4462111"
+  },
+  {
+    "path": "build/engine/model/SpilledKvReads.o",
+    "bytes": 13568,
+    "sha256": "aa3ea1550beb9b273f2d5e209329d05ed0e92cb19ff13cbcfdaea1103bbe0b7b"
+  },
+  {
+    "path": "build/engine/model/SpilledKvReads.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/SsdReaders.d",
+    "bytes": 362,
+    "sha256": "a42c41d32f0692b07d6d345e2703fc9ca23cf80954f4c726bb7c04506cd268bb"
+  },
+  {
+    "path": "build/engine/model/SsdReaders.o",
+    "bytes": 36712,
+    "sha256": "0836f6e4d458811c7ba481e2a89ea5de842bc9e5f4fc7a29618e691944d5662f"
+  },
+  {
+    "path": "build/engine/model/SsdReaders.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/StepCosts.d",
+    "bytes": 557,
+    "sha256": "11e46a28eb50008c3080f8eb276920d0e19eb32b029b1e6551ec46f198cca6a8"
+  },
+  {
+    "path": "build/engine/model/StepCosts.o",
+    "bytes": 43368,
+    "sha256": "313dc61cca5cbc538ccd6258bc2acb9218fb5d879b1636ff5cfaa76188477cc3"
+  },
+  {
+    "path": "build/engine/model/StepCosts.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/VerifyBudget.d",
+    "bytes": 569,
+    "sha256": "acae88a71fc580a78226dd4df3867d47e4af157e03e8db1fe3aa10961208c02e"
+  },
+  {
+    "path": "build/engine/model/VerifyBudget.o",
+    "bytes": 14480,
+    "sha256": "87b8f41f8c0c2d22ab82aa4925f043035dddad3bc805cb4d2c49d0b9ea721b48"
+  },
+  {
+    "path": "build/engine/model/VerifyBudget.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/VisionLoader.d",
+    "bytes": 5211,
+    "sha256": "7ee8f6a16d849d334d673d6b8d0ab038100209f17a1e70a814054d83b4556965"
+  },
+  {
+    "path": "build/engine/model/VisionLoader.o",
+    "bytes": 71072,
+    "sha256": "8ba7cd40b307010a8f0a92bff70142ac9433604f5e3cb1aaf980ede423fcce00"
+  },
+  {
+    "path": "build/engine/model/VisionLoader.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/VisionPreparation.d",
+    "bytes": 1695,
+    "sha256": "2df559f67cf3f89cc8d565536c4eee26bd18bbf3736c41fa580585ead3e8299c"
+  },
+  {
+    "path": "build/engine/model/VisionPreparation.o",
+    "bytes": 23696,
+    "sha256": "6bf5815fc77c5beedc42e83a45e56d6048d216a87817736a3a96b7dd9d22ec72"
+  },
+  {
+    "path": "build/engine/model/VisionPreparation.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/WeightImages.d",
+    "bytes": 1437,
+    "sha256": "8834478f40a0595d0d2fbfe741bad6eceff39578e1331f889298f41a61b56433"
+  },
+  {
+    "path": "build/engine/model/WeightImages.o",
+    "bytes": 51112,
+    "sha256": "01f5ac38dba0735af46fce64cd2a734160425d01271a43083f547b5ce6899521"
+  },
+  {
+    "path": "build/engine/model/WeightImages.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/WeightSource.d",
+    "bytes": 370,
+    "sha256": "be92653cd2625a8bc6dec6dc9a27377959b40cd2ae0e68cca19dda2849837342"
+  },
+  {
+    "path": "build/engine/model/WeightSource.o",
+    "bytes": 15664,
+    "sha256": "d4c6ea8c12d4aff4b363788753a3ad4417251aba1da7119ad1cc8ab68ce47551"
+  },
+  {
+    "path": "build/engine/model/WeightSource.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/model/WeightStore.d",
+    "bytes": 3137,
+    "sha256": "04335609fc8ca34a3d3dc497e0916da8563e49e9ab0125fbf205da829782979a"
+  },
+  {
+    "path": "build/engine/model/WeightStore.o",
+    "bytes": 55576,
+    "sha256": "3a7af0e57392b6ec4606dced9355562d954b07f5006a77029a0ec4c015d718ed"
+  },
+  {
+    "path": "build/engine/model/WeightStore.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/AneFfn.d",
+    "bytes": 1522,
+    "sha256": "ffc83164251b44c89eedcb643aeab46f8b87e525df12e4a48ca588adc02c1ef4"
+  },
+  {
+    "path": "build/engine/ops/AneFfn.o",
+    "bytes": 257744,
+    "sha256": "d1611c40db57b5291be3c38436bd9041ed87673b57304da50b312c5a44c3ca47"
+  },
+  {
+    "path": "build/engine/ops/AneFfn.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/AneFfnCalibration.d",
+    "bytes": 433,
+    "sha256": "5c4492e40ab3d5384ebf9a1e80901c86708577fc487c7790faafb81bfbf6f0e8"
+  },
+  {
+    "path": "build/engine/ops/AneFfnCalibration.o",
+    "bytes": 26544,
+    "sha256": "1c06a3a0221df4633e831eae0c042853d23c6c74fea8a8f2048df8815e2d6597"
+  },
+  {
+    "path": "build/engine/ops/AneFfnCalibration.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/AneFfnMeasurement.d",
+    "bytes": 1403,
+    "sha256": "02eae0fa4d6b2018f2b67f0fd15e52a3407219d9673e0a01ae850758812b61b3"
+  },
+  {
+    "path": "build/engine/ops/AneFfnMeasurement.o",
+    "bytes": 56872,
+    "sha256": "ce48c3d84bf32faf5e41893685f66abd8d99ee2ac97256bbdcee565a6a32512d"
+  },
+  {
+    "path": "build/engine/ops/AneFfnMeasurement.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/BlockIndexer.d",
+    "bytes": 1746,
+    "sha256": "e3f2e42925bc467d6ddb525ed1c12c94001d3234767423fddf581f3576d1defb"
+  },
+  {
+    "path": "build/engine/ops/BlockIndexer.o",
+    "bytes": 49568,
+    "sha256": "f7d0c73e29efb8e5e72133ed8acc46830ea78cbf2fb876720550a80c33f6849d"
+  },
+  {
+    "path": "build/engine/ops/BlockIndexer.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/BlockResidualMix.d",
+    "bytes": 1333,
+    "sha256": "4dab67ed23aad7edc600d262722fb14f9db7cab8f1010457c9855eee09af3a71"
+  },
+  {
+    "path": "build/engine/ops/BlockResidualMix.o",
+    "bytes": 26704,
+    "sha256": "5f5dc29abe51dba60fd28fb05a7fce798ab38157fad4c34ac909384ce52b31b3"
+  },
+  {
+    "path": "build/engine/ops/BlockResidualMix.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/DenseAttention.d",
+    "bytes": 886,
+    "sha256": "c0c9886b633ee9a52747950d2dfb195e9ef90d43a8887f915a1f32c1cf6c97ef"
+  },
+  {
+    "path": "build/engine/ops/DenseAttention.o",
+    "bytes": 19424,
+    "sha256": "2a6d844cc569c2859c49403c4e37f4ab7ce3594ab5635cab80977440d07efd70"
+  },
+  {
+    "path": "build/engine/ops/DenseAttention.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/DenseLinear.d",
+    "bytes": 1140,
+    "sha256": "00eeba9d336219604dd7c1d67570b38085ba491a79e957c2d2f71f68e1a62782"
+  },
+  {
+    "path": "build/engine/ops/DenseLinear.o",
+    "bytes": 27776,
+    "sha256": "9edfe721c9afa380573509a27b5678a852c44fe3bd52edccf1c1d95731db6b3b"
+  },
+  {
+    "path": "build/engine/ops/DenseLinear.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/DraftAttention.d",
+    "bytes": 1199,
+    "sha256": "34e7b55cc562fb00b21e349206216448c639a2ca3c5bddddce6bce814368dee7"
+  },
+  {
+    "path": "build/engine/ops/DraftAttention.o",
+    "bytes": 48496,
+    "sha256": "eac1460b0491114afc8780b48026a232696d4cdd5aeaed0c38fa13a1b18a8fe6"
+  },
+  {
+    "path": "build/engine/ops/DraftAttention.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/DraftSelector.d",
+    "bytes": 1187,
+    "sha256": "d900faae9bec0581fff1bdbecbddaf782c0426ae32e99887936dc3bb58723810"
+  },
+  {
+    "path": "build/engine/ops/DraftSelector.o",
+    "bytes": 33144,
+    "sha256": "e951986e55ba0b7c552bf1b17521ebc0e164615cb600376f25d66fce69c16861"
+  },
+  {
+    "path": "build/engine/ops/DraftSelector.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/Embedding.d",
+    "bytes": 1344,
+    "sha256": "8516d2e34ec300781d37ef2f3cc4e0a48bbc2fb886b4109b508135ed5125d9bc"
+  },
+  {
+    "path": "build/engine/ops/Embedding.o",
+    "bytes": 27288,
+    "sha256": "233cc95ed7ca5f61b8f3eb9b65002a46b02c76fd20e1ca85bd865d6acab246d2"
+  },
+  {
+    "path": "build/engine/ops/Embedding.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/ExecutionPlans.d",
+    "bytes": 2077,
+    "sha256": "efd909dfe1eaf2e4dd20d27a5699b8355661168a44a10e148baf053469863f15"
+  },
+  {
+    "path": "build/engine/ops/ExecutionPlans.o",
+    "bytes": 17912,
+    "sha256": "5832a9542677758a7bd59d39fa7b3e447bf764be2f16af6a0f8417bf63956fc2"
+  },
+  {
+    "path": "build/engine/ops/ExecutionPlans.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/GDN.d",
+    "bytes": 1554,
+    "sha256": "0e6648658559e07e36f25a9bf7736bbfa85f5f322d9680070017a0f9025b0f31"
+  },
+  {
+    "path": "build/engine/ops/GDN.o",
+    "bytes": 50488,
+    "sha256": "867ab56e01548c36af353b9900fae6eaf83d761c71785f3997a39ce858d6973d"
+  },
+  {
+    "path": "build/engine/ops/GDN.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/HyperConnection.d",
+    "bytes": 1376,
+    "sha256": "8ca032aedb83c47bb25046503a3a204bc849211edac0342706f47ed9f88115c0"
+  },
+  {
+    "path": "build/engine/ops/HyperConnection.o",
+    "bytes": 34696,
+    "sha256": "746ae3362c2528368c7ae65b3a0dc0d6a4f950a495497cb1cf84922eab62fb97"
+  },
+  {
+    "path": "build/engine/ops/HyperConnection.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/InklingVision.d",
+    "bytes": 1517,
+    "sha256": "612a554eab4a510d34b968129084efa670b19401daa9411c43efd7e2d22e37ff"
+  },
+  {
+    "path": "build/engine/ops/InklingVision.o",
+    "bytes": 38160,
+    "sha256": "3b0489de55d52c523f1ce88f1b21bd1a242844020494f2475ec5d0743af54b01"
+  },
+  {
+    "path": "build/engine/ops/InklingVision.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/KernelSelection.d",
+    "bytes": 1484,
+    "sha256": "bc433de69876e4073615a3c13e670fbf33ae256cd67a93214d5e6c7f70191d9f"
+  },
+  {
+    "path": "build/engine/ops/KernelSelection.o",
+    "bytes": 15304,
+    "sha256": "20b30cfddfaf39b902cd0d13c19d1010df52101fa6c28abec1d8de6e658b0988"
+  },
+  {
+    "path": "build/engine/ops/KernelSelection.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/KvSlotFormat.d",
+    "bytes": 797,
+    "sha256": "d56729c21dbd790b2cb040b953ec0fb3651507aed8842771ad837a5b996dfc99"
+  },
+  {
+    "path": "build/engine/ops/KvSlotFormat.o",
+    "bytes": 24384,
+    "sha256": "9a35cdc719b2d8945af1e436c2310f8b0e1956fc5f4ed5139887e6402f93c877"
+  },
+  {
+    "path": "build/engine/ops/KvSlotFormat.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/Linear.d",
+    "bytes": 1529,
+    "sha256": "9793fc336da59a3932c535ee771158a23012c72e03be4d5e0b64f9692ed694a7"
+  },
+  {
+    "path": "build/engine/ops/Linear.o",
+    "bytes": 38496,
+    "sha256": "a00a27b33ff8ab27b79b2c88865d92628bcccbd1052504a481853ef7e0edf483"
+  },
+  {
+    "path": "build/engine/ops/Linear.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/LinearGguf.d",
+    "bytes": 1537,
+    "sha256": "0dc387dd7d5790d527b8dabd0a1de550042ab7fd039e8923ee0890b0cf5dac9b"
+  },
+  {
+    "path": "build/engine/ops/LinearGguf.o",
+    "bytes": 121984,
+    "sha256": "825911cda262844762292b07166985a2ac1ff78ff0f7579a7ddd5c055cc8d200"
+  },
+  {
+    "path": "build/engine/ops/LinearGguf.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/LogitFinish.d",
+    "bytes": 868,
+    "sha256": "019749edad91083544eb79a3dd057c933b43abdb17110c25194f9472d882e171"
+  },
+  {
+    "path": "build/engine/ops/LogitFinish.o",
+    "bytes": 18744,
+    "sha256": "c61d6f5f739d24d4b0612007ef32fb71e2f339ab1218ccdb4461245a68e4a486"
+  },
+  {
+    "path": "build/engine/ops/LogitFinish.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/MessageGate.d",
+    "bytes": 1303,
+    "sha256": "9f741291fdbfcac804bd4e1408ae9761624b82eedada3c3f5ec2399ba877de73"
+  },
+  {
+    "path": "build/engine/ops/MessageGate.o",
+    "bytes": 33304,
+    "sha256": "7c00727eb09be728ef2fb0deff0b550f1bce118871dde6409fe58fd199c3254e"
+  },
+  {
+    "path": "build/engine/ops/MessageGate.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/MoE.d",
+    "bytes": 1517,
+    "sha256": "2c366a6640a1023371924aad4ae1af308c1fc702284187e9c144e2979a07a48c"
+  },
+  {
+    "path": "build/engine/ops/MoE.o",
+    "bytes": 102088,
+    "sha256": "5d0cc90c4b4da1dbad889d206955bd95abf4ffbcc78e36eca940ebcd59a7c03e"
+  },
+  {
+    "path": "build/engine/ops/MoE.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/NgramEmbedding.d",
+    "bytes": 1579,
+    "sha256": "aaa6314ffb3f48c56defc5e54b6368658bbc149d879eb3ef87e07f021a972729"
+  },
+  {
+    "path": "build/engine/ops/NgramEmbedding.o",
+    "bytes": 39720,
+    "sha256": "47bae362fa0d47abb55f1e43613f8d2a1fec324b2daeebfa2d4303dd71e4085b"
+  },
+  {
+    "path": "build/engine/ops/NgramEmbedding.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/Normalization.d",
+    "bytes": 1250,
+    "sha256": "266ff940ddfc0d3ad8599de041f33c336fd04084a623f704f842c798643047c1"
+  },
+  {
+    "path": "build/engine/ops/Normalization.o",
+    "bytes": 26104,
+    "sha256": "c2dc398049945eb64ff41065242c4288bdf407ebea9dfb57c32ac7f02e9c0caa"
+  },
+  {
+    "path": "build/engine/ops/Normalization.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/PageStorage.d",
+    "bytes": 1004,
+    "sha256": "a8dc26619dcbd2fab7bc4502095688343e2d4af9e514d010ca25b5411a312cbf"
+  },
+  {
+    "path": "build/engine/ops/PageStorage.o",
+    "bytes": 42256,
+    "sha256": "d6b263d295832ed3a0e93ec751df5d181cad3162dddd77f279b6c4c63c9f915d"
+  },
+  {
+    "path": "build/engine/ops/PageStorage.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/PagedAttention.d",
+    "bytes": 1632,
+    "sha256": "2b98d39f773b4e2968e886ea90be20484a8ccd487a4d630d3d09f21513788537"
+  },
+  {
+    "path": "build/engine/ops/PagedAttention.o",
+    "bytes": 75344,
+    "sha256": "0ce9d59c2b73d6ae3e2891563f7d64cfe97b206e9ceca7ff989a47f1aed9156e"
+  },
+  {
+    "path": "build/engine/ops/PagedAttention.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/RelativeAttention.d",
+    "bytes": 1788,
+    "sha256": "ad16a478418b066f351b5fadbb1e9c4858b3f877ae310d155d4ce43a26d92cc5"
+  },
+  {
+    "path": "build/engine/ops/RelativeAttention.o",
+    "bytes": 74584,
+    "sha256": "c52db93bbae1f28c0eb2101a6be540f496c9d8a11056d91e6bd2bb03aa0518df"
+  },
+  {
+    "path": "build/engine/ops/RelativeAttention.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/RoPE.d",
+    "bytes": 1096,
+    "sha256": "0c03e182d25198412740bc95b2d6b8a6cb2f9f9a32492fd8bd624943b40385cc"
+  },
+  {
+    "path": "build/engine/ops/RoPE.o",
+    "bytes": 28080,
+    "sha256": "349143957540838b9c8f03406fa3f3299d8feae971ff9412da435036268e92d4"
+  },
+  {
+    "path": "build/engine/ops/RoPE.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/RowCopy.d",
+    "bytes": 844,
+    "sha256": "f5bba3b66bd4163ff899936a133a7e90aa947090a5e34bbcba9ef247768220e4"
+  },
+  {
+    "path": "build/engine/ops/RowCopy.o",
+    "bytes": 18984,
+    "sha256": "0ef65fb246493f3b5a413ce4d37f055cdb9befc39dae35481b8ea69062c54a20"
+  },
+  {
+    "path": "build/engine/ops/RowCopy.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/Sampling.d",
+    "bytes": 1104,
+    "sha256": "02d2b845cc4b81cafa117f968bed4ee621c4e144ff450f9f3514db1116cca4fd"
+  },
+  {
+    "path": "build/engine/ops/Sampling.o",
+    "bytes": 48536,
+    "sha256": "f09997cc753c4533a921c9b59e533a9557e00e7d546d3db58ffdcb38b3cdb6d6"
+  },
+  {
+    "path": "build/engine/ops/Sampling.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/ShortConvolution.d",
+    "bytes": 1160,
+    "sha256": "b6539f34064fe1e8a21930f9dd5b7eb7cf3ae84a766c9be8266e032b705cbf12"
+  },
+  {
+    "path": "build/engine/ops/ShortConvolution.o",
+    "bytes": 46744,
+    "sha256": "64c1f295bb3438c9e5804269fffb4fe3c4d047dbb90706be79c8ca455b6ec039"
+  },
+  {
+    "path": "build/engine/ops/ShortConvolution.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/StateCodec.d",
+    "bytes": 1456,
+    "sha256": "7a6f93ac2c55f0c1e9e4a3258e13df8a76c6804c408f8edbaede1b2f2f11c3da"
+  },
+  {
+    "path": "build/engine/ops/StateCodec.o",
+    "bytes": 22784,
+    "sha256": "0e388725d2408108390902f6fcaa5862d8913d67eb9ced58f9dbe7029ab7b3a3"
+  },
+  {
+    "path": "build/engine/ops/StateCodec.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine/ops/Vision.d",
+    "bytes": 1574,
+    "sha256": "c961dded808a556e8ed12b9e76057a99167a9127310b3b72623f8e5ed2fe0e06"
+  },
+  {
+    "path": "build/engine/ops/Vision.o",
+    "bytes": 39112,
+    "sha256": "fcd3de147abe04efd3c5bbf9ff27574ff83af006b13c8b9fbf95b2a3b1ba8940"
+  },
+  {
+    "path": "build/engine/ops/Vision.o.config",
+    "bytes": 17,
+    "sha256": "ec8719a07c0318522ac22646d460811d005252f489b85221921dbacbdaf18057"
+  },
+  {
+    "path": "build/engine-tests/ane-ffn",
+    "bytes": 1004824,
+    "sha256": "43be20439d0dc43a00dd84d0188bcafee30b5bfb8009d3c43315ac719aef3c3f"
+  },
+  {
+    "path": "build/engine-tests/ane-ffn.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/ane-program-faults",
+    "bytes": 423040,
+    "sha256": "beb0264e7f4ac04e8bb4647c6cf275d463e63d6998d5570c2fcfa7fea481e1e0"
+  },
+  {
+    "path": "build/engine-tests/ane-program-faults.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/attention-store-test.air",
+    "bytes": 18544,
+    "sha256": "0b7e4f644f57e616c805eb22792e559ca80eb4e28c245c23c1eb46434c60ae7d"
+  },
+  {
+    "path": "build/engine-tests/attention-store-test.air.config",
+    "bytes": 34,
+    "sha256": "b1ece2b9dedb6735315473709dd722da66ff4eeb27a528941c3ec17a3a39bf64"
+  },
+  {
+    "path": "build/engine-tests/gguf-moe.air",
+    "bytes": 12226800,
+    "sha256": "3af2f0fa6d80bbf33a54bfcadcd856fb2a13fc8f957f66e676d29df4470172ec"
+  },
+  {
+    "path": "build/engine-tests/gguf-moe.air.config",
+    "bytes": 34,
+    "sha256": "b1ece2b9dedb6735315473709dd722da66ff4eeb27a528941c3ec17a3a39bf64"
+  },
+  {
+    "path": "build/engine-tests/handoff",
+    "bytes": 354136,
+    "sha256": "01deaf58d0fd8034135be0ce973fba8c1436e658f40b7511cd88703339c02406"
+  },
+  {
+    "path": "build/engine-tests/handoff.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/host-step.metallib",
+    "bytes": 4084,
+    "sha256": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+  },
+  {
+    "path": "build/engine-tests/host-step.metallib.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/kernels/host_step.air",
+    "bytes": 4016,
+    "sha256": "2b75edfd05bcbf518352bfe5ae73686bd728543bb79ed092dd1d7509e9007d1c"
+  },
+  {
+    "path": "build/engine-tests/kernels/host_step.air.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/kernels/shared/residency.air",
+    "bytes": 3392,
+    "sha256": "4ad8525436ad6e3997366b9240a808c14571c5f74e2f8efc73b26ada79638409"
+  },
+  {
+    "path": "build/engine-tests/kernels/shared/residency.air.config",
+    "bytes": 34,
+    "sha256": "b1ece2b9dedb6735315473709dd722da66ff4eeb27a528941c3ec17a3a39bf64"
+  },
+  {
+    "path": "build/engine-tests/message-gate-test.air",
+    "bytes": 7808,
+    "sha256": "2b7f22bf5960ddea1047ec4cfa4c3751acd25424a3342de2fab349836031e136"
+  },
+  {
+    "path": "build/engine-tests/message-gate-test.air.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/metal-backend",
+    "bytes": 1148880,
+    "sha256": "4847748d7784efbdb2a1a84436db66da97b02c5247858e171463464e073cd5fe"
+  },
+  {
+    "path": "build/engine-tests/metal-backend.air",
+    "bytes": 9024,
+    "sha256": "19e3a0eb455830bd83256227cc571cc31ad865df839c27b00b69f428085f2e34"
+  },
+  {
+    "path": "build/engine-tests/metal-backend.air.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/metal-backend.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/metal-backend.metallib",
+    "bytes": 34463,
+    "sha256": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2"
+  },
+  {
+    "path": "build/engine-tests/metal-backend.metallib.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/model-execution-plans",
+    "bytes": 3201912,
+    "sha256": "8c4ba42b159a80fdacd6ec42a50b85eb2f2b946b4a04688d08a4c276e5114f05"
+  },
+  {
+    "path": "build/engine-tests/model-execution-plans.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/production-and-test.metallib",
+    "bytes": 97134015,
+    "sha256": "a03a63822c25a836246be886ae74094435bdfbf5ddab41f346178267a94ccc5e"
+  },
+  {
+    "path": "build/engine-tests/production-and-test.metallib.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/slot-file",
+    "bytes": 433448,
+    "sha256": "7bec25f4edfc34204b4d725e899f02f6f58145b49110dc1af86d44f73b33bc86"
+  },
+  {
+    "path": "build/engine-tests/slot-file.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/state-codec-metal",
+    "bytes": 299968,
+    "sha256": "e3f3edb6859c04aeec742e42934dcf23bde675dfa3255050107f2ff45843bbdc"
+  },
+  {
+    "path": "build/engine-tests/state-codec-metal.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/state-codec-test.air",
+    "bytes": 6944,
+    "sha256": "893211c5e57c236f079b82b97f87cba84866ee3cef862b0582744319fb7e159b"
+  },
+  {
+    "path": "build/engine-tests/state-codec-test.air.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/weight-images-writer",
+    "bytes": 504040,
+    "sha256": "7d0d93e9e6570ce400f541f9b671555f45d27d0fe5a975496e8b24ad4817b445"
+  },
+  {
+    "path": "build/engine-tests/weight-images-writer.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/engine-tests/writer-authority",
+    "bytes": 115616,
+    "sha256": "260d24cd1621117633bb2b1732554bd61eb584faf75d80f71ee58555eb942e46"
+  },
+  {
+    "path": "build/engine-tests/writer-authority.config",
+    "bytes": 17,
+    "sha256": "931e090c74cab9013786e2c85b30147274f472494816f1d45b65d3c6dea39f01"
+  },
+  {
+    "path": "build/host-step.metallib",
+    "bytes": 4648,
+    "sha256": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d"
+  },
+  {
+    "path": "build/host-step.metallib.config",
+    "bytes": 17,
+    "sha256": "ce8f7090e0a926edb4dac080c0bfa59f6c893313a5e0949798fb21b29df4e0a6"
+  },
+  {
+    "path": "build/metal/decode/draft.air",
+    "bytes": 48192,
+    "sha256": "49e33a2d381150e941d749fc417377d9a858317761102f75d96a909413cf0b7b"
+  },
+  {
+    "path": "build/metal/decode/draft.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/decode/gdn.air",
+    "bytes": 186768,
+    "sha256": "5c6f46b8560c41d161d5d7a280c74eeaebc57e0ec8a1a9126a658b130aeb0897"
+  },
+  {
+    "path": "build/metal/decode/gdn.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/decode/linear_gguf_column.air",
+    "bytes": 231872,
+    "sha256": "d717e99fa94bb777b55c4df020e9f49caf661c118032267c3ddcf37624c3d7a6"
+  },
+  {
+    "path": "build/metal/decode/linear_gguf_column.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/decode/linear_gguf_sgmatrix.air",
+    "bytes": 4094944,
+    "sha256": "88604ac16253b29ed23a1ee6d5cc2ba0523a05e448dd078bfdaf92fc5004976d"
+  },
+  {
+    "path": "build/metal/decode/linear_gguf_sgmatrix.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/decode/sampling.air",
+    "bytes": 64992,
+    "sha256": "981e2ea066ab08c2fd3e2a613cfeaa50b52d13bbfb3e5f33e54e05e4d38ef503"
+  },
+  {
+    "path": "build/metal/decode/sampling.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/prefill/ane_ffn.air",
+    "bytes": 305504,
+    "sha256": "1e1f97ba4aea17f12baaacf5914cdda62f0e74a59acef7479f79e5927fca0e96"
+  },
+  {
+    "path": "build/metal/prefill/ane_ffn.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/prefill/draft_context.air",
+    "bytes": 9712,
+    "sha256": "f750813185bfb57b9e48e84e5f7954b09ee6014fb2a8cbb7662eef17609af76e"
+  },
+  {
+    "path": "build/metal/prefill/draft_context.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/prefill/gdn.air",
+    "bytes": 63056,
+    "sha256": "053c7a011d155b968ddc403e1543f29b370813626e3a9f6fa0817fcb247d2185"
+  },
+  {
+    "path": "build/metal/prefill/gdn.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/prefill/gguf_prefill_int8.air",
+    "bytes": 46032,
+    "sha256": "4e10190d2513b2ca52bbc76438bbaf9b36007fdbcf8620faebdf7a43deb7966b"
+  },
+  {
+    "path": "build/metal/prefill/gguf_prefill_int8.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/attention_qkv.air",
+    "bytes": 57696,
+    "sha256": "2556cd28088b3589c3ae844cb4ebf16dd80ba9b1b802faddf44d57e567ddd401"
+  },
+  {
+    "path": "build/metal/shared/attention_qkv.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/block_indexer.air",
+    "bytes": 40816,
+    "sha256": "66766aa8b5cfebac6d386bcec68962fac158e5928dce6f0ee070822ef4d3ca26"
+  },
+  {
+    "path": "build/metal/shared/block_indexer.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/block_residual_mix.air",
+    "bytes": 16384,
+    "sha256": "60b7fd3fb2448f4e201175b1f398e5bc1e106e8b00aeb38110d6d2b689d4e505"
+  },
+  {
+    "path": "build/metal/shared/block_residual_mix.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/block_residual_mix_rows.air",
+    "bytes": 15808,
+    "sha256": "10d0483536699c5688dcb98a406d08f92f4c691275bb66d834bd4a1036198338"
+  },
+  {
+    "path": "build/metal/shared/block_residual_mix_rows.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/dense_attention.air",
+    "bytes": 35232,
+    "sha256": "bf66c8fa285e67641565a930a8fae38fa9329b5a67a919afabb9182b38ba3860"
+  },
+  {
+    "path": "build/metal/shared/dense_attention.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/dense_linear.air",
+    "bytes": 45376,
+    "sha256": "1cd288bffb554b448ba55deb86deb431ba255aadaef3776acee9d542b2d10df6"
+  },
+  {
+    "path": "build/metal/shared/dense_linear.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/embedding.air",
+    "bytes": 94304,
+    "sha256": "ea3d94a1e50d1495788f9b4bd7b1e940fa98932eea754a11c656c8b082fcfae1"
+  },
+  {
+    "path": "build/metal/shared/embedding.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/gguf_float.air",
+    "bytes": 586512,
+    "sha256": "4af707e19c35c7944f5c4cd1f5e49a28bbd1c74055eb6d29675a1d618ad3f88f"
+  },
+  {
+    "path": "build/metal/shared/gguf_float.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/gguf_linear.air",
+    "bytes": 10545648,
+    "sha256": "5cb80454914f18de8d86c9bf831acf7040250adce5ecf082f45a428f00139120"
+  },
+  {
+    "path": "build/metal/shared/gguf_linear.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/gguf_repack.air",
+    "bytes": 18848,
+    "sha256": "1c099d4a8cc38d17316754af71541b81b8634e034063352a1fb634da57835feb"
+  },
+  {
+    "path": "build/metal/shared/gguf_repack.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/gguf_rotation.air",
+    "bytes": 11216,
+    "sha256": "00006a9ea2f2f3dc10560d4d9b14f1bbdf0eb51af715cb40715c0df2567e61d6"
+  },
+  {
+    "path": "build/metal/shared/gguf_rotation.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/hyper_connection.air",
+    "bytes": 17616,
+    "sha256": "5c39d755ceee4642702a48c026fa3e34212499cac4ecc590cb83506e40d67219"
+  },
+  {
+    "path": "build/metal/shared/hyper_connection.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/inkling_vision.air",
+    "bytes": 9552,
+    "sha256": "3d3b224fb689ff0c015c8a3f58025686dbe6c8a2893c73ea29160f15d6c230c4"
+  },
+  {
+    "path": "build/metal/shared/inkling_vision.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/kv_path_commit.air",
+    "bytes": 13056,
+    "sha256": "275e94f4d946bd34a036ad9143a88246123665efbaacc5f0c64df0d76de67895"
+  },
+  {
+    "path": "build/metal/shared/kv_path_commit.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/kv_stage.air",
+    "bytes": 4688,
+    "sha256": "ee31b7a98db12712b4b472c882e31cfb6576f12a069518c386a87df3f4f7c71c"
+  },
+  {
+    "path": "build/metal/shared/kv_stage.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/logit_finish.air",
+    "bytes": 4208,
+    "sha256": "f8add1fd2e4addbd81bc3497ed606fd545f671e35f15c1443dbcdc57799bc65e"
+  },
+  {
+    "path": "build/metal/shared/logit_finish.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/message_gate.air",
+    "bytes": 45696,
+    "sha256": "1c03a9fecb585b79381a5e93a04e4743af3f1047ae160d6379247286ba6927cb"
+  },
+  {
+    "path": "build/metal/shared/message_gate.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/moe.air",
+    "bytes": 49680,
+    "sha256": "9bbbe5a9d5f59cb74cf733e12455de9d4e28db186859661a2280a0a984979ba9"
+  },
+  {
+    "path": "build/metal/shared/moe.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/moe_gguf.air",
+    "bytes": 2012912,
+    "sha256": "96d7f48d681d99a0507ac6c8a70a3a7a1144acc270085b647f3956ceacc36112"
+  },
+  {
+    "path": "build/metal/shared/moe_gguf.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/moe_int8.air",
+    "bytes": 40912,
+    "sha256": "b898550b7dc6873e40f0cba5cd651253e09576384c3b1208dabc2ba0c0e7382f"
+  },
+  {
+    "path": "build/metal/shared/moe_int8.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/ngram_embedding.air",
+    "bytes": 20192,
+    "sha256": "0442631a355db670e5384be1d21d4132bce8872cf6f39d0fc5c44c8c6754a621"
+  },
+  {
+    "path": "build/metal/shared/ngram_embedding.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/normalization.air",
+    "bytes": 22304,
+    "sha256": "1a6ef045d97d500f9375a4c7a5df1e333850d55380fda0717ae7d884c511509c"
+  },
+  {
+    "path": "build/metal/shared/normalization.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/paged_attention.air",
+    "bytes": 254432,
+    "sha256": "f29f08ba27f5a074e3e1e80890a0ff8f5bad7865c2d9c3da96bd3a12c437b152"
+  },
+  {
+    "path": "build/metal/shared/paged_attention.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/relative_attention.air",
+    "bytes": 645776,
+    "sha256": "817cc0f00c4fbe1689f93bfd50f3177ddb0bfc0b35f2e86d45646024e29d3a96"
+  },
+  {
+    "path": "build/metal/shared/relative_attention.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/residency.air",
+    "bytes": 3392,
+    "sha256": "4ad8525436ad6e3997366b9240a808c14571c5f74e2f8efc73b26ada79638409"
+  },
+  {
+    "path": "build/metal/shared/residency.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/rope.air",
+    "bytes": 10096,
+    "sha256": "840818946df5a6d794b8cc340e5d2fcf440805d36a363b54a23630a5d9d29d99"
+  },
+  {
+    "path": "build/metal/shared/rope.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/row_copy.air",
+    "bytes": 4336,
+    "sha256": "fb7ce59e3eedc4d9cd5b792d0d51b148825f7910b6704d3ef4528247b758a50c"
+  },
+  {
+    "path": "build/metal/shared/row_copy.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/short_convolution.air",
+    "bytes": 19568,
+    "sha256": "3288ef92b98d8630883993acac9006fbc61c6bbd8dd5d13de43db7ac0bba86b4"
+  },
+  {
+    "path": "build/metal/shared/short_convolution.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/sparse_attention.air",
+    "bytes": 69936,
+    "sha256": "daa6000338be1c19c0b5d9be4206d68f8a779fb98a88dbe907984895ad4cb4f2"
+  },
+  {
+    "path": "build/metal/shared/sparse_attention.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/state_codec.air",
+    "bytes": 9504,
+    "sha256": "0db0e83172ed0b542bf6984242b136086056e66dfae324b6e407a570fde15de0"
+  },
+  {
+    "path": "build/metal/shared/state_codec.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/metal/shared/vision.air",
+    "bytes": 8848,
+    "sha256": "d9d6cc8d5d906b4ad4b2cf2be9649009a8a5fa5533f730a44aadd3f73dab3018"
+  },
+  {
+    "path": "build/metal/shared/vision.air.config",
+    "bytes": 34,
+    "sha256": "8b380ccfdf6c6a731305b5180ed89c55734d89c0536fe4bd1e124e7bb3a5dbf1"
+  },
+  {
+    "path": "build/splash.metallib",
+    "bytes": 74629502,
+    "sha256": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+  },
+  {
+    "path": "build/splash.metallib.config",
+    "bytes": 51,
+    "sha256": "2044ba95cf356f1f27b3c8162d95d688ff9b3963edfc3f582ddfd56da38eaf1b"
+  }
+]

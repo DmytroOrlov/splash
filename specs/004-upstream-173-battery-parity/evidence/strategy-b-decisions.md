@@ -1,0 +1,15 @@
+# Operator-approved Strategy B — D01–D05 (2026-11-26)
+
+The operator explicitly approved all five scoped decisions, in response to the independent architecture review archived as `strategy-b-external-review.md`. The prior historical contract and S1–S4a acceptance records remain immutable. The approved delta applies only to remaining T062–T102 and supersedes only contradictory earlier prescriptions. No change to v17, native status schema, Swift toggle, safety/ownership, retained warm reuse or disabled behavior. No new source edit, test pass, gate waiver or T062 authorization is claimed by this planning revision.
+
+| Decision | Approved changed contract | Replacement evidence / owners |
+|---|---|---|
+| D01 | FR-B05-02, FR-B15-04/05: internal bounded upstream startup requests allowed only in private first-load AC preparation, including after first audit; populated warm prohibition remains | T062/T065–T068/T070/T071/T092: both runway fences, disk adoption untouched, no external or surviving entries, no extra handshake, actual retirement, zero warm scratch/prefix replay |
+| D02 | FR-B15-04, U02/U03, NFR-006: adaptive CostLine/context fits, VerifyBudget and lookup statistics may reset, not resolved profile, accepted base tables or ANE safety/operating decisions | T062–T068/T071: preserved mode and placement, base-table persistence failure, actual relearning, stale isolation, ANE stop/pause/probe and real verification |
+| D03 | FR-B03-04, FR-B18/19/20 and E01: one backend readiness view; remove optional SPLASH_START_EVIDENCE production trace only | T076–T084: native/wire attribution, actual native prefill deltas, ordered passive snapshot, replacement-child tokenizer rebind, native gate, unchanged upstream public features |
+| D04 | FR-GOV-03/04/09/10/11: shared actual evidence, conditional aggregate alias coverage, representative physical mechanisms | T089–T102: identical expanded checks/flags/artifacts/source/exits or run missing; no distinct omitted gate, two cycles per mechanism, GDN + verified window-tail representative, other deterministic obligations and actual Convergence/G5 |
+| D05 | FR-GOV-09/11 and NFR-003: measure resolved architecture count before approval | T089/T091/T094: upstream 31,209 reference, preserve layer/counting rules, separate explicit bounded allowance if required; no automatic increase |
+
+No new physical measurement or omitted distinct gate is approved. Conditional equivalence must be established on final source; a skipped alias is not an executed pass. Preserve historical assertion rows; record changed-contract replacements rather than erase them. Strategy C and any additional relaxation are not approved.
+
+The existing accepted G2 record and artifact-baseline.txt are historical. `strategy-b-artifact-identities.json` identifies the successor planning revision. The external delta consistency assessment checks changed requirements, coverage, owners and constraints, retaining T001–T061 and all historical source identities. It does not claim that a new full Spec Kit Analyze invocation occurred. T062 remains HOLD until the exact recovery implementation and executable closure are established.

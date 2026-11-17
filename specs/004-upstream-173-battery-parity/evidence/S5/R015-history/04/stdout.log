@@ -1,0 +1,94 @@
+{
+  "exitCode": 1,
+  "applied": true,
+  "S5Accepted": false,
+  "productionEdits": [],
+  "attempts": [
+    {
+      "name": "swift-drawer",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "app",
+        "--no-parallel",
+        "--filter",
+        "theProgramsGetTheLoginShellsHuggingFaceSettings"
+      ],
+      "env": {},
+      "started": "2026-11-27T13:07:04.393841+00:00",
+      "ended": "2026-11-27T13:07:16.805814+00:00",
+      "exitCode": 1,
+      "log": "swift-drawer.log",
+      "logSha256": "3c98d4cd2bdfaa44a375482710247c9e7cb456731b030d3c471f3d58e53c7326",
+      "sourceManifestSha256": "2378e128405a707e302a62fc1902b326cbc6776d77078c5101058dc18e6ad2b7",
+      "terminalSummaries": [
+        "\u2718 Test run with 1 test in 1 suite failed after 5.722 seconds with 2 issues."
+      ],
+      "skippedLines": [],
+      "knownIssueLines": [],
+      "failureLines": [
+        "\u2718 Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:250:9: Expectation failed: settings == [\"HF_HUB_CACHE\": \"/Volumes/Models/hub\", \"HUGGINGFACE_HUB_VERBOSITY\": \"info\",",
+        "\u2718 Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:254:9: Expectation failed: runtime.environment[\"HF_HUB_CACHE\"] == \"/Volumes/Models/hub\" && runtime.environment[\"OTHER\"] == nil",
+        "\u2718 Test theProgramsGetTheLoginShellsHuggingFaceSettings() failed after 5.721 seconds with 2 issues.",
+        "\u2718 Suite DrawerTests failed after 5.721 seconds with 2 issues.",
+        "\u2718 Test run with 1 test in 1 suite failed after 5.722 seconds with 2 issues."
+      ],
+      "requiredTestsPassed": {
+        "theProgramsGetTheLoginShellsHuggingFaceSettings": false
+      }
+    }
+  ],
+  "probes": [
+    {
+      "mode": "inherited",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.055,
+      "markerPairPresent": true,
+      "exactSettings": true,
+      "settingCount": 4,
+      "expectedSettingMatches": {
+        "HF_HUB_CACHE": true,
+        "HUGGINGFACE_HUB_VERBOSITY": true,
+        "HUGGING_FACE_HUB_TOKEN": true,
+        "XDG_CACHE_HOME": true
+      },
+      "unexpectedSettingCount": 0,
+      "rawOutputArchived": false
+    },
+    {
+      "mode": "isolated",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.023,
+      "markerPairPresent": true,
+      "exactSettings": true,
+      "settingCount": 4,
+      "expectedSettingMatches": {
+        "HF_HUB_CACHE": true,
+        "HUGGINGFACE_HUB_VERBOSITY": true,
+        "HUGGING_FACE_HUB_TOKEN": true,
+        "XDG_CACHE_HOME": true
+      },
+      "unexpectedSettingCount": 0,
+      "rawOutputArchived": false
+    }
+  ],
+  "taskMarkerChanges": [],
+  "verifiedSourceCount": 950,
+  "verifiedArtifactCount": 24,
+  "inheritedProbePassed": true,
+  "isolatedProbePassed": true,
+  "sourceDelta": [
+    "app/Tests/SplashTests/DrawerTests.swift"
+  ],
+  "sourceManifestSha256": "2378e128405a707e302a62fc1902b326cbc6776d77078c5101058dc18e6ad2b7",
+  "optionalEnvironmentPresence": {
+    "SPLASH_RUNTIME": false,
+    "SPLASH_APP_MODELS": false,
+    "SPLASH_APP_SNAPSHOTS": false,
+    "SPLASH_APP_DOWNLOAD": false
+  },
+  "error": "Traceback (most recent call last):\n  File \"<stdin>\", line 461, in <module>\n  File \"<stdin>\", line 446, in execute\n  File \"<stdin>\", line 36, in require\nRuntimeError: swift-drawer: failed\n"
+}

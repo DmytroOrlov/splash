@@ -1,5 +1,6 @@
 #include "AllocationFailure.hpp"
 #include "LoopFixture.hpp"
+#include "TestCache.hpp"
 #include "ProtocolPeer.hpp"
 #include "TestChecks.hpp"
 #include "TestEngine.hpp"
@@ -18,6 +19,7 @@
 #include <stdexcept>
 #include <string_view>
 #include <system_error>
+#include <tuple>
 #include <unordered_map>
 #include <utility>
 
@@ -200,12 +202,20 @@ void testWireLifecycleAndCacheHit() {
   bool statusSeen = false;
   for (const auto &message : messages) {
     if (const auto *start = std::get_if<protocol::StartEvent>(&message)) {
+      require(start->capacityTokens == 1024, "Start reported a different Engine window");
       if (!start->matchedPromptTokens) {
+        require(start->requestId == 1 && start->prefixTokens == 0 &&
+                    start->stateSource == StateSource::None && !start->lostState,
+                "cold Start invented a restored state");
         ++misses;
       } else {
         ++hits;
         require(start->matchedPromptTokens == 64,
                 "prefix hit did not replay one token");
+        require((start->requestId == 2 || start->requestId == 3) &&
+                    start->prefixTokens >= start->matchedPromptTokens &&
+                    start->stateSource == StateSource::Memory && !start->lostState,
+                "a retained-state Start lost its prefix or memory attribution");
       }
     } else if (const auto *emitted =
                    std::get_if<protocol::TokensEvent>(&message)) {
@@ -662,18 +672,19 @@ void testInvalidLimitsAreRejectedAtConstruction() {
           "the loop accepted invalid protocol limits");
 }
 
-// The loop refuses a config without the weights the bootstrap always gives
-// it.
+// The loop requires its control-plane clock even when weights are absent.
 void testLoopNeedsItsComponents() {
   test::TestKvStorage storage(8, 4096, 4);
   KvPool pool(storage, 8);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence{cache};
   Executor executor;
   NativeLoopConfig config{.engine = test::engineConfig()};
+  config.unixMicros = {};
   rejects([&] {
-    engine::NativeRuntime(std::move(config), cache, executor, [](std::span<const uint8_t>) {},
-                          protocol::ProtocolLimits{});
-  }, "the native engine loop lacks a component it needs", "a loop without its weights was built");
+    engine::NativeRuntime(std::move(config), metal::kResidencyKeepAliveSeconds, cache, persistence, executor,
+                          [](std::span<const uint8_t>) {}, test::readyStatusJson, protocol::ProtocolLimits{});
+  }, "the native engine loop lacks a component it needs", "a loop without its clock was built");
 }
 
 // The loop refuses an empty status source.
@@ -681,12 +692,14 @@ void testStatusNeedsASource() {
   test::TestKvStorage storage(8, 4096, 4);
   KvPool pool(storage, 8);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence{cache};
   Executor executor;
   Weights weights;
   engine::NativeRuntime loop(
       {.engine = test::engineConfig(
            {.weights = WeightResidencyConfig{.weights = &weights, .admit = test::admitAll}})},
-      cache, executor, [](std::span<const uint8_t>) {}, protocol::ProtocolLimits{});
+      metal::kResidencyKeepAliveSeconds, cache, persistence, executor, [](std::span<const uint8_t>) {},
+      test::readyStatusJson, protocol::ProtocolLimits{});
   rejects([&] { loop.serveStatus({}); }, "no status source", "an empty status source was connected");
 }
 
@@ -1153,6 +1166,44 @@ void testInvalidScoreFailsOneRequestAndKeepsTheBatch() {
           "the failed step published its KV block");
 }
 
+void testPublishedEngineRefreshesCommandLimits() {
+  for (bool refresh : {true, false}) {
+    engine::NativeLoopConfig config;
+    config.engine.maxContext = 8192;
+    LoopFixture fixture(config, {.pages = 512});
+    auto &loop = fixture.loop;
+    fixture.executor.groupRows = 32;
+    if (refresh)
+      loop.refreshCommandLimits();
+    loop.announceReady(protocol::peer::kTestReady);
+    auto input = request(901);
+    input.promptTokens.resize(129);
+    for (uint32_t i = 0; i < input.promptTokens.size(); ++i)
+      input.promptTokens[i] = i + 1;
+    require(loop.receive(protocol::peer::serialize(input)), "command-limit request closed on input");
+    if (refresh) {
+      runUntilIdle(loop);
+      const auto counts = loop.snapshot();
+      require(loop.engineHealthy() && !loop.connectionMustClose() &&
+                  counts.completed == 1 && counts.failed == 0 &&
+                  fixture.executor.prefillChunks.at(input.requestId) > 1 &&
+                  fixture.executor.prefillRows == input.promptTokens.size(),
+              "refreshed limits did not process the full prompt in bounded commands");
+    } else {
+      for (unsigned step = 0; step < 32 && !loop.connectionMustClose() && !idle(loop); ++step)
+        static_cast<void>(loop.tick());
+      const auto events = fixture.events();
+      require(!loop.engineHealthy() && loop.connectionMustClose() &&
+                  std::count_if(events.begin(), events.end(), [](const auto &message) {
+                    const auto *error = std::get_if<protocol::ErrorEvent>(&message);
+                    return error && error->failureClass == protocol::FailureClass::EngineUnhealthy &&
+                           error->code == "engine_execution_failed";
+                  }) == 1,
+              "stale scheduler limits did not reach the execution failure boundary");
+    }
+  }
+}
+
 // A constrained request's initial token mask crosses the native protocol.
 // Only the response to the pending mask request, with one row of the
 // configured width, reaches the model, and the request goes on to its first
@@ -1169,10 +1220,11 @@ void testConstrainedMaskExchange() {
     AfterCancel,
     AfterTimeout
   };
-  for (Reply reply :
-       {Reply::Valid, Reply::WrongMaskId, Reply::WrongWordCount,
-        Reply::EmptyRow, Reply::Malformed, Reply::AfterCancel,
-        Reply::AfterTimeout}) {
+  for (const auto &[reply, closeGate] :
+       {std::pair{Reply::Valid, false}, std::pair{Reply::Valid, true},
+        std::pair{Reply::WrongMaskId, false}, std::pair{Reply::WrongWordCount, false},
+        std::pair{Reply::EmptyRow, false}, std::pair{Reply::Malformed, false},
+        std::pair{Reply::AfterCancel, false}, std::pair{Reply::AfterTimeout, false}}) {
     engine::NativeLoopConfig config;
     config.engine.maxContext = 1024;
     // Three mask words per token; the prompt's tokens stay in vocabulary.
@@ -1180,6 +1232,14 @@ void testConstrainedMaskExchange() {
     LoopFixture fixture(config);
     engine::NativeRuntime &loop = fixture.loop;
     Executor &executor = fixture.executor;
+    using DeliveredMask = std::tuple<uint64_t, std::vector<uint32_t>, std::vector<uint32_t>>;
+    std::vector<DeliveredMask> delivered;
+    std::vector<DeliveredMask> expected;
+    executor.maskObserver = [&](uint64_t id, std::span<const uint32_t> words,
+                                std::span<const uint32_t> forced) {
+      delivered.emplace_back(id, std::vector<uint32_t>(words.begin(), words.end()),
+                             std::vector<uint32_t>(forced.begin(), forced.end()));
+    };
     double &now = fixture.monotonic;
     loop.announceReady(protocol::peer::kTestReady);
     const auto send = [&](const protocol::ClientMessage &message) {
@@ -1202,8 +1262,17 @@ void testConstrainedMaskExchange() {
     require(asked && asked->requestId == 7 && asked->maskRequestId &&
                 asked->wordsPerMask == 3 && asked->simulationTokens.empty(),
             "constrained request did not ask for one initial mask row");
+    if (closeGate) {
+      loop.closeAdmission();
+      require(!loop.admissionOpen() && loop.snapshot().submitted == 1,
+              "the pending mask did not survive admission closure");
+    }
 
     protocol::MaskResponseFrame response{7, asked->maskRequestId, {1, 0, 0}, {}};
+    if (reply == Reply::Valid) {
+      response.forcedTokens = {0, 0};
+      expected.emplace_back(response.requestId, response.maskWords, response.forcedTokens);
+    }
     if (reply == Reply::WrongMaskId)
       ++response.maskRequestId;
     if (reply == Reply::WrongWordCount)
@@ -1245,10 +1314,16 @@ void testConstrainedMaskExchange() {
       protocol::MaskResponseFrame rows{7, verify->maskRequestId, {}, {}};
       for (size_t row = 0; row <= verify->simulationTokens.size(); ++row)
         rows.maskWords.insert(rows.maskWords.end(), {1, 0, 0});
+      rows.forcedTokens = {0, 0, 1, 0};
+      expected.emplace_back(rows.requestId, rows.maskWords, rows.forcedTokens);
       send(rows);
     }
     runUntilIdle(loop);
 
+    require(delivered == expected,
+            "mask delivery changed a request ID, mask words or forced tokens");
+    if (closeGate)
+      require(!loop.admissionOpen(), "mask delivery reopened admission");
     std::optional<EngineFinishReason> done;
     std::vector<std::string> errors;
     std::string errorMessage;
@@ -1328,6 +1403,7 @@ std::span<const test::TestCase> wireTests() {
       {"testPrefillTimeCountsFromTheStart", testPrefillTimeCountsFromTheStart},
       {"testInvalidScoreFailsOneRequestAndKeepsTheBatch", testInvalidScoreFailsOneRequestAndKeepsTheBatch},
       {"testConstrainedMaskExchange", testConstrainedMaskExchange},
+      {"testPublishedEngineRefreshesCommandLimits", testPublishedEngineRefreshesCommandLimits},
   };
   return kTests;
 }

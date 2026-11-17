@@ -266,7 +266,8 @@ const std::vector<std::pair<std::string, EngineEvent>> &engineEvents() {
                         {},
                         "a start command ran out of GPU memory"}},
       {"warming", WarmingEvent{3, 9}},
-      {"start", StartEvent{91, 2, 4096, 4160, splash::engine::StateSource::Disk, true}},
+      {"start", StartEvent{91, 2, 4096, 8192, 4160,
+                           splash::engine::StateSource::Disk, true}},
       {"prompt_progress", PromptProgressEvent{91, 2048, 123456}},
       {"tokens", TokensEvent{91, 17, {10, 11, 12}}},
       {"mask_request_initial", MaskRequestEvent{91, 6, 4, {}, {}}},
@@ -340,6 +341,103 @@ void testGoldenVectors(const char *path) {
   const auto golden = readGolden(path);
   CHECK(test, golden.size() ==
                   clientMessages().size() + engineEvents().size() + 1);
+  const auto &ready = golden.at("ready");
+  const auto &start = golden.at("start");
+  CHECK(test, kFrameHeaderBytes == 16);
+  CHECK(test, ready.size() == 16 + 21 + 2 * 4);
+  CHECK(test, loadU32(ready, 16) == 4);
+  CHECK(test, loadU32(ready, 20) == 524288);
+  CHECK(test, ready[24] == 0);
+  CHECK(test, loadU32(ready, 25) == 248320);
+  CHECK(test, loadU32(ready, 29) == 9);
+  CHECK(test, loadU32(ready, 33) == 2);
+  CHECK(test, loadU32(ready, 37) == 248044);
+  CHECK(test, loadU32(ready, 41) == 248046);
+  CHECK(test, kProtocolVersion == 17);
+  CHECK(test, kFrameHeaderBytes == 16);
+  CHECK(test, kStatusSchemaVersion == 8);
+  CHECK(test, start.size() == 16 + 26);
+  CHECK(test, loadU32(start, 16) == 91);
+  CHECK(test, loadU32(start, 20) == 0);
+  CHECK(test, loadU64(start, 16) == 91);
+  CHECK(test, loadU32(start, 24) == 2);
+  CHECK(test, loadU32(start, 28) == 4096);
+  CHECK(test, loadU32(start, 32) == 8192);
+  CHECK(test, loadU32(start, 36) == 4160);
+  CHECK(test, start[40] == static_cast<uint8_t>(splash::engine::StateSource::Disk));
+  CHECK(test, start[41] == 1);
+  CHECK(test, roundTripEvent(std::get<ReadyEvent>(engineEvents()[0].second)) == std::get<ReadyEvent>(engineEvents()[0].second));
+  CHECK(test, roundTripEvent(StartEvent{91, 2, 4096, 8192}) == (StartEvent{91, 2, 4096, 8192}));
+  CHECK(test,
+        (roundTripEvent(StartEvent{91, 2, 4096, 8192, 4160,
+                                   splash::engine::StateSource::Disk, true}) ==
+         StartEvent{91, 2, 4096, 8192, 4160,
+                    splash::engine::StateSource::Disk, true}));
+
+  using splash::engine::StateSource;
+
+  for (const auto source :
+       {StateSource::None, StateSource::Memory, StateSource::Disk}) {
+    for (bool lost : {false, true}) {
+      for (uint32_t prefix : {4160U, 9000U}) {
+        auto literal = start;
+        storeU32(literal, 24, 7);
+        storeU32(literal, 28, 8192);
+        storeU32(literal, 36, prefix);
+        literal[40] = static_cast<uint8_t>(source);
+        literal[41] = lost ? 1 : 0;
+
+        const StartEvent expected{
+            91, 7, 8192, 8192, prefix, source, lost};
+
+        auto encoded = serializeEvent(expected, kLimits);
+        CHECK(test, encoded && *encoded.value == literal);
+
+        CHECK(test,
+              (peer::decodeEvents(literal) ==
+               std::vector<EngineEvent>{expected}));
+      }
+    }
+  }
+
+  CHECK(test,
+        (peer::decodeEvents(start) ==
+         std::vector<EngineEvent>{
+             StartEvent{91, 2, 4096, 8192, 4160,
+                        StateSource::Disk, true}}));
+
+  for (size_t at : {40U, 41U}) {
+    auto bad = start;
+    bad[at] = 255;
+    rejects([&] { (void)peer::decodeEvents(bad); },
+            "invalid start event",
+            "bad Start raw enum/bool accepted");
+  }
+
+  for (const auto [at, value] :
+       {std::pair{32U, 0U},
+        std::pair{28U, 8193U},
+        std::pair{24U, 8U}}) {
+    auto bad = start;
+    storeU32(bad, at, value);
+    rejects([&] { (void)peer::decodeEvents(bad); },
+            "invalid start event",
+            "bad Start count/lane accepted");
+  }
+
+  auto truncated = start;
+  truncated.pop_back();
+  rejects([&] { (void)peer::decodeEvents(truncated); },
+          "native frame is truncated",
+          "truncated Start accepted");
+
+  auto oversized = start;
+  oversized.push_back(0);
+  storeU64(oversized, 8, 27);
+  rejects([&] { (void)peer::decodeEvents(oversized); },
+          "native event payload has trailing bytes",
+          "oversized Start accepted");
+
   const auto supervision = golden.find("supervision");
   CHECK(test, supervision != golden.end() &&
                   supervision->second == supervisionBudgets());
@@ -656,9 +754,12 @@ void testHeaderFailures() {
   badMagic[0] = 'X';
   expect(std::move(badMagic), IssueCode::BadMagic);
 
-  auto version = valid;
-  storeU16(version, 4, 1);
-  expect(std::move(version), IssueCode::UnsupportedVersion);
+  for (uint16_t oldVersion : {uint16_t{1}, uint16_t{12}, uint16_t{13},
+                              uint16_t{14}, uint16_t{15}, uint16_t{16}}) {
+    auto version = valid;
+    storeU16(version, 4, oldVersion);
+    expect(std::move(version), IssueCode::UnsupportedVersion);
+  }
 
   auto unknownType = valid;
   storeU16(unknownType, 6, 0x7777);
@@ -1075,6 +1176,27 @@ void testBoundedArbitraryStatusJsonAndFrames() {
   CHECK(test, issue.code == IssueCode::FrameTooLarge);
 }
 
+void testDetachedLifecycleStatusRoundTrip() {
+  constexpr std::string_view test = "detached lifecycle status";
+  StatusJsonEvent event{808, R"({"schema_version":6,"control_ready":true,"inference_ready":false,"lifecycle":{"revision":17,"observation_sequence":18,"model_resident":false}})"};
+  CHECK(test, roundTripEvent(event) == event);
+}
+
+void testReadyIsOneStaticGenerationHandshake() {
+  constexpr std::string_view test = "static ready handshake";
+  std::vector<EngineEvent> events{ReadyEvent{4, 1024, false, 64, {1}, 9},
+      StatusJsonEvent{1, R"({"state":"suspended"})"},
+      StatusJsonEvent{2, R"({"state":"recovering"})"},
+      StatusJsonEvent{3, R"({"state":"ready"})"}};
+  std::vector<uint8_t> bytes;
+  for (const auto &event : events) {
+    auto encoded = serializeEvent(event, kLimits);
+    CHECK(test, encoded);
+    if (encoded) bytes.insert(bytes.end(), encoded.value->begin(), encoded.value->end());
+  }
+  CHECK(test, peer::decodeEvents(bytes) == events);
+}
+
 void testFailureTaxonomy() {
   constexpr std::string_view test = "failure taxonomy";
   for (ErrorEvent expected : {
@@ -1114,8 +1236,16 @@ void testFailureTaxonomy() {
   StartFailedEvent unknownBound;
   unknownBound.shortfall.bound = static_cast<ShortfallBound>(3);
   expectEventIssue(test, unknownBound, IssueCode::InvalidEnumValue);
-  expectEventIssue(test, StartEvent{8, ExecutionLimits::maximumBatchWidth, 0},
+  expectEventIssue(test, StartEvent{8, 0, 0, 0}, IssueCode::InvalidCount);
+  expectEventIssue(test, StartEvent{8, 0, 641, 640}, IssueCode::InvalidCount);
+  CHECK(test, roundTripEvent((StartEvent{8, 0, 100, 640})) == (StartEvent{8, 0, 100, 640}));
+  expectEventIssue(test, StartEvent{8, ExecutionLimits::maximumBatchWidth, 0, 640},
                    IssueCode::InvalidCount);
+  expectEventIssue(
+      test,
+      StartEvent{8, 0, 0, 640, 0,
+                 static_cast<splash::engine::StateSource>(255), false},
+      IssueCode::InvalidEnumValue);
   expectEventIssue(test,
                    TokensEvent{8, std::numeric_limits<uint32_t>::max(), {1}},
                    IssueCode::IntegerOverflow);
@@ -1174,6 +1304,40 @@ void testUnnamedRequestFailuresAreFatal() {
   const auto fits = decodeClient(peer::serialize(MaskResponseFrame{91, 7, {1}, {0, 5, 1, 6}}), oneToken);
   const std::vector<uint32_t> forced{0, 5, 1, 6};
   CHECK(test, fits && std::get<MaskResponseFrame>(*fits.value).forcedTokens == forced);
+
+  const MaskResponseFrame empty{
+      91, 7, {0xffffffffU, 0, 0xa5a5a5a5U}, {}};
+
+  const MaskResponseFrame nonempty{
+      91, 7, {0xffffffffU, 0, 0xa5a5a5a5U},
+      {1, 40, 1, 41, 2, 50}};
+
+  CHECK(test, roundTrip(empty) == empty);
+  CHECK(test, roundTrip(nonempty) == nonempty);
+
+  auto malformed = peer::serialize(nonempty);
+  storeU32(malformed, 36, 5);
+
+  const auto next = peer::serialize(empty);
+  malformed.insert(malformed.end(), next.begin(), next.end());
+
+  auto frames = parseAll(malformed, kLimits);
+  CHECK(test, frames.size() == 2);
+
+  const auto bad = decodeFrame(std::move(frames.at(0)), kLimits);
+  CHECK(test, !bad && !bad.value && bad.issue);
+
+  if (bad.issue) {
+    CHECK(test, bad.issue->failureClass ==
+                    FailureClass::RequestError);
+    CHECK(test, bad.issue->code ==
+                    IssueCode::InvalidPayloadLength);
+    CHECK(test, bad.issue->requestId == 91);
+  }
+
+  const auto good = decodeFrame(std::move(frames.at(1)), kLimits);
+  CHECK(test, good &&
+                  std::get<MaskResponseFrame>(*good.value) == empty);
 }
 
 void testInvalidLimitsAndOuterTruncation() {
@@ -1192,6 +1356,14 @@ void testInvalidLimitsAndOuterTruncation() {
   ProtocolIssue issue = parserIssue(claimsOneMore, kLimits);
   CHECK(test, issue.code == IssueCode::TruncatedFrame);
   CHECK(test, issue.failureClass == FailureClass::ProtocolFatal);
+
+  // A mask response truncated at the outer framing is fatal too.
+  auto maskClaimsOneMore =
+      peer::serialize(MaskResponseFrame{91, 7, {1}, {0, 5, 1, 6}});
+  storeU64(maskClaimsOneMore, 8, loadU64(maskClaimsOneMore, 8) + 1);
+  ProtocolIssue maskIssue = parserIssue(maskClaimsOneMore, kLimits);
+  CHECK(test, maskIssue.code == IssueCode::TruncatedFrame);
+  CHECK(test, maskIssue.failureClass == FailureClass::ProtocolFatal);
 }
 
 void testFuzzLikeInputsAndMutations() {
@@ -1283,8 +1455,11 @@ int main(int argc, char **argv) {
     testThinkingBudget();
     testBoundedArbitraryStatusJsonAndFrames();
     testFailureTaxonomy();
+    testDetachedLifecycleStatusRoundTrip();
+    testReadyIsOneStaticGenerationHandshake();
     testUnnamedRequestFailuresAreFatal();
     testInvalidLimitsAndOuterTruncation();
+
     testFuzzLikeInputsAndMutations();
   } catch (const std::exception &error) {
     ++failures;

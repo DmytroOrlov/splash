@@ -99,6 +99,14 @@ struct QwenLogicalLengths final {
   bool operator==(const QwenLogicalLengths &) const = default;
 };
 
+inline bool validQwenRestoreDestination(const QwenLogicalLengths &lengths,
+                                        uint32_t boundary, uint32_t stagedImageBoundary,
+                                        bool restoreDraft, uint32_t draftCapacity) noexcept {
+  return boundary >= stagedImageBoundary && lengths.targetTokens == boundary &&
+         (restoreDraft ? lengths.hasCompleteDraftWindow(draftCapacity) :
+                         lengths.draftLength == 0);
+}
+
 struct QwenLaneMetadata final {
   uint64_t requestId = 0;
   uint32_t activeParity = 0;
@@ -217,7 +225,8 @@ private:
                      std::shared_ptr<StateStaging> staging);
   QwenCompositeState(CompositeStateLayout layout, QwenLogicalLengths lengths,
                      std::shared_ptr<SlotFile> file,
-                     std::shared_ptr<SlotFile::Slot> disk);
+                     std::shared_ptr<SlotFile::Slot> disk,
+                     std::array<uint8_t, 32> payloadSha256);
   // Fills staging with one state (`stage`, which writes a state's slot
   // bytes there) and starts the write that carries it to disk; the ticket's
   // state() is the disk copy. Null when the quota cannot admit another
@@ -237,6 +246,7 @@ private:
   std::shared_ptr<SlotFile> file_;
   std::shared_ptr<StateStaging> staging_;
   std::shared_ptr<SlotFile::Slot> disk_;
+  std::array<uint8_t, 32> payloadSha256_{};
 
   friend class QwenStateStorage;
 };
@@ -383,7 +393,8 @@ public:
   // a state that read promotes is the read's bytes, codes as they came.
   [[nodiscard]] std::unique_ptr<StateRestore> beginRestore(
       uint32_t lane, const CompositeState &state, bool restoreDraftState,
-      std::function<void()> completion, std::function<void()> committed);
+      std::function<void()> completion, std::function<void()> committed,
+      std::function<bool(const QwenLogicalLengths &)> validate = {});
   // Takes back the disk copy of a state at `tokens` that an earlier process
   // recorded in a persistent tier's file. A cached state holds a complete
   // draft window, so its lengths follow from its boundary.

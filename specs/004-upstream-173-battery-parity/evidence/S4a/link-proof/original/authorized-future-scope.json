@@ -1,0 +1,22 @@
+[
+  "dev/tests/engine/ane_ffn_test.mm",
+  "dev/tests/engine/handoff_test.mm",
+  "dev/tests/engine/metal_backend_test.mm",
+  "dev/tests/engine/qwen_state_storage_test.mm",
+  "dev/tests/engine/slot_file_test.cpp",
+  "dev/tests/engine/weight_images_writer_test.cpp",
+  "dev/tests/engine/writer_authority_test.cpp",
+  "runtime/ane/Handoff.hpp",
+  "runtime/ane/Handoff.mm",
+  "runtime/ane/Program.hpp",
+  "runtime/ane/Program.mm",
+  "runtime/metal/MetalBackend.hpp",
+  "runtime/metal/MetalBackend.mm",
+  "runtime/model/QwenState.cpp",
+  "runtime/model/QwenState.hpp",
+  "runtime/model/Runtime.cpp",
+  "runtime/model/Runtime.hpp",
+  "runtime/model/WeightImages.cpp",
+  "runtime/model/WeightImages.hpp",
+  "runtime/ops/AneFfn.hpp"
+]

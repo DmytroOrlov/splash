@@ -1,0 +1,175 @@
+--- before/runtime/engine/Engine.hpp
++++ after/runtime/engine/Engine.hpp
+@@ -27,6 +27,17 @@
+ namespace splash::engine {
+ 
+ class ResourceDomainLease;
++
++namespace detail {
++// The deferred response must still name the same outstanding, live wait.
++[[nodiscard]] inline constexpr bool deferredMaskReplayEligible(
++    bool finalized, bool ending, std::optional<double> askedAt,
++    uint64_t currentWait, uint64_t queuedWait, double deadline,
++    double now, double maskTimeout) noexcept {
++  return !(finalized || ending || !askedAt || currentWait != queuedWait ||
++           deadline <= now || now >= *askedAt + maskTimeout);
++}
++} // namespace detail
+ 
+ // Prefill checkpoints sit at multiples of this many tokens
+ // (plannedCheckpoints) by default: two draft windows balance recovery
+--- before/runtime/engine/Engine.cpp
++++ after/runtime/engine/Engine.cpp
+@@ -430,12 +430,11 @@
+ 
+       const auto &active = found->second;
+ 
+-      if (active.finalized || active.pendingEnd ||
+-          !active.maskRequestedMilliseconds ||
+-          active.maskWaitSequence != mask.waitSequence ||
+-          active.request.deadlineMilliseconds <= now ||
+-          now >= *active.maskRequestedMilliseconds +
+-                     kMaskWaitMilliseconds)
++      if (!detail::deferredMaskReplayEligible(
++              active.finalized, active.pendingEnd.has_value(),
++              active.maskRequestedMilliseconds, active.maskWaitSequence,
++              mask.waitSequence, active.request.deadlineMilliseconds,
++              now, kMaskWaitMilliseconds))
+         continue;
+ 
+       provideMask(mask.requestId,
+--- before/dev/tests/engine/engine_commands_test.cpp
++++ after/dev/tests/engine/engine_commands_test.cpp
+@@ -1574,6 +1574,15 @@
+ }
+ 
+ void testDeferredWriterMaskCannotSatisfyASupersededWait() {
++  using splash::engine::detail::deferredMaskReplayEligible;
++  // Isolate the identity check: the newer wait is live, unanswered and
++  // unexpired. Only its sequence differs from the queued response's.
++  require(deferredMaskReplayEligible(false, false, 2.0, 11, 11, 10000, 7, 5000),
++          "the current live wait was refused");
++  require(!deferredMaskReplayEligible(false, false, 2.0, 11, 10, 10000, 7, 5000),
++          "a response for a superseded wait was eligible for replay");
++  require(!deferredMaskReplayEligible(false, false, std::nullopt, 11, 11, 10000, 7, 5000),
++          "a consumed wait was eligible for replay");
+   test::TestKvStorage storage(8, 4096, 4);
+   KvPool pool(storage, 0);
+   Cache cache(pool, nullptr, nullptr);
+--- before/dev/tests/engine/engine_disk_test.cpp
++++ after/dev/tests/engine/engine_disk_test.cpp
+@@ -23,6 +23,8 @@
+ #include <numeric>
+ #include <optional>
+ #include <utility>
++#include <tuple>
++#include <vector>
+ 
+ using namespace splash;
+ using namespace splash::engine;
+@@ -2455,11 +2457,15 @@
+             "the head was not written behind its request");
+   }
+ 
+-  // A separate controlled writer interval: queued WriteBehind work is not
+-  // issued, retimed or reordered while the writer owns the domain, and the
+-  // clean-stop flush is refused. The seam is a test stand-in, not a GPU or
+-  // ANE writer.
+-  {
++  // Compare the same real queue with and without a controlled writer at its
++  // actual first due time. The seam is not a GPU or ANE writer.
++  using Observation = std::tuple<std::optional<double>, uint32_t,
++      uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, size_t>;
++  using Trace = std::vector<std::pair<double, Observation>>;
++  using WriteOrder = std::vector<std::pair<uint32_t, WriteClass>>;
++  Trace referenceTrace;
++  WriteOrder referenceWrites;
++  for (const bool exclude : {false, true}) {
+     test::TestKvStorage storage{1024, 4096, 4};
+     KvPool pool{storage, 0};
+     test::TestKvTier tier(true);
+@@ -2483,27 +2489,64 @@
+     tickUntil(engine, now, [&] { return idle(engine); }, "the controlled request did not finish");
+     const WriteBehindSnapshot before = engine.snapshot().writeBehind;
+     require(before.waiting == 2, "the controlled writer fixture queued no head and replay point");
+-    const uint64_t durableBefore = before.durable;
+-    const uint64_t demotionsBefore = tier.demotions;
+-    const double due = now + WriteBehind::kDelayMilliseconds;
+-    writer.active = true;
+-    require(!engine.flushRestorePoints(),
+-            "a clean-stop flush ran while the writer held authority");
+-    static_cast<void>(engine.tick(due));
+-    const WriteBehindSnapshot during = engine.snapshot().writeBehind;
+-    require(during.waiting == before.waiting && during.durable == durableBefore &&
+-                tier.demotions == demotionsBefore,
+-            "retained write work ran or was reordered under writer authority");
+-    require(!engine.nextWakeupMilliseconds(),
+-            "a retained write wakeup escaped the writer interval");
+-    writer.active = false;
+-    static_cast<void>(engine.tick(due));
++    const auto observe = [&]() -> Observation {
++      const auto wb = persistence.snapshot();
++      const auto cached = cache.snapshot();
++      return {persistence.nextWakeup(), wb.waiting, wb.durable,
++              wb.unneeded, wb.refused, cached.stateCache.diskBytes,
++              cached.stateCache.publications, cached.kvTier.usedBytes,
++              tier.writes.size()};
++    };
++    const auto queuedDue = persistence.nextWakeup();
++    require(queuedDue && *queuedDue > now + 1,
++            "the actual queued deadline was not in the future");
++    const double due = *queuedDue;
++    const Observation beforeDue = observe();
++    const size_t writesBefore = tier.writes.size();
++    const uint64_t diskBefore = cache.snapshot().stateCache.diskBytes;
++    now = due - 1;
++    static_cast<void>(engine.tick(now));
++    require(observe() == beforeDue && cache.retainedIoIdle(),
++            "queued work ran before its actual due time");
++    Trace trace{{now, observe()}};
++    if (exclude) {
++      writer.active = true;
++      require(!engine.flushRestorePoints(),
++              "a clean-stop flush ran while the writer held authority");
++      static_cast<void>(engine.tick(due));
++      require(observe() == beforeDue && persistence.nextWakeup() == queuedDue &&
++                  cache.retainedIoIdle(),
++              "writer exclusion changed due time, accounting or issued IO");
++      require(!engine.nextWakeupMilliseconds(),
++              "a retained write wakeup escaped the writer interval");
++      writer.active = false;
++    }
+     now = due;
+-    tickBesideALaneAhead(engine, tier, now, [&] { return engine.snapshot().writeBehind.durable == 2; });
+-    require(engine.snapshot().writeBehind.waiting == 0 &&
+-                engine.snapshot().writeBehind.durable == 2 &&
+-                tier.demotions > demotionsBefore,
+-            "the deferred work did not run at its original due time after retirement");
++    static_cast<void>(engine.tick(now));
++    require(tier.writes.size() > writesBefore ||
++                cache.snapshot().stateCache.diskBytes > diskBefore,
++            "no original work started on the due tick after retirement");
++    trace.emplace_back(now, observe());
++    for (uint32_t step = 0; step < 256 && persistence.snapshot().durable != 2; ++step) {
++      tier.complete();
++      now = std::max(now + 1, persistence.nextWakeup().value_or(now + 1));
++      static_cast<void>(engine.tick(now));
++      trace.emplace_back(now, observe());
++    }
++    require(persistence.snapshot().waiting == 0 && persistence.snapshot().durable == 2 &&
++                persistence.snapshot().unneeded == 0 && persistence.snapshot().refused == 0 &&
++                tier.writes.size() > writesBefore,
++            "the original queued work did not finish");
++    WriteOrder writes;
++    for (const auto &write : tier.writes)
++      writes.emplace_back(write.page, write.write);
++    if (exclude) {
++      require(trace == referenceTrace && writes == referenceWrites,
++              "writer exclusion changed actual deadline/publication progress or write order");
++    } else {
++      referenceTrace = std::move(trace);
++      referenceWrites = std::move(writes);
++    }
+   }
+ }
+ 

@@ -1,0 +1,10 @@
+{
+  "checkout/app/Tests/SplashTests/DrawerTests.swift": "30b25259d53d564b808bc48ae6f10b09c39729f69079ff99a26c78518c4841a3",
+  "before/app/Tests/SplashTests/DrawerTests.swift": "1be0cb9d548bc8377775285cb9fd1a5918fba5ea9d3e068e5408711f83186e4c",
+  "checkout/specs/004-upstream-173-battery-parity/evidence/S5/source-manifest-after-R015-drawer.json": "2378e128405a707e302a62fc1902b326cbc6776d77078c5101058dc18e6ad2b7",
+  "checkout/specs/004-upstream-173-battery-parity/evidence/S5/R015-drawer-correction.json": "7d09454a4c276d6757210f09b5805fa9df68354dc8afe993a0f133d9a125f3fc",
+  "swift-drawer.log": "3c98d4cd2bdfaa44a375482710247c9e7cb456731b030d3c471f3d58e53c7326",
+  "outcome.json": "9d57389f0c3ff000a51f274a05661fba1235fee56aac61f711f985462de5e488",
+  "stdout.log": "9d57389f0c3ff000a51f274a05661fba1235fee56aac61f711f985462de5e488",
+  "stderr.log": "4ed77719cbf497b5971b999c1ff1b000298c37721cf5a33085dce37f3377c534"
+}

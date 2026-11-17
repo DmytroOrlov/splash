@@ -1,0 +1,638 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 4] SwiftTerm
+[7 / 9] SplashTests-product
+warning: missing creator for mutated node: ('/Users/do/git/splash/app/.build/out/Products/Debug/SwiftTerm_SwiftTerm.bundle/Contents/MacOS')
+Build complete! (0,71 sec)
+Test Suite 'All tests' started at 2026-11-27 13:12:25.929.
+Test Suite 'All tests' passed at 2026-11-27 13:12:25.936.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+➜ Suite AppFlowTests skipped.
+➜ Test thisMacIsSupportedAndGetsSuggestions() skipped.
+➜ Test aModelInstallsStartsServesAndStops() skipped.
+➜ Test switchingStopsOneModelAndStartsTheNext() skipped.
+➜ Test modelFilesOnThisMacStartAndAnswer() skipped.
+➜ Test aStartThatFailsSaysWhy() skipped.
+➜ Test aBusyPortFailsAtOnce() skipped.
+➜ Test quittingStopsEverythingAndStartsNothing() skipped.
+➜ Test aRelaunchStopsTheServerACrashLeftBehind() skipped.
+➜ Test aDownloadReportsProgressCancelsAndResumes() skipped.
+◇ Suite ChatContextFlowTests started.
+◇ Test aPromptTheContextCannotHoldStaysAndANewChatSendsIt() started.
+✔ Test aPromptTheContextCannotHoldStaysAndANewChatSendsIt() passed after 1.450 seconds.
+◇ Test aDraftItsChatCanHoldStaysAsANewChatOpens() started.
+✔ Test aDraftItsChatCanHoldStaysAsANewChatOpens() passed after 1.353 seconds.
+◇ Test aDraftGoesWithANewChatWithAnImageStillBeingEncoded() started.
+✔ Test aDraftGoesWithANewChatWithAnImageStillBeingEncoded() passed after 1.063 seconds.
+◇ Test deletingAChatForgetsItsDraft() started.
+✔ Test deletingAChatForgetsItsDraft() passed after 0.730 seconds.
+◇ Test aPromptInsideTheReplyAllowanceStillGoes() started.
+✔ Test aPromptInsideTheReplyAllowanceStillGoes() passed after 1.069 seconds.
+◇ Test aFailedOrSlowCountHoldsNothingBack() started.
+✔ Test aFailedOrSlowCountHoldsNothingBack() passed after 1.614 seconds.
+◇ Test sendWaitsForAnImageStillBeingAttached() started.
+✔ Test sendWaitsForAnImageStillBeingAttached() passed after 0.775 seconds.
+◇ Test aPDFGoesAsAFileWithinTheModelsLimits() started.
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+✔ Test aPDFGoesAsAFileWithinTheModelsLimits() passed after 0.833 seconds.
+◇ Test aRefusedMessageGoesBackToTheComposer() started.
+✔ Test aRefusedMessageGoesBackToTheComposer() passed after 0.860 seconds.
+◇ Test aNewChatsFirstMessageStaysInTheComposerUntilTheServerTakesIt() started.
+✔ Test aNewChatsFirstMessageStaysInTheComposerUntilTheServerTakesIt() passed after 0.863 seconds.
+◇ Test aFirstMessageHeldIsStoppedOrTakenWhereverTheWindowIs() started.
+✔ Test aFirstMessageHeldIsStoppedOrTakenWhereverTheWindowIs() passed after 0.795 seconds.
+◇ Test aQuitWhileTheServerHoldsAFirstMessageWritesNoChat() started.
+✔ Test aQuitWhileTheServerHoldsAFirstMessageWritesNoChat() passed after 0.732 seconds.
+◇ Test aQuitWhileTheServerHoldsALaterMessageKeepsItInItsChat() started.
+✔ Test aQuitWhileTheServerHoldsALaterMessageKeepsItInItsChat() passed after 0.761 seconds.
+◇ Test aLaterMessageStoppedBeforeTheServerTakesItGoesBack() started.
+✔ Test aLaterMessageStoppedBeforeTheServerTakesItGoesBack() passed after 0.767 seconds.
+◇ Test aMessageThatComesBackOnceAnotherChatIsOpenOpensItsChat() started.
+✔ Test aMessageThatComesBackOnceAnotherChatIsOpenOpensItsChat() passed after 0.860 seconds.
+◇ Test theRingStaysAsChatsOpen() started.
+✔ Test theRingStaysAsChatsOpen() passed after 1.412 seconds.
+✔ Suite ChatContextFlowTests passed after 15.946 seconds.
+◇ Suite ChatContextTests started.
+◇ Test theRingFillsAndWarnsAsThePromptGrows() started.
+✔ Test theRingFillsAndWarnsAsThePromptGrows() passed after 0.001 seconds.
+◇ Test countsTheSameImagesHistoryAndReasoningAsGeneration() started.
+✔ Test countsTheSameImagesHistoryAndReasoningAsGeneration() passed after 0.002 seconds.
+◇ Test aCountBelongsToItsPrompt() started.
+✔ Test aCountBelongsToItsPrompt() passed after 0.022 seconds.
+◇ Test anOldCountCannotReplaceANewerPromptsCount() started.
+✔ Test anOldCountCannotReplaceANewerPromptsCount() passed after 0.125 seconds.
+◇ Test typingWaitsAndAFailedCountLeavesNone() started.
+✔ Test typingWaitsAndAFailedCountLeavesNone() passed after 0.983 seconds.
+◇ Test theRingKeepsTheLastCountOfItsConversation() started.
+✔ Test theRingKeepsTheLastCountOfItsConversation() passed after 0.042 seconds.
+◇ Test eachConversationKeepsItsLastCount() started.
+✔ Test eachConversationKeepsItsLastCount() passed after 0.045 seconds.
+◇ Test validatesCountResponsesAndSurfacesServerErrors() started.
+✔ Test validatesCountResponsesAndSurfacesServerErrors() passed after 0.004 seconds.
+✔ Suite ChatContextTests passed after 1.227 seconds.
+◇ Suite ChatScreenTests started.
+◇ Test theComposersWordsChangeInPlaceAsTheServerStops() started.
+✔ Test theComposersWordsChangeInPlaceAsTheServerStops() passed after 11.732 seconds.
+◇ Test theComposersMarkMovesWithItsWords() started.
+✔ Test theComposersMarkMovesWithItsWords() passed after 11.182 seconds.
+◇ Test sendMovesWithTheComposer() started.
+✔ Test sendMovesWithTheComposer() passed after 12.269 seconds.
+◇ Test aFirstMessageTheServerRefusesLeavesTheWindowAsItWas() started.
+✔ Test aFirstMessageTheServerRefusesLeavesTheWindowAsItWas() passed after 23.621 seconds.
+◇ Test aNewChatsTextKeepsItsPlaceAsWhatIsOverItComesAndGoes() started.
+✔ Test aNewChatsTextKeepsItsPlaceAsWhatIsOverItComesAndGoes() passed after 13.719 seconds.
+◇ Test whatTheComposerHeldGoesAtOnceAsItsChatOpens() started.
+✔ Test whatTheComposerHeldGoesAtOnceAsItsChatOpens() passed after 10.775 seconds.
+◇ Test theReasonComesBackWithTheComposer() started.
+✔ Test theReasonComesBackWithTheComposer() passed after 11.103 seconds.
+◇ Test theTitleFadesInAtItsPlaceAsItsChatOpens() started.
+✘ Test theTitleFadesInAtItsPlaceAsItsChatOpens() recorded an issue at ChatScreenTests.swift:450:9: Expectation failed: frames.allSatisfy { $0.astray == 0 }
+↳ pixels inked where the title is not once still, per frame: [(ms: 0, astray: 0), (ms: 125, astray: 0), (ms: 246, astray: 0), (ms: 371, astray: 0), (ms: 492, astray: 0), (ms: 616, astray: 0), (ms: 741, astray: 0), (ms: 873, astray: 2)]
+↳ frames.allSatisfy { $0.astray == 0 } → <not evaluated>
+✘ Test theTitleFadesInAtItsPlaceAsItsChatOpens() failed after 10.655 seconds with 1 issue.
+↳ /// The chat's title fades in at its place as its chat opens: every frame the window draws
+↳ /// once the server has taken a new chat's first message has ink in the toolbar only where the
+↳ /// title, its separator and its chevron are once still, after the sidebar's divider. Fading in
+↳ /// on one animation with the room the toolbar gives it, it came some points from its place and
+↳ /// cut short, its chevron over its words, and slid to its place as it showed.
+◇ Test theComposerIsAsTallAsWhatItHoldsAsItsChatOpens() started.
+✔ Test theComposerIsAsTallAsWhatItHoldsAsItsChatOpens() passed after 10.705 seconds.
+◇ Test aNewChatTakesTheTranscriptAwayAtOnce() started.
+✔ Test aNewChatTakesTheTranscriptAwayAtOnce() passed after 3.656 seconds.
+◇ Test theListsRowsNeverDrawOverEachOther() started.
+✔ Test theListsRowsNeverDrawOverEachOther() passed after 15.975 seconds.
+◇ Test theTitleShowsAsTheChatShowsInAnOpenWindow() started.
+✔ Test theTitleShowsAsTheChatShowsInAnOpenWindow() passed after 12.173 seconds.
+◇ Test aLongTitleLeavesTheToolbarsButtons() started.
+✔ Test aLongTitleLeavesTheToolbarsButtons() passed after 10.065 seconds.
+✘ Suite ChatScreenTests failed after 157.637 seconds with 1 issue.
+↳ /// The Chat's motion, frame by frame: what its window draws as its composer, its transcript and its
+↳ /// list change.
+➜ Suite FirstMessagePictures skipped.
+➜ Test aRefusalAStopAndATakeFrameByFrame() skipped.
+◇ Suite ChatStoreTests started.
+◇ Test the160AppReadsTheChatsThisOneWrites() started.
+✔ Test the160AppReadsTheChatsThisOneWrites() passed after 0.020 seconds.
+◇ Test aRefusedMessageGoesBackBeforeWhatWasTypedSince() started.
+✔ Test aRefusedMessageGoesBackBeforeWhatWasTypedSince() passed after 0.008 seconds.
+◇ Test aRefusalTakesBackItsMessageAndKeepsWhatChangedMeanwhile() started.
+✔ Test aRefusalTakesBackItsMessageAndKeepsWhatChangedMeanwhile() passed after 0.157 seconds.
+◇ Test aRefusalAfterADeleteLeavesTheChatDeleted() started.
+✔ Test aRefusalAfterADeleteLeavesTheChatDeleted() passed after 0.456 seconds.
+◇ Test aRefusedRetryGivesTheEarlierAnswerBack() started.
+✔ Test aRefusedRetryGivesTheEarlierAnswerBack() passed after 0.156 seconds.
+◇ Test aNewChatIsNoChatUntilTheServerTakesItsFirstMessage() started.
+✔ Test aNewChatIsNoChatUntilTheServerTakesItsFirstMessage() passed after 0.168 seconds.
+◇ Test aNewChatIsKeptOnceTheServerStartsItsResponse() started.
+✔ Test aNewChatIsKeptOnceTheServerStartsItsResponse() passed after 0.145 seconds.
+◇ Test aNewChatTheServerNeverAnswersWasNeverKept() started.
+✔ Test aNewChatTheServerNeverAnswersWasNeverKept() passed after 0.151 seconds.
+◇ Test aFailureOnceTheServerTookItStaysInTheChat() started.
+✔ Test aFailureOnceTheServerTookItStaysInTheChat() passed after 0.121 seconds.
+◇ Test aFirstMessageStoppedBeforeTheServerTakesItLeavesNoChat() started.
+✔ Test aFirstMessageStoppedBeforeTheServerTakesItLeavesNoChat() passed after 0.119 seconds.
+◇ Test anotherChatOpenedMeanwhileStaysOpen() started.
+✔ Test anotherChatOpenedMeanwhileStaysOpen() passed after 0.186 seconds.
+◇ Test aFirstMessageThatComesBackOpensTheNewChat() started.
+✔ Test aFirstMessageThatComesBackOpensTheNewChat() passed after 0.195 seconds.
+◇ Test aLaterMessageThatComesBackOpensItsChat() started.
+✔ Test aLaterMessageThatComesBackOpensItsChat() passed after 0.303 seconds.
+◇ Test anAnswerAskedAgainOpensItsChatOnlyToSayWhy() started.
+✔ Test anAnswerAskedAgainOpensItsChatOnlyToSayWhy() passed after 0.196 seconds.
+◇ Test aLaterMessageChangesNothingKeptUntilTheServerTakesIt() started.
+✔ Test aLaterMessageChangesNothingKeptUntilTheServerTakesIt() passed after 0.313 seconds.
+✔ Suite ChatStoreTests passed after 2.700 seconds.
+◇ Suite ComposerTests started.
+◇ Test theComposerKeepsWhatTheInputMethodComposes() started.
+✔ Test theComposerKeepsWhatTheInputMethodComposes() passed after 0.123 seconds.
+◇ Test theComposerTakesTheKeyboardBackFromTheDrawer() started.
+✔ Test theComposerTakesTheKeyboardBackFromTheDrawer() passed after 0.201 seconds.
+◇ Test anotherChatTakesTheEditsToUndoAway() started.
+✔ Test anotherChatTakesTheEditsToUndoAway() passed after 0.136 seconds.
+◇ Test aNewChatKeepsTheComposer() started.
+✔ Test aNewChatKeepsTheComposer() passed after 0.116 seconds.
+◇ Test aNewChatMovesTheWholeComposer() started.
+✔ Test aNewChatMovesTheWholeComposer() passed after 0.563 seconds.
+◇ Test theComposersControlsChangeWithTheServerAsOne() started.
+The row's controls before [Range(22..<46), Range(62..<128), Range(138..<141), Range(151..<249), Range(258..<285), Range(294..<298), Range(307..<320), Range(329..<350), Range(359..<382), Range(399..<412), Range(1206..<1262)], at the start [Range(22..<46), Range(62..<128), Range(144..<157), Range(1206..<1262)], settled [Range(19..<40), Range(85..<109), Range(125..<191), Range(207..<220), Range(1064..<1150), Range(1163..<1176), Range(1206..<1262)]
+Attach Images at 19..<40: changes 0.038355129135269964, at the start 0.042999076804826175 from its end
+the mark at 85..<109: changes 0.051559851592982237, at the start 0.051615303211696696 from its end
+the model's name at 125..<191: changes 0.04142590898154961, at the start 0.04313681018773955 from its end
+the chevron at 207..<220: changes 0.05082264143782548, at the start 0.03787996894560562 from its end
+Thinking at 1064..<1150: changes 0.04236829107222975, at the start 0.04236829107222975 from its end
+✔ Test theComposersControlsChangeWithTheServerAsOne() passed after 13.240 seconds.
+◇ Test imagesAttachAwayFromTheMainThreadInTheirOrder() started.
+✔ Test imagesAttachAwayFromTheMainThreadInTheirOrder() passed after 1.460 seconds.
+◇ Test theFieldIsAsTallAsItsTextWhenItShows() started.
+✔ Test theFieldIsAsTallAsItsTextWhenItShows() passed after 0.102 seconds.
+◇ Test aRingFillsItsFractionClockwiseFromTheTop() started.
+✔ Test aRingFillsItsFractionClockwiseFromTheTop() passed after 0.014 seconds.
+✔ Suite ComposerTests passed after 15.959 seconds.
+◇ Suite DraftTests started.
+◇ Test draftsComeBackAsTheAppOpensAgain() started.
+✔ Test draftsComeBackAsTheAppOpensAgain() passed after 1.413 seconds.
+◇ Test aNewInstallsDraftIsKeptUntilCleared() started.
+✔ Test aNewInstallsDraftIsKeptUntilCleared() passed after 0.003 seconds.
+◇ Test theLaunchForgetsADraftWhoseChatIsGone() started.
+✔ Test theLaunchForgetsADraftWhoseChatIsGone() passed after 5.546 seconds.
+◇ Test theLaunchKeepsADraftWhoseChatCannotBeRead() started.
+✔ Test theLaunchKeepsADraftWhoseChatCannotBeRead() passed after 5.425 seconds.
+✔ Suite DraftTests passed after 12.388 seconds.
+◇ Suite DrawerTests started.
+◇ Test closingATerminalEndsItsShellAndWhatItRuns() started.
+✔ Test closingATerminalEndsItsShellAndWhatItRuns() passed after 0.063 seconds.
+◇ Test closingATabPicksTheOneAfterOrBefore() started.
+✔ Test closingATabPicksTheOneAfterOrBefore() passed after 0.042 seconds.
+◇ Test theDrawerStartsATerminalOnlyWhereItHasNone() started.
+✔ Test theDrawerStartsATerminalOnlyWhereItHasNone() passed after 0.012 seconds.
+◇ Test showLogOpensTheDrawerOnThatLog() started.
+✔ Test showLogOpensTheDrawerOnThatLog() passed after 0.002 seconds.
+◇ Test aTerminalsMasterStaysWithTheApp() started.
+✔ Test aTerminalsMasterStaysWithTheApp() passed after 0.047 seconds.
+◇ Test optionTypesWhatTheLayoutGives() started.
+✔ Test optionTypesWhatTheLayoutGives() passed after 0.079 seconds.
+◇ Test aTerminalRunsAProgramWhileOneHasIt() started.
+✔ Test aTerminalRunsAProgramWhileOneHasIt() passed after 0.041 seconds.
+◇ Test closingTheLastTerminalClosesTheDrawer() started.
+✔ Test closingTheLastTerminalClosesTheDrawer() passed after 0.019 seconds.
+◇ Test aShellThatExitsCleanlyTakesItsTab() started.
+✔ Test aShellThatExitsCleanlyTakesItsTab() passed after 0.039 seconds.
+◇ Test aLineTypedAsATerminalStartsShowsOnceAtThePrompt() started.
+✔ Test aLineTypedAsATerminalStartsShowsOnceAtThePrompt() passed after 0.032 seconds.
+◇ Test quittingEndsEveryShell() started.
+✔ Test quittingEndsEveryShell() passed after 0.040 seconds.
+◇ Test theTerminalsGetTheAppsEnvironmentWithoutTheServersKey() started.
+✔ Test theTerminalsGetTheAppsEnvironmentWithoutTheServersKey() passed after 0.001 seconds.
+◇ Test theProgramsKeepTheirDataInTheAppsHome() started.
+✔ Test theProgramsKeepTheirDataInTheAppsHome() passed after 0.001 seconds.
+◇ Test theProgramsGetTheLoginShellsHuggingFaceSettings() started.
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:244:9: Expectation failed: settings == ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                             "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"]
+↳ settings == ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                               "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"] → false
+↳   settings → [:]
+↳   ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                                 "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"] → ["HUGGINGFACE_HUB_VERBOSITY": "info", "HUGGING_FACE_HUB_TOKEN": "hf_fake", "HF_HUB_CACHE": "/Volumes/Models/hub", "XDG_CACHE_HOME": "/Volumes/Cache"]
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:248:9: Expectation failed: runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" && runtime.environment["OTHER"] == nil
+↳ runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" && runtime.environment["OTHER"] == nil → false
+↳   runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" → false
+↳   runtime.environment["OTHER"] == nil → <not evaluated>
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() failed after 5.692 seconds with 2 issues.
+↳ /// The programs the app runs get the Hugging Face settings of the user's login shell, as its
+↳ /// startup files make them, an app getting none: the variables the app takes alone, whatever
+↳ /// else the shell prints; none from a shell that doesn't answer in time. No other variable
+↳ /// leaves the shell, whatever its value holds.
+◇ Test aTerminalRunsTheLoginShellOrElseSHELLOrZsh() started.
+✔ Test aTerminalRunsTheLoginShellOrElseSHELLOrZsh() passed after 0.001 seconds.
+◇ Test whatTheAppStartsEndsOnSIGTERM() started.
+✔ Test whatTheAppStartsEndsOnSIGTERM() passed after 0.023 seconds.
+◇ Test closingTheDrawerKeepsItsTerminalsSize() started.
+✔ Test closingTheDrawerKeepsItsTerminalsSize() passed after 2.232 seconds.
+◇ Test theTerminalShownHasTheKeyboardAndWhatHidesGivesItUp() started.
+✔ Test theTerminalShownHasTheKeyboardAndWhatHidesGivesItUp() passed after 0.238 seconds.
+◇ Test theDrawerHasTheKeyboardOnlyWhereItsViewsOrNothingHaveIt() started.
+✔ Test theDrawerHasTheKeyboardOnlyWhereItsViewsOrNothingHaveIt() passed after 0.074 seconds.
+◇ Test findShowsTheFindBarOfTheLogTheDrawerShows() started.
+✔ Test findShowsTheFindBarOfTheLogTheDrawerShows() passed after 0.108 seconds.
+◇ Test aLogShowsTheLinesOfItsLast512KBThenWhatIsWritten() started.
+✔ Test aLogShowsTheLinesOfItsLast512KBThenWhatIsWritten() passed after 1.015 seconds.
+◇ Test aCharacterWrittenInTwoPartsShowsWhole() started.
+✔ Test aCharacterWrittenInTwoPartsShowsWhole() passed after 0.069 seconds.
+◇ Test aLogReadInPartsGivesWholeLines() started.
+✔ Test aLogReadInPartsGivesWholeLines() passed after 0.001 seconds.
+◇ Test aLogTailGivesEachLineOnceItEnds() started.
+✔ Test aLogTailGivesEachLineOnceItEnds() passed after 0.043 seconds.
+◇ Test aStartsLogGoesOnUnderTheStartsBeforeIt() started.
+✔ Test aStartsLogGoesOnUnderTheStartsBeforeIt() passed after 0.022 seconds.
+◇ Test aStartReadsOnlyTheEndOfALongLog() started.
+✔ Test aStartReadsOnlyTheEndOfALongLog() passed after 0.008 seconds.
+◇ Test aLogKeepsAtMostTheLinesOfItsLast512KCharactersAsItGrows() started.
+✔ Test aLogKeepsAtMostTheLinesOfItsLast512KCharactersAsItGrows() passed after 1.019 seconds.
+◇ Test aLogAtItsEndShowsEachLineThereAsItIsWritten() started.
+✔ Test aLogAtItsEndShowsEachLineThereAsItIsWritten() passed after 0.132 seconds.
+◇ Test aLogScrolledUpStaysWhereItIsAsLinesAreWritten() started.
+✔ Test aLogScrolledUpStaysWhereItIsAsLinesAreWritten() passed after 0.137 seconds.
+◇ Test aLogScrolledUpStaysOnItsLinesAsTheOldestGo() started.
+✔ Test aLogScrolledUpStaysOnItsLinesAsTheOldestGo() passed after 0.969 seconds.
+◇ Test aLogWrittenAgainFromItsStartShowsOnlyWhatIsNew() started.
+✔ Test aLogWrittenAgainFromItsStartShowsOnlyWhatIsNew() passed after 0.063 seconds.
+◇ Test aLogNotWrittenYetShowsWhatIsWrittenOnceItIs() started.
+✔ Test aLogNotWrittenYetShowsWhatIsWrittenOnceItIs() passed after 0.038 seconds.
+◇ Test findShowsTheFindBarOfTheLogWithTheKeyboard() started.
+✔ Test findShowsTheFindBarOfTheLogWithTheKeyboard() passed after 0.030 seconds.
+◇ Test theDrawerSlidesWithWhatIsAboveItAndInIt() started.
+✔ Test theDrawerSlidesWithWhatIsAboveItAndInIt() passed after 14.865 seconds.
+◇ Test theTabPickedShowsPastTheTabsThatFillTheDrawer() started.
+✔ Test theTabPickedShowsPastTheTabsThatFillTheDrawer() passed after 0.344 seconds.
+✘ Suite DrawerTests failed after 27.558 seconds with 2 issues.
+↳ /// The drawer's terminals and logs, as its tabs, the menus and the app's end drive them; each
+↳ /// terminal runs `Shell.bare`.
+◇ Suite MainViewTests started.
+◇ Test theSidebarIsKeptFromOneLaunchToTheNext() started.
+✔ Test theSidebarIsKeptFromOneLaunchToTheNext() passed after 0.012 seconds.
+◇ Test hidingTheSidebarTakesTheKeyboardFromIt() started.
+✔ Test hidingTheSidebarTakesTheKeyboardFromIt() passed after 0.038 seconds.
+◇ Test theServerButtonSaysWhatTheServerDoes() started.
+✔ Test theServerButtonSaysWhatTheServerDoes() passed after 3.740 seconds.
+◇ Test aRequestIsOneRowFromItsStartToItsEnd() started.
+✔ Test aRequestIsOneRowFromItsStartToItsEnd() passed after 5.287 seconds.
+◇ Test thePanelsModelRowsComeAndGoAtOnce() started.
+✔ Test thePanelsModelRowsComeAndGoAtOnce() passed after 12.788 seconds.
+✔ Suite MainViewTests passed after 21.868 seconds.
+◇ Suite QuitTests started.
+◇ Test aQuitCostsWhatItCutsOff() started.
+✔ Test aQuitCostsWhatItCutsOff() passed after 0.051 seconds.
+◇ Test onlyTheUsersQuitAsks() started.
+✔ Test onlyTheUsersQuitAsks() passed after 0.018 seconds.
+◇ Test aQuitCutsOffTheRequestsTheStatusSays() started.
+✔ Test aQuitCutsOffTheRequestsTheStatusSays() passed after 6.127 seconds.
+✔ Suite QuitTests passed after 6.198 seconds.
+◇ Suite ServerScreenTests started.
+◇ Test aFailedStartLeavesNothingRunningUntilTriedAgain() started.
+✔ Test aFailedStartLeavesNothingRunningUntilTriedAgain() passed after 5.774 seconds.
+◇ Test aModelBeingDeletedDoesNotStartWhileOthersDo() started.
+✔ Test aModelBeingDeletedDoesNotStartWhileOthersDo() passed after 6.038 seconds.
+◇ Test aRequestsRowFollowsTheEngineBackAndEndsWithItsStatus() started.
+✔ Test aRequestsRowFollowsTheEngineBackAndEndsWithItsStatus() passed after 12.698 seconds.
+◇ Test aFailureLineThatNamesARequestEndsItsRow() started.
+✔ Test aFailureLineThatNamesARequestEndsItsRow() passed after 0.002 seconds.
+◇ Test theRequestsRowCountsTheRequestsAnswered() started.
+✔ Test theRequestsRowCountsTheRequestsAnswered() passed after 0.001 seconds.
+◇ Test modelFilesThatFailStartAgainWithoutTheirProjectorAndDraft() started.
+✔ Test modelFilesThatFailStartAgainWithoutTheirProjectorAndDraft() passed after 5.612 seconds.
+◇ Test theServerScrolledShowsNothingUnderTheToolbar() started.
+✔ Test theServerScrolledShowsNothingUnderTheToolbar() passed after 9.094 seconds.
+◇ Test aSwitchChangesTheControlBarAtOnce() started.
+✔ Test aSwitchChangesTheControlBarAtOnce() passed after 10.732 seconds.
+◇ Test pickingAnotherFamilyMovesNothingAboveItsOptions() started.
+✔ Test pickingAnotherFamilyMovesNothingAboveItsOptions() passed after 10.003 seconds.
+◇ Test aModelsPhraseChangesInPlace() started.
+✔ Test aModelsPhraseChangesInPlace() passed after 9.126 seconds.
+◇ Test anOptionsValueChangesAtOnce() started.
+✔ Test anOptionsValueChangesAtOnce() passed after 10.484 seconds.
+◇ Test anOptionsWarningComesAndGoesAsARowDoes() started.
+✔ Test anOptionsWarningComesAndGoesAsARowDoes() passed after 11.771 seconds.
+◇ Test theSSDCacheOffSaysWhyWhileTheModelRuns(_:) started.
+◇ Test case passing 1 argument appearance → NSAppearanceName(rawValue: "NSAppearanceNameAqua") to theSSDCacheOffSaysWhyWhileTheModelRuns(_:) started.
+◇ Test case passing 1 argument appearance → NSAppearanceName(rawValue: "NSAppearanceNameDarkAqua") to theSSDCacheOffSaysWhyWhileTheModelRuns(_:) started.
+✔ Test theSSDCacheOffSaysWhyWhileTheModelRuns(_:) with 2 test cases passed after 54.951 seconds.
+◇ Test restoreDefaultsComingAndGoingMovesNothing() started.
+✔ Test restoreDefaultsComingAndGoingMovesNothing() passed after 10.769 seconds.
+◇ Test aNoticeGoingAboveMovesNothingInView() started.
+✔ Test aNoticeGoingAboveMovesNothingInView() passed after 12.423 seconds.
+◇ Test aSectionsCardComesOnceThereIsRoom() started.
+✔ Test aSectionsCardComesOnceThereIsRoom() passed after 9.555 seconds.
+◇ Test theFirstDownloadsSuggestionGoesAtOnce() started.
+✔ Test theFirstDownloadsSuggestionGoesAtOnce() passed after 9.535 seconds.
+◇ Test openingAdvancedAtThePagesEndMovesNothingUp() started.
+✔ Test openingAdvancedAtThePagesEndMovesNothingUp() passed after 13.143 seconds.
+◇ Test closingAdvancedWhileItUnfoldsEndsTheScroll() started.
+✔ Test closingAdvancedWhileItUnfoldsEndsTheScroll() passed after 2.738 seconds.
+◇ Test aLabeledButtonMovesWithItsRowAsOne() started.
+✔ Test aLabeledButtonMovesWithItsRowAsOne() passed after 3.688 seconds.
+✔ Suite ServerScreenTests passed after 208.150 seconds.
+➜ Suite ServerPictures skipped.
+➜ Test atItsTopAndScrolled() skipped.
+➜ Suite ServerSwitchPictures skipped.
+➜ Test aSwitchFrameByFrame() skipped.
+◇ Suite CatalogTests started.
+◇ Test parsesDataLinesOnly() started.
+✔ Test parsesDataLinesOnly() passed after 0.001 seconds.
+◇ Test suggestsTheLargestVariantTheMacHasMemoryFor() started.
+✔ Test suggestsTheLargestVariantTheMacHasMemoryFor() passed after 0.001 seconds.
+◇ Test namesModels() started.
+✔ Test namesModels() passed after 0.001 seconds.
+◇ Test measuresModelFilesOnThisMac() started.
+✔ Test measuresModelFilesOnThisMac() passed after 0.002 seconds.
+✔ Suite CatalogTests passed after 0.002 seconds.
+◇ Suite ServeSettingsTests started.
+◇ Test defaultsServeOfflineOnThePort() started.
+✔ Test defaultsServeOfflineOnThePort() passed after 0.001 seconds.
+◇ Test servesFilesOnThisMacUnderANameTheServerTakes() started.
+✔ Test servesFilesOnThisMacUnderANameTheServerTakes() passed after 0.001 seconds.
+◇ Test passesTheOptionsSetInTheTablesOrder() started.
+✔ Test passesTheOptionsSetInTheTablesOrder() passed after 0.001 seconds.
+◇ Test passesTheModelFilesOwnProjectorAndDraft() started.
+✔ Test passesTheModelFilesOwnProjectorAndDraft() passed after 0.001 seconds.
+◇ Test givesOtherDevicesThisMacsLocalName() started.
+✔ Test givesOtherDevicesThisMacsLocalName() passed after 0.001 seconds.
+◇ Test leavesOutOptionsTheOthersLeaveNoEffect() started.
+✔ Test leavesOutOptionsTheOthersLeaveNoEffect() passed after 0.001 seconds.
+◇ Test aDimmedOptionSaysWhatItNeeds() started.
+✔ Test aDimmedOptionSaysWhatItNeeds() passed after 0.001 seconds.
+◇ Test aModelStartsWithoutTheOptionsItsFamilyCannotUse() started.
+✔ Test aModelStartsWithoutTheOptionsItsFamilyCannotUse() passed after 0.001 seconds.
+◇ Test aContextLengthPastTheModelsMostIsKeptButNotPassed() started.
+✔ Test aContextLengthPastTheModelsMostIsKeptButNotPassed() passed after 0.001 seconds.
+◇ Test theAppTakesTheContextLengthsSplashServeTakes() started.
+✔ Test theAppTakesTheContextLengthsSplashServeTakes() passed after 0.001 seconds.
+◇ Test defaultsAreRestoredForTheOptionsShown() started.
+✔ Test defaultsAreRestoredForTheOptionsShown() passed after 0.001 seconds.
+◇ Test theContextHintIsTheModels() started.
+✔ Test theContextHintIsTheModels() passed after 0.001 seconds.
+◇ Test theContextMenuOffersTheLengthsTheModelServes() started.
+✔ Test theContextMenuOffersTheLengthsTheModelServes() passed after 0.001 seconds.
+◇ Test readsAndNamesContextLengths() started.
+✔ Test readsAndNamesContextLengths() passed after 0.001 seconds.
+◇ Test offersMemoryLimitsBelowTheMacs() started.
+✔ Test offersMemoryLimitsBelowTheMacs() passed after 0.001 seconds.
+◇ Test wordsAStartFailureByItsClass() started.
+✔ Test wordsAStartFailureByItsClass() passed after 0.001 seconds.
+◇ Test aFailureForWantOfMemoryOffersTheStartThatWouldFit() started.
+✔ Test aFailureForWantOfMemoryOffersTheStartThatWouldFit() passed after 0.001 seconds.
+◇ Test aFailureOfModelFilesOffersTheStartWithoutWhatWasChosenForThem() started.
+✔ Test aFailureOfModelFilesOffersTheStartWithoutWhatWasChosenForThem() passed after 0.001 seconds.
+◇ Test keepsTheOptionsAndReadsBadOnesAsDefaults() started.
+✔ Test keepsTheOptionsAndReadsBadOnesAsDefaults() passed after 0.002 seconds.
+◇ Test typedValuesTakeServesForms() started.
+✔ Test typedValuesTakeServesForms() passed after 0.001 seconds.
+◇ Test warnsOfAServerOthersCanUse() started.
+✔ Test warnsOfAServerOthersCanUse() passed after 0.001 seconds.
+◇ Test keepsTheKeyInTheKeychain() started.
+✔ Test keepsTheKeyInTheKeychain() passed after 0.025 seconds.
+✔ Suite ServeSettingsTests passed after 0.033 seconds.
+◇ Suite AppStateTests started.
+◇ Test keepsTheKeyTheOptionsHave() started.
+✔ Test keepsTheKeyTheOptionsHave() passed after 0.042 seconds.
+◇ Test noTestsAppReachesTheUsersPlaces() started.
+✔ Test noTestsAppReachesTheUsersPlaces() passed after 0.103 seconds.
+◇ Test keepsWhatModelFilesStartWith() started.
+✔ Test keepsWhatModelFilesStartWith() passed after 0.117 seconds.
+◇ Test aCheckForUpdatesSaysWhatItFound() started.
+✔ Test aCheckForUpdatesSaysWhatItFound() passed after 5.601 seconds.
+◇ Test deletingAModelRunsTheInstallersRemoval() started.
+✔ Test deletingAModelRunsTheInstallersRemoval() passed after 5.714 seconds.
+◇ Test theStatusIsAskedLessOftenWhileNothingShowsIt() started.
+✔ Test theStatusIsAskedLessOftenWhileNothingShowsIt() passed after 0.115 seconds.
+◇ Test listsOnlyInstallationsWhoseFilesAreOnThisMac() started.
+✔ Test listsOnlyInstallationsWhoseFilesAreOnThisMac() passed after 0.010 seconds.
+◇ Test thePanelStartsTheModelChosen() started.
+✔ Test thePanelStartsTheModelChosen() passed after 7.353 seconds.
+✔ Suite AppStateTests passed after 19.058 seconds.
+◇ Suite ServerTests started.
+◇ Test readsTheStatus() started.
+✔ Test readsTheStatus() passed after 0.002 seconds.
+◇ Test readsTheRequestsRunning() started.
+✔ Test readsTheRequestsRunning() passed after 0.001 seconds.
+◇ Test readsWhenTheStatusWasTaken() started.
+✔ Test readsWhenTheStatusWasTaken() passed after 0.001 seconds.
+◇ Test keepsOneRowPerRequest() started.
+✔ Test keepsOneRowPerRequest() passed after 0.005 seconds.
+◇ Test aStatusSaysWhereEachRequestSeenBeforeItIs() started.
+✔ Test aStatusSaysWhereEachRequestSeenBeforeItIs() passed after 0.002 seconds.
+◇ Test readsTheRequestLinesTheServerWrites() started.
+✔ Test readsTheRequestLinesTheServerWrites() passed after 0.004 seconds.
+◇ Test readsAStoppedServersStatus() started.
+✔ Test readsAStoppedServersStatus() passed after 0.001 seconds.
+◇ Test readsTheServeRecord() started.
+✔ Test readsTheServeRecord() passed after 0.001 seconds.
+◇ Test keepsARecordWhosePhaseItDoesNotKnow() started.
+✔ Test keepsARecordWhosePhaseItDoesNotKnow() passed after 0.001 seconds.
+◇ Test wordsAnExitByItsOwnRecord() started.
+✔ Test wordsAnExitByItsOwnRecord() passed after 0.001 seconds.
+◇ Test findsTheProcessHoldingAPortsLock() started.
+✔ Test findsTheProcessHoldingAPortsLock() passed after 0.001 seconds.
+◇ Test appStopBudgetIsTheEngines() started.
+✔ Test appStopBudgetIsTheEngines() passed after 0.001 seconds.
+◇ Test aStopInterruptsOnceThenKills() started.
+✔ Test aStopInterruptsOnceThenKills() passed after 1.374 seconds.
+◇ Test givesTheServerTheAppsProcessID() started.
+✔ Test givesTheServerTheAppsProcessID() passed after 0.350 seconds.
+◇ Test aServerRecoveringAsItsStartEndsHasStarted() started.
+✔ Test aServerRecoveringAsItsStartEndsHasStarted() passed after 0.559 seconds.
+✔ Suite ServerTests passed after 2.302 seconds.
+◇ Suite ChildRecordTests started.
+◇ Test stopsTheProgramItKeepsAndForgetsIt() started.
+✔ Test stopsTheProgramItKeepsAndForgetsIt() passed after 0.112 seconds.
+◇ Test leavesAnotherProcessWithTheIDAlone() started.
+✔ Test leavesAnotherProcessWithTheIDAlone() passed after 0.011 seconds.
+◇ Test aServerAnOlderAppLeftIsStoppedByItsPortLock() started.
+✔ Test aServerAnOlderAppLeftIsStoppedByItsPortLock() passed after 0.322 seconds.
+◇ Test aDownloadAnOlderAppLeftIsStoppedByItsCommand() started.
+✔ Test aDownloadAnOlderAppLeftIsStoppedByItsCommand() passed after 0.198 seconds.
+◇ Test installerCommandsCarryTextOnly() started.
+✔ Test installerCommandsCarryTextOnly() passed after 0.001 seconds.
+◇ Test aLeftoverServerAlreadyStoppingIsLeftToFinish() started.
+✔ Test aLeftoverServerAlreadyStoppingIsLeftToFinish() passed after 1.110 seconds.
+◇ Test aLeftoverDownloadIsInterrupted() started.
+✔ Test aLeftoverDownloadIsInterrupted() passed after 0.159 seconds.
+◇ Test aLeftoverIgnoringItsStopIsKilledAfterItsDelay() started.
+✔ Test aLeftoverIgnoringItsStopIsKilledAfterItsDelay() passed after 1.195 seconds.
+✔ Suite ChildRecordTests passed after 3.111 seconds.
+◇ Suite ChildProcessRunTests started.
+◇ Test killsOneThatRunsPastItsTimeoutAndGivesNothing() started.
+✔ Test killsOneThatRunsPastItsTimeoutAndGivesNothing() passed after 0.307 seconds.
+◇ Test killsOneItsCallerNoLongerWaitsFor() started.
+✔ Test killsOneItsCallerNoLongerWaitsFor() passed after 0.306 seconds.
+◇ Test theDeviceCheckGivesItsReasonOrPasses() started.
+✔ Test theDeviceCheckGivesItsReasonOrPasses() passed after 0.526 seconds.
+✔ Suite ChildProcessRunTests passed after 1.140 seconds.
+◇ Suite ModelFamilyTests started.
+◇ Test installationsHaveTheirRecordsFamily() started.
+✔ Test installationsHaveTheirRecordsFamily() passed after 0.004 seconds.
+◇ Test aModelInstalledWithTextOnlyAloneIsListed() started.
+✔ Test aModelInstalledWithTextOnlyAloneIsListed() passed after 0.004 seconds.
+◇ Test anInstallationMadeBeforeItsFamilyServedImagesAwaitsItsTower() started.
+✔ Test anInstallationMadeBeforeItsFamilyServedImagesAwaitsItsTower() passed after 5.271 seconds.
+◇ Test theRuntimeReportsWhatEachFamilyMakesOfTheOptions() started.
+✔ Test theRuntimeReportsWhatEachFamilyMakesOfTheOptions() passed after 0.231 seconds.
+◇ Test modelFilesOnThisMacHaveTheFamilyTheirStartPrepared() started.
+✔ Test modelFilesOnThisMacHaveTheFamilyTheirStartPrepared() passed after 5.493 seconds.
+◇ Test aModelIsOfferedAndStartedWithTheOptionsItsFamilyCanUse() started.
+✔ Test aModelIsOfferedAndStartedWithTheOptionsItsFamilyCanUse() passed after 6.723 seconds.
+◇ Test onlyTheModelsOfAFamilyTheRuntimeServesAreOffered() started.
+✔ Test onlyTheModelsOfAFamilyTheRuntimeServesAreOffered() passed after 10.964 seconds.
+✔ Suite ModelFamilyTests passed after 28.694 seconds.
+◇ Suite AgentTests started.
+◇ Test runsThisRuntimesSplashOnTheServersPort() started.
+✔ Test runsThisRuntimesSplashOnTheServersPort() passed after 0.001 seconds.
+◇ Test opensInADrawerTerminalInTheAgentsFolder() started.
+✔ Test opensInADrawerTerminalInTheAgentsFolder() passed after 0.159 seconds.
+✔ Suite AgentTests passed after 0.159 seconds.
+◇ Suite OutputTests started.
+◇ Test installerErrorsAreWordedByKind() started.
+✘ Test installerErrorsAreWordedByKind() recorded an issue at SplashTests.swift:1571:13: Expectation failed: Installer.problem(disk, model: "a/b:Q4") == said + " Free some space, then try again."
+↳ Installer.problem(disk, model: "a/b:Q4") == said + " Free some space, then try again." → false
+↳   Installer.problem(disk, model: "a/b:Q4") → "It needs 3,9 GB of disk space, 3,6 GB more than is free. Free some space, then try again."
+↳   said + " Free some space, then try again." → "It needs 3.9 GB of disk space, 3.6 GB more than is free. Free some space, then try again."
+✘ Test installerErrorsAreWordedByKind() recorded an issue at SplashTests.swift:1571:13: Expectation failed: Installer.problem(disk, model: "a/b:Q4") == said + " Free some space, then try again."
+↳ Installer.problem(disk, model: "a/b:Q4") == said + " Free some space, then try again." → false
+↳   Installer.problem(disk, model: "a/b:Q4") → "It needs 4,0 GB of disk space, 80 MB more than is free. Free some space, then try again."
+↳   said + " Free some space, then try again." → "It needs 4.0 GB of disk space, 80 MB more than is free. Free some space, then try again."
+✘ Test installerErrorsAreWordedByKind() failed after 0.001 seconds with 2 issues.
+↳ /// The installer classes a Hub or network failure as it ends (install/hub.py failure_kind),
+↳ /// which the app words; any other failure keeps the installer's message.
+◇ Test checkAndDeletionResultsAreWordedAsReported() started.
+✔ Test checkAndDeletionResultsAreWordedAsReported() passed after 0.001 seconds.
+◇ Test readsDownloadEvents() started.
+✔ Test readsDownloadEvents() passed after 0.001 seconds.
+◇ Test formatsFiguresAndTimes() started.
+✔ Test formatsFiguresAndTimes() passed after 0.001 seconds.
+◇ Test formatsSizes() started.
+✔ Test formatsSizes() passed after 0.001 seconds.
+✘ Suite OutputTests failed after 0.001 seconds with 2 issues.
+◇ Suite ChatTests started.
+◇ Test readsTheEventStream() started.
+✔ Test readsTheEventStream() passed after 0.001 seconds.
+◇ Test saysWhenAChatOutgrowsTheContext() started.
+✔ Test saysWhenAChatOutgrowsTheContext() passed after 0.001 seconds.
+◇ Test asksWithImagesEarlierThoughtsAndTheEffort() started.
+✔ Test asksWithImagesEarlierThoughtsAndTheEffort() passed after 0.002 seconds.
+◇ Test asksWithPDFsAsFiles() started.
+✔ Test asksWithPDFsAsFiles() passed after 0.001 seconds.
+◇ Test aChatOfAttachmentsAloneIsNamedForItsPDF() started.
+✔ Test aChatOfAttachmentsAloneIsNamedForItsPDF() passed after 0.001 seconds.
+◇ Test attachmentsTheModelCannotTakeSayWhy() started.
+✔ Test attachmentsTheModelCannotTakeSayWhy() passed after 0.001 seconds.
+◇ Test keepsAttachmentsAsFilesOfTheirOwn() started.
+✔ Test keepsAttachmentsAsFilesOfTheirOwn() passed after 0.004 seconds.
+◇ Test aBlockedLaunchLeavesTheChatsAsTheyAre() started.
+✔ Test aBlockedLaunchLeavesTheChatsAsTheyAre() passed after 0.411 seconds.
+◇ Test keepsConversationsInTheirFolder() started.
+✔ Test keepsConversationsInTheirFolder() passed after 1.335 seconds.
+◇ Test theChatListGroupsThePinnedChatsThenTheOthersByDay() started.
+✔ Test theChatListGroupsThePinnedChatsThenTheOthersByDay() passed after 0.001 seconds.
+◇ Test aChatPinnedStaysPinned() started.
+✔ Test aChatPinnedStaysPinned() passed after 0.004 seconds.
+◇ Test theChatListSearchesTitlesAndMessages() started.
+✔ Test theChatListSearchesTitlesAndMessages() passed after 0.002 seconds.
+◇ Test aTitleIsTheReplysFirstLineTidied() started.
+✔ Test aTitleIsTheReplysFirstLineTidied() passed after 0.001 seconds.
+◇ Test aTitleIsAskedOfTheFirstExchangeWithoutThinking() started.
+✔ Test aTitleIsAskedOfTheFirstExchangeWithoutThinking() passed after 0.001 seconds.
+◇ Test aChatTakesTheTitleTheModelSumsItUpIn() started.
+✔ Test aChatTakesTheTitleTheModelSumsItUpIn() passed after 1.337 seconds.
+◇ Test aChatRenamedKeepsItsName() started.
+✔ Test aChatRenamedKeepsItsName() passed after 1.854 seconds.
+◇ Test theQuestionToDeleteChatsNamesOneByItsTitleElseHowMany() started.
+✔ Test theQuestionToDeleteChatsNamesOneByItsTitleElseHowMany() passed after 0.001 seconds.
+◇ Test deletingChatsDeletesThemWithTheirFiles() started.
+✔ Test deletingChatsDeletesThemWithTheirFiles() passed after 0.177 seconds.
+◇ Test aReplyStreamsApartFromTheConversationsUntilItEnds() started.
+✔ Test aReplyStreamsApartFromTheConversationsUntilItEnds() passed after 1.297 seconds.
+◇ Test theAppEndsOnceTheChatsAreWritten() started.
+✔ Test theAppEndsOnceTheChatsAreWritten() passed after 0.095 seconds.
+◇ Test anAnswerTheAppQuitDuringSaysSo() started.
+✔ Test anAnswerTheAppQuitDuringSaysSo() passed after 0.001 seconds.
+✔ Suite ChatTests passed after 6.531 seconds.
+◇ Suite TranscriptTests started.
+◇ Test aTablesAlignedColumnsShowAligned() started.
+✔ Test aTablesAlignedColumnsShowAligned() passed after 0.180 seconds.
+◇ Test aBareAddressIsALink() started.
+✔ Test aBareAddressIsALink() passed after 0.095 seconds.
+◇ Test boldBesideChineseTextShowsBold() started.
+✔ Test boldBesideChineseTextShowsBold() passed after 0.090 seconds.
+◇ Test aTablesColumnIsNeverNarrowerThanItsLongestWord() started.
+✔ Test aTablesColumnIsNeverNarrowerThanItsLongestWord() passed after 0.092 seconds.
+◇ Test aTableThatStreamsNeverShowsItsBars() started.
+✔ Test aTableThatStreamsNeverShowsItsBars() passed after 0.093 seconds.
+◇ Test mathShowsAsTheModelWroteIt() started.
+✔ Test mathShowsAsTheModelWroteIt() passed after 0.089 seconds.
+◇ Test aCopiedCheckStaysAsTheReplyStreams() started.
+✔ Test aCopiedCheckStaysAsTheReplyStreams() passed after 0.094 seconds.
+◇ Test sendsMessagesAsThePageReadsThem() started.
+✔ Test sendsMessagesAsThePageReadsThem() passed after 0.001 seconds.
+◇ Test theReplyLineSaysWhatComesBeforeTheAnswer() started.
+✔ Test theReplyLineSaysWhatComesBeforeTheAnswer() passed after 0.001 seconds.
+◇ Test onlyTheStreamingReplyGoesAgainWhileItStreams() started.
+✔ Test onlyTheStreamingReplyGoesAgainWhileItStreams() passed after 0.001 seconds.
+◇ Test thePageDrawsRepliesSafelyAndAsksAgain() started.
+✔ Test thePageDrawsRepliesSafelyAndAsksAgain() passed after 0.105 seconds.
+◇ Test theComposerTakesTheKeyboardBackFromThePage() started.
+✔ Test theComposerTakesTheKeyboardBackFromThePage() passed after 0.113 seconds.
+◇ Test followsTheLatestUntilTheReaderScrollsUp() started.
+✔ Test followsTheLatestUntilTheReaderScrollsUp() passed after 0.683 seconds.
+◇ Test aReplyStreamsAtAnEvenPaceDrawingOnlyItsEnd() started.
+✔ Test aReplyStreamsAtAnEvenPaceDrawingOnlyItsEnd() passed after 0.859 seconds.
+◇ Test aLongThoughtShowsItsLatestLinesWhileItStreamsAndAllOnceOpened() started.
+✔ Test aLongThoughtShowsItsLatestLinesWhileItStreamsAndAllOnceOpened() passed after 0.136 seconds.
+◇ Test aThoughtFoldsFromItsLatestLinesAsTheAnswerStarts() started.
+✔ Test aThoughtFoldsFromItsLatestLinesAsTheAnswerStarts() passed after 0.337 seconds.
+◇ Test aConversationOpensAtItsLatestScreenAndDrawsTheRestAfter() started.
+✔ Test aConversationOpensAtItsLatestScreenAndDrawsTheRestAfter() passed after 0.115 seconds.
+◇ Test aReplyThatStreamsShowsWhatItHasAtOnceWhereItOpens() started.
+✔ Test aReplyThatStreamsShowsWhatItHasAtOnceWhereItOpens() passed after 0.099 seconds.
+◇ Test aReplyThatStreamsIsCutOnlyWhereWhatComesBeforeDrawsAsInTheWhole() started.
+✔ Test aReplyThatStreamsIsCutOnlyWhereWhatComesBeforeDrawsAsInTheWhole() passed after 0.119 seconds.
+◇ Test aFenceStaysOpenUntilTheParserClosesIt() started.
+✔ Test aFenceStaysOpenUntilTheParserClosesIt() passed after 0.098 seconds.
+◇ Test withoutMarkdownAReplyStreamsAsItCame() started.
+✔ Test withoutMarkdownAReplyStreamsAsItCame() passed after 0.065 seconds.
+◇ Test textLetOutNeverShowsHalfACharacter() started.
+✔ Test textLetOutNeverShowsHalfACharacter() passed after 0.552 seconds.
+◇ Test withReduceMotionAReplyShowsAtOnceAndThePageFollowsAtOnce() started.
+✔ Test withReduceMotionAReplyShowsAtOnceAndThePageFollowsAtOnce() passed after 0.236 seconds.
+◇ Test thePageFollowsAReplyThatStreamsUntilTheReaderScrollsUp() started.
+✔ Test thePageFollowsAReplyThatStreamsUntilTheReaderScrollsUp() passed after 1.347 seconds.
+◇ Test messagesOffTheScreenAreLaidOutAsTheyComeAndKeepWhatTheReaderReadsInPlace() started.
+✔ Test messagesOffTheScreenAreLaidOutAsTheyComeAndKeepWhatTheReaderReadsInPlace() passed after 0.292 seconds.
+◇ Test messagesNotDrawnYetKeepAboutTheRoomTheyTake() started.
+✔ Test messagesNotDrawnYetKeepAboutTheRoomTheyTake() passed after 0.220 seconds.
+◇ Test theChatShowsAgainWithoutLoadingOrDrawingItsPageAgain() started.
+✔ Test theChatShowsAgainWithoutLoadingOrDrawingItsPageAgain() passed after 0.202 seconds.
+✔ Suite TranscriptTests passed after 6.329 seconds.
+◇ Suite WebPageTests started.
+◇ Test aPageWhoseProcessKeepsEndingLoadsAgainThreeTimesAMinute() started.
+✔ Test aPageWhoseProcessKeepsEndingLoadsAgainThreeTimesAMinute() passed after 60.142 seconds.
+✔ Suite WebPageTests passed after 60.142 seconds.
+➜ Suite TranscriptPictures skipped.
+➜ Test showcase() skipped.
+➜ Test whileAReplyStreams() skipped.
+◇ Suite WaitForTests started.
+◇ Test aQueuedCallbackGetsTheFinalPoll() started.
+✔ Test aQueuedCallbackGetsTheFinalPoll() passed after 0.021 seconds.
+◇ Test anAlreadyTrueConditionDoesNotWait() started.
+✔ Test anAlreadyTrueConditionDoesNotWait() passed after 0.001 seconds.
+◇ Test aConditionThatStaysFalseStillTimesOut() started.
+━ Test aConditionThatStaysFalseStillTimesOut() recorded a known issue at WaitForTests.swift:28:30: Expectation failed: await condition()
+↳ timed out waiting for the deliberately false condition
+↳ The false condition must fail its bounded wait
+↳ await condition() → <not evaluated>
+━ Test aConditionThatStaysFalseStillTimesOut() passed after 0.020 seconds with 1 known issue.
+━ Suite WaitForTests passed after 0.042 seconds with 1 known issue.
+✘ Test run with 268 tests in 28 suites failed after 597.192 seconds with 6 issues (including 1 known issue).
+Note: Some test targets reported failures:
+  - SplashTests (Swift Testing)

@@ -1,0 +1,302 @@
+[
+  {
+    "binary": "metal-backend",
+    "actualLoadedArchiveMembers": [
+      "DeviceCapabilities.o",
+      "ResourceDomainLease.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-metal-backend.log",
+    "result": {
+      "binary": "metal-backend",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "4847748d7784efbdb2a1a84436db66da97b02c5247858e171463464e073cd5fe",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "handoff",
+    "actualLoadedArchiveMembers": [
+      "DeviceCapabilities.o",
+      "Handoff.o",
+      "MetalBackend.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-handoff.log",
+    "result": {
+      "binary": "handoff",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "01deaf58d0fd8034135be0ce973fba8c1436e658f40b7511cd88703339c02406",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "ane-ffn",
+    "actualLoadedArchiveMembers": [
+      "AneFfn.o",
+      "AneFfnCalibration.o",
+      "DeviceCapabilities.o",
+      "Handoff.o",
+      "KernelSelection.o",
+      "Linear.o",
+      "LinearGguf.o",
+      "MetalBackend.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-ane-ffn.log",
+    "result": {
+      "binary": "ane-ffn",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "43be20439d0dc43a00dd84d0188bcafee30b5bfb8009d3c43315ac719aef3c3f",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "ane-program-faults",
+    "actualLoadedArchiveMembers": [
+      "DeviceCapabilities.o",
+      "MetalBackend.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-ane-program-faults.log",
+    "result": {
+      "binary": "ane-program-faults",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "beb0264e7f4ac04e8bb4647c6cf275d463e63d6998d5570c2fcfa7fea481e1e0",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "weight-images-writer",
+    "actualLoadedArchiveMembers": [
+      "DeviceCapabilities.o",
+      "Embedding.o",
+      "KernelSelection.o",
+      "Linear.o",
+      "LinearGguf.o",
+      "MetalBackend.o",
+      "ResourceDomainLease.o",
+      "WeightImages.o",
+      "WeightStore.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-weight-images-writer.log",
+    "result": {
+      "binary": "weight-images-writer",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "7d0d93e9e6570ce400f541f9b671555f45d27d0fe5a975496e8b24ad4817b445",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "writer-authority",
+    "actualLoadedArchiveMembers": [
+      "ResourceDomainLease.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-writer-authority.log",
+    "result": {
+      "binary": "writer-authority",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "260d24cd1621117633bb2b1732554bd61eb584faf75d80f71ee58555eb942e46",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "state-codec-metal",
+    "actualLoadedArchiveMembers": [
+      "DeviceCapabilities.o",
+      "MetalBackend.o",
+      "StateCodec.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-state-codec-metal.log",
+    "result": {
+      "binary": "state-codec-metal",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "e3f3edb6859c04aeec742e42934dcf23bde675dfa3255050107f2ff45843bbdc",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "model-execution-plans",
+    "actualLoadedArchiveMembers": [
+      "AneFfn.o",
+      "AneFfnCalibration.o",
+      "BlockIndexer.o",
+      "BlockResidualMix.o",
+      "DFlashDraft.o",
+      "DeviceCapabilities.o",
+      "DraftAttention.o",
+      "DraftCheckpoint.o",
+      "DraftSelector.o",
+      "Embedding.o",
+      "ExecutionPlans.o",
+      "ExpertStore.o",
+      "Flint.o",
+      "GDN.o",
+      "GgufFile.o",
+      "GgufImage.o",
+      "GgufPreparation.o",
+      "GgufTarget.o",
+      "Handoff.o",
+      "HyperConnection.o",
+      "Inkling2Loop.o",
+      "Inkling2LoopGguf.o",
+      "Inkling2LoopSafetensors.o",
+      "Inkling2LoopSteps.o",
+      "Inkling2LoopTarget.o",
+      "InklingVision.o",
+      "KernelSelection.o",
+      "KvBlockCache.o",
+      "KvCopyRead.o",
+      "KvHistoryStream.o",
+      "KvSlotFormat.o",
+      "Linear.o",
+      "LinearGguf.o",
+      "LogitFinish.o",
+      "MessageGate.o",
+      "MetalBackend.o",
+      "MoE.o",
+      "ModelDescriptor.o",
+      "ModelFactory.o",
+      "NgramEmbedding.o",
+      "Normalization.o",
+      "PageStorage.o",
+      "PagedAttention.o",
+      "Program.o",
+      "Qwen3_6Moe.o",
+      "Qwen3_8.o",
+      "Qwen4Exp.o",
+      "Qwen4ExpTarget.o",
+      "Qwen4Steps.o",
+      "QwenState.o",
+      "QwenTarget.o",
+      "QwenTargetLoader.o",
+      "QwenVision.o",
+      "RelativeAttention.o",
+      "RowCopy.o",
+      "RuntimeArenas.o",
+      "SafetensorsCheckpoint.o",
+      "SafetensorsImage.o",
+      "SafetensorsTarget.o",
+      "Sampling.o",
+      "ShortConvolution.o",
+      "SlotFile.o",
+      "SlotRecycler.o",
+      "SparseRowStore.o",
+      "SpilledKvReads.o",
+      "SsdReaders.o",
+      "StateCodec.o",
+      "VisionLoader.o",
+      "VisionPreparation.o",
+      "WeightImages.o",
+      "WeightSource.o",
+      "WeightStore.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-model-execution-plans.log",
+    "result": {
+      "binary": "model-execution-plans",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "8c4ba42b159a80fdacd6ec42a50b85eb2f2b946b4a04688d08a4c276e5114f05",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "slot-file",
+    "actualLoadedArchiveMembers": [],
+    "completeLinkRecipeAndDiagnostics": "link-proof/original/logs/link-slot-file.log",
+    "result": {
+      "binary": "slot-file",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "7bec25f4edfc34204b4d725e899f02f6f58145b49110dc1af86d44f73b33bc86",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    }
+  },
+  {
+    "binary": "qwen-state-storage",
+    "actualLoadedArchiveMembers": [
+      "Cache.o",
+      "DFlashDraft.o",
+      "DeviceCapabilities.o",
+      "DraftAttention.o",
+      "DraftCheckpoint.o",
+      "DraftContextPlan.o",
+      "DraftSelector.o",
+      "Embedding.o",
+      "Engine.o",
+      "EngineMemory.o",
+      "ExecutionPlans.o",
+      "GgufFile.o",
+      "GgufImage.o",
+      "GgufPreparation.o",
+      "KernelSelection.o",
+      "KvCache.o",
+      "KvPool.o",
+      "Linear.o",
+      "LinearGguf.o",
+      "LogitFinish.o",
+      "MemoryGovernor.o",
+      "MemoryLedger.o",
+      "MetalBackend.o",
+      "MoE.o",
+      "Normalization.o",
+      "PagedAttention.o",
+      "PassCommand.o",
+      "QwenState.o",
+      "RelativeAttention.o",
+      "ResourceDomainLease.o",
+      "SafetensorsCheckpoint.o",
+      "Scheduler.o",
+      "ShortConvolution.o",
+      "SlotFile.o",
+      "StateCache.o",
+      "StateCodec.o",
+      "WeightImages.o",
+      "WeightResidency.o",
+      "WeightSource.o",
+      "WeightStore.o",
+      "WriteBehind.o"
+    ],
+    "completeLinkRecipeAndDiagnostics": "link-proof/final/logs/link-qwen-state-storage.log",
+    "result": {
+      "binary": "qwen-state-storage",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "3ac59834b0a5c0b73c1663f01e4ac2540ff66870595453f36ad7157e6123fa20",
+      "productionArchiveSha256": "2ba1e623e0e100ff2961b9007a630a2053914fa7029072b3001d7b7c2113f97e",
+      "testExecution": false,
+      "applicability": "NEW_LINK_WITNESS",
+      "evidence": "logs/link-qwen-state-storage.log"
+    }
+  }
+]

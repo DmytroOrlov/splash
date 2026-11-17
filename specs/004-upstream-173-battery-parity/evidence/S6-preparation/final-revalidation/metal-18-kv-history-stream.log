@@ -1,0 +1,11 @@
+2026-11-27 18:23:36.896 kv-history-stream[68573:14210085] Metal GPU Validation Enabled
+kv_history_stream_test: int8, 1 buffer, 51 pages read a layer PASS
+kv_history_stream_test: int8, 2 buffers, 51 pages read a layer PASS
+kv_history_stream_test: bf16, 1 buffer, 51 pages read a layer PASS
+kv_history_stream_test: bf16, 2 buffers, 51 pages read a layer PASS
+kv_history_stream_test: passes with 1 buffer PASS
+kv_history_stream_test: passes with 2 buffers PASS
+kv_history_stream_test: shortfall PASS
+kv_history_stream_test: lifecycle PASS
+kv_history_stream_test: a command given up PASS
+kv_history_stream_test: PASS

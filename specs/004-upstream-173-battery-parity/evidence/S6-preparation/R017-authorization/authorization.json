@@ -1,0 +1,58 @@
+{
+  "baselineSourceManifestSha256": "50d0ee7c54206061762aa845756efaa0329d02c5996ca13ae47e5c66687326ab",
+  "sourceCount": 950,
+  "authorizedSourcePaths": {
+    "server/backend.py": "c7cdf69292d45c243b0dc9a95865b65eae5b637db558f398b70749ac36db5a68",
+    "server/frontend.py": "a0bf41361044aa6133e05eb8573651b983019816606cc998f787e9e3a8142b5e",
+    "dev/tests/server_fixtures.py": "299ba09e8ff1116efa969d5608a277f2661756629865aab38734b9a9ce1f97ee",
+    "dev/tests/server/test_status_contract.py": "5f06a8824032695696504436ba105da434baa7e896799e7658d672eea61939e1",
+    "dev/tools/check_architecture.py": "a8351884bc3201f98c1f201b38a85ae07a8888dc9b291d9171f54c2aa821e3e6",
+    "dev/tests/tools/test_architecture.py": "88ccffb20b462656182887386d84c6dd23c706747b0d8b989d42768a75bc075d",
+    "dev/tests/server/test_runtime.py": "b4047c37a708fb3e4c3f90cf3cd355f0722de8903077342b1d8d1f840c62ffeb",
+    "dev/tests/engine/runtime_bootstrap_test.mm": "bd939f8ed2174682515327e2d13fb7ada775190e6e372c98976892184f033aba"
+  },
+  "preparedContentSha256": {
+    "server/backend.py": "66ef8ee2de70f4904b0931ab501e4abf0d3e8d3e5ca9d778ed3cc9629f63d316",
+    "server/frontend.py": "fef7a7640f1f1f6fd80c01b4d76170431688d23efd32392ad40787a840cd00b1",
+    "dev/tests/server_fixtures.py": "8e22090379bc2b2b3dc047e35dd2c9fa4619c216355f2250fa9cc538cb17cddb",
+    "dev/tests/server/test_status_contract.py": "64eba3828df9f846aa765d0be3d61bfc75860da688f9a6909482eb12c47bf0dc",
+    "dev/tools/check_architecture.py": "e2870d3906bbd66dcd272f177eb1494c7f737652406df2da1b6c85853987bb52",
+    "dev/tests/tools/test_architecture.py": "6896156fd270e650709fbe3a200f6b85b078b7560fa5664ef6c33928a28f8788",
+    "dev/tests/server/test_runtime.py": "ad0b7322a416c0947732f6c07e099e8f49ffe85a67c92c3d3e3138be9e36b930",
+    "dev/tests/engine/runtime_bootstrap_test.mm": "84430835d2ead59702a97b910788c9b41e21c6ac64970483fb582554757cd83e"
+  },
+  "planningBefore": {
+    "specs/004-upstream-173-battery-parity/tasks.md": "2c0ec6f2da43d4c15d538351c45dfce3efb181f56a1980394638f1c40d27c096",
+    "specs/004-upstream-173-battery-parity/contracts/S6-integration-evidence.md": "47e35a5d791ab2d5c1cc7919a8eb197bc84c4151a97ee745e83c95097817844c"
+  },
+  "planningAfter": {
+    "specs/004-upstream-173-battery-parity/tasks.md": "ecdfa1210e7ad52932f09b1f769e4904cf60da9e14a4b02ef992f71347171809",
+    "specs/004-upstream-173-battery-parity/contracts/S6-integration-evidence.md": "d154fd9b59945bf3d970f6bbfa5e7d43f2e66f6e799062619ae7378bf6ff2122"
+  },
+  "verifiedReviewSha256": "549ca72741f517b514ff67f4450acb1103c5d92ca592c7f6a45f1420de105214",
+  "priorEvidence": {
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/pre-F01-operator-archive.zip": "d9f75cf5b4b8a9309514c1753cb259cefc63bd8be7a39251e37f73421cd0e6f1",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/F01-operator-archive.zip": "ed9e92ab234bda44f5637cc02f36a2405d93294084e1c136c064afb14c3b8206",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/assertion-reconciliation-draft.json": "4949051f961b3782b177482b3b559951bda9580da0a9682e37b8d12413c47f6b",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/native-command-applicability.json": "896f600252c46da3d46d20fa1c23e799ac81540ca2a666fd72716e8e2f3bc463",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/collection-outcome.json": "79e4fc248fd79b6dcab09f9bf3c71679c5a09d69d80d3ef37ae19428a3647a02",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/final-revalidation/python-conditional-skip-inventory.log": "7a9235df9aa632dbe04c93486967808ed7608db697b2faa47c7ed0da30e1a80b",
+    "specs/004-upstream-173-battery-parity/evidence/S5/R015-conditional-skips.json": "754c82b9947580ae685829e48c7a2a740d3c53829e3d55562c15e0d38de3be2d",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/D07-operator-approval.json": "9b2712ee17072b4ca5aabe73da8ac669220fd4c4cc62ae0670e2b3e7337ee05f",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/D07-software-delivery-decision.json": "aed1aa17e2adf45dd1a66975b212285bd4f69fc33e5614532cb9f13c796be5a6",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/D05-approval.json": "ea046bd6376cf9ffec1bce17c5353d44bc5eb2e5c802a34b25e18b9e92973e6d",
+    "specs/004-upstream-173-battery-parity/evidence/S6-preparation/metal-tsan-correction/outcome.json": "6c4ff4b902569749ad69d65c261209a1571b001e9201be85b718919bf3d357cb"
+  },
+  "firstEdit": "server/backend.py NativeBackend.status: exact prepared diff in executor prompt",
+  "taskMarkers": "88 checked, T089–T102 open",
+  "scope": "bounded R017 corrective preparation only",
+  "R_AS": "HOLD until cases 18 and 34 accepted",
+  "R_T4": "HOLD until ANE and approvals accepted",
+  "T089Authorized": false,
+  "softwareDeliveryAccepted": false,
+  "physicalValidation": "DEFERRED_OPEN",
+  "G4": "OPEN",
+  "G5": "OPEN",
+  "D06Witnesses": "OPEN",
+  "operatorScopeApproval": "explicit R017 command at application; no skip approval"
+}

@@ -1,6 +1,5 @@
 """Native request submission, cancellation, recovery and completion ownership."""
 
-import copy
 import functools
 import math
 import queue
@@ -29,6 +28,26 @@ from .tool_schema import ToolPolicy
 _ENGINE_RESOURCE_CODES = frozenset(
     {"capacity_exhausted", "kv_disk_quota", "kv_write_budget", "resource_timeout"}
 )
+STATUS_LIFECYCLE_FRESHNESS_SECONDS = 0.25
+STATUS_REFRESH_TIMEOUT_SECONDS = 0.25
+
+
+@dataclass(frozen=True)
+class ServingSnapshot:
+    generation: int
+    order: tuple[int, int]
+    ordinal: int
+    captured_at: float
+    confirmed_at: float | None
+    inference_ready: bool
+    configured_context_ceiling: int
+    effective_context_tokens: int | None
+    authority: bytes
+    telemetry: bytes
+    conflicted: bool = False
+
+    def status_document(self):
+        return json_codec.loads(self.telemetry)
 
 
 class ThinkingEndError(ValueError):
@@ -86,6 +105,7 @@ class CacheInfo:
     prefix_tokens: int = 0
     state_source: str | None = None
     lost_state: bool = False
+    capacity_tokens: int | None = None
 
     def reuse(self):
         """The usage fields that say what the request reused, beside each
@@ -448,7 +468,6 @@ class NativeBackend:
         self.closing = False
         self.lock = threading.RLock()
         self.status_snapshot = None
-        self.status_snapshot_at = None
         # Since when the engine loop has left status probes unanswered.
         self.status_unanswered_since = None
         # Recovery state, under self.lock: the one background worker, when a
@@ -477,6 +496,11 @@ class NativeBackend:
         self.telling = threading.Lock()
         # Why the engine cannot serve: its failure, the last failed restart or
         # why restarts stopped.
+        self.status_request_ordinal = 0
+        self.status_refresh_after = 0.0
+        self.status_changed = threading.Condition(self.lock)
+        self.refresh_in_flight = False
+        self._ready_binding = (0, None)
         self.engine_error = None
         self.terminals = queue.Queue()
         self.finalizer = threading.Thread(
@@ -501,6 +525,100 @@ class NativeBackend:
             ),
         )
 
+    def ready_binding(self):
+        """Static Ready metadata, retained across suspension and restarts."""
+        with self.lock:
+            binding = self.runtime.live_ready_binding()
+            if binding is not None:
+                generation, ready = binding
+                old_generation, old_ready = self._ready_binding
+                if (
+                    (old_ready is None or generation > old_generation)
+                    and ready is not old_ready
+                    and type(ready.max_context_tokens) is int
+                    and ready.max_context_tokens > 0
+                ):
+                    self._ready_binding = binding
+            return self._ready_binding
+
+    @staticmethod
+    def _context_status(snapshot, ceiling):
+        """Return (native inference claim, usable serving context, valid data)."""
+        lifecycle = snapshot["lifecycle"]
+        sources = (snapshot, lifecycle)
+
+        def values(key):
+            return [source[key] for source in sources if key in source]
+
+        def matching_booleans(key):
+            found = values(key)
+            if not found:
+                return None, True
+            if any(type(value) is not bool for value in found):
+                return None, False
+            return found[0], all(value is found[0] for value in found)
+
+        def matching_context(key):
+            found = values(key)
+            if not found:
+                return None, True
+            first = found[0]
+            if first is None:
+                return None, all(value is None for value in found)
+            return first, all(
+                type(value) is int and 1 <= value <= ceiling and value == first
+                for value in found
+            )
+
+        inference_ready, consistent = matching_booleans("inference_ready")
+        if not consistent or inference_ready is None:
+            return False, None, False
+        inference_ready = inference_ready is True
+
+        control_ready, consistent = matching_booleans("control_ready")
+        resident, resident_consistent = matching_booleans("model_resident")
+        state = lifecycle.get("state")
+        power = lifecycle.get("power")
+        if (
+            not consistent
+            or not resident_consistent
+            or state
+            not in (
+                "ready",
+                "draining",
+                "suspended",
+                "recovering",
+                "recovery_failed",
+                "shutdown",
+            )
+            or power not in ("ac", "battery", "unknown")
+            or inference_ready != (state == "ready")
+            or (
+                inference_ready
+                and (power != "ac" or control_ready is not True or resident is not True)
+            )
+            or (state == "suspended" and resident is True)
+        ):
+            return False, None, False
+
+        configured_values = values("configured_context_ceiling")
+        effective, effective_valid = matching_context("effective_context_tokens")
+        maximum, maximum_valid = matching_context("maximum_context_tokens")
+        if (
+            not configured_values
+            or any(
+                type(value) is not int or value != ceiling
+                for value in configured_values
+            )
+            or not effective_valid
+            or not maximum_valid
+            or (effective is not None and maximum is not None and effective != maximum)
+            or (inference_ready and (effective is None or maximum is None))
+            or (resident is False and maximum is not None)
+        ):
+            return False, None, False
+        return inference_ready, effective if inference_ready else None, True
+
     def _failed(self, event, failure):
         # Clients get the reason with every refusal until a status succeeds.
         with self.lock:
@@ -509,7 +627,7 @@ class NativeBackend:
             self.engine_error = failure.message
             if self.status_snapshot is not None:
                 # A failed engine's readiness is no longer evidence.
-                self.status_snapshot["ready"] = False
+                self.status_snapshot = replace(self.status_snapshot, confirmed_at=None)
             if failure.exit_status is not None:
                 self.failure_to_count = failure
             delay = self.policy.after(failure)
@@ -643,6 +761,11 @@ class NativeBackend:
                 refresh = due is None and self.refresh_due
                 if refresh:
                     self.refresh_due = False
+                    self.refresh_in_flight = True
+                    supervise = (
+                        self.status_unanswered_since is not None
+                        or self.engine_error is not None
+                    )
                 elif due is None:
                     self.recovery = None
                     return
@@ -655,19 +778,28 @@ class NativeBackend:
                     self._relaunch(due)
                 continue
             try:
-                restarts = self.runtime.restart_count
+                restarts, ordinal = self._issue_status_request()
                 event = self.runtime.status(
-                    timeout=self.policy.thresholds.status_answer,
-                    fail_unanswered=True,
+                    timeout=(
+                        self.policy.thresholds.status_answer
+                        if supervise
+                        else STATUS_REFRESH_TIMEOUT_SECONDS
+                    ),
+                    fail_unanswered=supervise,
                 )
-                self._cache_status(self._decode_status_event(event), restarts)
+                self._cache_status(self._decode_status_event(event), restarts, ordinal)
             except Exception as error:
-                # The snapshot stays. A refresh left unanswered has failed its
-                # engine, whose relaunch is now owed; after any other failure
-                # no status request is left waiting.
+                # A supervised timeout fails the engine through the runtime.
+                # A malformed answer ends the unanswered interval and can
+                # no longer confirm this generation's readiness.
                 if not isinstance(error, TimeoutError):
                     with self.lock:
                         self.status_unanswered_since = None
+                        self._invalidate_status_locked(restarts, ordinal)
+            finally:
+                with self.status_changed:
+                    self.refresh_in_flight = False
+                    self.status_changed.notify_all()
 
     def _count_failure(self):
         """Count the last engine failure toward the quarantine once its engine
@@ -754,8 +886,9 @@ class NativeBackend:
             if self.closing or self.stop_reason is not None:
                 return self._closed_error_locked()
             self._ensure_recovery_locked()
-            if self.runtime.ready:
-                return None
+        if self.is_ready():
+            return None
+        with self.lock:
             failure = self.engine_error
             retry_after = self._recovery_retry_after_locked()
         return APIError(
@@ -767,8 +900,70 @@ class NativeBackend:
         )
 
     def is_ready(self):
-        # The engine's own ready folds in memory pressure and Metal health.
-        return self.status()["ready"] is True
+        return self.serving_snapshot() is not None
+
+    @staticmethod
+    def _healthy(snapshot):
+        metal = snapshot.get("metal")
+        return (
+            snapshot.get("ready") is True
+            and snapshot.get("memory_pressure") in ("normal", "warning")
+            and isinstance(metal, dict)
+            and metal.get("healthy") is True
+        )
+
+    def _queue_status_refresh_locked(self):
+        if (
+            not self.closing
+            and self.stop_reason is None
+            and self.runtime.ready
+            and self.restart_due is None
+            and not self.refresh_due
+            and not self.refresh_in_flight
+            and time.monotonic() >= self.status_refresh_after
+        ):
+            self.refresh_due = True
+            self.status_refresh_after = (
+                time.monotonic() + STATUS_LIFECYCLE_FRESHNESS_SECONDS
+            )
+            self._ensure_recovery_locked()
+
+    def _current_status_locked(self):
+        snapshot = self.status_snapshot
+        if snapshot is not None and snapshot.generation == self.runtime.restart_count:
+            return snapshot
+        return None
+
+    def _fresh_status_locked(self):
+        snapshot = self._current_status_locked()
+        if (
+            not self.closing
+            and self.engine_error is None
+            and self.runtime.ready
+            and snapshot is not None
+            and snapshot.confirmed_at is not None
+            and time.monotonic() - snapshot.confirmed_at
+            <= STATUS_LIFECYCLE_FRESHNESS_SECONDS
+        ):
+            return snapshot
+        return None
+
+    def serving_snapshot(self):
+        with self.status_changed:
+            snapshot = self._fresh_status_locked()
+            if snapshot is None or not snapshot.inference_ready:
+                self._queue_status_refresh_locked()
+            # Share the bounded probe when evidence has expired. A caller
+            # arriving less often than the freshness interval can still serve.
+            if snapshot is None and (self.refresh_due or self.refresh_in_flight):
+                self.status_changed.wait_for(
+                    lambda: not self.refresh_due and not self.refresh_in_flight,
+                    timeout=STATUS_REFRESH_TIMEOUT_SECONDS,
+                )
+                snapshot = self._fresh_status_locked()
+            return (
+                snapshot if snapshot is not None and snapshot.inference_ready else None
+            )
 
     @staticmethod
     def _decode_status_event(event):
@@ -780,106 +975,246 @@ class NativeBackend:
             raise ValueError("native status does not match the current schema")
         return snapshot
 
-    def _cache_status(self, snapshot, restarts):
-        """Cache `snapshot` unless the engine that answered it has failed or
-        been replaced since `restarts` was read; return whether it was cached."""
+    @staticmethod
+    def _status_order(snapshot):
+        lifecycle = snapshot.get("lifecycle") if isinstance(snapshot, dict) else None
+        if not isinstance(lifecycle, dict):
+            return None
+        revision = lifecycle.get("revision")
+        sequence = lifecycle.get("observation_sequence")
+        if type(revision) is not int or revision < 0:
+            return None
+        if type(sequence) is not int or sequence < 0:
+            return None
+        for key, value in (("revision", revision), ("observation_sequence", sequence)):
+            if key in snapshot and (
+                type(snapshot[key]) is not int or snapshot[key] != value
+            ):
+                return None
+        return revision, sequence
+
+    def _issue_status_request(self):
         with self.lock:
-            # An answer from an engine that has failed since is no evidence,
-            # even once a relaunched one serves. Ready is read first, so an
-            # unchanged count means the engine found Ready is the one that
-            # answered.
+            self.status_request_ordinal += 1
+            return self.runtime.restart_count, self.status_request_ordinal
+
+    def _invalidate_status_locked(self, generation, ordinal):
+        previous = self._current_status_locked()
+        if (
+            previous is not None
+            and previous.generation == generation
+            and ordinal > previous.ordinal
+        ):
+            self.status_snapshot = replace(previous, confirmed_at=None, ordinal=ordinal)
+
+    def _cache_status(self, snapshot, restarts, ordinal):
+        with self.lock:
+            generation, ready = self.ready_binding()
             if (
                 self.closing
                 or not self.runtime.ready
                 or self.runtime.restart_count != restarts
+                or generation != restarts
+                or ready is None
+                or type(ready.max_context_tokens) is not int
+                or ready.max_context_tokens <= 0
+                or type(ordinal) is not int
+                or ordinal <= 0
             ):
                 return False
-            self.status_snapshot = copy.deepcopy(snapshot)
-            self.status_snapshot_at = time.monotonic()
+            order = self._status_order(snapshot)
+            if order is None:
+                self._invalidate_status_locked(restarts, ordinal)
+                return False
+            self.status_request_ordinal = max(self.status_request_ordinal, ordinal)
+            previous = self._current_status_locked()
+            if previous is not None and order < previous.order:
+                return False
+            lifecycle = snapshot["lifecycle"]
+            authority_fields = (
+                "control_ready",
+                "inference_ready",
+                "model_resident",
+                "configured_context_ceiling",
+                "effective_context_tokens",
+                "maximum_context_tokens",
+            )
+            authority = json_codec.encode(
+                [
+                    [snapshot.get(key) for key in authority_fields],
+                    [
+                        lifecycle.get(key)
+                        for key in (*authority_fields, "power", "state")
+                    ],
+                ]
+            )
+            same_order = previous is not None and previous.order == order
+            if same_order and (previous.conflicted or authority != previous.authority):
+                self.status_snapshot = replace(
+                    previous,
+                    confirmed_at=None,
+                    ordinal=max(ordinal, previous.ordinal),
+                    conflicted=True,
+                )
+                return False
+            if same_order and ordinal <= previous.ordinal:
+                return False
+            now = time.monotonic()
+            ceiling = ready.max_context_tokens
+            inference_ready, context, valid = self._context_status(snapshot, ceiling)
+            self.status_snapshot = ServingSnapshot(
+                generation=restarts,
+                order=order,
+                ordinal=ordinal,
+                captured_at=previous.captured_at if same_order else now,
+                confirmed_at=now if valid else None,
+                inference_ready=valid and inference_ready and self._healthy(snapshot),
+                configured_context_ceiling=ceiling,
+                effective_context_tokens=context,
+                authority=authority,
+                telemetry=json_codec.encode(snapshot),
+            )
             self.status_unanswered_since = None
-            restarted = self.engine_error is not None
-            self.engine_error = None
+            self.status_refresh_after = now + STATUS_LIFECYCLE_FRESHNESS_SECONDS
+            restarted = valid and self.engine_error is not None
+            if restarted:
+                self.engine_error = None
         if restarted:
             print_status("Engine restarted")
         return True
 
     def status(self, timeout=supervision.STATUS_PROBE_SECONDS):
         stale_error = None
-        stale_age_ms = None
         with self.lock:
             # The worker refreshes status unless a relaunch is owed. A probe
             # would wait behind its request in a busy loop.
             refresh_pending = (
-                self.recovery is not None
-                and self.restart_due is None
-                and self.status_snapshot is not None
-            )
+                self.refresh_due or self.refresh_in_flight
+            ) and self.restart_due is None
         try:
             if refresh_pending:
                 raise TimeoutError("native status refresh is pending")
-            restarts = self.runtime.restart_count
+            restarts, ordinal = self._issue_status_request()
             event = self.runtime.status(timeout=timeout)
             snapshot = self._decode_status_event(event)
         except Exception as error:
             stale_error = error
             busy = isinstance(error, TimeoutError)
-            now = time.monotonic()
             with self.lock:
-                snapshot = copy.deepcopy(self.status_snapshot)
-                captured_at = self.status_snapshot_at
-                transport_ready = not self.closing and self.runtime.ready
+                if not busy:
+                    self._invalidate_status_locked(restarts, ordinal)
                 # A probe skipped behind the refresh sent nothing to answer.
                 if busy and not refresh_pending:
                     if self.status_unanswered_since is None:
-                        self.status_unanswered_since = now
+                        self.status_unanswered_since = time.monotonic()
                     # The refresh waits as long as a busy loop may take, and
                     # fails the engine of a loop that never answers.
-                    if transport_ready:
+                    if not self.closing and self.runtime.ready:
                         self.refresh_due = True
-                unanswered = self.status_unanswered_since
                 self._ensure_recovery_locked()
-            if snapshot is None or captured_at is None:
-                snapshot = {
-                    "schema_version": wire.STATUS_SCHEMA_VERSION,
-                    "ready": False,
-                }
-            else:
-                stale_age_ms = max(0.0, (now - captured_at) * 1000.0)
-                # A busy loop keeps its last readiness until it has left a
-                # status request unanswered as long as a refresh waits for one;
-                # any other failure is not evidence of readiness.
-                snapshot["ready"] = (
-                    busy
-                    and snapshot.get("ready") is True
-                    and (
-                        unanswered is None
-                        or now - unanswered < self.policy.thresholds.status_answer
-                    )
-                )
         else:
-            if not self._cache_status(snapshot, restarts):
-                snapshot["ready"] = False
+            self._cache_status(snapshot, restarts, ordinal)
+
         with self.lock:
-            transport_ready = not self.closing and self.runtime.ready
+            # One live binding provides both generation and transport readiness.
+            # Select the immutable native record and project all serving fields
+            # at this boundary, never by a second frontend readiness read.
+            binding = self.runtime.live_ready_binding()
+            generation = (
+                binding[0] if binding is not None else self.runtime.restart_count
+            )
+            record = self.status_snapshot
+            if record is not None and record.generation != generation:
+                record = None
+            transport_ready = not self.closing and binding is not None
             engine_error = self.engine_error
             stopped = self.stop_reason is not None
-        snapshot["transport"] = {
-            "ready": transport_ready,
-            "recovering": not self.closing and not stopped and not transport_ready,
-            "stopped": stopped,
-            "pending": self.runtime.pending_count,
-            "pending_limit": self.runtime.pending_limit,
-            "restarts": self.runtime.restart_count,
-            "last_crash_trace": self.runtime.last_crash_trace,
-            "status_stale": stale_error is not None,
-            "status_age_ms": (
-                0.0 if stale_error is None or stale_age_ms is None else stale_age_ms
-            ),
-        }
-        if stale_error is not None:
-            snapshot["transport"]["error"] = engine_error or str(stale_error)
-        if not transport_ready:
-            snapshot["ready"] = False
+            now = time.monotonic()
+            confirmed = (
+                transport_ready
+                and engine_error is None
+                and not stopped
+                and record is not None
+                and record.confirmed_at is not None
+                and not record.conflicted
+            )
+            fresh = (
+                confirmed
+                and now - record.confirmed_at <= STATUS_LIFECYCLE_FRESHNESS_SECONDS
+            )
+            serving = fresh and record.inference_ready
+            snapshot = (
+                record.status_document()
+                if record is not None
+                else {"schema_version": wire.STATUS_SCHEMA_VERSION}
+            )
+            # Keep the upstream busy-loop health grace for backend diagnostics.
+            # It never grants serving capacity; the public ready bit below the
+            # frontend boundary also requires the captured serving authority.
+            unanswered = self.status_unanswered_since
+            snapshot["ready"] = (
+                confirmed
+                and record.inference_ready
+                and snapshot.get("ready") is True
+                and (
+                    stale_error is None
+                    or (
+                        isinstance(stale_error, TimeoutError)
+                        and (
+                            unanswered is None
+                            or now - unanswered < self.policy.thresholds.status_answer
+                        )
+                    )
+                )
+            )
+            lifecycle = snapshot.get("lifecycle")
+            if not fresh:
+                # No current authority for these observations. Do not fabricate
+                # a suspended state or assert that a model has been released.
+                for source in (snapshot, lifecycle):
+                    if source is not None:
+                        for key in (
+                            "control_ready",
+                            "model_resident",
+                            "state",
+                            "power",
+                        ):
+                            source.pop(key, None)
+                        source["maximum_context_tokens"] = None
+            if not serving:
+                for source in (snapshot, lifecycle):
+                    if source is not None:
+                        source["inference_ready"] = False
+                        source["effective_context_tokens"] = None
+            # The stopped-server capability is deliberately static metadata,
+            # not a serving capacity. This is the existing app contract.
+            _, last_ready = self._ready_binding
+            context = (
+                last_ready.max_context_tokens
+                if stopped and last_ready is not None
+                else record.effective_context_tokens
+                if serving
+                else None
+            )
+            snapshot["capabilities"] = {"max_context_tokens": context}
+            stale = stale_error is not None or not fresh
+            snapshot["transport"] = {
+                "ready": transport_ready,
+                "recovering": not self.closing and not stopped and not transport_ready,
+                "stopped": stopped,
+                "pending": self.runtime.pending_count,
+                "pending_limit": self.runtime.pending_limit,
+                "restarts": generation,
+                "last_crash_trace": self.runtime.last_crash_trace,
+                "status_stale": stale,
+                "status_age_ms": (
+                    max(0.0, (now - record.captured_at) * 1000.0)
+                    if stale and record is not None
+                    else 0.0
+                ),
+            }
+            if stale_error is not None:
+                snapshot["transport"]["error"] = engine_error or str(stale_error)
         return snapshot
 
     @staticmethod
@@ -960,7 +1295,7 @@ class NativeBackend:
         with self.lock:
             if self.closing:
                 raise self._closed_error_locked()
-        restarts = self.runtime.restart_count
+        restarts, ordinal = self._issue_status_request()
         try:
             event = self.runtime.release_weights(timeout=timeout)
         except TimeoutError:
@@ -976,8 +1311,13 @@ class NativeBackend:
             engine_runtime.RuntimeClosed,
         ) as error:
             raise self.refusal() or self._api_error(error) from None
-        snapshot = self._decode_status_event(event)
-        self._cache_status(snapshot, restarts)
+        try:
+            snapshot = self._decode_status_event(event)
+        except ValueError:
+            with self.lock:
+                self._invalidate_status_locked(restarts, ordinal)
+            raise
+        self._cache_status(snapshot, restarts, ordinal)
         return snapshot
 
     def submit(self, job):
@@ -1104,6 +1444,7 @@ class NativeBackend:
                 prefix_tokens=event.prefix_tokens,
                 state_source=_STATE_SOURCES[event.state_source],
                 lost_state=event.lost_state,
+                capacity_tokens=event.capacity_tokens,
             )
             with self.lock:
                 job.cache = cache

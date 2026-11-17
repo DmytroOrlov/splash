@@ -38,7 +38,9 @@
 #include "LinearNumerics.hpp"
 #include "TestBuffers.hpp"
 #include "TestFiles.hpp"
+#include "ane/Handoff.hpp"
 #include "ane/ProgramInstrumentation.hpp"
+#include "TestMethodReplacement.hpp"
 #include "metal/CommandGraph.hpp"
 #include "metal/MetalBackend.hpp"
 #include "metal/abi/AneFfn.h"
@@ -65,6 +67,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -770,6 +773,12 @@ void refusals(MetalBackend &backend, const Model &model, const Chunk &chunk) {
   test::rejects([&] { split.add(graph, 1, ffn, hidden[0], hidden[1], kRows); }, "adds layer 1 after 0 layers",
                 "the split added layer 1 first");
   split.add(graph, 0, ffn, hidden[0], hidden[1], kRows);
+  const size_t beforeDuplicate = graph.dispatches().size();
+  test::rejects([&] { split.add(graph, 0, ffn, hidden[1], hidden[0], kRows); },
+                "adds a step before it joined the one before",
+                "the split added layer 0 twice without joining its first step");
+  if (graph.dispatches().size() != beforeDuplicate)
+    fail("a duplicate unjoined layer encoded a dispatch");
   split.join(graph);
   test::rejects([&] { split.add(graph, 2, ffn, hidden[1], hidden[0], kRows); }, "adds layer 2 after 1 layers",
                 "the split skipped layer 1");
@@ -980,6 +989,7 @@ void loses(MetalBackend &backend, const Linear &linear, const Model &model, cons
   split->setBreaker(ane_ffn::Breaker(timings.gpu, 0.0), AwakeClock::duration::zero());
   const Forward alone = forward(backend, linear, model, nullptr, chunk, kRows);
   // The paused split, the GPU alone, the probe.
+  std::optional<AneFfn::OperatingState> paused, probing;
   for (uint32_t command = 1; command <= 3; ++command) {
     const bool splits = split->splits(kRows);
     const Forward got = forward(backend, linear, model, split.get(), chunk, kRows);
@@ -989,6 +999,8 @@ void loses(MetalBackend &backend, const Linear &linear, const Model &model, cons
       fail(label + (splits ? ": split" : ": not split") + (got.bits == alone.bits ? "" : ", not the GPU alone's"));
     if (split->retired() != (command == 3))
       fail(label + (split->retired() ? ": the split stopped for " + split->reason() : ": the split did not stop"));
+    if (command == 1) paused = split->operatingState();
+    if (command == 2) probing = split->operatingState();
   }
   std::cout << "  a lag of " << lag.count() << " ms, the Neural Engine's own evaluation " << evaluation
             << " ms: stopped for " << split->reason() << '\n';
@@ -1008,6 +1020,23 @@ void loses(MetalBackend &backend, const Linear &linear, const Model &model, cons
   if (!split->release()) fail("a slow Neural Engine: the stopped split did not unload its program while idle");
   split->restore();
   if (split->release()) fail("a slow Neural Engine: the stopped split loaded its program again");
+  const auto stopped = split->operatingState();
+  if (!stopped.stopped || *stopped.stopped != split->reason() || !paused->pause.paused() ||
+      stopped.shares.oneStep != kShares.oneStep || stopped.shares.twoSteps != kShares.twoSteps)
+    fail("accepted operating state lost the exact shares, pause or stopped reason");
+  ane::ProgramInstrumentation::arm({.lag = lag});
+  AneFfn rebuilt(backend, linear, model.layers, paused->shares, paused->rows, nullptr);
+  const auto &[ffn, hidden] = chunk;
+  static_cast<void>(rebuilt.verify(model.layers, ffn, hidden));
+  rebuilt.restoreOperatingState(*paused);
+  const auto imported = rebuilt.operatingState();
+  if (rebuilt.splits(kRows) || imported.pause.until() != paused->pause.until())
+    fail("verified replacement lost the accepted pause deadline");
+  rebuilt.restoreOperatingState(*probing);
+  if (!rebuilt.splits(kRows) || !forward(backend, linear, model, &rebuilt, chunk, kRows).usable ||
+      !rebuilt.retired())
+    fail("verified replacement lost the pending probe or its breaker");
+  section("faults: a verified replacement keeps the accepted pause deadline and pending probe");
 }
 
 // A command whose submission throws starts none of its evaluations (AneFfn::commit submits it first): the split
@@ -1088,6 +1117,32 @@ void programAndInFlight(MetalBackend &backend, const Linear &linear, const Model
           "are the most the ANE holds in flight, and a command of 127 evaluations runs, one of 128 is refused");
 }
 
+// The first evaluation is accepted before the second enqueue throws. Metal
+// can complete after the handoff signals the abandoned waits, but its owner
+// must still hold the split and scratch until that evaluation really reports.
+void partialQueueFailure(MetalBackend &backend, const Model &model, const Chunk &chunk) {
+  ane::ProgramInstrumentation::arm(
+      {.throwingEnqueue = 2, .delayedEvaluation = 1, .delay = std::chrono::seconds(2)});
+  auto split = splitOf(backend, model, {kAneUnits, 0}, kOneStep);
+  const auto &[ffn, hidden] = chunk;
+  CommandGraph graph;
+  if (!split->begin(AneFfn::Steps::One)) fail("partial queue: the split did not begin");
+  for (uint32_t layer = 0; layer < kLayers; ++layer) {
+    split->join(graph);
+    split->add(graph, layer, ffn, hidden[layer & 1], hidden[(layer & 1) ^ 1], AneFfn::kMinimumRows);
+  }
+  split->join(graph);
+  auto ticket = split->commit(graph, {});
+  const auto timing = ticket.wait();
+  const bool stoppedWithDebt = split->retired() && split->agentJobs() == 1 &&
+                               split->reason().find("could not start") != std::string::npos;
+  const bool failed = !split->finish(timing);
+  AneFfn::waitForPreparation(backend, split.get());
+  if (!stoppedWithDebt || !failed || split->agentJobs() || ane::serviceQueueWork() || !backend.callbacksRetired())
+    fail("partial queue: the dependent wait or the accepted report retired out of order");
+  section("faults: partial queue failure released Metal before the delayed real ANE report");
+}
+
 // The split of the MLX and the GGUF model over normalized rows of normal values, and the numerics of rows the ANE's
 // fp16 barely holds.
 void split(MetalBackend &backend) {
@@ -1113,6 +1168,54 @@ void split(MetalBackend &backend) {
 }
 
 // ---------------------------------------------------------------- faults
+void acceptedEvaluationOutlivesNotificationFailure(MetalBackend &backend) {
+  test::AneSum sum(backend);
+  const test::TemporaryDirectory cache("splash-ane-notification-failure");
+  ane::Program program(sum.mil("accepted"), {}, {std::chrono::seconds(120), {}}, cache.path());
+  auto binding = sum.bind(program, "accepted");
+  sum.fill(rng);
+  ane::Handoff handoff(backend, std::chrono::seconds(5));
+  const uint64_t ready = handoff.next(), done = handoff.next();
+  struct Result {
+    std::mutex mutex;
+    std::condition_variable changed;
+    ane::Handoff::Report deliver;
+    std::optional<bool> success;
+  };
+  auto result = std::make_shared<Result>();
+  {
+    using Listener = void (^)(id<MTLSharedEvent>, uint64_t);
+    const auto refuse = +[](id, SEL, MTLSharedEventListener *, uint64_t, Listener) {
+      throw std::runtime_error("injected ready notification refusal");
+    };
+    test::MethodReplacement notification(
+        (__bridge id)handoff.event().nativeHandle(), @selector(notifyListener:atValue:block:),
+        reinterpret_cast<IMP>(refuse));
+    handoff.queue(ready, done, [&](const auto &event, uint64_t wait, uint64_t signal,
+                                   ane::Handoff::Report report) {
+      program.enqueue(binding, event, wait, signal, [result, report = std::move(report)](bool success) {
+        std::lock_guard lock(result->mutex);
+        result->deliver = report;
+        result->success = success;
+        result->changed.notify_all();
+      });
+    });
+  }
+  if (handoff.finish() || handoff.outstanding() != 1 || handoff.idle())
+    fail("notification refusal erased an accepted Neural Engine evaluation");
+  std::unique_lock lock(result->mutex);
+  if (!result->changed.wait_for(lock, std::chrono::seconds(10), [&] { return result->success.has_value(); }) ||
+      !*result->success || !sum.summed())
+    fail("the accepted Neural Engine evaluation did not report its actual result");
+  auto deliver = std::move(result->deliver);
+  lock.unlock();
+  deliver(true);
+  deliver(false);
+  if (handoff.outstanding() || !handoff.idle())
+    fail("actual and duplicate reports did not retire exactly the accepted evaluation");
+  section("faults: notification refusal preserves debt through an actual Neural Engine report");
+}
+
 // Each fault of an evaluation at layer 0, 1 and 2 of chunks of 512 and 700 rows, one step, and of 2048 rows, two
 // steps, the first step's evaluation of the layer, stops the split (stops()); an evaluation that signals the event
 // below its value leaves it there.
@@ -1173,6 +1276,7 @@ void faults(MetalBackend &backend) {
 
   unsubmitted(backend, linear, model, buffers);
   section("faults: a command whose submission throws starts no evaluation and stops the split");
+  partialQueueFailure(backend, model, buffers);
 
   // The CPU raises the event past an evaluation's signal before it runs.
   test::AneSum sum(backend);
@@ -1199,6 +1303,8 @@ void faults(MetalBackend &backend) {
   if (report->result != true || !sum.summed()) fail("an evaluation waiting on a value passed did not run");
   if (value != 100) fail("an evaluation's signal of 60 moved the event from 100 to " + std::to_string(value));
   section("faults: an evaluation's signal below the event's value leaves it there");
+  lock.unlock();
+  acceptedEvaluationOutlivesNotificationFailure(backend);
 }
 
 // ---------------------------------------------------------------- the program
@@ -1273,6 +1379,13 @@ void limits(AneSum &sum, const std::filesystem::path &cache) {
       [&] { Program late(sum.mil("sum_late"), {}, {std::chrono::nanoseconds(1), {}}, cache); });
   if (message.find("the Neural Engine did not answer within 1e-09 s") == std::string::npos)
     fail("a limit of 1 ns: " + message);
+  // [Gate 4 / U-01] The service still owes the work this caller stopped waiting
+  // for (ane::serviceQueueWork): the posted operation borrows the compiled model
+  // and, on the same queue, the block that destroys a program's state after its
+  // caller let the program go. A caller that gave up on its wait retires none of
+  // that; only the service running the block to its end does.
+  if (ane::serviceQueueWork() == 0)
+    fail("a service operation its caller gave up on reported itself retired");
   // Queued behind the work the first stopped waiting for.
   Program next(sum.mil("sum_next"), {}, kLimits, cache);
   evaluates(sum, next, sum.bind(next, "sum_next"), "the program after a limit ran out");
@@ -1280,6 +1393,16 @@ void limits(AneSum &sum, const std::filesystem::path &cache) {
     Program interrupted(sum.mil("sum_interrupted"), {}, {std::chrono::seconds(120), [] { return true; }}, cache);
   });
   if (message.find("interrupted") == std::string::npos) fail("an interrupted wait: " + message);
+  // [Gate 4 / U-01] And once the service ran what it owed, the count comes back
+  // to rest on its own: the receipt is the service's, not a flag the caller
+  // could clear to pass a witness.
+  {
+    const auto deadline = AwakeClock::now() + std::chrono::seconds(60);
+    while (ane::serviceQueueWork() != 0 && AwakeClock::now() < deadline)
+      std::this_thread::sleep_for(std::chrono::milliseconds(2));
+    if (ane::serviceQueueWork() != 0)
+      fail("the service queue never came to rest: owed=" + std::to_string(ane::serviceQueueWork()));
+  }
   section("limits: 1 ns runs out, and a program comes up after it; an interrupted wait throws Interrupted");
 }
 

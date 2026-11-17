@@ -1,0 +1,12 @@
+[
+  "metal_backend_test.mm",
+  "handoff_test.mm",
+  "ane_ffn_test.mm",
+  "ane_program_faults_test.mm",
+  "weight_images_writer_test.cpp",
+  "writer_authority_test.cpp",
+  "qwen_state_storage_test.mm",
+  "state_codec_metal_test.mm",
+  "model_execution_plan_test.cpp",
+  "slot_file_test.cpp"
+]

@@ -1,0 +1,8 @@
+make: `build/slice-s4a/engine/libsplash.a' is up to date.
+make: `build/slice-s4a/engine/metal/MetalBackendInstrumented.o' is up to date.
+make: `build/slice-s4a/engine/ane/ProgramInstrumented.o' is up to date.
+make: `build/slice-s4a/splash.metallib' is up to date.
+make: `build/slice-s4a/host-step.metallib' is up to date.
+make: `build/slice-s4a/engine-tests/metal-backend.metallib' is up to date.
+make: `build/slice-s4a/engine-tests/production-and-test.metallib' is up to date.
+make: `build/slice-s4a/engine-tests/host-step.metallib' is up to date.

@@ -107,6 +107,46 @@ private:
   uint64_t weightReadBytes_ = 0;
 };
 
+// Used only by the synchronous startup workloads. Submission failures
+// retire while graph, read and staging owners are still in the caller.
+struct PreparationFence {
+  metal::MetalBackend *backend = nullptr;
+  ops::AneFfn *split = nullptr;
+  std::string failure;
+  AwakeClock::duration *retirement = nullptr;
+
+  void wait() const {
+    if (backend) {
+      const auto started = AwakeClock::now();
+      ops::AneFfn::waitForPreparation(*backend, split);
+      *retirement += AwakeClock::now() - started;
+    }
+  }
+
+  void abandon() {
+    if (backend && split)
+      split->abandonPreparation(std::move(failure));
+    wait();
+  }
+
+  template <typename Operation>
+  auto run(Operation operation) {
+    try {
+      return operation();
+    } catch (...) {
+      abandon();
+      throw;
+    }
+  }
+};
+
+struct StartupCommands {
+  bool &flag;
+  bool previous;
+  explicit StartupCommands(bool &active) : flag(active), previous(std::exchange(active, true)) {}
+  ~StartupCommands() { flag = previous; }
+};
+
 class DeferredMetalTicket final : public ModelBatchTicket {
 public:
   // Runs once the command has completed, and may add work of its own to its
@@ -116,14 +156,22 @@ public:
   using Submission = std::function<CommandTicket(const CommandTiming &encodes)>;
 
   // `count` counts its work from before its submission.
-  DeferredMetalTicket(CommandTicket ticket, Completion completion, WorkCount count)
-      : count_(std::move(count)), completion_(std::move(completion)), ticket_(std::move(ticket)) {}
+  DeferredMetalTicket(CommandTicket ticket, Completion completion, WorkCount count,
+                      PreparationFence preparation = {})
+      : count_(std::move(count)), completion_(std::move(completion)), ticket_(std::move(ticket)),
+        preparation_(std::move(preparation)) {}
 
   // A command submitted once `encodes`, the command of the image encodes
   // ahead of it, has completed (Runtime::prefillAsync).
-  DeferredMetalTicket(CommandTicket encodes, Submission submit, Completion completion, WorkCount count)
+  DeferredMetalTicket(CommandTicket encodes, Submission submit, Completion completion, WorkCount count,
+                      PreparationFence preparation)
       : count_(std::move(count)), completion_(std::move(completion)), submit_(std::move(submit)),
-        ticket_(std::move(encodes)) {}
+        ticket_(std::move(encodes)), preparation_(std::move(preparation)) {}
+
+  ~DeferredMetalTicket() override {
+    if (preparation_.backend && completion_)
+      preparation_.abandon();
+  }
 
   void advance() override {
     if (submit_ && ticket_.ready())
@@ -139,9 +187,13 @@ public:
     if (!completion_) {
       throw std::logic_error("Metal ticket was already consumed");
     }
-    if (submit_)
-      submitAfterEncodes();
-    CommandTiming timing = ticket_.wait();
+    CommandTiming timing = preparation_.run([&] {
+      if (submit_)
+        submitAfterEncodes();
+      return ticket_.wait();
+    });
+    // Complete the first pass before its completion can reuse its buffers.
+    preparation_.wait();
     // The command's time counts its encodes', which it also reports apart.
     timing.gpuSeconds += encodes_.gpuSeconds;
     timing.encodeGpuSeconds = encodes_.gpuSeconds;
@@ -149,7 +201,8 @@ public:
     imageEncodeMilliseconds_ = encodes_.wallSeconds * 1000.0;
     const double commandSeconds = timing.wallSeconds;
     Completion completion = std::move(completion_);
-    std::vector<ModelStepResult> results = completion(timing);
+    std::vector<ModelStepResult> results = preparation_.run([&] { return completion(timing); });
+    preparation_.wait();
     wallMilliseconds_ = timing.wallSeconds * 1000.0;
     work_ = count_.realize();
     // Work the completion added takes wall time, but is no sample of the
@@ -171,6 +224,7 @@ private:
   // submits the command.
   void submitAfterEncodes() {
     encodes_ = ticket_.wait();
+    preparation_.wait();
     ticket_ = submit_(encodes_);
     submit_ = {};
   }
@@ -185,6 +239,7 @@ private:
   // The command's submission, while the ticket is its encodes'.
   Submission submit_;
   CommandTicket ticket_;
+  PreparationFence preparation_;
   CommandTiming encodes_;
   double wallMilliseconds_ = 0.0;
   double imageEncodeMilliseconds_ = 0.0;
@@ -587,6 +642,13 @@ struct Runtime::Impl {
   // cycles teach under --verify-rows auto, greedy and sampled lanes apart.
   LookupAcceptance lookupAcceptance;
   ops::AneFfn *aneFfn;
+  bool startupCommands = false;
+  AwakeClock::duration startupRetirement{};
+
+  PreparationFence preparationFence() {
+    if (!startupCommands) return {};
+    return {&backend, aneFfn, aneFfn ? "a startup command failed" : "", &startupRetirement};
+  }
   // The readers of spilled K/V, when the target's K/V spills.
   KvBlockCache *blockCache;
   KvHistoryStream *historyStream;
@@ -3492,6 +3554,21 @@ Runtime::~Runtime() = default;
 
 void Runtime::checkHealth() { impl_->backend.checkHealth(); }
 
+// [Gate 4 / U-01] The callbacks and descendants this model still owes its
+// resource domain, read from the three owners of that work: the backend's owed
+// command and host-step closures, the FFN split's evaluations the Neural Engine
+// has not reported, and the ANE service queue's posted work (which includes a
+// program's delayed unload and destruction). Passive: nothing here waits, runs
+// or cancels anything, and no field is a flag anyone could clear.
+Model::Descendants Runtime::descendants() const noexcept {
+  Descendants receipt;
+  receipt.gpu = impl_->backend.callbackRetirement();
+  if (impl_->aneFfn)
+    receipt.agentJobs = impl_->aneFfn->agentJobs();
+  receipt.serviceWork = ane::serviceQueueWork();
+  return receipt;
+}
+
 void Runtime::beginColdRequest(const ModelRequest &request,
                                uint32_t stateLane) {
   if (const StateAdmission admission = beginAt(request, stateLane); !admission.granted()) {
@@ -3611,26 +3688,20 @@ std::unique_ptr<StateRestore> Runtime::beginRestore(
     throw std::invalid_argument("invalid state restore");
   return impl_->states.beginRestore(entry.stateLane, *state, restoreDraft,
       std::move(completion), [this, requestId, boundary, restoreDraft] {
-        finishRestore(requestId, boundary, restoreDraft);
-      });
+         finishRestore(requestId, boundary, restoreDraft);
+       }, [boundary, staged = entry.restoredTokens, restoreDraft](const auto &lengths) {
+         return validQwenRestoreDestination(lengths, boundary, staged, restoreDraft,
+                                            kDraftCacheStride);
+       });
 }
 
 void Runtime::finishRestore(uint64_t requestId, uint32_t restoredPrefixLength,
                             bool restoreDraftState) {
   Impl::Request &entry = impl_->request(requestId);
-  // A shorter restore would replay rows of images that were never staged.
-  if (restoredPrefixLength < entry.restoredTokens)
-    throw std::invalid_argument("restore stops before images its activation left out");
-  if (!restoreDraftState)
-    ++impl_->counters.draftStateRestoreSkipped;
   const QwenLogicalLengths &lengths =
       impl_->states.metadata(entry.stateLane).lengths;
-  if (lengths.targetTokens != restoredPrefixLength ||
-      (restoreDraftState &&
-       !lengths.hasCompleteDraftWindow(kDraftCacheStride)) ||
-      (!restoreDraftState && lengths.draftLength != 0)) {
-    throw std::invalid_argument("prefix logical length does not match state");
-  }
+  if (!restoreDraftState)
+    ++impl_->counters.draftStateRestoreSkipped;
   // Activation left out the images ModelRequest::restoredTokens covers; a
   // restore further in releases the rest here: warmup and direct callers
   // activate with 0, as does an engine start that let its cache lease go and
@@ -3754,7 +3825,11 @@ Runtime::prefillAsync(const BatchPlan &plan,
       CommandGraph again, encodes;
       static_cast<void>(
           impl->encodePrefillGraph(again, encodes, items, entries, *reads, layers));
-      const CommandTiming rerun = impl->backend.submitCommandAsync(again.command()).wait();
+      auto preparation = impl->preparationFence();
+      const CommandTiming rerun = preparation.run([&] {
+        return impl->backend.submitCommandAsync(again.command()).wait();
+      });
+      preparation.wait();
       timing.gpuSeconds += rerun.gpuSeconds;
       timing.wallSeconds += rerun.wallSeconds;
       ++impl->counters.aneFfnReruns;
@@ -3943,9 +4018,14 @@ Runtime::prefillAsync(const BatchPlan &plan,
   WorkCount count(prefillCommandWork(impl_->geometry.target, std::span(lanes).first(items.size()), plan.layer,
                                      plan.passes - plan.pass),
                   impl_->model.expertStore(), reads);
+  auto preparation = impl_->preparationFence();
   std::unique_ptr<ModelBatchTicket> ticket;
   if (encodes.empty()) {
-    ticket = std::make_unique<DeferredMetalTicket>(submit({}), std::move(finish), std::move(count));
+    auto command = preparation.run([&] { return submit({}); });
+    ticket = preparation.run([&] {
+      return std::make_unique<DeferredMetalTicket>(std::move(command), std::move(finish), std::move(count),
+                                                   std::move(preparation));
+    });
   } else {
     // The images' encodes, seconds of GPU work on a small GPU, run as a
     // command of their own, and the command is submitted once they have
@@ -3956,8 +4036,11 @@ Runtime::prefillAsync(const BatchPlan &plan,
     // does for the command's first wait, if no host step comes before it, as
     // the command is submitted, whatever work runs ahead of it
     // (MetalBackend.hpp, EventStep).
-    ticket = std::make_unique<DeferredMetalTicket>(impl_->backend.submitCommandAsync(encodes.command(), completion),
-                                                   submit, std::move(finish), std::move(count));
+    auto command = preparation.run([&] { return impl_->backend.submitCommandAsync(encodes.command(), completion); });
+    ticket = preparation.run([&] {
+      return std::make_unique<DeferredMetalTicket>(std::move(command), submit, std::move(finish), std::move(count),
+                                                   std::move(preparation));
+    });
   }
   // While the GPU runs it, each lane's lookup index takes its chunk's tokens.
   for (uint32_t lane = 0; lane < items.size(); ++lane)
@@ -4133,8 +4216,14 @@ Runtime::decodeAsync(const BatchPlan &plan,
                  constrained](CommandTiming timing) mutable {
     return impl->finalizeDecode(lanes, items, timing, *reads, step, planned, constrained);
   };
-  CommandTicket command = impl_->backend.submitCommandPartsAsync(draft.command(), targetPart, std::move(completion));
-  return std::make_unique<DeferredMetalTicket>(std::move(command), std::move(finish), std::move(count));
+  auto preparation = impl_->preparationFence();
+  auto command = preparation.run([&] {
+    return impl_->backend.submitCommandPartsAsync(draft.command(), targetPart, std::move(completion));
+  });
+  return preparation.run([&] {
+    return std::make_unique<DeferredMetalTicket>(std::move(command), std::move(finish), std::move(count),
+                                                 std::move(preparation));
+  });
 }
 
 uint32_t Runtime::residentLane(uint64_t requestId) const {
@@ -4156,7 +4245,18 @@ bool Runtime::capturesInDecode() const noexcept { return impl_->capturesInDecode
 
 std::shared_ptr<const CompositeState> Runtime::snapshot(uint64_t requestId) {
   const uint32_t lane = residentLane(requestId);
-  std::shared_ptr<const CompositeState> state = impl_->states.snapshot(lane);
+  std::shared_ptr<const CompositeState> state;
+  if (impl_->startupCommands) {
+    metal::AllocationFailure refusal;
+    auto reservation = impl_->states.reserve(refusal);
+    if (!reservation) return nullptr;
+    auto preparation = impl_->preparationFence();
+    preparation.run([&] { impl_->states.storeState(lane, *reservation); });
+    preparation.wait();
+    state = impl_->states.seal(*reservation, impl_->states.metadata(lane).lengths);
+  } else {
+    state = impl_->states.snapshot(lane);
+  }
   if (!state)
     return state;
   return impl_->holdStraddledRows(impl_->request(requestId),
@@ -4349,6 +4449,7 @@ void Runtime::prepareWarmupDecode(uint64_t requestId, uint32_t anchor) {
 std::vector<uint32_t> Runtime::prefillRowClasses() const { return impl_->prefillClasses; }
 
 WarmupStepResult Runtime::warmupPrefill(uint32_t rows) {
+  const StartupCommands preparation(impl_->startupCommands);
   if (!rows || rows > kPrefillRows)
     throw std::invalid_argument("invalid prefill warmup row count");
   constexpr uint64_t id = std::numeric_limits<uint64_t>::max() - 100;
@@ -4369,10 +4470,9 @@ WarmupStepResult Runtime::warmupPrefill(uint32_t rows) {
                    .decodeStage = DecodeStage::Regular};
     ModelBatchItem item = warmupItem(id, 0, rows, pages);
     item.inputTokens = request.prompt;
-    const auto phaseStart = AwakeClock::now();
-    const std::unique_ptr<ModelBatchTicket> ticket = prefillAsync(plan, std::span<const ModelBatchItem>(&item, 1), {});
-    auto result = ticket->wait();
-    wallSeconds = std::chrono::duration<double>(AwakeClock::now() - phaseStart).count();
+    const auto phaseStart = AwakeClock::now() - impl_->startupRetirement;
+    auto result = prefill(plan, std::span<const ModelBatchItem>(&item, 1));
+    wallSeconds = std::chrono::duration<double>(AwakeClock::now() - impl_->startupRetirement - phaseStart).count();
     requireLanesSucceeded(result);
     if (result.size() != 1 || result[0].consumedPromptTokens != rows) {
       throw std::runtime_error("prefill warmup result mismatch");
@@ -4465,9 +4565,10 @@ void Runtime::measureDecodeSteps(uint32_t width) {
           items.push_back(warmupItem(firstId + lane, positions[lane], 0, pages[lane]));
         }
         impl_->forcedStep = Impl::ForcedStep{steps[step].rows, steps[step].laneCap};
-        const auto started = AwakeClock::now();
+        const auto started = AwakeClock::now() - impl_->startupRetirement;
         const std::vector<ModelStepResult> decoded = decode(plan, items);
-        replays[pass][step] = std::chrono::duration<double, std::milli>(AwakeClock::now() - started).count();
+        replays[pass][step] = std::chrono::duration<double, std::milli>(
+            AwakeClock::now() - impl_->startupRetirement - started).count();
         requireLanesSucceeded(decoded);
         for (uint32_t lane = 0; lane < width; ++lane)
           positions[lane] += decoded[lane].outputTokens.size() - decoded[lane].outputTokensWithoutKv;
@@ -4484,6 +4585,7 @@ void Runtime::measureDecodeSteps(uint32_t width) {
 }
 
 WarmupStepResult Runtime::warmupDecodeBatch(uint32_t width) {
+  const StartupCommands preparation(impl_->startupCommands);
   if (!width || width > impl_->geometry.target.lanes) {
     throw std::invalid_argument("invalid decode warmup width");
   }
@@ -4551,9 +4653,9 @@ WarmupStepResult Runtime::warmupDecodeBatch(uint32_t width) {
     } forcing{impl_->forcedStep,
               std::exchange(impl_->forcedStep,
                             Impl::ForcedStep{std::min(width * kDraftRows, impl_->mostStepRows), std::nullopt})};
-    const auto phaseStart = AwakeClock::now();
+    const auto phaseStart = AwakeClock::now() - impl_->startupRetirement;
     auto decoded = decode(plan, items);
-    wallSeconds = std::chrono::duration<double>(AwakeClock::now() - phaseStart).count();
+    wallSeconds = std::chrono::duration<double>(AwakeClock::now() - impl_->startupRetirement - phaseStart).count();
     requireLanesSucceeded(decoded);
     bool committedEveryLane = decoded.size() == width;
     for (uint32_t lane = 0; committedEveryLane && lane < width; ++lane) {
@@ -4596,9 +4698,10 @@ WarmupStepResult Runtime::warmupDecodeBatch(uint32_t width) {
       std::vector<double> replays;
       for (uint32_t replay = 0; replay < StepCosts::kReplays; ++replay) {
         for (uint32_t lane = 0; lane < width; ++lane) items[lane] = warmupItem(firstId + lane, positions[lane], 0, pages[lane]);
-        const auto started = AwakeClock::now();
+        const auto started = AwakeClock::now() - impl_->startupRetirement;
         const std::vector<ModelStepResult> checked = decode(plan, items);
-        replays.push_back(std::chrono::duration<double, std::milli>(AwakeClock::now() - started).count());
+        replays.push_back(std::chrono::duration<double, std::milli>(
+            AwakeClock::now() - impl_->startupRetirement - started).count());
         requireLanesSucceeded(checked);
         for (uint32_t lane = 0; lane < width; ++lane)
           positions[lane] += checked[lane].outputTokens.size() - checked[lane].outputTokensWithoutKv;
@@ -4650,6 +4753,7 @@ WarmupStepResult Runtime::warmupDecodeBatch(uint32_t width) {
 }
 
 WarmupStepResult Runtime::warmupCompositeStateRestore() {
+  const StartupCommands preparation(impl_->startupCommands);
   constexpr uint64_t id = std::numeric_limits<uint64_t>::max() - 121;
   constexpr uint32_t prefixTokens = 2 * kv::kPageTokens;
   constexpr uint32_t suffixTokens = kDecodeRows;
@@ -4682,8 +4786,10 @@ WarmupStepResult Runtime::warmupCompositeStateRestore() {
       throw metal::MetalAllocationError("prefix warmup state allocation failed");
     end(id);
     beginColdRequest(request, restoredLane);
-    if (beginRestore(id, prefixTokens, cachedState, true, {}))
+    auto restorePreparation = impl_->preparationFence();
+    if (restorePreparation.run([&] { return beginRestore(id, prefixTokens, cachedState, true, {}); }))
       throw std::logic_error("a resident state restore returned a read");
+    restorePreparation.wait();
     setDraftContextPlan(id, planDraftContext(prefixTokens, promptTokens, {}));
     const auto &restored = impl_->states.metadata(restoredLane).lengths;
     if (restored.targetTokens != prefixTokens ||
@@ -4742,9 +4848,18 @@ ModelMemoryActual Runtime::actualRuntimeMemory() const {
           impl_->decodeArena->bytes() + target.decode, impl_->states.stagingBytes()};
 }
 
+std::vector<std::optional<std::string>> Runtime::acceptedStepCosts() const {
+  if (!impl_->stepCosts) return {};
+  std::vector<std::optional<std::string>> tables(impl_->geometry.target.lanes);
+  for (uint32_t width = 1; width <= tables.size(); ++width)
+    if (impl_->stepCosts->measured(width))
+      tables[width - 1] = impl_->stepCosts->text(width);
+  return tables;
+}
+
 void Runtime::setAneFfn(ops::AneFfn *split) {
-  impl_->aneFfn = split;
   impl_->limits = splash::model::commandLimits(impl_->geometry, split ? split->minimumRows() : 0);
+  impl_->aneFfn = split;
 }
 
 void Runtime::withPrefillFfn(const PrefillFfnUse &use) {

@@ -427,7 +427,9 @@ class ServerMainTests(unittest.TestCase):
                 args = main_args(
                     model_root=str(root),
                     max_context=max_context,
-                    binary=str(api.ROOT / "build/splash"),
+                    binary=os.environ.get(
+                        "SPLASH_TEST_NATIVE_BINARY", str(api.ROOT / "build/splash")
+                    ),
                     serve_record=record,
                 )
                 stderr = directory / f"{root.name}.stderr"

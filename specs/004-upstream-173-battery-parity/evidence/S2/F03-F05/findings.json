@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S2-F01",
+    "slice": "S2",
+    "severity": "medium",
+    "evidenceRequired": "Independent unequal-wait-identity negative assertion",
+    "owner": "external reviewer / correction",
+    "status": "CLOSED",
+    "closureEvidence": "F01-F02/correction.diff; actual replay helper; corrected commands test; seven passing gates; independent ACCEPT in ../slice-close-hold.md"
+  },
+  {
+    "id": "S2-F02",
+    "slice": "S2",
+    "severity": "medium",
+    "evidenceRequired": "Actual queue deadline, publication trace and write order",
+    "owner": "external reviewer / correction",
+    "status": "CLOSED",
+    "closureEvidence": "F01-F02/correction.diff; corrected kept-head test and passing engine gate; independent ACCEPT in ../slice-close-hold.md"
+  },
+  {
+    "id": "S2-F03",
+    "slice": "S2",
+    "severity": "blocking evidence",
+    "evidenceRequired": "Record both actual review dispositions and all Finding records",
+    "owner": "reviewers / operator",
+    "status": "CLOSED",
+    "closureEvidence": "source-review.md; slice-review.md; findings-correction.md; final close record remains reviewer-owned; independent ACCEPT in ../slice-close-hold.md"
+  },
+  {
+    "id": "S2-F04",
+    "slice": "S2",
+    "severity": "blocking evidence",
+    "evidenceRequired": "Canonical execution and assertion evidence applicable to corrected source",
+    "owner": "external reviewer / operator",
+    "status": "CLOSED",
+    "closureEvidence": "F03-F05/final-gate-evidence.json; assertion-reconciliation.md; reconciled T034/T035; independent ACCEPT in ../slice-close-hold.md"
+  },
+  {
+    "id": "S2-F05",
+    "slice": "S2",
+    "severity": "medium",
+    "evidenceRequired": "Two-request FIFO and cancelled-record refusal; explicit missing-request disposition",
+    "owner": "external reviewer / operator",
+    "status": "CLOSED",
+    "closureEvidence": "F03-F05/correction.diff; new registered test; engine gate; removed-request-disposition.md; independent ACCEPT in ../slice-close-hold.md"
+  }
+]

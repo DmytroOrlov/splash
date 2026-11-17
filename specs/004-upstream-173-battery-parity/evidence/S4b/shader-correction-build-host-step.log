@@ -1,0 +1,2 @@
+python3 dev/tools/build_config.py record --output 'build/slice-s4b/engine-tests/kernels/host_step.air' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx metal -std=metal4.0 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -c runtime/metal/kernels/host_step.metal -o build/slice-s4b/engine-tests/kernels/host_step.air
+python3 dev/tools/build_config.py record --output 'build/slice-s4b/engine-tests/host-step.metallib' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx metallib build/slice-s4b/engine-tests/kernels/host_step.air -o build/slice-s4b/engine-tests/host-step.metallib

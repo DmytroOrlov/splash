@@ -1,6 +1,7 @@
 #include "../../../runtime/Supervision.hpp"
 #include "../../../runtime/metal/BackendInstrumentation.hpp"
 #include "../../../runtime/metal/MetalBackend.hpp"
+#include "../../../runtime/engine/ResourceDomainLease.hpp"
 #include "TestBuffers.hpp"
 #include "TestChecks.hpp"
 #include "TestFiles.hpp"
@@ -30,6 +31,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <new>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -235,6 +237,100 @@ void delayCompletionNotification(id command, SEL selector, MTLCommandBufferHandl
     });
 }
 
+class ReleasePromise final {
+public:
+    std::future<void> future() { return promise_.get_future(); }
+    void release() {
+        if (!released_) {
+            released_ = true;
+            promise_.set_value();
+        }
+    }
+    ~ReleasePromise() { release(); }
+private:
+    std::promise<void> promise_;
+    bool released_ = false;
+};
+
+template <class Predicate>
+bool waitFor(Predicate done, std::chrono::milliseconds limit);
+
+std::atomic<bool> failCompletionTiming{false};
+IMP originalCompletionEndTime = nullptr;
+
+CFTimeInterval throwingCompletionEndTime(id command, SEL selector) {
+    if (failCompletionTiming.exchange(false)) throw std::bad_alloc();
+    return reinterpret_cast<CFTimeInterval (*)(id, SEL)>(originalCompletionEndTime)(command, selector);
+}
+
+void completionProcessingFailure(const std::string &metallibPath) {
+    using namespace std::chrono_literals;
+    for (const bool watchdog : {false, true}) {
+        MetalBackend backend(metallibPath, kResidencyKeepAliveSeconds, kShortCommandTimeoutSeconds);
+        auto buffer = sharedBuffer(backend, sizeof(uint32_t));
+        auto *value = static_cast<uint32_t *>(buffer.contents());
+        *value = 0;
+        const uint32_t count = 1, increment = 7;
+        ComputeDispatch dispatch;
+        dispatch.pipelineName = "test_add_u32";
+        dispatch.buffers = {{0, buffer}};
+        dispatch.bytes = {{1, &count, sizeof(count)}, {2, &increment, sizeof(increment)}};
+        dispatch.threadgroups = {1, 1, 1};
+        dispatch.threadsPerThreadgroup = {1, 1, 1};
+
+        id<MTLCommandBuffer> sample = [[MTLCreateSystemDefaultDevice() newCommandQueue] commandBuffer];
+        MethodReplacement endTime(sample, @selector(GPUEndTime),
+                                  reinterpret_cast<IMP>(throwingCompletionEndTime));
+        originalCompletionEndTime = endTime.original;
+        MethodReplacement completion(sample, @selector(addCompletedHandler:),
+                                     reinterpret_cast<IMP>(delayCompletionNotification));
+        originalCompletedHandler = completion.original;
+        auto notifications = std::make_shared<std::atomic<unsigned>>(0);
+        CommandTicket ticket;
+        ReleasePromise release;
+        releaseCompletionNotification = release.future().share();
+        delayedCompletionStarted = std::promise<void>{};
+        delayedCompletionReturned = std::promise<void>{};
+        auto gpuDone = delayedCompletionStarted.get_future();
+        auto callbackDone = delayedCompletionReturned.get_future();
+        injectCommandFailure = false;
+        delayNextCompletion = true;
+        ticket = backend.submitCommandAsync({&dispatch, 1}, [notifications] { ++*notifications; });
+        require(gpuDone.wait_for(5s) == std::future_status::ready && *value == increment,
+                "completion fault fixture did not complete real GPU work");
+        require(!ticket.ready() && *notifications == 0, "the driver handler was not parked");
+        failCompletionTiming = true;
+        if (watchdog) {
+            require(waitFor([&] {
+                try { backend.checkHealth(); }
+                catch (const MetalBackendError &) {}
+                return ticket.ready();
+            }, 5s), "watchdog completion fault stranded the ticket");
+        } else {
+            release.release();
+            require(callbackDone.wait_for(5s) == std::future_status::ready,
+                    "the real driver handler did not return");
+        }
+        require(!failCompletionTiming && ticket.ready(), "completion fault was not consumed and published");
+        rejects([&] { (void)ticket.wait(); }, "Metal command completion processing failed",
+                "failed completion did not produce a terminal error");
+        require(!backend.healthy() && *notifications == 1,
+                "failed completion did not make the backend unhealthy and notify exactly once");
+        rejects([&] { (void)backend.submitCommandAsync({&dispatch, 1}); }, "Metal backend is unhealthy",
+                "the backend admitted work after failed completion");
+        if (watchdog) {
+            const auto parked = backend.callbackRetirement();
+            require(parked.gpuCallbacks == 0 && parked.gpuBuffers == 1 && parked.driverHandlers == 1 &&
+                        !backend.callbacksRetired() && callbackDone.wait_for(0ms) != std::future_status::ready,
+                    "watchdog failure retired the parked driver");
+            release.release();
+            require(callbackDone.wait_for(5s) == std::future_status::ready, "late driver handler did not return");
+        }
+        require(waitFor([&] { return backend.callbacksRetired(); }, 5s) && *notifications == 1,
+                "completion obligations did not retire, or the late handler notified again");
+    }
+}
+
 void terminalCommandRecovers(const std::string &metallibPath, bool failed,
                                    bool pendingNext = false) {
     MetalBackend backend(metallibPath, kResidencyKeepAliveSeconds, kShortCommandTimeoutSeconds);
@@ -249,8 +345,8 @@ void terminalCommandRecovers(const std::string &metallibPath, bool failed,
     dispatch.threadsPerThreadgroup = {1, 1, 1};
     id<MTLCommandQueue> queue = [MTLCreateSystemDefaultDevice() newCommandQueue];
     id<MTLCommandBuffer> command = [queue commandBuffer];
-    std::promise<void> release;
-    releaseCompletionNotification = release.get_future().share();
+    ReleasePromise release;
+    releaseCompletionNotification = release.future().share();
     delayedCompletionStarted = std::promise<void>{};
     delayedCompletionReturned = std::promise<void>{};
     auto gpuDone = delayedCompletionStarted.get_future();
@@ -280,8 +376,14 @@ void terminalCommandRecovers(const std::string &metallibPath, bool failed,
         check();
         peer.get();
         require(ticket.ready(), "terminal command still depends on its completion handler");
+        const auto recovered = backend.callbackRetirement();
+        require(recovered.driverHandlers == 1 && recovered.gpuBuffers == 1 &&
+                    recovered.gpuCallbacks == 0 && !backend.callbacksRetired(),
+                "watchdog recovery retired actual driver work");
         try { (void)ticket.wait(); }
         catch (const MetalBackendError &failure) { error = failure.what(); }
+        require(backend.callbackRetirement().driverHandlers == 1 && !backend.callbacksRetired(),
+                "consuming a recovered ticket retired the parked driver");
         require(notifications == 1, "host completion did not notify exactly once");
         require(callbackDone.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready,
                 "test released the callback before consuming its result");
@@ -307,9 +409,11 @@ void terminalCommandRecovers(const std::string &metallibPath, bool failed,
             }
         }
         // Metal may serialize later status notifications behind this handler.
-        release.set_value();
+        release.release();
         require(callbackDone.wait_for(std::chrono::seconds(5)) == std::future_status::ready,
                 "delayed completion handler did not drain");
+        require(notifications == 1 && backend.callbackRetirement().driverHandlers <= (failed ? 0U : 1U),
+                "the late callback did not retire exactly its own driver obligation");
         if (pendingNext) {
             std::this_thread::sleep_for(std::chrono::milliseconds(200));
             std::string failure;
@@ -327,6 +431,8 @@ void terminalCommandRecovers(const std::string &metallibPath, bool failed,
             require(next.ready(), "backend did not resume after the delayed callback");
             (void)next.wait();
         }
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(5)),
+                "driver obligations remained after the actual handlers returned");
     }
     failedCommand.store(nullptr);
     require(healthy == !failed && notifications == 1,
@@ -2482,17 +2588,37 @@ void unbuiltSecondPartLeavesTheFirstAlone(const std::string &metallibPath) {
         const std::vector<ComputeDispatch> first(1, addition(buffer, count, one));
         const char *reason = refused ? "Metal command must contain a dispatch" : "the second part was not built";
         std::atomic<unsigned> notified{0};
-        rejects(
-            [&] {
-                (void)backend.submitCommandPartsAsync(
-                    Command{first, {}},
-                    [&]() -> Command {
-                        if (!refused) throw std::runtime_error(reason);
-                        return {};
-                    },
-                    [&] { ++notified; });
-            },
-            reason, "a command whose second part was not built was submitted");
+        splash::metal::CallbackRetirement insideRest;
+        {
+            id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+            id<MTLCommandBuffer> sample = [[device newCommandQueue] commandBuffer];
+            commandWatchdogGate = [device newSharedEvent];
+            struct ReleaseGate {
+                ~ReleaseGate() {
+                    commandWatchdogGate.signaledValue = 1;
+                    commandWatchdogGate = nil;
+                }
+            } releaseGate;
+            MethodReplacement commit(sample, @selector(commit),
+                                     reinterpret_cast<IMP>(commitBehindWatchdogGate));
+            originalCommandCommit = commit.original;
+            rejects(
+                [&] {
+                    (void)backend.submitCommandPartsAsync(
+                        Command{first, {}},
+                        [&]() -> Command {
+                            insideRest = backend.callbackRetirement();
+                            commandWatchdogGate.signaledValue = 1;
+                            if (!refused) throw std::runtime_error(reason);
+                            return {};
+                        },
+                        [&] { ++notified; });
+                },
+                reason, "a command whose second part was not built was submitted");
+        }
+        require(insideRest.gpuCallbacks == 0 && insideRest.gpuBuffers == 1 &&
+                    insideRest.driverHandlers == 1 && !insideRest.retired(),
+                "the first part was not owed before the final notification was armed");
         require(*value == 1, "the first part of a command whose second was not built had not run when its submission "
                              "threw");
         require(backend.healthy() && !backend.commandInFlight() && notified == 0,
@@ -2541,16 +2667,29 @@ void encodingFailureAfterACommit(const std::string &metallibPath) {
         const uint32_t count = 1, one = 1;
         const std::vector<ComputeDispatch> dispatches(2, addition(buffer, count, one));
         std::atomic<bool> ran{false};
-        const std::vector<EventStep> steps{{1, {}, 0, EventStep::Kind::Host, [&] { ran = true; }}};
+        auto gate = backend.newSharedEvent();
+        struct ReleaseGate {
+            const splash::metal::SharedEvent &gate;
+            ~ReleaseGate() { gate.signal(1); }
+        } releaseGate{gate};
+        std::atomic<unsigned> notified{0}, reports{0};
+        const std::vector<EventStep> steps{{0, gate, 1, EventStep::Kind::Wait},
+                                           {1, {}, 0, EventStep::Kind::Host, [&] { ran = true; },
+                                            [&](const HostStepTiming &) { ++reports; }}};
         id<MTLCommandBuffer> command = [[MTLCreateSystemDefaultDevice() newCommandQueue] commandBuffer];
         {
             encodersLeft = 1;
             MethodReplacement encoders(command, @selector(computeCommandEncoder),
                                        reinterpret_cast<IMP>(encoderUntilExhausted));
             originalEncoderAfterCommit = encoders.original;
-            rejects([&] { (void)backend.submitCommandAsync(Command{dispatches, steps}); },
+            rejects([&] { (void)backend.submitCommandAsync(Command{dispatches, steps}, [&] { ++notified; }); },
                     "unable to create Metal compute encoder", "a command Metal gave no encoder was submitted");
         }
+        const auto abandoned = backend.callbackRetirement();
+        gate.signal(1);
+        require(abandoned.gpuBuffers == 1 && abandoned.driverHandlers == 1 &&
+                    abandoned.hostTiming == 0 && !abandoned.retired(),
+                "abandoned leading work lost driver debt or retained an impossible timing report");
         require(!backend.healthy() &&
                     backend.unhealthyReason().find(
                         "Metal command encoding failed: unable to create Metal compute encoder") != std::string::npos &&
@@ -2560,6 +2699,42 @@ void encodingFailureAfterACommit(const std::string &metallibPath) {
         require(waitFor([&] { return ran.load(); }, std::chrono::seconds(5)) &&
                     waitFor([&] { return *value == 1; }, std::chrono::seconds(5)),
                 "the buffer committed before a failed encoding or the host step after it did not run");
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(5)) &&
+                    notified == 0 && reports == 0,
+                "actual leading completion did not retire or invented a callback");
+    }
+    {
+        MetalBackend backend(metallibPath);
+        MetalBuffer buffer = sharedBuffer(backend, sizeof(uint32_t));
+        auto *value = static_cast<volatile uint32_t *>(buffer.contents());
+        *value = 0;
+        const uint32_t count = 1, one = 1;
+        const std::vector<ComputeDispatch> dispatches(3, addition(buffer, count, one));
+        auto ran = std::make_shared<std::atomic<unsigned>>(0);
+        ReleasePromise release;
+        const auto resume = release.future().share();
+        std::atomic<unsigned> reports{0}, notified{0};
+        const auto timed = [&](const HostStepTiming &) { ++reports; };
+        const std::vector<EventStep> steps{
+            {1, {}, 0, EventStep::Kind::Host, [ran, resume] { resume.wait(); ++*ran; }, timed},
+            {2, {}, 0, EventStep::Kind::Host, [ran] { ++*ran; }, timed}};
+        id<MTLCommandBuffer> sample = [[MTLCreateSystemDefaultDevice() newCommandQueue] commandBuffer];
+        {
+            encodersLeft = 2;
+            MethodReplacement encoders(sample, @selector(computeCommandEncoder),
+                                       reinterpret_cast<IMP>(encoderUntilExhausted));
+            originalEncoderAfterCommit = encoders.original;
+            rejects([&] { (void)backend.submitCommandAsync(Command{dispatches, steps}, [&] { ++notified; }); },
+                    "unable to create Metal compute encoder", "encoding succeeded after the held leading buffer");
+        }
+        const auto held = backend.callbackRetirement();
+        require(held.gpuBuffers >= 1 && held.driverHandlers >= 1 && held.hostRunners == 2 &&
+                    held.hostTiming == 0 && !held.retired() && backend.commandInFlight(),
+                "abandonment retired a leading buffer still in the actual held queue");
+        release.release();
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(5)) &&
+                    *ran == 2 && *value == 2 && reports == 0 && notified == 0,
+                "the held leading buffer or its runner did not retire after real completion");
     }
     MethodReplacement limited([MTLCreateSystemDefaultDevice() newCommandQueue], @selector(commandBuffer),
                               reinterpret_cast<IMP>(limitedCommandBuffer));
@@ -2576,6 +2751,7 @@ void encodingFailureAfterACommit(const std::string &metallibPath) {
         commandBuffersLeft = -1;
         require(!backend.healthy() && !backend.commandInFlight(),
                 "a command that failed before any commit kept the submission or the backend healthy");
+        require(backend.callbacksRetired(), "unaccepted encoding created lasting driver debt");
     }
     {
         MetalBackend backend(metallibPath);
@@ -3027,6 +3203,175 @@ void hostStepAfterALongWaitIsTakenUpPromptly(const std::string &metallibPath) {
     require(pickup < 0.025, "a host step after a long wait was not taken up promptly: " + std::to_string(pickup) + " s");
 }
 
+// [Gate 4 / U-01] The retirement receipt (MetalBackend::callbackRetirement): each
+// category is owed from the submission or the step's encoding, and retires only
+// once that callback has returned - or was dropped without ever running. Neither
+// the ticket's readiness, `commandInFlight()` nor the GPU ending certifies any of
+// it: a completion callback parked past its own ticket's completion, a host step's
+// `then` parked past the GPU's completion, a parked `timed` report past which the
+// GPU callback has not yet run, and a command the watchdog gave up on all keep
+// the receipt pending, and each retires when its callback came back. Every wait
+// below is a bounded observation of a callback the test itself parked; no sleep
+// stands in for the proof.
+void callbackRetirementReceipt(const std::string &metallibPath) {
+    // A callback parked until the test releases it, which is what "still running
+    // on its own thread" means here.
+    struct Park final {
+        std::mutex mutex;
+        std::condition_variable wake;
+        bool released = false;
+        void wait() {
+            std::unique_lock lock(mutex);
+            wake.wait(lock, [&] { return released; });
+        }
+        void go() {
+            {
+                std::lock_guard lock(mutex);
+                released = true;
+            }
+            wake.notify_all();
+        }
+    };
+
+    { // A command's completion callback held past its ticket's completion.
+        MetalBackend backend(metallibPath);
+        MetalBuffer buffer = sharedBuffer(backend, sizeof(uint32_t));
+        const uint32_t count = 1, one = 1;
+        const std::vector<ComputeDispatch> dispatches(2, addition(buffer, count, one));
+        Park park;
+        std::atomic<bool> ran{false};
+        CommandTicket ticket = backend.submitCommandAsync(
+            Command{dispatches, {}}, [&] {
+                park.wait();
+                ran = true;
+            });
+        require(waitFor([&] { return ticket.ready(); }, std::chrono::seconds(10)),
+                "the command never completed its ticket");
+        const auto parked = backend.callbackRetirement();
+        require(parked.gpuCallbacks == 1 && !parked.retired() && !backend.callbacksRetired() && !ran,
+                "a completion callback parked past its own ticket's completion certified retirement");
+        park.go();
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(10)) && ran,
+                "the receipt stayed pending after its completion callback returned");
+        (void)ticket.wait();
+        std::cout << "PASS a held GPU completion callback keeps retirement pending past the ticket\n";
+    }
+    { // A host step's `then` parked past the GPU's completion callback.
+        MetalBackend backend(metallibPath);
+        MetalBuffer buffer = sharedBuffer(backend, sizeof(uint32_t));
+        const uint32_t count = 1, one = 1;
+        const std::vector<ComputeDispatch> dispatches(2, addition(buffer, count, one));
+        Park park;
+        std::atomic<bool> started{false}, gpuRan{false}, thenRan{false};
+        const std::vector<EventStep> steps{{1, {}, 0, EventStep::Kind::Host, [] {}, {}, HostStepGpu::Idle,
+                                            [&] {
+                                                started = true;
+                                                park.wait();
+                                                thenRan = true;
+                                            }}};
+        CommandTicket ticket = backend.submitCommandAsync(Command{dispatches, steps}, [&] { gpuRan = true; });
+        require(waitFor([&] { return gpuRan.load() && started.load(); }, std::chrono::seconds(10)),
+                "the GPU's completion callback and the step's then did not both arrive with the then parked");
+        require(!thenRan.load(), "the step's then was not parked");
+        const auto parked = backend.callbackRetirement();
+        require(parked.hostThen == 1 && parked.gpuCallbacks == 0 && parked.hostWork == 0 &&
+                    !parked.retired() && !backend.callbacksRetired(),
+                "GPU completion and a returned host step certified a still-pending then");
+        require(ticket.ready(), "the ticket was not readable while its then was parked");
+        park.go();
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(10)) && thenRan,
+                "the then did not retire once it returned");
+        (void)ticket.wait();
+        std::cout << "PASS a host step's then parked past GPU completion keeps retirement pending\n";
+    }
+    { // A host step's `timed` report parked, so the GPU callback is still owed.
+        MetalBackend backend(metallibPath);
+        MetalBuffer buffer = sharedBuffer(backend, sizeof(uint32_t));
+        const uint32_t count = 1, one = 1;
+        const std::vector<ComputeDispatch> dispatches(2, addition(buffer, count, one));
+        Park park;
+        std::atomic<bool> started{false}, gpuRan{false}, timedRan{false};
+        const std::vector<EventStep> steps{{1, {}, 0, EventStep::Kind::Host, [] {},
+                                            [&](const HostStepTiming &) {
+                                                started = true;
+                                                park.wait();
+                                                timedRan = true;
+                                            },
+                                            HostStepGpu::Idle, [&] {}}};
+        CommandTicket ticket = backend.submitCommandAsync(Command{dispatches, steps}, [&] { gpuRan = true; });
+        require(waitFor([&] { return started.load(); }, std::chrono::seconds(10)),
+                "the command's timed report never ran");
+        const auto parked = backend.callbackRetirement();
+        require(parked.hostTiming == 1 && parked.gpuCallbacks == 1 && parked.hostWork == 0 &&
+                    !parked.retired(),
+                "a parked timed report let its command's GPU callback retire early");
+        require(!gpuRan.load(), "the GPU completion callback ran before the step's timed report returned");
+        park.go();
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(10)) && gpuRan.load(),
+                "the receipt stayed pending after the timed report and the GPU callback returned");
+        (void)ticket.wait();
+        std::cout << "PASS a parked host-step timing report keeps its command's callback owed\n";
+    }
+    { // A command the watchdog gave up on cannot certify retirement; it retires
+        // when its callback finally comes back.
+        MetalBackend backend(metallibPath, kResidencyKeepAliveSeconds, kShortCommandTimeoutSeconds);
+        MetalBuffer buffer = sharedBuffer(backend, sizeof(uint32_t));
+        const uint32_t count = 1, one = 1;
+        const ComputeDispatch dispatch = addition(buffer, count, one);
+        id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+        id<MTLCommandBuffer> command = [[device newCommandQueue] commandBuffer];
+        commandWatchdogGate = [device newSharedEvent];
+        MethodReplacement commit(command, @selector(commit),
+                                 reinterpret_cast<IMP>(commitBehindWatchdogGate));
+        originalCommandCommit = commit.original;
+        std::atomic<bool> ran{false};
+        CommandTicket ticket = backend.submitCommandAsync({&dispatch, 1}, [&] { ran = true; });
+        const bool abandoned = waitFor([&] {
+            try {
+                backend.checkHealth();
+                return false;
+            } catch (const MetalBackendError &) {
+                return true;
+            }
+        }, std::chrono::seconds(5));
+        const auto parked = backend.callbackRetirement();
+        require(abandoned && parked.gpuCallbacks == 1 && !backend.callbacksRetired() && !ran,
+                "an abandoned command, or one the watchdog is still bounding, certified retirement");
+        commandWatchdogGate.signaledValue = 1;
+        require(waitFor([&] { return ran.load() && backend.callbacksRetired(); }, std::chrono::seconds(10)),
+                "the abandoned command's callback did not retire once the GPU ended its command");
+        commandWatchdogGate = nil;
+        std::cout << "PASS an abandoned command keeps its callback owed until it came back\n";
+    }
+    { // A step whose work will never run (its command failed behind it) retires
+        // truthfully, as does a `timed` report of a command that ends failed.
+        MetalBackend backend(metallibPath);
+        MetalBuffer buffer = sharedBuffer(backend, sizeof(uint32_t));
+        const uint32_t count = 1, one = 1;
+        const std::vector<ComputeDispatch> dispatches(3, addition(buffer, count, one));
+        std::atomic<uint32_t> ran{0};
+        // The first step throws: the second runs no work, and neither reports
+        // its round trip (the command fails), so all six closures retire.
+        std::vector<EventStep> failing;
+        failing.push_back({1, {}, 0, EventStep::Kind::Host,
+                           [&] {
+                               ++ran;
+                               throw std::runtime_error("test host failure");
+                           },
+                           [&](const HostStepTiming &) { ++ran; }, HostStepGpu::Idle, [&] { ++ran; }});
+        failing.push_back({2, {}, 0, EventStep::Kind::Host, [&] { ++ran; },
+                           [&](const HostStepTiming &) { ++ran; }, HostStepGpu::Idle, [&] { ++ran; }});
+        try {
+            (void)backend.submitCommandAsync(Command{dispatches, failing}).wait();
+        } catch (const MetalBackendError &) {
+        }
+        require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(10)),
+                "a failed command left a host step's closure owed forever: ran=" + std::to_string(ran.load()));
+        require(ran.load() == 1, "a failed command ran other than the work that threw, which it names");
+        std::cout << "PASS a failed command's host-step closures retire truthfully\n";
+    }
+}
+
 // The watchdog bounds each stretch of a command between its progress, its
 // host steps as the work before each ends and as each returns, not the whole
 // command: checked as often as the engine's health checks may, a command of
@@ -3179,6 +3524,321 @@ double blockedHostStepRunnerStops(const std::string &metallibPath) {
 void blockedHostStepRunnerStopsPromptly(const std::string &metallibPath) {
     const double teardown = blockedHostStepRunnerStops(metallibPath);
     require(teardown < 0.5, "destroying a backend whose runner blocked on a step took " + std::to_string(teardown) + " s");
+}
+
+// The exclusive resource-domain authority (T015/FR-005): one lease, one holder
+// at a time, gating submission, allocation, pipeline preparation and
+// destructive memory operations. The startup operation guard is no authority:
+// clearing it (Bootstrap does before serving) never removes the lease's
+// witness. Parked authority is exclusive; passive reads stay available.
+std::atomic<bool> parkHeldCommit{false};
+std::promise<void> heldCommitEntered;
+std::shared_future<void> releaseHeldCommit;
+IMP originalHeldCommit = nullptr;
+
+void parkAfterHeldCommit(id command, SEL selector) {
+    const bool park = parkHeldCommit.exchange(false);
+    reinterpret_cast<void (*)(id, SEL)>(originalHeldCommit)(command, selector);
+    if (park) {
+        heldCommitEntered.set_value();
+        releaseHeldCommit.wait();
+    }
+}
+
+void runnerTailBlocksAuthority(MetalBackend &backend, splash::engine::ResourceDomainLease &lease,
+                               const ComputeDispatch &dispatch) {
+    id<MTLCommandBuffer> sample = [[MTLCreateSystemDefaultDevice() newCommandQueue] commandBuffer];
+    MethodReplacement commit(sample, @selector(commit), reinterpret_cast<IMP>(parkAfterHeldCommit));
+    originalHeldCommit = commit.original;
+    CommandTicket ticket;
+    ReleasePromise releaseWork, releaseTail;
+    auto workRelease = releaseWork.future().share();
+    releaseHeldCommit = releaseTail.future().share();
+    heldCommitEntered = std::promise<void>{};
+    auto tailEntered = heldCommitEntered.get_future();
+    auto workEntered = std::make_shared<std::promise<void>>();
+    auto entered = workEntered->get_future();
+    const std::vector<ComputeDispatch> dispatches(2, dispatch);
+    const std::vector<EventStep> steps{{1, {}, 0, EventStep::Kind::Host, [workEntered, workRelease] {
+        workEntered->set_value();
+        workRelease.wait();
+    }}};
+    ticket = backend.submitCommandAsync(Command{dispatches, steps});
+    require(entered.wait_for(std::chrono::seconds(5)) == std::future_status::ready,
+            "host step never parked before the held commit");
+    const auto held = backend.callbackRetirement();
+    require(held.gpuBuffers >= 1 && held.driverHandlers >= 1 && held.hostWork == 1 &&
+                held.hostRunners == 1 && !backend.callbacksRetired(),
+            "the final buffer was not counted while held");
+    parkHeldCommit = true;
+    releaseWork.release();
+    require(tailEntered.wait_for(std::chrono::seconds(5)) == std::future_status::ready,
+            "runner did not commit the held buffer");
+    (void)ticket.wait();
+    require(waitFor([&] { return backend.callbackRetirement().driverHandlers == 0; },
+                    std::chrono::seconds(5)),
+            "actual driver handlers did not return while the runner was parked");
+    const auto tail = backend.callbackRetirement();
+    require(tail.hostWork == 0 && tail.hostThen == 0 && tail.hostTiming == 0 &&
+                tail.gpuCallbacks == 0 && tail.gpuBuffers == 0 && tail.hostRunners == 1 &&
+                tail.obligations == 1 && !backend.callbacksRetired(),
+            "only the complete host runner should remain owed");
+    require(!lease.obtainQuiescence().has_value(), "authority transferred despite the runner tail");
+    releaseTail.release();
+    require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(5)),
+            "runner tail never retired");
+}
+
+void resourceDomainAuthority(const std::string &metallibPath) {
+    static_assert(!std::is_copy_constructible_v<splash::engine::ResourceDomainLease>);
+    static_assert(!std::is_copy_assignable_v<splash::engine::ResourceDomainLease>);
+    static_assert(std::is_move_constructible_v<splash::engine::ResourceDomainLease>);
+    static_assert(!std::is_copy_constructible_v<splash::engine::Quiescence>);
+    static_assert(!std::is_copy_constructible_v<splash::engine::WorkerHandoff>);
+
+    MetalBackend backend(metallibPath);
+    splash::engine::ResourceDomainLease lease =
+        splash::engine::ResourceDomainLease::acquireForOwner();
+    lease.attach(backend);
+    require(lease.holder() == splash::engine::ResourceDomainAuthority::Holder::Owner,
+            "the acquired lease does not hold the Owner interval");
+
+    // The Owner thread's operations run as upstream: allocate, submit,
+    // wrap nothing, release and restore, and the passive reads stay available.
+    MetalBuffer word = sharedBuffer(backend, 4 * 16);
+    const uint32_t count = 4, increment = 3;
+    const ComputeDispatch dispatch = addition(word, count, increment);
+    static_cast<void>(backend.submitCommandAsync({&dispatch, 1}).wait());
+    backend.releaseMemory(word);
+    backend.restoreMemory(word);
+    require(BackendInstrumentation::submittedCommands(backend) == 1,
+            "authority refused an Owner submission");
+    require(!lease.obtainQuiescence().has_value(),
+            "authority could migrate before its quiescence witnesses existed");
+
+    // The startup guard admits nothing and clears to nothing; the authority
+    // is a separate channel that outlives both.
+    const auto denyOperation = [] {
+        throw MetalAllocationError("startup guard active",
+                                   AllocationFailure::HostPressure);
+    };
+    backend.setOperationGuard(denyOperation);
+    rejects([&] { (void)sharedBuffer(backend, 64); }, "startup guard active",
+            "the startup guard admitted an allocation");
+    backend.setOperationGuard({});
+    MetalBuffer guardFree = sharedBuffer(backend, 64);  // cleared guard, Owner thread
+    (void)guardFree;
+    MetalBuffer table = sharedBuffer(backend, 64);
+    MetalBuffer addressed = backend.allocateBuffer(64, BufferStorage::Shared, "authority-addressed", BufferReach::Addressed);
+    backend.setTableReach(table, {&addressed, 1});
+    MetalBuffer releasedWord = sharedBuffer(backend, 64);
+    backend.releaseMemory(releasedWord);
+
+    // A second Owner lease cannot share this backend, and a moved-from handle
+    // cannot act at all: stable ownership, exactly one witness.
+    splash::engine::ResourceDomainLease rival =
+        splash::engine::ResourceDomainLease::acquireForOwner();
+    rejects([&] { rival.attach(backend); }, "another resource domain",
+            "a second Owner lease attached authority over the same backend");
+    {
+        splash::engine::ResourceDomainLease held = std::move(lease);
+        rejects([&] { lease.attach(backend); }, "does not hold the authority",
+                "a moved-from lease acted");
+        rejects([&] { (void)lease.obtainQuiescence(); }, "does not hold the authority",
+                "a moved-from lease minted quiescence");
+        lease = std::move(held);  // move restores the same authority, not a copy
+        require(lease.holder() == splash::engine::ResourceDomainAuthority::Holder::Owner,
+                "move changed the stable ownership");
+    }
+
+    // A real second thread cannot use the bound backend while the Owner
+    // interval is bound to this one. It reports its outcome and waits for
+    // this thread's checks; no timing assumptions.
+    std::promise<void> intruderAttempted;
+    auto attempted = intruderAttempted.get_future();
+    std::promise<void> releaseIntruder;
+    auto released = releaseIntruder.get_future();
+    std::string intruderError;
+    std::thread intruder([&] {
+        try {
+            static_cast<void>(sharedBuffer(backend, 64));
+            static_cast<void>(backend.submitCommandAsync({&dispatch, 1}).wait());
+        } catch (const std::exception &error) {
+            intruderError = error.what();
+        }
+        intruderAttempted.set_value();
+        released.wait();
+    });
+    attempted.wait();
+    require(BackendInstrumentation::submittedCommands(backend) == 1 &&
+                backend.healthy() && !backend.commandInFlight(),
+            "the Owner thread's reads and counts changed beside the intruder");
+    MetalBuffer stillMine = sharedBuffer(backend, 64);  // Owner thread unaffected
+    (void)stillMine;
+    releaseIntruder.set_value();
+    intruder.join();
+    require(intruderError.find("resource-domain authority refused") != std::string::npos,
+            "a second thread used the bound backend: " +
+                (intruderError.empty() ? std::string("no error at all")
+                                       : intruderError));
+
+    // Owner → Worker → Parked → Owner, with the contract's four fixture
+    // witnesses (the production receipts are T016-T019's, not claimed here).
+    lease.setAdmissionWitness([] { return true; });
+    lease.setRequestDrainWitness([] { return true; });
+    lease.setRetainedIoWitness([] { return true; });
+    lease.setCallbackRetirementWitness([&] { return backend.callbacksRetired(); });
+    runnerTailBlocksAuthority(backend, lease, dispatch);
+    const auto submittedBeforeTransfer = BackendInstrumentation::submittedCommands(backend);
+    require(submittedBeforeTransfer == 2, "the runner-tail fixture did not submit exactly one command");
+    rival.setAdmissionWitness([] { return true; });
+    rival.setRequestDrainWitness([] { return true; });
+    rival.setRetainedIoWitness([] { return true; });
+    rival.setCallbackRetirementWitness([] { return true; });
+    auto allocationStale = lease.obtainQuiescence();
+    (void)sharedBuffer(backend, 64);
+    rejects([&] { (void)lease.transferToWorker(std::move(*allocationStale)); },
+            "fresh quiescence", "Owner Metal allocation left a proof usable");
+    auto proof = lease.obtainQuiescence();
+    require(proof.has_value(), "the fixture witnesses did not mint a proof");
+    auto foreign = rival.obtainQuiescence();
+    require(foreign.has_value(), "the rival witness set did not mint a proof");
+    rejects([&] { (void)lease.transferToWorker(std::move(*foreign)); },
+            "of this authority", "a proof minted by another domain migrated this one");
+    auto handoff = lease.transferToWorker(std::move(*proof));
+    require(lease.holder() == splash::engine::ResourceDomainAuthority::Holder::Worker,
+            "transfer did not move the holder to Worker");
+    rejects([&] { (void)lease.transferToWorker(std::move(*proof)); }, "of this authority",
+            "a spent proof migrated authority twice");
+
+    rejects([&] { (void)sharedBuffer(backend, 64); }, "resource-domain authority refused",
+            "former Owner allocated before worker claim");
+    // A real worker thread claims the Worker interval; while it holds, this
+    // (former Owner) thread is refused for every mutating operation, and
+    // the passive reads answer. Deterministic signal pairs, no sleeps.
+    std::promise<void> claimed;
+    auto claim = claimed.get_future();
+    std::promise<void> probesDone;
+    auto probesReady = probesDone.get_future();
+    std::promise<splash::engine::WorkerHandoff> handedBack;
+    auto handedBackToken = handedBack.get_future();
+    std::string workerError;
+    std::thread worker(
+        [token = std::move(handoff), &backend, &dispatch, &table, &addressed, &claimed, &probesReady,
+         &handedBack, &workerError]() mutable {
+          try {
+            token.claim();
+            MetalBuffer workerWord = sharedBuffer(backend, 64);
+            backend.setTableReach(table, {&addressed, 1});
+            static_cast<void>(backend.submitCommandAsync({&dispatch, 1}).wait());
+            (void)workerWord;
+          } catch (const std::exception &error) {
+            workerError = error.what();
+          }
+          claimed.set_value();
+          probesReady.wait();
+          handedBack.set_value(std::move(token).park());
+        });
+    claim.wait();
+    require(workerError.empty(), "the worker thread could not use the authority: " + workerError);
+    require(BackendInstrumentation::submittedCommands(backend) == submittedBeforeTransfer + 1,
+            "the Worker interval did not run its own thread's submission");
+    auto foreignWorker = std::async(std::launch::async, [&]() -> std::string {
+        try {
+            (void)backend.submit(dispatch);
+            return {};
+        } catch (const MetalBackendError &error) {
+            return error.what();
+        }
+    });
+    require(foreignWorker.get().find("resource-domain authority refused") != std::string::npos,
+            "a foreign worker submitted while the Worker interval was claimed");
+    rejects([&] { (void)sharedBuffer(backend, 64); }, "resource-domain authority refused",
+            "the former Owner thread allocated while the Worker interval was claimed");
+    rejects([&] { (void)backend.newSharedEvent(); }, "resource-domain authority refused",
+            "the former Owner thread created events while the Worker interval was claimed");
+    rejects([&] { backend.preparePipelines({&dispatch, 1}); }, "resource-domain authority refused",
+            "the former Owner thread prepared pipelines while the Worker interval was claimed");
+    rejects([&] { backend.setTableReach(table, {&addressed, 1}); }, "resource-domain authority refused",
+            "the former Owner thread changed table reach while the Worker held authority");
+    rejects([&] { backend.releaseMemory(word); }, "resource-domain authority refused",
+            "the former Owner thread released memory while the Worker held authority");
+    rejects([&] { backend.restoreMemory(releasedWord); }, "resource-domain authority refused",
+            "the former Owner thread restored memory while the Worker held authority");
+    rejects([&] { (void)backend.submit(dispatch); }, "resource-domain authority refused",
+            "the former Owner thread submitted while the Worker held authority");
+    require(backend.healthy() && !backend.commandInFlight() &&
+                backend.memoryStats().allocatedBytes > 0,
+            "passive reads stopped working while a non-owner held the lease");
+    probesDone.set_value();
+    worker.join();
+    auto parkedToken = handedBackToken.get();
+
+    // Parked: exclusive, refused for everything destructive, by anyone.
+
+    require(parkedToken.holder() == splash::engine::ResourceDomainAuthority::Holder::Parked &&
+                lease.holder() == splash::engine::ResourceDomainAuthority::Holder::Parked,
+            "park() did not park the authority");
+    rejects([&] { (void)sharedBuffer(backend, 64); }, "resource-domain authority refused",
+            "parked authority admitted an allocation");
+    rejects([&] { backend.releaseMemory(word); }, "resource-domain authority refused",
+            "parked authority released memory");
+    rejects([&] { (void)backend.submit(dispatch); }, "resource-domain authority refused",
+            "parked authority submitted");
+
+    // Back to the Owner interval: the same operations run again.
+    lease.returnToOwner(std::move(parkedToken));
+    require(lease.holder() == splash::engine::ResourceDomainAuthority::Holder::Owner,
+            "returnToOwner did not restore the Owner interval");
+    (void)sharedBuffer(backend, 64);
+    backend.restoreMemory(releasedWord);
+    static_cast<void>(backend.submitCommandAsync({&dispatch, 1}).wait());
+    require(BackendInstrumentation::submittedCommands(backend) == submittedBeforeTransfer + 2,
+            "the returned Owner interval refused its operations");
+    {
+        auto writer = lease.lendToWriter();
+        std::promise<void> entered, release;
+        auto enteredFuture = entered.get_future();
+        auto releaseFuture = release.get_future();
+        writer.launch([&] {
+            try {
+                (void)sharedBuffer(backend, 64);
+                backend.setTableReach(table, {&addressed, 1});
+            } catch (...) {
+                entered.set_value();
+                throw;
+            }
+            entered.set_value();
+            releaseFuture.wait();
+        });
+        enteredFuture.wait();
+        rejects([&] { (void)sharedBuffer(backend, 64); }, "resource-domain authority refused",
+                "the former Owner allocated while Writer held authority");
+        rejects([&] { backend.setTableReach(table, {&addressed, 1}); }, "resource-domain authority refused",
+                "the former Owner changed table reach while Writer held authority");
+        release.set_value();
+        std::thread reaper([&] { writer.join(); });
+        reaper.join();
+        lease.reclaimWriter(writer);
+        require(!writer.failure(), "the Writer holder could not use the backend");
+    }
+    {
+        MetalBackend survivor(metallibPath);
+        {
+            auto temporary = splash::engine::ResourceDomainLease::acquireForOwner();
+            temporary.attach(survivor);
+        }
+        (void)sharedBuffer(survivor, 64);
+    }
+    {
+        auto survivor = splash::engine::ResourceDomainLease::acquireForOwner();
+        {
+            MetalBackend temporary(metallibPath);
+            survivor.attach(temporary);
+        }
+        // Destruction of the lease must not touch the destroyed backend.
+    }
+    std::cout << "PASS resource-domain lease gates every mutating backend operation\n";
 }
 
 void run(const std::string &metallibPath) {
@@ -3483,6 +4143,7 @@ std::span<const splash::test::TestCase> behaviourTests() {
         {"terminalCommandRecovers", [] { terminalCommandRecovers(metallib, false); }},
         {"terminalCommandRecoversFailedAtCommit", [] { terminalCommandRecovers(metallib, false, true); }},
         {"terminalCommandRecoversFailed", [] { terminalCommandRecovers(metallib, true); }},
+        {"completionProcessingFailure", [] { completionProcessingFailure(metallib); }},
         {"pendingCommandStillTimesOut", [] { pendingCommandStillTimesOut(metallib); }},
         {"synchronousWaitObeysTheWatchdog", [] { synchronousWaitObeysTheWatchdog(metallib); }},
         {"abandonedTicketReturnsAfterTheWatchdog", [] { abandonedTicketReturnsAfterTheWatchdog(metallib); }},
@@ -3521,6 +4182,8 @@ std::span<const splash::test::TestCase> behaviourTests() {
         {"besideDispatchesUseNoLineTheStepWrites", [] { besideDispatchesUseNoLineTheStepWrites(metallib); }},
         {"failedBesideBufferSkipsLaterSteps", [] { failedBesideBufferSkipsLaterSteps(metallib); }},
         {"hostStepAfterALongWait", [] { (void)hostStepAfterALongWait(metallib); }},
+        {"callbackRetirementReceipt", [] { callbackRetirementReceipt(metallib); }},
+        {"resourceDomainAuthority", [] { resourceDomainAuthority(metallib); }},
         {"watchdogFollowsHostSteps", [] { watchdogFollowsHostSteps(metallib); }},
         {"hostStepOutlastsTheGpuWaitLimit", [] { hostStepOutlastsTheGpuWaitLimit(metallib); }},
         {"blockedHostStepRunnerStops", [] { (void)blockedHostStepRunnerStops(metallib); }},

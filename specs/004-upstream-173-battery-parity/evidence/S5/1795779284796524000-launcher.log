@@ -1,0 +1,76 @@
+test_a_held_program_starts_with_the_stop_signals_blocked (dev.tests.install.test_launcher.LauncherTests.test_a_held_program_starts_with_the_stop_signals_blocked) ... ok
+test_a_refusal_whose_record_cannot_be_written_stays_a_refusal (dev.tests.install.test_launcher.LauncherTests.test_a_refusal_whose_record_cannot_be_written_stays_a_refusal) ... ok
+test_a_refused_serve_command_line_is_recorded_at_its_port (dev.tests.install.test_launcher.LauncherTests.test_a_refused_serve_command_line_is_recorded_at_its_port)
+A serve command line the launcher refuses is recorded with the ... ok
+test_a_refused_start_says_why_in_its_serve_record (dev.tests.install.test_launcher.LauncherTests.test_a_refused_start_says_why_in_its_serve_record)
+The app words a start the launcher refuses by the record's kind. ... ok
+test_a_start_refused_the_lock_leaves_the_servers_record (dev.tests.install.test_launcher.LauncherTests.test_a_start_refused_the_lock_leaves_the_servers_record) ... ok
+test_a_start_refused_whose_record_cannot_be_written_says_its_refusal (dev.tests.install.test_launcher.LauncherTests.test_a_start_refused_whose_record_cannot_be_written_says_its_refusal)
+A start the launcher refuses once its record cannot be written, a ... ok
+test_a_start_whose_starting_record_cannot_be_written_fails_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_a_start_whose_starting_record_cannot_be_written_fails_before_model_work)
+A start that cannot record it began, a directory in its record's ... ok
+test_a_stop_ends_serve_with_the_status_of_its_signal (dev.tests.install.test_launcher.LauncherTests.test_a_stop_ends_serve_with_the_status_of_its_signal) ... ok
+test_a_stop_the_launcher_takes_ends_the_held_program (dev.tests.install.test_launcher.LauncherTests.test_a_stop_the_launcher_takes_ends_the_held_program) ... ok
+test_a_unix_socket_is_bound_and_given_up_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_a_unix_socket_is_bound_and_given_up_before_model_work)
+A --host of unix:PATH is tried as the server binds it: a free path ... ok
+test_an_agent_command_names_the_server_that_holds_its_port (dev.tests.install.test_launcher.LauncherTests.test_an_agent_command_names_the_server_that_holds_its_port)
+An agent command that finds no ready server at 127.0.0.1:PORT, ... ok
+test_an_agent_command_says_what_is_known_of_a_ready_161_server (dev.tests.install.test_launcher.LauncherTests.test_an_agent_command_says_what_is_known_of_a_ready_161_server)
+A 1.6.1 server's lock names no --host. Of one whose record says ... ok
+test_an_exited_servers_lock_names_no_server_nor_another_pids_record_a_phase (dev.tests.install.test_launcher.LauncherTests.test_an_exited_servers_lock_names_no_server_nor_another_pids_record_a_phase)
+The lock and the record a server that exited leaves name no server ... ok
+test_an_installer_failure_is_said_once (dev.tests.install.test_launcher.LauncherTests.test_an_installer_failure_is_said_once)
+The installer says its failure on stderr itself, beside the error ... ok
+test_an_ipv6_host_is_refused_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_an_ipv6_host_is_refused_before_model_work)
+The server listens on IPv4 alone: a start with --host :: or ::1 is ... ok
+test_busy_port_and_duplicate_serve_fail_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_busy_port_and_duplicate_serve_fail_before_model_work) ... ok
+test_cache_disk_quota (dev.tests.install.test_launcher.LauncherTests.test_cache_disk_quota) ... ok
+test_client_port_selection_preserves_agent_arguments (dev.tests.install.test_launcher.LauncherTests.test_client_port_selection_preserves_agent_arguments) ... ok
+test_client_setup_works_while_status_is_unavailable (dev.tests.install.test_launcher.LauncherTests.test_client_setup_works_while_status_is_unavailable) ... ok
+test_clients_discover_and_connect_to_selected_http_port (dev.tests.install.test_launcher.LauncherTests.test_clients_discover_and_connect_to_selected_http_port) ... ok
+test_decode_share (dev.tests.install.test_launcher.LauncherTests.test_decode_share) ... ok
+test_distinct_ports_have_independent_locks_and_same_port_is_rejected (dev.tests.install.test_launcher.LauncherTests.test_distinct_ports_have_independent_locks_and_same_port_is_rejected) ... ok
+test_duplicate_serve_reports_existing_owner_without_model_work (dev.tests.install.test_launcher.LauncherTests.test_duplicate_serve_reports_existing_owner_without_model_work) ... ok
+test_duplicate_serve_tolerates_missing_or_invalid_metadata (dev.tests.install.test_launcher.LauncherTests.test_duplicate_serve_tolerates_missing_or_invalid_metadata) ... ok
+test_exec_keeps_installation_locked_until_every_server_exits (dev.tests.install.test_launcher.LauncherTests.test_exec_keeps_installation_locked_until_every_server_exits) ... ok
+test_failed_download_never_executes_server (dev.tests.install.test_launcher.LauncherTests.test_failed_download_never_executes_server) ... ok
+test_foreground_exec_preserves_terminal_and_holds_lock (dev.tests.install.test_launcher.LauncherTests.test_foreground_exec_preserves_terminal_and_holds_lock) ... ok
+test_host_controls_probe_and_server_independently_of_allowed_host (dev.tests.install.test_launcher.LauncherTests.test_host_controls_probe_and_server_independently_of_allowed_host) ... ok
+test_image_budget_fails_before_installation (dev.tests.install.test_launcher.LauncherTests.test_image_budget_fails_before_installation) ... ok
+test_invalid_bind_address_fails_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_invalid_bind_address_fails_before_model_work) ... ok
+test_kv_format_is_an_explicit_load_option (dev.tests.install.test_launcher.LauncherTests.test_kv_format_is_an_explicit_load_option) ... ok
+test_metadata_write_failure_releases_lock_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_metadata_write_failure_releases_lock_before_model_work) ... ok
+test_offline_serve_forbids_the_hub_to_installer_and_server (dev.tests.install.test_launcher.LauncherTests.test_offline_serve_forbids_the_hub_to_installer_and_server) ... ok
+test_only_a_given_port_that_finds_no_server_mentions_the_agents_own (dev.tests.install.test_launcher.LauncherTests.test_only_a_given_port_that_finds_no_server_mentions_the_agents_own) ... ok
+test_only_serve_and_clients_are_public (dev.tests.install.test_launcher.LauncherTests.test_only_serve_and_clients_are_public) ... ok
+test_packaged_serve_never_invokes_make_or_system_python (dev.tests.install.test_launcher.LauncherTests.test_packaged_serve_never_invokes_make_or_system_python) ... ok
+test_pause_on_battery_public_option_and_safe_probes (dev.tests.install.test_launcher.LauncherTests.test_pause_on_battery_public_option_and_safe_probes) ... ok
+test_port_selection_validates_environment_and_explicit_override (dev.tests.install.test_launcher.LauncherTests.test_port_selection_validates_environment_and_explicit_override) ... ok
+test_programs_take_a_stop_held_from_their_start (dev.tests.install.test_launcher.LauncherTests.test_programs_take_a_stop_held_from_their_start) ... ok
+test_python_programs_write_bytecode_only_as_the_launcher_does (dev.tests.install.test_launcher.LauncherTests.test_python_programs_write_bytecode_only_as_the_launcher_does) ... ok
+test_queue_size_is_optional_and_positive (dev.tests.install.test_launcher.LauncherTests.test_queue_size_is_optional_and_positive) ... ok
+test_real_port_probe_allows_time_wait_but_rejects_live_listener (dev.tests.install.test_launcher.LauncherTests.test_real_port_probe_allows_time_wait_but_rejects_live_listener) ... ok
+test_real_port_probe_rejects_a_listener_on_another_address_of_the_port (dev.tests.install.test_launcher.LauncherTests.test_real_port_probe_rejects_a_listener_on_another_address_of_the_port) ... ok
+test_relative_draft_directory_is_resolved_for_the_installer (dev.tests.install.test_launcher.LauncherTests.test_relative_draft_directory_is_resolved_for_the_installer) ... ok
+test_request_timeout_reaches_the_server (dev.tests.install.test_launcher.LauncherTests.test_request_timeout_reaches_the_server) ... ok
+test_serve_help_names_the_default_port (dev.tests.install.test_launcher.LauncherTests.test_serve_help_names_the_default_port) ... ok
+test_serve_refuses_abbreviated_options (dev.tests.install.test_launcher.LauncherTests.test_serve_refuses_abbreviated_options) ... ok
+test_serve_requires_exact_repository_id_before_build (dev.tests.install.test_launcher.LauncherTests.test_serve_requires_exact_repository_id_before_build) ... ok
+test_serve_takes_the_stop_signals_and_holds_them_across_the_exec (dev.tests.install.test_launcher.LauncherTests.test_serve_takes_the_stop_signals_and_holds_them_across_the_exec) ... ok
+test_server_holds_the_assembly_it_serves (dev.tests.install.test_launcher.LauncherTests.test_server_holds_the_assembly_it_serves) ... ok
+test_server_is_given_the_selection_link_whose_assembly_it_holds (dev.tests.install.test_launcher.LauncherTests.test_server_is_given_the_selection_link_whose_assembly_it_holds) ... ok
+test_server_probe_never_goes_through_a_proxy (dev.tests.install.test_launcher.LauncherTests.test_server_probe_never_goes_through_a_proxy)
+The server is on loopback: the launcher reaches it directly, and a ... ok
+test_size_validation (dev.tests.install.test_launcher.LauncherTests.test_size_validation) ... ok
+test_source_build_lock_covers_make_and_releases_on_failure (dev.tests.install.test_launcher.LauncherTests.test_source_build_lock_covers_make_and_releases_on_failure) ... ok
+test_source_build_says_when_it_waits_for_another (dev.tests.install.test_launcher.LauncherTests.test_source_build_says_when_it_waits_for_another) ... ok
+test_source_script_runs_its_checkout_launcher_through_links (dev.tests.install.test_launcher.LauncherTests.test_source_script_runs_its_checkout_launcher_through_links) ... ok
+test_source_selection_reaches_installation_and_served_root (dev.tests.install.test_launcher.LauncherTests.test_source_selection_reaches_installation_and_served_root) ... ok
+test_the_apps_launch_options_are_the_serve_options (dev.tests.install.test_launcher.LauncherTests.test_the_apps_launch_options_are_the_serve_options) ... ok
+test_unsupported_mac_is_refused_before_any_download (dev.tests.install.test_launcher.LauncherTests.test_unsupported_mac_is_refused_before_any_download) ... ok
+test_upgrade_lock_blocks_every_port_before_model_work (dev.tests.install.test_launcher.LauncherTests.test_upgrade_lock_blocks_every_port_before_model_work) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 6.745s
+
+OK

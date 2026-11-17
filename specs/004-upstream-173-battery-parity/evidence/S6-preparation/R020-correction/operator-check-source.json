@@ -1,0 +1,20 @@
+{
+  "id": "Z/operator-check-source",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "check-source"
+  ],
+  "exit": 0,
+  "source": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+  "started": "2026-11-28T10:20:48.476308+00:00",
+  "ended": "2026-11-28T10:20:54.506945+00:00",
+  "receipt": "Z: execution-receipts.zip",
+  "log": "operator-check-source.log",
+  "logSha": "995873092a88efc0068b63c80e38ba6044e8351a4a8552efbbc0698704cc2bcd",
+  "env": {
+    "SPLASH_TEST_NATIVE_BINARY": "/Users/do/git/splash/build/splash"
+  },
+  "skip": [],
+  "documentSha256": "9d07fd3009fa97c31ebda74d17145cfd81f32fc2b30a02c248e9d42f634b8298"
+}

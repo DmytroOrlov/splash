@@ -1,0 +1,13 @@
+2026-11-26 20:01:23.663 handoff[87837:12811178] Metal GPU Validation Enabled
+PASS a shared event never decreases
+PASS an agent that succeeds at jobs 0, 3 and 7 of 8
+PASS a failure before the ready at jobs 0, 3 and 7 of 8
+PASS a failure after the ready at jobs 0, 3 and 7 of 8
+PASS a start that throws at jobs 0, 3 and 7 of 8
+PASS a job never run at jobs 0, 3 and 7 of 8
+PASS a job run late at jobs 0, 3 and 7 of 8
+PASS a report twice at jobs 0, 3 and 7 of 8
+PASS finish() reports the agent's time over a command's jobs
+PASS cancel() and the destructor return within the bound
+PASS unreported evaluations are counted, and each report retires its own
+handoff: all checks passed

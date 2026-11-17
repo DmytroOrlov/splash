@@ -1,0 +1,531 @@
+18:21:29 Weights loaded in 0.03 s.
+18:21:29 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:29 Kernel policy for GPU family 9 with 20 cores.
+18:21:29 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:29 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:29 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:29 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:29 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.51 1.45 1.46 ms, the table's 1.40 ms
+18:21:30 Weights loaded in 0.02 s.
+18:21:30 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:30 Kernel policy for GPU family 9 with 20 cores.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.42 1.43 ms, the table's 1.40 ms
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Weights loaded in 0.03 s.
+18:21:30 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:30 Kernel policy for GPU family 9 with 20 cores.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.51 1.55 1.51 ms, the table's 1.40 ms
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Weights loaded in 0.03 s.
+18:21:30 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:30 Kernel policy for GPU family 9 with 20 cores.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.57 1.51 1.57 ms, the table's 1.40 ms
+18:21:30 Weights loaded in 0.02 s.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Weights loaded in 0.02 s.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Weights loaded in 0.02 s.
+18:21:30 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:30 Kernel policy for GPU family 9 with 20 cores.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:30 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.51 1.53 1.45 ms, the table's 1.40 ms
+18:21:30 Weights loaded in 0.02 s.
+18:21:30 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:30 Kernel policy for GPU family 9 with 20 cores.
+18:21:30 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:30 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:30 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:30 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:31 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.44 1.45 ms, the table's 1.40 ms
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:31 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:31 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:31 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:31 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.57 1.49 1.47 ms, the table's 1.40 ms
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:31 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:31 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:31 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:31 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.43 1.46 1.52 ms, the table's 1.40 ms
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:31 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:31 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:31 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:31 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.34 1.36 1.36 ms, the table's 1.40 ms
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:31 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:31 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:31 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:31 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.41 1.53 1.54 ms, the table's 1.40 ms
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Weights loaded in 0.02 s.
+18:21:31 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:31 Kernel policy for GPU family 9 with 20 cores.
+18:21:31 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:31 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:31 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:31 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:32 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.38 1.36 1.37 ms, the table's 1.40 ms
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:32 Kernel policy for GPU family 9 with 20 cores.
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:32 Kernel policy for GPU family 9 with 20 cores.
+18:21:32 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:32 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:32 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:32 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:32 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.44 1.44 1.50 ms, the table's 1.40 ms
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:32 Kernel policy for GPU family 9 with 20 cores.
+18:21:32 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:32 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:32 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:32 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:32 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.44 1.43 1.44 ms, the table's 1.40 ms
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:32 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:32 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:32 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:32 Kernel policy for GPU family 9 with 20 cores.
+18:21:32 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:32 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:32 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:32 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:32 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.40 1.52 1.56 ms, the table's 1.40 ms
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:32 Kernel policy for GPU family 9 with 20 cores.
+18:21:32 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:32 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:32 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:32 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:32 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.38 1.40 1.42 ms, the table's 1.40 ms
+18:21:32 Weights loaded in 0.02 s.
+18:21:32 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:32 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.45 1.49 1.52 ms, the table's 1.40 ms
+18:21:33 Weights loaded in 0.02 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.43 1.52 1.47 ms, the table's 1.40 ms
+18:21:33 Weights loaded in 0.02 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:33 Weights loaded in 0.03 s.
+18:21:33 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:33 Kernel policy for GPU family 9 with 20 cores.
+18:21:33 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:33 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:33 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:33 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.49 1.44 ms, the table's 1.40 ms
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Weights loaded in 0.02 s.
+18:21:34 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:34 Kernel policy for GPU family 9 with 20 cores.
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.57 1.49 ms, the table's 1.40 ms
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Weights loaded in 0.02 s.
+18:21:34 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:34 Kernel policy for GPU family 9 with 20 cores.
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.38 1.57 1.50 ms, the table's 1.40 ms
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Weights loaded in 0.02 s.
+18:21:34 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:34 Kernel policy for GPU family 9 with 20 cores.
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.49 1.44 1.46 ms, the table's 1.40 ms
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Weights loaded in 0.02 s.
+18:21:34 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:34 Kernel policy for GPU family 9 with 20 cores.
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:34 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.37 1.60 1.40 ms, the table's 1.40 ms
+18:21:34 Weights loaded in 0.02 s.
+18:21:34 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:34 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:34 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:34 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 TTFT of request 904: 1.37221 ms: own prefill 1.29967, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.072541
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:35 Kernel policy for GPU family 9 with 20 cores.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.51 1.45 1.42 ms, the table's 1.40 ms
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:35 Weights loaded in 0.03 s.
+18:21:35 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:35 Kernel policy for GPU family 9 with 20 cores.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.51 1.45 1.39 ms, the table's 1.40 ms
+18:21:35 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:35 Kernel policy for GPU family 9 with 20 cores.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.51 1.42 1.45 ms, the table's 1.40 ms
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Weights loaded in 0.03 s.
+18:21:35 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:35 Kernel policy for GPU family 9 with 20 cores.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.38 1.46 1.38 ms, the table's 1.40 ms
+18:21:35 Weights loaded in 0.02 s.
+18:21:35 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:35 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:35 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:35 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:35 TTFT of request 903: 1.23617 ms: own prefill 1.22271, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.0134591
+18:21:36 Weights loaded in 0.02 s.
+18:21:36 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:36 Kernel policy for GPU family 9 with 20 cores.
+18:21:36 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:36 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:36 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:36 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:36 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.54 1.51 ms, the table's 1.40 ms
+18:21:36 TTFT of request 914: 0.7715 ms: own prefill 0.743667, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.027833
+18:21:36 Weights loaded in 0.02 s.
+18:21:36 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:36 Kernel policy for GPU family 9 with 20 cores.
+18:21:36 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:36 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:36 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:36 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:36 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.44 1.46 1.43 ms, the table's 1.40 ms
+18:21:36 Weights loaded in 0.02 s.
+18:21:36 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:36 Kernel policy for GPU family 9 with 20 cores.
+18:21:36 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:36 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:36 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:36 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:36 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.36 1.37 1.38 ms, the table's 1.40 ms
+18:21:36 Weights loaded in 0.02 s.
+18:21:36 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:36 Kernel policy for GPU family 9 with 20 cores.
+18:21:36 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:36 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:36 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:36 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:36 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.41 1.50 1.50 ms, the table's 1.40 ms
+18:21:36 Weights loaded in 0.02 s.
+18:21:36 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:36 Kernel policy for GPU family 9 with 20 cores.
+18:21:36 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:36 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:36 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:36 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:36 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.46 1.47 1.54 ms, the table's 1.40 ms
+18:21:36 Weights loaded in 0.02 s.
+18:21:36 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:36 Kernel policy for GPU family 9 with 20 cores.
+18:21:36 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:36 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:36 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:36 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:37 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.43 1.46 1.46 ms, the table's 1.40 ms
+18:21:37 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:37 Weights loaded in 0.02 s.
+18:21:37 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:37 Kernel policy for GPU family 9 with 20 cores.
+18:21:37 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:37 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:37 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:37 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:37 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.42 1.35 1.36 ms, the table's 1.40 ms
+18:21:37 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:37 Weights loaded in 0.02 s.
+18:21:37 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:37 Kernel policy for GPU family 9 with 20 cores.
+18:21:37 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:37 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:37 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:37 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:37 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.36 1.39 1.54 ms, the table's 1.40 ms
+18:21:37 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:37 Weights loaded in 0.02 s.
+18:21:37 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:37 Kernel policy for GPU family 9 with 20 cores.
+18:21:37 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:37 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:37 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:37 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:37 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.41 1.42 1.52 ms, the table's 1.40 ms
+18:21:37 Weights loaded in 0.02 s.
+18:21:37 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:37 Kernel policy for GPU family 9 with 20 cores.
+18:21:37 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:37 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:37 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:37 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:37 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.43 1.47 ms, the table's 1.40 ms
+18:21:37 Weights loaded in 0.02 s.
+18:21:37 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:37 Kernel policy for GPU family 9 with 20 cores.
+18:21:37 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:37 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:37 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:37 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.38 1.39 1.39 ms, the table's 1.40 ms
+18:21:38 Weights loaded in 0.02 s.
+18:21:38 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:38 Kernel policy for GPU family 9 with 20 cores.
+18:21:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:38 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:38 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:38 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.48 1.42 1.43 ms, the table's 1.40 ms
+18:21:38 Weights loaded in 0.02 s.
+18:21:38 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:38 Kernel policy for GPU family 9 with 20 cores.
+18:21:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:38 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:38 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:38 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.46 1.42 1.43 ms, the table's 1.40 ms
+18:21:38 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:38 Weights loaded in 0.02 s.
+18:21:38 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:38 Kernel policy for GPU family 9 with 20 cores.
+18:21:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:38 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:38 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:38 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.44 1.42 1.56 ms, the table's 1.40 ms
+18:21:38 Shutdown resolves a retained recovery candidate that still owns residency: the recovery adoption protocol (T029-T033) never adopted it and the mid-lifecycle candidate reaper (T032) had not reached it yet, so its ownership ends on this teardown thread in the reaper's own order, beside the retained graph.
+18:21:38 Weights loaded in 0.02 s.
+18:21:38 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:38 Kernel policy for GPU family 9 with 20 cores.
+18:21:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:38 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:38 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:38 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.46 1.56 1.49 ms, the table's 1.40 ms
+18:21:38 TTFT of request 900: 0.721875 ms: own prefill 0.714208, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.00766706
+18:21:38 Weights loaded in 0.02 s.
+18:21:38 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:38 Kernel policy for GPU family 9 with 20 cores.
+18:21:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:38 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:38 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:38 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.47 1.45 1.44 ms, the table's 1.40 ms
+18:21:38 TTFT of request 910: 0.771875 ms: own prefill 0.739708, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.0321671
+18:21:39 Weights loaded in 0.02 s.
+18:21:39 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.044126 8:8:1.17725 16:16:1.401042
+18:21:39 Decode step costs of 2 lanes as an earlier start measured them: 8:8:1.453917 16:8:1.761083 16:16:1.613085 24:16:1.827584 32:16:2.202166
+18:21:39 Decode step costs of 3 lanes as an earlier start measured them: 8:8:1.608041 16:8:1.887167 24:8:2.100584 24:16:2.135499 32:16:2.335291 48:16:3.184709
+18:21:39 Decode step costs of 4 lanes as an earlier start measured them: 8:8:1.822 16:8:2.081917 24:8:2.285707 32:8:2.587208 32:16:2.569292 48:16:3.396625 64:16:4.327792
+18:21:39 TTFT of request 913: 1.29121 ms: own prefill 1.26813, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.023084
+18:21:39 Weights loaded in 0.03 s.
+18:21:39 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:39 SSD cache: up to 1.0 GiB of persistent files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-cold-persisted-cache-jNU4Lp/18bf8febeaca6b53e77fb4ed640d559f (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 80 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:21:39 Kernel policy for GPU family 9 with 20 cores.
+18:21:39 Persistent cache /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-cold-persisted-cache-jNU4Lp/18bf8febeaca6b53e77fb4ed640d559f: took back 0 restore points over 0 KV blocks (0 MiB); left 0 copies behind.
+18:21:39 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.074541 8:8:1.192959 16:16:1.471874
+18:21:39 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.36 1.37 1.36 ms, the table's 1.47 ms
+18:21:40 TTFT of request 31: 5.53846 ms: own prefill 5.51983, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.0186251
+18:21:40 TTFT of request 32: 4.38662 ms: own prefill 2.76192, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.62471
+18:21:40 Weights loaded in 0.02 s.
+18:21:40 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:21:40 SSD cache: up to 1.0 GiB of persistent files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-cold-persisted-cache-ZdBNzd/18bf8febeaca6b53e77fb4ed640d559f (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 80 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:21:40 Kernel policy for GPU family 9 with 20 cores.
+18:21:40 Persistent cache /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-cold-persisted-cache-ZdBNzd/18bf8febeaca6b53e77fb4ed640d559f: took back 0 restore points over 0 KV blocks (0 MiB); left 0 copies behind.
+18:21:40 Decode step costs of 1 lane as an earlier start measured them: 2:8:1.061708 8:8:1.255999 16:16:1.507791
+18:21:40 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 1.42 1.42 1.43 ms, the table's 1.51 ms
+18:21:40 TTFT of request 31: 5.91275 ms: own prefill 5.86721, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.045541
+18:21:40 TTFT of request 32: 8.01833 ms: own prefill 2.85375, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 5.16458
+PASS blocked-gate failure cleanup: slot blocked, owner exception, RAII release, callback retired, joined
+PASS blocked-gate failure cleanup: reap blocked, owner exception, RAII release, callback retired, joined
+PASS CompletionEnvelope/RecoveryCandidate are move-only
+PASS CompletionChannel publishes exactly one and claims it once
+PASS FD recovery revision fence
+PASS lifecycle pump: Ready -> Draining -> Suspended -> Recovering -> Ready on the real graph, delegated off-thread
+PASS duplicate observations: at AC revision 0 (Battery 1) the status order advanced 0 -> 1 -> 5 with the Engine identity and one ReadyEvent unchanged
+PASS residency worker: one operation, never joined from a safe point, shutdown terminal
+PASS stale/failed candidate retained, authority not stranded
+PASS physical detach: stratum destroyed on the residency worker, retained graph intact, empty construction fails closed
+PASS cold static capabilities and explicit context
+cold plan=61425 static=262144 effective=61425 scenario=0
+over-budget error: a cold candidate cannot serve the configured --max-context: its own memory plan holds less
+cold plan=61425 static=262144 effective=30712 scenario=2
+PASS cold constrained plan, over-budget and relaunch contexts
+PASS cold model-less start: one control ReadyEvent, admission closed, absent objects, one AC construction retained
+PASS control responsiveness under a blocked Worker + shutdown join
+PASS worker-slot race: deferral before any transfer, terminal wake, no stranded handoff
+PASS terminal shutdown: supersedes Suspended/Recovering, and late power never reopens inference
+PASS cold candidate: own graph's Owner on its construction thread, four independent refusals, own-token handoff and Owner return
+PASS stale candidate: queued for the ONE reaper, no concurrent construction, deleted under its own graph authority off the safe point
+PASS reaper order: cold Engine -> model -> own graph on the reap thread; warm Engine -> model while the borrowed graph survives
+PASS shutdown around reaping: queued candidates die lawfully at teardown, safe points never join a running reap, no token stranded
+PASS recovered request 905 restored 64 tokens and prefilled 1 token
+PASS recovered request 906 restored 64 tokens and prefilled 1 token
+PASS recovered request 905 restored 64 tokens and prefilled 1 token
+PASS recovered request 906 restored 64 tokens and prefilled 1 token
+PASS injected NoGain decision survived two real populated owner adoptions
+PASS cold cancellation before Engine creation kept the model-less shell unpublished
+PASS cold preparation with absent costs restored 64 disk-backed tokens and prefilled 1 token
+PASS cold preparation with stale costs restored 64 disk-backed tokens and prefilled 1 token
+native bootstrap tests passed

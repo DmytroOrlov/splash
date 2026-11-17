@@ -1,0 +1,11 @@
+[
+  {
+    "id": "S3-F01",
+    "slice": "S3",
+    "severity": "blocking procedural evidence",
+    "evidenceRequired": "Explicit operator disposition of the recorded unauthorized read-only git status",
+    "owner": "operator",
+    "status": "CLOSED",
+    "closureEvidence": "operator-review-disposition.md; unchanged final source manifest; eight applicable successful gate witnesses; actual external finding-scoped ACCEPT in slice-close-hold.md"
+  }
+]

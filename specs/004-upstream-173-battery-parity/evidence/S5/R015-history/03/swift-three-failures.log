@@ -1,0 +1,58 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 2] Splash_Splash
+[2 / 17] SwiftTerm
+[4 / 16] Splash-product
+[8 / 20] Splash-product
+[21 / 40] Splash
+[23 / 40] Splash
+[24 / 40] Splash
+[25 / 40] Splash
+[28 / 40] Splash
+[34 / 46] Splash-product
+[34 / 46] Splash
+[34 / 46] Splash-product
+[36 / 48] Splash-product
+[38 / 48] Splash
+[41 / 46] SplashTests-product
+[45 / 50] SplashTests-product
+[48 / 51] SplashTests-product
+[50 / 54] SplashTests-product
+warning: missing creator for mutated node: ('/Users/do/git/splash/app/.build/out/Products/Debug/SwiftTerm_SwiftTerm.bundle/Contents/MacOS')
+Build complete! (12,28 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ChatScreenTests started.
+◇ Test theTitleFadesInAtItsPlaceAsItsChatOpens() started.
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+✔ Test theTitleFadesInAtItsPlaceAsItsChatOpens() passed after 10.663 seconds.
+✔ Suite ChatScreenTests passed after 10.663 seconds.
+◇ Suite DrawerTests started.
+◇ Test theProgramsGetTheLoginShellsHuggingFaceSettings() started.
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:244:9: Expectation failed: settings == ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                             "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"]
+↳ settings == ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                               "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"] → false
+↳   settings → [:]
+↳   ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                                 "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"] → ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info", "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"]
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:248:9: Expectation failed: runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" && runtime.environment["OTHER"] == nil
+↳ runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" && runtime.environment["OTHER"] == nil → false
+↳   runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" → false
+↳   runtime.environment["OTHER"] == nil → <not evaluated>
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() failed after 5.982 seconds with 2 issues.
+↳ /// The programs the app runs get the Hugging Face settings of the user's login shell, as its
+↳ /// startup files make them, an app getting none: the variables the app takes alone, whatever
+↳ /// else the shell prints; none from a shell that doesn't answer in time. No other variable
+↳ /// leaves the shell, whatever its value holds.
+✘ Suite DrawerTests failed after 5.982 seconds with 2 issues.
+↳ /// The drawer's terminals and logs, as its tabs, the menus and the app's end drive them; each
+↳ /// terminal runs `Shell.bare`.
+◇ Suite OutputTests started.
+◇ Test installerErrorsAreWordedByKind() started.
+✔ Test installerErrorsAreWordedByKind() passed after 0.004 seconds.
+✔ Suite OutputTests passed after 0.004 seconds.
+✘ Test run with 3 tests in 3 suites failed after 16.651 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - SplashTests (Swift Testing)

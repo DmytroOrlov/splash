@@ -1,0 +1,364 @@
+{
+  "exitCode": 1,
+  "result": "HOLD",
+  "purpose": "T051 preauthorization link-closure probe",
+  "implementationAccepted": false,
+  "T051Authorized": false,
+  "testExecutions": [],
+  "commands": [
+    {
+      "name": "expanded-recipes",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-n",
+        "build/engine/libsplash.a",
+        "build/engine/metal/MetalBackendInstrumented.o",
+        "build/engine/ane/ProgramInstrumented.o",
+        "build/splash.metallib",
+        "build/host-step.metallib",
+        "build/engine-tests/metal-backend.metallib",
+        "build/engine-tests/production-and-test.metallib",
+        "build/engine-tests/host-step.metallib",
+        "build/engine-tests/metal-backend",
+        "build/engine-tests/handoff",
+        "build/engine-tests/ane-ffn",
+        "build/engine-tests/ane-program-faults",
+        "build/engine-tests/weight-images-writer",
+        "build/engine-tests/writer-authority",
+        "build/engine-tests/qwen-state-storage",
+        "build/engine-tests/state-codec-metal",
+        "build/engine-tests/model-execution-plans",
+        "build/engine-tests/slot-file"
+      ],
+      "timestamp": "2026-11-26T17:46:10.895613+00:00",
+      "artifactPath": "logs/expanded-recipes.log",
+      "exitCode": 0,
+      "logSha256": "a825f67d469d2717afb60c92cfb887e5c94c092d5d405e4265ee3941a5d8815c"
+    },
+    {
+      "name": "production-archive-and-shaders",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-k",
+        "-j4",
+        "build/engine/libsplash.a",
+        "build/engine/metal/MetalBackendInstrumented.o",
+        "build/engine/ane/ProgramInstrumented.o",
+        "build/splash.metallib",
+        "build/host-step.metallib",
+        "build/engine-tests/metal-backend.metallib",
+        "build/engine-tests/production-and-test.metallib",
+        "build/engine-tests/host-step.metallib"
+      ],
+      "timestamp": "2026-11-26T17:46:11.957745+00:00",
+      "artifactPath": "logs/production-archive-and-shaders.log",
+      "exitCode": 0,
+      "logSha256": "34756c63c6f662b1350de2b7c390c88ed4d774f3a4c8535cb3cf61347eb80c8c"
+    },
+    {
+      "name": "archive-members",
+      "argv": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "ar",
+        "-t",
+        "build/engine/libsplash.a"
+      ],
+      "timestamp": "2026-11-26T17:47:06.838737+00:00",
+      "artifactPath": "logs/archive-members.log",
+      "exitCode": 0,
+      "logSha256": "727d18654d78a44453191ad41b5e9d92c2cf69a7c35e99d16fc6192779d8df23"
+    },
+    {
+      "name": "link-metal-backend",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/metal-backend"
+      ],
+      "timestamp": "2026-11-26T17:47:06.862541+00:00",
+      "artifactPath": "logs/link-metal-backend.log",
+      "exitCode": 0,
+      "logSha256": "30d31ccf8c32dbce612bfad2b4d3a9cbaaf933f7ef47d126c2c6e5e8e073ad8e"
+    },
+    {
+      "name": "link-handoff",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/handoff"
+      ],
+      "timestamp": "2026-11-26T17:47:12.026858+00:00",
+      "artifactPath": "logs/link-handoff.log",
+      "exitCode": 0,
+      "logSha256": "0906905c9035954afc524d26f459e94f752c5c45c8517dafe54fee2a4e9d8025"
+    },
+    {
+      "name": "link-ane-ffn",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/ane-ffn"
+      ],
+      "timestamp": "2026-11-26T17:47:14.257084+00:00",
+      "artifactPath": "logs/link-ane-ffn.log",
+      "exitCode": 0,
+      "logSha256": "50c3646c253e608afbc9c7fa8d042455669f45bc884fcca76869ebf09606db26"
+    },
+    {
+      "name": "link-ane-program-faults",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/ane-program-faults"
+      ],
+      "timestamp": "2026-11-26T17:47:17.955974+00:00",
+      "artifactPath": "logs/link-ane-program-faults.log",
+      "exitCode": 0,
+      "logSha256": "ad523cdb7a739ffd4b2b81b93fef34ab666e919f66e14f69ab0258a46b6788b0"
+    },
+    {
+      "name": "link-weight-images-writer",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/weight-images-writer"
+      ],
+      "timestamp": "2026-11-26T17:47:20.030400+00:00",
+      "artifactPath": "logs/link-weight-images-writer.log",
+      "exitCode": 0,
+      "logSha256": "0fd058f599c0fa082452bded04af8172d1fbf736970af3671ed81e8e4d473f4e"
+    },
+    {
+      "name": "link-writer-authority",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/writer-authority"
+      ],
+      "timestamp": "2026-11-26T17:47:21.731420+00:00",
+      "artifactPath": "logs/link-writer-authority.log",
+      "exitCode": 0,
+      "logSha256": "c23c1e3ce0336a61a752a9422deb39f694c09add03499b333972f3841f9ddb2a"
+    },
+    {
+      "name": "link-qwen-state-storage",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/qwen-state-storage"
+      ],
+      "timestamp": "2026-11-26T17:47:23.371171+00:00",
+      "artifactPath": "logs/link-qwen-state-storage.log",
+      "exitCode": 2,
+      "logSha256": "3505779e4b0f22666e5a9f5fe134cd69d9d516d3390744035c247ee680c184e3"
+    },
+    {
+      "name": "link-state-codec-metal",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/state-codec-metal"
+      ],
+      "timestamp": "2026-11-26T17:47:25.582379+00:00",
+      "artifactPath": "logs/link-state-codec-metal.log",
+      "exitCode": 0,
+      "logSha256": "e3f1a84cd86ea23cc602dc4096a117f7c8f700a97920a85c0f25703974a329ba"
+    },
+    {
+      "name": "link-model-execution-plans",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/model-execution-plans"
+      ],
+      "timestamp": "2026-11-26T17:47:27.951740+00:00",
+      "artifactPath": "logs/link-model-execution-plans.log",
+      "exitCode": 0,
+      "logSha256": "9ed195b1662dc991baa72164bbd7d286024581384c42885422bc6cfdafa85dc3"
+    },
+    {
+      "name": "link-slot-file",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "build/engine-tests/slot-file"
+      ],
+      "timestamp": "2026-11-26T17:47:30.936658+00:00",
+      "artifactPath": "logs/link-slot-file.log",
+      "exitCode": 0,
+      "logSha256": "607b56ad79c3133f5d166435fab2971eeb130413226a0069b0df49f477f757aa"
+    }
+  ],
+  "perBinaryLinkResults": [
+    {
+      "binary": "metal-backend",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "4847748d7784efbdb2a1a84436db66da97b02c5247858e171463464e073cd5fe",
+      "testExecution": false
+    },
+    {
+      "binary": "handoff",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "01deaf58d0fd8034135be0ce973fba8c1436e658f40b7511cd88703339c02406",
+      "testExecution": false
+    },
+    {
+      "binary": "ane-ffn",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "43be20439d0dc43a00dd84d0188bcafee30b5bfb8009d3c43315ac719aef3c3f",
+      "testExecution": false
+    },
+    {
+      "binary": "ane-program-faults",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "beb0264e7f4ac04e8bb4647c6cf275d463e63d6998d5570c2fcfa7fea481e1e0",
+      "testExecution": false
+    },
+    {
+      "binary": "weight-images-writer",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "7d0d93e9e6570ce400f541f9b671555f45d27d0fe5a975496e8b24ad4817b445",
+      "testExecution": false
+    },
+    {
+      "binary": "writer-authority",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "260d24cd1621117633bb2b1732554bd61eb584faf75d80f71ee58555eb942e46",
+      "testExecution": false
+    },
+    {
+      "binary": "qwen-state-storage",
+      "compileLinkExitCode": 2,
+      "result": "HOLD",
+      "binarySha256": null,
+      "testExecution": false
+    },
+    {
+      "binary": "state-codec-metal",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "e3f3edb6859c04aeec742e42934dcf23bde675dfa3255050107f2ff45843bbdc",
+      "testExecution": false
+    },
+    {
+      "binary": "model-execution-plans",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "8c4ba42b159a80fdacd6ec42a50b85eb2f2b946b4a04688d08a4c276e5114f05",
+      "testExecution": false
+    },
+    {
+      "binary": "slot-file",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "7bec25f4edfc34204b4d725e899f02f6f58145b49110dc1af86d44f73b33bc86",
+      "testExecution": false
+    }
+  ]
+}

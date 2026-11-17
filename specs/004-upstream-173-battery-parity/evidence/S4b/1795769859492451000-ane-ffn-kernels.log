@@ -1,0 +1,5 @@
+2026-11-27 09:57:39.781 ane-ffn[15233:13444480] Metal GPU Validation Enabled
+inputs: 64 rows of 5120 bf16 values, one of zeros, as two int8 segments and the rows' scales ok
+weights: 46 image formats as int8 rows and scales, rotated in blocks of 128 and 512, the ANE's channels in descending units; a row of zeros as codes of 0 ok
+join: the scaled partial rows of a 70-row chunk added to its output rows and to no others; a value that is not finite sets the status word ok
+ane-ffn kernels: all checks passed

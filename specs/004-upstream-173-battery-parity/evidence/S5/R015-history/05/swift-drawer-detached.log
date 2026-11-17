@@ -1,0 +1,25 @@
+Building for debugging...
+[2 / 17] SwiftTerm
+[3 / 8] SplashTests-product
+[5 / 10] SplashTests-product
+/Users/do/git/splash/app/Tests/SplashTests/DrawerTests.swift:713:16: [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m711 |[0;0m         var name = [CChar](repeating: 0, count: 256)
+[0;36m712 |[0;0m         proc_name(pid, &name, UInt32(name.count))
+[0;36m713 |[0;0m         return String(cString: name)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m714 |[0;0m     }
+[0;36m715 |[0;0m 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[8 / 11] SplashTests-product
+[10 / 14] SplashTests-product
+warning: missing creator for mutated node: ('/Users/do/git/splash/app/.build/out/Products/Debug/SwiftTerm_SwiftTerm.bundle/Contents/MacOS')
+Build complete! (3,94 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite DrawerTests started.
+◇ Test theProgramsGetTheLoginShellsHuggingFaceSettings() started.
+✔ Test theProgramsGetTheLoginShellsHuggingFaceSettings() passed after 0.666 seconds.
+✔ Suite DrawerTests passed after 0.666 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.667 seconds.

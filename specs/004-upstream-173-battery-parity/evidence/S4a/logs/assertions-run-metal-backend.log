@@ -1,0 +1,54 @@
+2026-11-26 19:51:47.435 metal-backend[86755:12800925] Metal GPU Validation Enabled
+PASS a command out of GPU memory is classed
+PASS GPU completion independent of memory telemetry
+PASS terminal command completes without its callback
+PASS late completion preserves the next watchdog
+PASS delayed GPU failure preserves its error
+PASS pending GPU command watchdog and resource lifetime
+PASS synchronous wait obeys the command watchdog
+PASS abandoned ticket returns after the command watchdog
+PASS stopped backend refuses submission
+PASS shutdown interrupts a command wait
+PASS shutdown leaves ticket teardown to the command
+PASS shutdown spares a command that completes
+PASS dispatch profiling covers every command
+PASS prepared pipelines compile ahead
+PASS function constants specialize pipelines
+PASS pipelines created together
+PASS buffers stay resident keep_alive_seconds=1 lapsed_after_seconds=1.04952
+PASS infinite keep-alive holds residency
+PASS released memory
+PASS reserved memory
+PASS wrapped memory
+PASS shared event notifies
+PASS event steps
+PASS 100 event pairs run in order
+PASS malformed event steps are refused
+PASS a failed command buffer still delivers its signal
+PASS a fresh backend's first command runs its awake host step
+  50 host steps of a plain command: 316.892 us each
+  pickup 34.9547 us, resume 149.618 us per step
+  50 host steps of a awake command: 276.322 us each
+  pickup 34.9163 us, resume 152.575 us per step
+PASS host steps run in order between a command's work
+PASS awake host steps run as plain ones without a spin that sees its release
+PASS a spin check whose spins all ended before their release decides nothing
+PASS pipelines created while serving are counted
+PASS a spin check's spins outlast their release
+PASS a command's early buffers run while the rest encodes
+PASS a command in two parts runs its first while its second is built
+FAIL behaviour/unbuiltSecondPartLeavesTheFirstAlone: a command whose second part was not built was submitted: failed with "a command's first part has no event steps", not "the second part was not built"
+PASS an encoding failure keeps the submission only after a commit
+PASS a throwing host step fails its command
+PASS a failed command runs no later host step
+PASS a host step's then runs once the work after it went
+PASS a host step's beside dispatches run while its work runs
+PASS beside dispatches use no line of what their host step's work writes
+PASS a failed buffer of beside dispatches skips the later host steps
+PASS a host step after a long wait runs (pickup 199.624 us)
+PASS a held GPU completion callback keeps retirement pending past the ticket
+PASS a host step's then parked past GPU completion keeps retirement pending
+PASS a parked host-step timing report keeps its command's callback owed
+PASS an abandoned command keeps its callback owed until it came back
+PASS a failed command's host-step closures retire truthfully
+FAIL: the Worker interval did not run its own thread's submission

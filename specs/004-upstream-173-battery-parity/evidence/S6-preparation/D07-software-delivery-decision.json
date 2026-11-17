@@ -1,0 +1,17 @@
+{
+  "decision": "D07",
+  "authority": "operator-approved receipt",
+  "sourceManifestSha256": "39f67686551b10c8a5d5cf7ce7d6c2bcdfaec0f2c9651a926d4b4d21c398fad2",
+  "softwareDelivery": "allowed after applicable software gates, assertion reconciliation and both reviews",
+  "R_P": "not a blocker for software authorization; OPEN for physical acceptance",
+  "T092": "OPEN_DEFERRED",
+  "D06": {
+    "reconstructed_history_cost=PASS": "OPEN",
+    "installed_ane_recovery=verified_split_adopted": "OPEN"
+  },
+  "G4": "OPEN",
+  "G5": "OPEN",
+  "T089": "pending R-AS and final authorization record",
+  "T102": "full G5 acceptance not granted",
+  "sourceChangesAuthorized": false
+}

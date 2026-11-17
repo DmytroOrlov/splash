@@ -1,0 +1,57 @@
+takes: models of one splittable shape, and units that leave each part channels ok
+keys: a calibration's key holds its layers and the int8-activation setting ok
+  MLX af4g64, 2048 rows: 1.81646% RMS from the GPU alone, 117.269 ms
+  MLX af4g64, 512 rows: 1.81599% RMS from the GPU alone, 40.5836 ms
+  MLX af4g64, 700 rows: 1.81524% RMS from the GPU alone, 70.2783 ms
+split: MLX af4g64 layers at share 0.5 from layers gone before it runs, its planned memory, chunks of 2048, 512 and 700 rows ok
+  MLX af4g64: verified in 731.284 ms, 2.55419% from the GPU alone on the Neural Engine's part
+  MLX af4g64, gate and up whole: 2.55419% from the GPU alone on the Neural Engine's part
+  MLX af4g64, gate and up in blocks: 2.55419% from the GPU alone on the Neural Engine's part
+split: MLX af4g64 least chunk rows, a chunk's rows on the GPU alone as a full chunk's, and verify() of every function, gate and up whole and in blocks ok
+  GGUF, 2048 rows: 0.602467% RMS from the GPU alone, 121.496 ms
+  GGUF, 512 rows: 0.662701% RMS from the GPU alone, 34.161 ms
+  GGUF, 700 rows: 0.656044% RMS from the GPU alone, 49.2055 ms
+split: GGUF layers at share 0.5 from layers gone before it runs, its planned memory, chunks of 2048, 512 and 700 rows ok
+  GGUF: verified in 737.372 ms, 1.26943% from the GPU alone on the Neural Engine's part
+  GGUF, gate and up whole: 1.26943% from the GPU alone on the Neural Engine's part
+  GGUF, gate and up in blocks: 1.26943% from the GPU alone on the Neural Engine's part
+split: GGUF least chunk rows, a chunk's rows on the GPU alone as a full chunk's, and verify() of every function, gate and up whole and in blocks ok
+  MLX af4g64, 2048 rows in two steps: 0% RMS from one step, 108.86 ms against 126.867 ms
+  MLX af4g64, 1100 rows in two steps: 0% RMS from one step, 71.7041 ms against 63.528 ms
+  MLX af4g64, 1024 rows in two steps: 0% RMS from one step, 72.623 ms against 65.5627 ms
+pipelined: MLX af4g64 commands of 2048, 1100 and 1024 rows in two steps compute what one step does, two shares in one program what each computes alone, and a step joins before the next and the commit ok
+  GGUF, 2048 rows in two steps: 0% RMS from one step, 103.788 ms against 134.269 ms
+  GGUF, 1100 rows in two steps: 0% RMS from one step, 66.633 ms against 60.003 ms
+  GGUF, 1024 rows in two steps: 0% RMS from one step, 70.5307 ms against 61.6736 ms
+pipelined: GGUF commands of 2048, 1100 and 1024 rows in two steps compute what one step does, two shares in one program what each computes alone, and a step joins before the next and the commit ok
+program and in flight: a split's functions are its shares' alone, two steps of 64 layers and one of 128 are the most the ANE holds in flight, and a command of 127 evaluations runs, one of 128 is refused ok
+verify: a function bound to the procedure of fewer rows fails it ok
+refusals: layers out of order and buffers short of the chunk's rows ok
+  rows scaled by 2^-0, intermediate peak 2^0.42711 of the input's: 1.82196% RMS from the GPU alone, 2^-6.14255 of the input's RMS
+  rows scaled by 2^-1, intermediate peak 2^-0.752072 of the input's: 1.80604% RMS from the GPU alone, 2^-7.29217 of the input's RMS
+  rows scaled by 2^-2, intermediate peak 2^-2.11171 of the input's: 1.82075% RMS from the GPU alone, 2^-8.34145 of the input's RMS
+  rows scaled by 2^-3, intermediate peak 2^-3.25939 of the input's: 1.9345% RMS from the GPU alone, 2^-9.27646 of the input's RMS
+  rows scaled by 2^-4, intermediate peak 2^-4.25401 of the input's: 2.40043% RMS from the GPU alone, 2^-9.97403 of the input's RMS
+  rows scaled by 2^-5, intermediate peak 2^-5.30986 of the input's: 4.02126% RMS from the GPU alone, 2^-10.224 of the input's RMS
+  rows scaled by 2^-6, intermediate peak 2^-6.31895 of the input's: 8.15241% RMS from the GPU alone, 2^-10.2053 of the input's RMS
+  rows scaled by 2^-7, intermediate peak 2^-7.31603 of the input's: 16.9581% RMS from the GPU alone, 2^-10.1482 of the input's RMS
+  rows scaled by 2^-8, intermediate peak 2^-8.30415 of the input's: 33.1187% RMS from the GPU alone, 2^-10.182 of the input's RMS
+  rows scaled by 2^-20:01:48 Neural Engine FFN program unloaded while idle
+20:01:48 Neural Engine FFN program reloaded in 0.07 s
+20:01:48 Neural Engine FFN program unloaded while idle
+20:01:48 Neural Engine FFN program reloaded in 0.06 s
+20:01:48 Warning · Neural Engine FFN split stopped (the Neural Engine's output or its scales were not finite); the GPU runs the prefill FFN alone until the engine restarts.
+9, intermediate peak 2^-9.28886 of the input's: 53.3792% RMS from the GPU alone, 2^-10.4902 of the input's RMS
+  rows scaled by 2^-10, intermediate peak 2^-10.2822 of the input's: 67.6784% RMS from the GPU alone, 2^-11.1533 of the input's RMS
+  rows scaled by 2^-11, intermediate peak 2^-11.303 of the input's: 70.6537% RMS from the GPU alone, 2^-12.0873 of the input's RMS
+  rows scaled by 2^-12, intermediate peak 2^-12.2827 of the input's: 70.6313% RMS from the GPU alone, 2^-13.0928 of the input's RMS
+  rows scaled by 2^-13, intermediate peak 2^-13.3038 of the input's: 70.5525% RMS from the GPU alone, 2^-14.0933 of the input's RMS
+  rows scaled by 2^-14, intermediate peak 2^-14.2881 of the input's: 70.4618% RMS from the GPU alone, 2^-15.0889 of the input's RMS
+  rows scaled by 2^-15, intermediate peak 2^-15.2538 of the input's: 70.7342% RMS from the GPU alone, 2^-16.0885 of the input's RMS
+quiet rows: all finite; intermediate rows down to 2^-5 of their input's peak within the bound, quieter ones within 2^-8 of their input ok
+  a channel of 100352 at most: 2.03308% RMS from the GPU alone, 2.03421% over every channel
+massive channel: a hidden channel of about 1e5 from the ANE's channels finite and within the bound ok
+  loaded again in 66.5834 ms
+idle: the program unloaded and loaded again computes the same values; a command encoded, in flight or not finished refuses a release ok
+stops: an infinity in the ANE's output stops the split ok
+ane-ffn split: all checks passed

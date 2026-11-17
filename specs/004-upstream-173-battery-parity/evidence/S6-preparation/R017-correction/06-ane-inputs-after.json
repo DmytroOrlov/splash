@@ -1,0 +1,18 @@
+{
+  "build/engine-tests/ane-ffn": {
+    "sha256": "dab2bfb3a163fd301c575b5b36f03d1cf2ca65e131476d2e1694f928d5b2a0ff",
+    "size": 1065736
+  },
+  "build/splash.metallib": {
+    "sha256": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+    "size": 74629502
+  },
+  "build/engine-tests/host-step.metallib": {
+    "sha256": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e",
+    "size": 4084
+  },
+  "build/engine-tests/ane-ffn.config": {
+    "sha256": "c98ac7bd568133a0309fff6f839a76582e9aa7fb4fa70d027345a71ee31eb7f9",
+    "size": 17
+  }
+}

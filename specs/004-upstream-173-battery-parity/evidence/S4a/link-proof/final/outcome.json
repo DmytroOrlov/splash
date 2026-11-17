@@ -1,0 +1,152 @@
+{
+  "result": "PASS",
+  "exitCode": 0,
+  "previousFalseHoldCause": "Mach-O archive symbol table",
+  "retainedPrototype": "/private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-retained-prototype-moo4ds2u",
+  "prototypeDeleted": false,
+  "T051Authorized": false,
+  "implementationAccepted": false,
+  "testExecutions": [],
+  "commands": [
+    {
+      "name": "link-qwen-state-storage",
+      "argv": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/engine-tests/qwen-state-storage"
+      ],
+      "cwd": "/private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-retained-prototype-moo4ds2u",
+      "timestamp": "2026-11-26T18:19:41.214548+00:00",
+      "artifactPath": "logs/link-qwen-state-storage.log",
+      "exitCode": 0,
+      "logSha256": "d3c83ca6379c64878cc9f849362d42634353915fc9e21a40c50375c1c8ab1dd2"
+    },
+    {
+      "name": "archive-members",
+      "argv": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "ar",
+        "-t",
+        "build/engine/libsplash.a"
+      ],
+      "cwd": "/private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-retained-prototype-moo4ds2u",
+      "timestamp": "2026-11-26T18:20:13.914732+00:00",
+      "artifactPath": "logs/archive-members.log",
+      "exitCode": 0,
+      "logSha256": "727d18654d78a44453191ad41b5e9d92c2cf69a7c35e99d16fc6192779d8df23"
+    }
+  ],
+  "perBinaryLinkResults": [
+    {
+      "binary": "metal-backend",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "4847748d7784efbdb2a1a84436db66da97b02c5247858e171463464e073cd5fe",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "handoff",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "01deaf58d0fd8034135be0ce973fba8c1436e658f40b7511cd88703339c02406",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "ane-ffn",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "43be20439d0dc43a00dd84d0188bcafee30b5bfb8009d3c43315ac719aef3c3f",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "ane-program-faults",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "beb0264e7f4ac04e8bb4647c6cf275d463e63d6998d5570c2fcfa7fea481e1e0",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "weight-images-writer",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "7d0d93e9e6570ce400f541f9b671555f45d27d0fe5a975496e8b24ad4817b445",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "writer-authority",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "260d24cd1621117633bb2b1732554bd61eb584faf75d80f71ee58555eb942e46",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "state-codec-metal",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "e3f3edb6859c04aeec742e42934dcf23bde675dfa3255050107f2ff45843bbdc",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "model-execution-plans",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "8c4ba42b159a80fdacd6ec42a50b85eb2f2b946b4a04688d08a4c276e5114f05",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "slot-file",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "7bec25f4edfc34204b4d725e899f02f6f58145b49110dc1af86d44f73b33bc86",
+      "testExecution": false,
+      "applicability": "RETAINED_UNCHANGED_INPUTS",
+      "previousArchiveSha256": "94c90ceb9c3f41234be2938e4833c40d1d36b4c031a64be745fb951fdd5205ac",
+      "onlyFollowupChangedPath": "dev/tests/engine/qwen_state_storage_test.mm"
+    },
+    {
+      "binary": "qwen-state-storage",
+      "compileLinkExitCode": 0,
+      "result": "PASS",
+      "binarySha256": "3ac59834b0a5c0b73c1663f01e4ac2540ff66870595453f36ad7157e6123fa20",
+      "productionArchiveSha256": "2ba1e623e0e100ff2961b9007a630a2053914fa7029072b3001d7b7c2113f97e",
+      "testExecution": false,
+      "applicability": "NEW_LINK_WITNESS",
+      "evidence": "logs/link-qwen-state-storage.log"
+    }
+  ]
+}

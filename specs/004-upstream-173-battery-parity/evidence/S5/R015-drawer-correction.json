@@ -1,0 +1,56 @@
+{
+  "sourceEdits": [
+    "app/Tests/SplashTests/DrawerTests.swift"
+  ],
+  "existingAuthorizedScope": true,
+  "productionEdits": [],
+  "mechanism": "isolate fixture login-shell startup",
+  "preservedAssertions": [
+    "exact four allowed settings",
+    "runtime environment propagation",
+    "no OTHER leakage",
+    "NUL-separated multiline value",
+    "no unrelated variable or embedded false record",
+    "500 ms hung-shell deadline and under-5-second return",
+    "marker parser exact selection"
+  ],
+  "productionTimeoutChanged": false,
+  "probeResults": [
+    {
+      "mode": "inherited",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.055,
+      "markerPairPresent": true,
+      "exactSettings": true,
+      "settingCount": 4,
+      "expectedSettingMatches": {
+        "HF_HUB_CACHE": true,
+        "HUGGINGFACE_HUB_VERBOSITY": true,
+        "HUGGING_FACE_HUB_TOKEN": true,
+        "XDG_CACHE_HOME": true
+      },
+      "unexpectedSettingCount": 0,
+      "rawOutputArchived": false
+    },
+    {
+      "mode": "isolated",
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.023,
+      "markerPairPresent": true,
+      "exactSettings": true,
+      "settingCount": 4,
+      "expectedSettingMatches": {
+        "HF_HUB_CACHE": true,
+        "HUGGINGFACE_HUB_VERBOSITY": true,
+        "HUGGING_FACE_HUB_TOKEN": true,
+        "XDG_CACHE_HOME": true
+      },
+      "unexpectedSettingCount": 0,
+      "rawOutputArchived": false
+    }
+  ],
+  "predecessorManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "successorManifestSha256": "2378e128405a707e302a62fc1902b326cbc6776d77078c5101058dc18e6ad2b7"
+}

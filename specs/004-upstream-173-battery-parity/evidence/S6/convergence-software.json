@@ -1,0 +1,88 @@
+{
+  "review": "S6-CONVERGENCE-019",
+  "provenance": "Structured transcription of the operator-supplied independent Convergence report in conversation, not an original session export.",
+  "softwareConvergence": "CONVERGED_D07",
+  "sourceManifestSha256": "fec77f7c50da2bfd587225777efdef283e70f2134afce1a8b7100010e46117a2",
+  "sourcePathsVerifiedByConvergence": 950,
+  "tasksSha256Before": "1ee0334a9a408b1bee1f8cd84c678bf71134a720a37970156d6b615b8dfaf2b5",
+  "tasksSha256After": "1ee0334a9a408b1bee1f8cd84c678bf71134a720a37970156d6b615b8dfaf2b5",
+  "inventory": {
+    "requirements": 184,
+    "requirementsByGroup": {
+      "Battery": 134,
+      "upstream": 16,
+      "incompatibility": 10,
+      "governance": 16,
+      "nonFunctional": 8
+    },
+    "coverageRows": 124,
+    "coverageByGroup": {
+      "Battery": 93,
+      "upstream": 8,
+      "incompatibility": 3,
+      "governance": 12,
+      "nonFunctional": 8
+    },
+    "userStoryAcceptanceScenarios": 36,
+    "userStories": 7,
+    "successCriteriaInventoried": 17,
+    "historicalAuthoringCriterion": "SC-017",
+    "namedPlanDecisions": 7,
+    "bindingInvariants": 8,
+    "constitutionPrinciples": 12,
+    "tasksAssessed": 102,
+    "tasksChecked": 91
+  },
+  "findingsByGapType": {
+    "missing": 0,
+    "partial": 0,
+    "contradicts": 0,
+    "unrequested": 0
+  },
+  "findingsBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "newImplementationTasks": 0,
+  "historicalCasesResolved": 36,
+  "testInventoryEntries": 746,
+  "BatteryInventory": 352,
+  "upstreamInventory": 394,
+  "visionStimulusClassesPreserved": 27,
+  "nativeCommandRowsApplicable": 117,
+  "nativeCommandDispositions": {
+    "identical": 48,
+    "noModifiedDependency": 8,
+    "equivalentWitness": 36,
+    "exactFocusedOrFinalRerun": 25
+  },
+  "R_AS": "ACCEPT",
+  "R_T1": "ACCEPT",
+  "R_T3": "ACCEPT",
+  "R_T4": "ACCEPT",
+  "R_P": "DEFERRED_OPEN",
+  "D05": {
+    "productionEngineLines": 38080,
+    "engineFiles": 72,
+    "approvedCeiling": 38080
+  },
+  "pythonRegistrationsAcrossReceipts": 1891,
+  "pythonConditionalSkips": 8,
+  "swiftRegistrations": 268,
+  "swiftSuites": 28,
+  "swiftConditionalSkips": 14,
+  "swiftIntentionalKnownIssue": 1,
+  "prerequisiteExit": 0,
+  "hooks": "No extensions file present; no before/after hooks applied per Convergence report.",
+  "physicalValidation": "DEFERRED_OPEN",
+  "D06Witnesses": {
+    "reconstructed_history_cost=PASS": "OPEN",
+    "installed_ane_recovery=verified_split_adopted": "OPEN"
+  },
+  "fullG4": "OPEN",
+  "fullG5": "OPEN",
+  "separateSliceReview": "PENDING",
+  "softwareDeliveryAcceptance": "PENDING_HUMAN_ACCEPTANCE"
+}

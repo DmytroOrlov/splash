@@ -138,6 +138,8 @@ uint64_t Handoff::next() {
 }
 
 void Handoff::queue(uint64_t ready, uint64_t done, const Start &start) {
+  std::string startFailure = "an evaluation could not start";
+  std::string notificationFailure = "ready notification failed";
   uint64_t id = 0;
   {
     std::lock_guard lock(state_->mutex);
@@ -147,22 +149,36 @@ void Handoff::queue(uint64_t ready, uint64_t done, const Start &start) {
       return;
     }
     state_->jobs.emplace(id, Job{});
-    state_->outstanding.insert(id);
+    try {
+      state_->outstanding.insert(id);
+    } catch (...) {
+      state_->jobs.erase(id);
+      throw;
+    }
   }
   std::string failure;
+  bool accepted = false;
   try {
     start(state_->event, ready, done,
           [state = state_, id](bool success) { State::reported(state, id, success); });
+    accepted = true;
     state_->event.notify(ready, [state = state_, id] { State::reached(state, id); });
     return;
   } catch (const std::exception &error) {
-    failure = std::string("an evaluation could not start: ") + error.what();
+    try {
+      failure = (accepted ? notificationFailure : startFailure) + ": " + error.what();
+    } catch (...) {
+      failure = accepted ? std::move(notificationFailure) : std::move(startFailure);
+    }
   } catch (...) {
-    failure = "an evaluation could not start";
+    failure = accepted ? std::move(notificationFailure) : std::move(startFailure);
   }
   std::lock_guard lock(state_->mutex);
-  state_->outstanding.erase(id);
-  state_->fail(state_->jobs.at(id).phase, std::move(failure));
+  if (!accepted && state_->outstanding.erase(id))
+    state_->changed.notify_all();
+  if (const auto job = state_->jobs.find(id); job != state_->jobs.end() &&
+      job->second.phase != Phase::Failed && job->second.phase != Phase::Succeeded)
+    state_->fail(job->second.phase, std::move(failure));
 }
 
 std::optional<Handoff::Ran> Handoff::finish() {
@@ -214,6 +230,11 @@ bool Handoff::retired() const {
 bool Handoff::idle() const {
   std::lock_guard lock(state_->mutex);
   return state_->outstanding.empty();
+}
+
+uint32_t Handoff::outstanding() const {
+  std::lock_guard lock(state_->mutex);
+  return static_cast<uint32_t>(state_->outstanding.size());
 }
 
 std::string Handoff::reason() const {

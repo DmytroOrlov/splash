@@ -1,0 +1,127 @@
+{
+  "previous": {
+    "research.md": "842266fcb91fd16cf224b73c34dc27c29e443fe1fd67dfab6c55d5f141bdcb8c",
+    "data-model.md": "f3d240b55602067428c5d736ca61cecbf738df2cf1765041969c15c6d1fdffdf",
+    "tasks.md": "52d484c01f7187bb07ef8e727e17f850318f3d64864bfd8df080d3bb6338475e",
+    "spec.md": "cb21a7f257f519f8c8a4654fdfdb131ca19e6eb7bb80e22bca6aa4b38b0cbdea",
+    "quickstart.md": "2f3175caf8227c24caa6346458ad64c52e661248aa16e0d34eb44649d3972edd",
+    "plan.md": "df4fbfe43bd4f4367007aede74bf7e7f7695f23575d406994669d063e3af9126",
+    "checklists/requirements.md": "7f80f2be7e34c866938df37c14b94f159b3e9cfe5c836cd23a889bdf89cb02a5",
+    "contracts/S5-public-serving.md": "fad93ef333ae2f42d1caedc299ad3771103a36998ea67b8e0eef33342f986d14",
+    "contracts/S6-integration-evidence.md": "a528ed43a977a8815a020630c61605beb4caef92b69c878e1a644518d34e73f1",
+    "contracts/S3-nativeruntime-fd-status.md": "bf20ba66cb5713f9204c8e59b3e73e1086501f7df4bab5b57a3c016cbe003d77",
+    "contracts/S4-native-model-residency.md": "688a63b0d30c1c0f5bc92bd1e7c4e29033a733f3a7f395f851d7cea052e9f04e",
+    "contracts/battery-88ddfcf8.md": "b106d642fe3b18aed05d904cc1a7cfbaa95a4fbd7f944a7c049b671d69549dad",
+    "contracts/coverage.md": "5c747ae89b92d84ef17e5b17ae1a2ac662ab1cf3f9fb4ef59dc2178acb225b3f",
+    "contracts/S1-wire-protocol.md": "26f9ca76fe5a65d581d69233513742e6360ab6dbfa99aa4db48c781db12253ae",
+    "contracts/S2-host-engine-retained-cache.md": "61bf6a824e984f9fd6ba25dcb79d29b53188bafb539db0f1cfde2a30c1668d04"
+  },
+  "current": {
+    "research.md": "1b0fd163a456a4d37aaad88d1e42877ee4cd8499c805214886cc4048c0dfbbd1",
+    "data-model.md": "ad2fc1d3ce7aaccf3b109a2539ea458a99f83403940bade5cb59a05439bac967",
+    "tasks.md": "4e67fb286c98281819e4f11de594503700c9875f23d1853f784bec730a3450ed",
+    "spec.md": "21e37370bb81145739f49d955458de6fddab4649df6a19bbc473c473074c9b78",
+    "quickstart.md": "71d447d56c08d95d9347041cb914e4917f1c228f02a6c2f014bd08bc2c5fe5fb",
+    "plan.md": "01d14755e0428c907f0010bf8988c07bebb4aa3990a1080fcee7a9da87207603",
+    "checklists/requirements.md": "7f80f2be7e34c866938df37c14b94f159b3e9cfe5c836cd23a889bdf89cb02a5",
+    "contracts/S5-public-serving.md": "4471c49d01ffa561174f84d523a880b53e325e34abb53c0c94f0087af7abfdd6",
+    "contracts/S6-integration-evidence.md": "47e35a5d791ab2d5c1cc7919a8eb197bc84c4151a97ee745e83c95097817844c",
+    "contracts/S3-nativeruntime-fd-status.md": "bf20ba66cb5713f9204c8e59b3e73e1086501f7df4bab5b57a3c016cbe003d77",
+    "contracts/S4-native-model-residency.md": "4025548d9462c5bc2063548607807310f04c0374744607efdb3e403e913e28f0",
+    "contracts/battery-88ddfcf8.md": "b106d642fe3b18aed05d904cc1a7cfbaa95a4fbd7f944a7c049b671d69549dad",
+    "contracts/coverage.md": "c93da07d63838a87346f0ca9180e9210ff5293cfe2e46fdd9df385060d0b2a1c",
+    "contracts/S1-wire-protocol.md": "26f9ca76fe5a65d581d69233513742e6360ab6dbfa99aa4db48c781db12253ae",
+    "contracts/S2-host-engine-retained-cache.md": "61bf6a824e984f9fd6ba25dcb79d29b53188bafb539db0f1cfde2a30c1668d04"
+  },
+  "preservedEvidence": {
+    "evidence/artifact-baseline.txt": "48028b2869f2d5328c5119a9ce0579921b83e26c5f1b040bacc88497d31ff729",
+    "evidence/g2-analyze.md": "f54e18f3e64c9508d782d37a69f05228ad994044692e1a1ca7574eb10df19055",
+    "evidence/plan-acceptance.md": "980a3f25b67d348a6be41d680b5c6fe88dd897c420427b489f355a3f5dd12761",
+    "evidence/tasks-acceptance.md": "50abff0a51b589c6b480ad2eef4f4c366c4629e76022c19f3ee1d24f1abca984",
+    "evidence/g1-coverage-audit.md": "9a884500b5854c18a39144346227852c9ba9da22af5a7a413ec077d96f900306",
+    "evidence/g0-inventory-acceptance.md": "013d5cec49fb76251022e2b7afbd5a1ee05daba1beedb2171638bc5f23087008",
+    "evidence/S4a/slice-close-hold.md": "c5d7859255eb23c1ef56043d872b593435f1245c6e2b9ff165f10eadb252082c",
+    "evidence/S4a/source-review.md": "899aae22f0b96f6bf902c5f8c2800e26aa92357c540e4c865b0d53c44181d1d6",
+    "evidence/S4a/slice-review.md": "bef74a2840377a38ee90b1088ea95420a8f24a95ed431da0915f2a4b29ceffec",
+    "evidence/S4a/findings-correction.md": "50b6cb166fd597617d7092de0f9871589bf52c7fc1579ab1a8144fe6af85293d",
+    "evidence/S4a/gate-results.json": "2c99a59013d93aef7ceccc826069a42cf4106063135d8f43c562a362f44936d2",
+    "evidence/S4a/source-manifest-after.json": "62ce21b4a7712e9bf4b60b41fc3cc4d6b95598ae14f5b4d33c75e899c3489fd6",
+    "evidence/strategy-b-artifact-identities-pre-I1-I2-C1.json": "b7dc455c2d81cbb100098dce2e1e428b3342f1d279ea60cbe76f2cd9dfd083c1",
+    "evidence/strategy-b-analyze-correction.md": "98a45987e45043611f77d6c5fedbe6c01dc1997cbadcb1a5d55fbf959678424d",
+    "evidence/strategy-b-artifact-identities-pre-acceptance.json": "a80e9273f5be60c1844d4ad9cc7089fd5af5600cd5fdaba7978959c6bce74314",
+    "evidence/strategy-b-analyze-acceptance.md": "a9e682a816cee34e68edab89d1290475bd15bd91cca599128e0d7eee651b6038",
+    "evidence/strategy-b-D06-decision.md": "6021c232243f79582d634b1f59a961fdcbfd25d0f08bf5110a7a2ff06972a357",
+    "evidence/strategy-b-artifact-identities-pre-D06.json": "5d5edac453898502576e57b894f3ceae92aa74576d1690290491a4cd2483932c",
+    "evidence/strategy-b-artifact-identities-pre-R012.json": "cf33b5a2ce4b5529564bd83e4234714eec3106a83ea539f544b27162275e3cf6",
+    "evidence/S4b/slice-close-hold.md": "1c05caad0b7277b03d6aacd88eb5f9429f1c12bb427b6ad33f891d41944f4249",
+    "evidence/S4b/R013-pre-closure/slice-review.md": "66957d80c8179cef7762a352ea6488080d386ecad80e4617a6d906a5c629674c",
+    "evidence/S4b/slice-review.md": "30e14211f2adc48f76b79cab4c1f3a8582006eae82c70b3228d5131d95345b71",
+    "evidence/S4b/R013-pre-closure/findings-correction.md": "494a841db3ffd4bec180310211bd9fb870c5697d3e59f473c2fe06ff550bbaac",
+    "evidence/S4b/findings-correction.md": "8501f3c31fb55de488f79dbe0fa39d3849a1e1241c7a05a11e9a231839ec4304",
+    "evidence/S4b/R013-pre-closure/test-union-acceptance.md": "b7deedb1a6b5b84db298f7574570e38e9194feb86cfce76dce9f8b5d642ca250",
+    "evidence/S4b/test-union-acceptance.md": "d4bae82ea3d0b04f7283605851a79b03389c62f7bcc75c953bfd29d3723eac84",
+    "evidence/S4b/R013-pre-closure/targeted-execution.md": "5240355921901f7f78a773a3538e1f1e656cd5b5dce5026514f9e07d4cdd963a",
+    "evidence/S4b/targeted-execution.md": "aa3c2df7e9f33613e176fa69a4bce4995706fc68085e18b95e634cfdf651d486",
+    "evidence/S4b/R013-pre-closure/findings.json": "e1c36ab9392297b9f3ab39db36c779bc214751f16406d54d018f20846b8db769",
+    "evidence/S4b/findings.json": "c32defa212fcb3acb286292fb5e23427f4b4e4733c72b91659cf4c2b46fb3c35",
+    "evidence/S4b/acceptance.json": "24f1193aad6cd84311d9be52e201a99dd9eab2af7c1e4b10b939c760608d620d",
+    "evidence/S5/source-inputs.json": "169acf6aa7e03eabe7b43b48ea4f905b1452d952fba3f14b06b6b7f4d8ac19e1",
+    "evidence/S5/gate-commands.json": "dfe13af8392de6ed2b29ff114d1d83cbe8f2eac6ae989f4845d57e97f1028c63",
+    "evidence/S5/authorization.md": "e597993a58c33f256391073675bd8cb2912d57a659d76f21f4f23f560b22ebf2",
+    "evidence/strategy-b-artifact-identities-pre-R013.json": "a17510d96a2d42188c55e1701a26db119ce5bc2d5f9f894bc88b3c25b0db3b41",
+    "evidence/S5/operator-prerequisites.json": "ae66ead798387bc763cd3e026739aa26f91a2e70f668a370ad8254fbb74908b2"
+  },
+  "T062Authorized": true,
+  "checkedTasks": 76,
+  "deltaAnalyze": "ACCEPTED",
+  "previousStrategyBRevisionSha256": "5d5edac453898502576e57b894f3ceae92aa74576d1690290491a4cd2483932c",
+  "correctedFindings": [
+    "I1",
+    "I2",
+    "C1"
+  ],
+  "closedFindings": [
+    "I1",
+    "I2",
+    "C1"
+  ],
+  "D06": {
+    "status": "OPERATOR_APPROVED",
+    "executionOwner": "S6/T092",
+    "witnesses": {
+      "reconstructed_history_cost=PASS": "OPEN",
+      "installed_ane_recovery=verified_split_adopted": "OPEN"
+    },
+    "G4G5BlockedUntilExecution": true
+  },
+  "R012": {
+    "status": "ACCEPTED_AFTER_R013",
+    "predecessorSha256": "cf33b5a2ce4b5529564bd83e4234714eec3106a83ea539f544b27162275e3cf6",
+    "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+    "finalApplicabilitySha256": "38c9c6ba24571fea474c4e2432c662da2856f31be945573cfefafef6e601a622",
+    "D06WitnessesRemainOpen": true
+  },
+  "R013": {
+    "status": "ACCEPTED",
+    "review": "S4B-CLOSE-HOLD-013",
+    "sessionId": "ses_de3470947ffewv6CK6BCngiirH",
+    "reviewExportSha256": "2e8fb67bf9930f7e3952b0f477a356a9aa9dac2c967ae0486cfcf9a3250e8a07",
+    "sourceManifestSha256": "f6c21304323cd6d6af69a5aba038084fcf01cd4f8f8e5c2536df0bee5989ef1d",
+    "finalGateApplicabilitySha256": "38c9c6ba24571fea474c4e2432c662da2856f31be945573cfefafef6e601a622",
+    "closedFindings": [
+      "S4B-R012-F01",
+      "S4B-R012-F02",
+      "S4B-R012-F03"
+    ],
+    "gateCount": 20,
+    "sourceCount": 950,
+    "artifactCount": 24,
+    "D06": {
+      "owner": "S6/T092",
+      "reconstructed_history_cost=PASS": "OPEN",
+      "installed_ane_recovery=verified_split_adopted": "OPEN"
+    },
+    "G4G5Accepted": false
+  },
+  "T076Authorized": true
+}

@@ -1,0 +1,3 @@
+2026-11-26 20:03:15.603 qwen-state-storage[87904:12812693] Metal GPU Validation Enabled
+20:04:33 An SSD cache file takes no more writes after one failed (File too large); what it holds stays readable.
+qwen state storage tests passed: lane_declared=356122624 lane_actual=356122624 four_lanes_declared=2848980992 four_lanes_actual=712245248 composite_declared=49152000 prefix_actual=49152000

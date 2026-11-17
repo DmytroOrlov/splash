@@ -1,0 +1,5 @@
+program: an invalid MIL, a function it lacks and a binding of one input short throw; it evaluates ok
+unload() and load(): twice each, the same values once loaded again; load() does not compile ok
+limits: 1 ns runs out, and a program comes up after it; an interrupted wait throws Interrupted ok
+cache: a source of the same size and other bytes is written again; a failed write leaves no partial file ok
+ane-ffn program: all checks passed

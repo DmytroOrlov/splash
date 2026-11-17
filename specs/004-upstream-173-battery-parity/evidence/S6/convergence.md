@@ -1,0 +1,17 @@
+# S6 formal software Convergence (T093 software portion)
+
+**CONVERGED (D07)** — S6-CONVERGENCE-019. No actionable software findings, no new implementation tasks. The operator-supplied independent report is transcribed in [convergence-software.json](convergence-software.json); it is not an original session export. Full T093 and G4 remain OPEN.
+
+The reviewer verified 950 source paths against the final manifest `fec77f7c50da2bfd587225777efdef283e70f2134afce1a8b7100010e46117a2`. All 102 tasks were assessed, 91 checked. The task document remained byte-identical at `1ee0334a9a408b1bee1f8cd84c678bf71134a720a37970156d6b615b8dfaf2b5`. The operator-owned prerequisite exited zero and no extension hooks applied. See [software-authorization-operator.zip](software-authorization-operator.zip).
+
+184 requirements, 124 coverage rows, 36 acceptance scenarios across seven stories, 17 success criteria inventoried (SC-017 historical authoring), seven named design decisions, eight binding invariants and twelve constitution principles were assessed. Findings by type (missing, partial, contradicts, unrequested) and severity (critical, high, medium, low) are all zero. The report distinguishes direct inspection from retained accepted S1–S5 and R017/R018 review evidence.
+
+Historical assertion reconciliation 36/36; original inventory 746 entries (352 Battery, 394 upstream), including the accepted replacement of 27 vision stimulus classes. Case 18 is supported by the real admitted Draining shutdown and held second worker; case 34 by the factory entry barrier and native-ready deadline witness. All six R017 findings are CLOSED. Applicable native rows 117/117: 48 identical, 8 no modified dependency, 36 equivalent completion witnesses and 25 exact focused/final reruns. See [reconciliation.zip](reconciliation.zip), [assertion-union.md](assertion-union.md), [repository-gates.md](repository-gates.md), [source-review.md](source-review.md) and [slice-close-hold.md](slice-close-hold.md).
+
+R-AS, R-T1, R-T3, R-T4: ACCEPT. D05: exactly 38080 production engine lines across 72 files. Python: 1891 distinct registrations across applicable receipts, eight approved conditional skips; Swift: 268 registrations across 28 suites, fourteen approved conditional skips and one separately classified intentional known issue. No skipped test is counted as executed PASS. Aggregate make check/test coverage rests on the accepted actual expansions, not execution of the aliases. See [approvals.md](approvals.md).
+
+R-P and T092 remain DEFERRED OPEN, including physical integrated smoke. Both D06 actual installed-model witnesses remain OPEN. Full T093/G4 and T102/G5 remain OPEN. Physical obligations retain the original distinct mechanisms, populated cycles, PID, ReadyEvent, release, retained graph, restore, isolated suffix-only prefill and zero warm replay predicates. Separate independent S6 slice-review, software evidence packaging and explicit human software-delivery acceptance remain pending. The immutable software authorization receipt records its earlier state; this record supplies its successor software Convergence disposition.
+
+## R021 successor applicability
+
+The actual Convergence remains S6-CONVERGENCE-019 (software CONVERGED under D07, zero findings). R021 accepts applicability to `ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2` after the single test-body extension and complete gate ledger. No new formal Convergence invocation is claimed. Full T093/G4 remains OPEN.

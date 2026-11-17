@@ -1,0 +1,1 @@
+Vision layouts from MLX, transformers and GGUF, exact BF16 conversion, rejected sources and zero padding, and Inkling's tower from an mmproj with Q8_0 matrices and from its release's and transformers' checkpoints and oMLX's and an nvfp4 conversion's under vision_tower. PASS

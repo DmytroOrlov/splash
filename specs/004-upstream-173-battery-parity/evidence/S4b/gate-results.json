@@ -1,0 +1,826 @@
+{
+  "status": "HOLD",
+  "executionStatus": "GATES_PASSED",
+  "openLocalWitnesses": [
+    "instrumented adaptive relearning execution",
+    "ANE operating-state owner-adoption execution"
+  ],
+  "scopeRevision": 2,
+  "source": "4d0669dae948955dd5e80a5cbac6904698b0c04a6cfaaefff90a81eb1243007d",
+  "changedSourcePaths": [
+    "dev/tests/engine/ane_ffn_test.mm",
+    "dev/tests/engine/elastic_kv_pool_test.cpp",
+    "dev/tests/engine/handoff_test.mm",
+    "dev/tests/engine/model_runtime_oracle_test.mm",
+    "dev/tests/engine/native_arguments_test.cpp",
+    "dev/tests/engine/native_main_test.mm",
+    "dev/tests/engine/runtime_bootstrap_test.mm",
+    "dev/tests/engine/runtime_resources_test.mm",
+    "runtime/ane/Handoff.mm",
+    "runtime/engine/Bootstrap.hpp",
+    "runtime/engine/Bootstrap.mm",
+    "runtime/engine/KvPool.cpp",
+    "runtime/engine/KvPool.hpp",
+    "runtime/engine/RecoveryCandidate.hpp",
+    "runtime/engine/RuntimeResources.hpp",
+    "runtime/engine/RuntimeResources.mm",
+    "runtime/main.mm",
+    "runtime/model/Model.hpp",
+    "runtime/model/Runtime.cpp",
+    "runtime/model/Runtime.hpp",
+    "runtime/ops/AneFfn.cpp",
+    "runtime/ops/AneFfn.hpp",
+    "runtime/ops/AneFfnMeasurement.cpp"
+  ],
+  "optionalDependencyEdits": {
+    "runtime/ane/Handoff.mm": "Keep already accepted report debt and signal dependent waits even if an exception's diagnostic cannot be allocated. Roll back incomplete receipt registration on insertion failure.",
+    "dev/tests/engine/handoff_test.mm": "Exercise submitted Metal waits with a partially accepted queue and distinguish logical completion from physical callback retirement."
+  },
+  "build": {
+    "name": "build",
+    "command": [
+      "/usr/bin/make",
+      "--no-print-directory",
+      "-f",
+      "Makefile",
+      "BUILD=build/slice-s4b",
+      "MODEL=",
+      "MODEL_ROOT=",
+      "RELEASE_VERSION=1.7.3",
+      "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+      "-j4",
+      "build/slice-s4b/splash",
+      "build/slice-s4b/engine/libsplash.a",
+      "build/slice-s4b/splash.metallib",
+      "build/slice-s4b/host-step.metallib",
+      "build/slice-s4b/engine-tests/metal-backend.metallib",
+      "build/slice-s4b/engine-tests/runtime-bootstrap",
+      "build/slice-s4b/engine-tests/runtime-resources",
+      "build/slice-s4b/engine-tests/native-main",
+      "build/slice-s4b/engine-tests/native-arguments",
+      "build/slice-s4b/engine-tests/model-configuration",
+      "build/slice-s4b/engine-tests/pressure-serving",
+      "build/slice-s4b/engine-tests/ane-ffn-startup",
+      "build/slice-s4b/engine-tests/backend-benchmark",
+      "build/slice-s4b/engine-tests/model-runtime-oracle",
+      "build/slice-s4b/engine-tests/elastic-kv-pool",
+      "build/slice-s4b/engine-tests/ane-ffn",
+      "build/slice-s4b/engine-tests/ane-ffn-breaker",
+      "build/slice-s4b/engine-tests/ane-ffn-calibration",
+      "build/slice-s4b/engine-tests/ane-program-faults",
+      "build/slice-s4b/engine-tests/model-execution-plans",
+      "build/slice-s4b/engine-tests/qwen-state-storage",
+      "build/slice-s4b/engine-tests/metal-backend",
+      "build/slice-s4b/engine-tests/handoff",
+      "build/slice-s4b/engine-tests/host-step.metallib"
+    ],
+    "env": {},
+    "started": "2026-11-27T09:26:05.353063+00:00",
+    "ended": "2026-11-27T09:26:16.506934+00:00",
+    "exitCode": 0,
+    "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795771565353272000-build.log",
+    "source": "4d0669dae948955dd5e80a5cbac6904698b0c04a6cfaaefff90a81eb1243007d",
+    "logSha256": "afe47f317bbfbf0d0af9b96154674e039f52fd436d5bd792bcf99f336e206b23",
+    "artifacts": {
+      "build/slice-s4b/splash": "3d51b9b9a95ac7e6261b3f9b79d677d413c66aa91945421aaefd4694e39c2cce",
+      "build/slice-s4b/engine/libsplash.a": "d8c567f10c9e9d28271b00cb824b991707057b58f5668bdd83b6d46d8e467024",
+      "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+      "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d",
+      "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+      "build/slice-s4b/engine-tests/runtime-bootstrap": "18dc467a08b29609758a150532319c8471dbec86dd27df1317df1403ead79c87",
+      "build/slice-s4b/engine-tests/runtime-resources": "e0b6a83f046bc6073d4755fc6cc24e36ef9be04169fc135ecd67fcf3dd3cfa05",
+      "build/slice-s4b/engine-tests/native-main": "2f3da65ed21765528830fcaf01f68542d4de81ab81ccfd055e8c649a1bbf89bd",
+      "build/slice-s4b/engine-tests/native-arguments": "b66a0689c9b2ce69475b05675a1ebbaf7f52947a594dea040c2a5eea5f4df78f",
+      "build/slice-s4b/engine-tests/model-configuration": "69b1abc06c1accebff7d47b6eb757130a5321c38ce4f67997cf1cdedbb9b5c04",
+      "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+      "build/slice-s4b/engine-tests/ane-ffn-startup": "6b324e7bddeed297cd034899c2fdccd1a8e90a60043e08056e981cd3f3e217e8",
+      "build/slice-s4b/engine-tests/backend-benchmark": "26a5344b435fe4ae2827e8c5acaf2ccf57dbcca66a88a72cd6068dd787ceb2ce",
+      "build/slice-s4b/engine-tests/model-runtime-oracle": "8d9c4010f3bb82979fe47a448aa04334714c21681ece9fc2991a877a4f8a8f2a",
+      "build/slice-s4b/engine-tests/elastic-kv-pool": "827b8969effc3d8bdfae47b2f25c16348e1f0dd354379dedf87a44ad7ca7b65e",
+      "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+      "build/slice-s4b/engine-tests/ane-ffn-breaker": "5eaa7834fb9ec0714f27283f49306d47da79ea2812cdd13fa15fcf413fcca591",
+      "build/slice-s4b/engine-tests/ane-ffn-calibration": "2f4da22a554ee410c4559629084b52520fad96f59f44412eb16c72cf40160b41",
+      "build/slice-s4b/engine-tests/ane-program-faults": "e40052f3cdb2548fe2d7396de3ca1f19660e2d85d97d5935867950815750e0c2",
+      "build/slice-s4b/engine-tests/model-execution-plans": "eb3fa4482b4f53542f2bed7a755d435bdde84a035e9580c97663b3391902ca32",
+      "build/slice-s4b/engine-tests/qwen-state-storage": "d22711cfbd962816a47be2b2347d7a86872bdafab4d4eb7e2c412a68c1aa3991",
+      "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+      "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+      "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+    },
+    "outputs": {
+      "build/slice-s4b/splash": "3d51b9b9a95ac7e6261b3f9b79d677d413c66aa91945421aaefd4694e39c2cce",
+      "build/slice-s4b/engine/libsplash.a": "d8c567f10c9e9d28271b00cb824b991707057b58f5668bdd83b6d46d8e467024",
+      "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+      "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d",
+      "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+      "build/slice-s4b/engine-tests/runtime-bootstrap": "581f0b9f4335224194b979a064ead4858ebfe3838625c790d009d6a347a397ef",
+      "build/slice-s4b/engine-tests/runtime-resources": "e0b6a83f046bc6073d4755fc6cc24e36ef9be04169fc135ecd67fcf3dd3cfa05",
+      "build/slice-s4b/engine-tests/native-main": "2f3da65ed21765528830fcaf01f68542d4de81ab81ccfd055e8c649a1bbf89bd",
+      "build/slice-s4b/engine-tests/native-arguments": "b66a0689c9b2ce69475b05675a1ebbaf7f52947a594dea040c2a5eea5f4df78f",
+      "build/slice-s4b/engine-tests/model-configuration": "69b1abc06c1accebff7d47b6eb757130a5321c38ce4f67997cf1cdedbb9b5c04",
+      "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+      "build/slice-s4b/engine-tests/ane-ffn-startup": "6b324e7bddeed297cd034899c2fdccd1a8e90a60043e08056e981cd3f3e217e8",
+      "build/slice-s4b/engine-tests/backend-benchmark": "26a5344b435fe4ae2827e8c5acaf2ccf57dbcca66a88a72cd6068dd787ceb2ce",
+      "build/slice-s4b/engine-tests/model-runtime-oracle": "8d9c4010f3bb82979fe47a448aa04334714c21681ece9fc2991a877a4f8a8f2a",
+      "build/slice-s4b/engine-tests/elastic-kv-pool": "827b8969effc3d8bdfae47b2f25c16348e1f0dd354379dedf87a44ad7ca7b65e",
+      "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+      "build/slice-s4b/engine-tests/ane-ffn-breaker": "5eaa7834fb9ec0714f27283f49306d47da79ea2812cdd13fa15fcf413fcca591",
+      "build/slice-s4b/engine-tests/ane-ffn-calibration": "2f4da22a554ee410c4559629084b52520fad96f59f44412eb16c72cf40160b41",
+      "build/slice-s4b/engine-tests/ane-program-faults": "e40052f3cdb2548fe2d7396de3ca1f19660e2d85d97d5935867950815750e0c2",
+      "build/slice-s4b/engine-tests/model-execution-plans": "eb3fa4482b4f53542f2bed7a755d435bdde84a035e9580c97663b3391902ca32",
+      "build/slice-s4b/engine-tests/qwen-state-storage": "d22711cfbd962816a47be2b2347d7a86872bdafab4d4eb7e2c412a68c1aa3991",
+      "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+      "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+      "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+    }
+  },
+  "archive": {
+    "name": "archive-members",
+    "command": [
+      "xcrun",
+      "-sdk",
+      "macosx",
+      "ar",
+      "-t",
+      "build/slice-s4b/engine/libsplash.a"
+    ],
+    "env": {},
+    "started": "2026-11-27T09:26:16.589818+00:00",
+    "ended": "2026-11-27T09:26:16.617880+00:00",
+    "exitCode": 0,
+    "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795771576589840000-archive-members.log",
+    "source": "4d0669dae948955dd5e80a5cbac6904698b0c04a6cfaaefff90a81eb1243007d",
+    "logSha256": "0ab173327e7eeca9a78f2ca82b3b820f90402b48d3e4b285984cd0f71afa4621",
+    "artifacts": {
+      "build/slice-s4b/engine/libsplash.a": "d8c567f10c9e9d28271b00cb824b991707057b58f5668bdd83b6d46d8e467024"
+    },
+    "outputs": {}
+  },
+  "archiveMemberCount": 115,
+  "gates": {
+    "runtime-bootstrap": {
+      "command": [
+        "build/slice-s4b/engine-tests/runtime-bootstrap"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/runtime-bootstrap": "581f0b9f4335224194b979a064ead4858ebfe3838625c790d009d6a347a397ef"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "runtime-bootstrap",
+        "command": [
+          "build/slice-s4b/engine-tests/runtime-bootstrap"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:26:16.725677+00:00",
+        "ended": "2026-11-27T09:26:30.826317+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795771576725841000-runtime-bootstrap.log",
+        "source": "4d0669dae948955dd5e80a5cbac6904698b0c04a6cfaaefff90a81eb1243007d",
+        "logSha256": "5f83b188772419cadca1d7bfc12cae02f528cb34361994bcb8259ad8a5753a47",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/runtime-bootstrap": "581f0b9f4335224194b979a064ead4858ebfe3838625c790d009d6a347a397ef"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "native-main": {
+      "command": [
+        "build/slice-s4b/engine-tests/native-main"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/native-main": "2f3da65ed21765528830fcaf01f68542d4de81ab81ccfd055e8c649a1bbf89bd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "native-main",
+        "command": [
+          "build/slice-s4b/engine-tests/native-main"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:04:05.448016+00:00",
+        "ended": "2026-11-27T09:04:05.817682+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770245448025000-native-main.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "29f49f50b17fb8f251b93b83229aad4fa305a497b94d198f09be3e07c402777f",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/native-main": "2f3da65ed21765528830fcaf01f68542d4de81ab81ccfd055e8c649a1bbf89bd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-startup": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-startup"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn-startup": "6b324e7bddeed297cd034899c2fdccd1a8e90a60043e08056e981cd3f3e217e8"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-startup",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn-startup"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:04:05.823188+00:00",
+        "ended": "2026-11-27T09:04:06.208748+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770245823200000-ane-ffn-startup.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "6e8606e459b3692453b2ad52834d64da63963953680294236ab9a148fd8bbfa5",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/ane-ffn-startup": "6b324e7bddeed297cd034899c2fdccd1a8e90a60043e08056e981cd3f3e217e8"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "elastic-kv-pool": {
+      "command": [
+        "build/slice-s4b/engine-tests/elastic-kv-pool"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/elastic-kv-pool": "827b8969effc3d8bdfae47b2f25c16348e1f0dd354379dedf87a44ad7ca7b65e"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "elastic-kv-pool",
+        "command": [
+          "build/slice-s4b/engine-tests/elastic-kv-pool"
+        ],
+        "env": {},
+        "started": "2026-11-26T22:47:46.215383+00:00",
+        "ended": "2026-11-26T22:47:46.734165+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733266215387000-elastic-kv-pool.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "e62ee86952dddd9e7e0ad0e63e636a0c3292018ae502bfd9e01ea43dd98b5df4",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-breaker": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-breaker"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn-breaker": "5eaa7834fb9ec0714f27283f49306d47da79ea2812cdd13fa15fcf413fcca591"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-breaker",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn-breaker"
+        ],
+        "env": {},
+        "started": "2026-11-26T22:47:46.734496+00:00",
+        "ended": "2026-11-26T22:47:46.971800+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733266734500000-ane-ffn-breaker.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "b4a82f5e08dce4f986727812a29856a44294c3628568872a7e643b56513a3199",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-calibration": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-calibration"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn-calibration": "2f4da22a554ee410c4559629084b52520fad96f59f44412eb16c72cf40160b41"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-calibration",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn-calibration"
+        ],
+        "env": {},
+        "started": "2026-11-26T22:47:46.972789+00:00",
+        "ended": "2026-11-26T22:47:47.215771+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733266972800000-ane-ffn-calibration.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "30c0b7b93615d85a6f9f0871f0ee18b18196ac38023b333938b59c0fe82ed1bb",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "model-execution-plans": {
+      "command": [
+        "build/slice-s4b/engine-tests/model-execution-plans"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/model-execution-plans": "eb3fa4482b4f53542f2bed7a755d435bdde84a035e9580c97663b3391902ca32"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "model-execution-plans",
+        "command": [
+          "build/slice-s4b/engine-tests/model-execution-plans"
+        ],
+        "env": {},
+        "started": "2026-11-27T08:51:36.382191+00:00",
+        "ended": "2026-11-27T08:51:36.725048+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795769496382197000-model-execution-plans.log",
+        "source": "e150904eea0c7c523484adec97ed17bb4c961b6be90dc19e0ffb854fbe70a1d7",
+        "logSha256": "105af0d242c77dd67ee34bffb65fd64fcbc887f6ee0c2036b24ec6101aa6bb4d",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/model-execution-plans": "eb3fa4482b4f53542f2bed7a755d435bdde84a035e9580c97663b3391902ca32"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "native-arguments": {
+      "command": [
+        "build/slice-s4b/engine-tests/native-arguments",
+        "dev/tests/engine/native_command_golden.txt",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/native-arguments": "b66a0689c9b2ce69475b05675a1ebbaf7f52947a594dea040c2a5eea5f4df78f"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "native-arguments",
+        "command": [
+          "build/slice-s4b/engine-tests/native-arguments",
+          "dev/tests/engine/native_command_golden.txt",
+          "dev/tests/fixtures/model-configs"
+        ],
+        "env": {},
+        "started": "2026-11-26T22:47:47.512621+00:00",
+        "ended": "2026-11-26T22:47:47.829721+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733267512624000-native-arguments.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "a2e0604b5dd8c112c6c291e139766c9bf163103f5a0b65e58e68b2e1bb0108b1",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "model-configuration": {
+      "command": [
+        "build/slice-s4b/engine-tests/model-configuration",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/model-configuration": "69b1abc06c1accebff7d47b6eb757130a5321c38ce4f67997cf1cdedbb9b5c04"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "model-configuration",
+        "command": [
+          "build/slice-s4b/engine-tests/model-configuration",
+          "dev/tests/fixtures/model-configs"
+        ],
+        "env": {},
+        "started": "2026-11-26T22:47:47.830063+00:00",
+        "ended": "2026-11-26T22:47:48.262648+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733267830068000-model-configuration.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "5e0fa4020f4bc1be978eea2cb7e2883f8373bf4b888dccc20ff6bf7ba5542f9e",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "backend-benchmark-cli": {
+      "command": [
+        "/bin/sh",
+        "dev/tests/backend_benchmark_cli.sh",
+        "build/slice-s4b/engine-tests/backend-benchmark",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/backend-benchmark": "26a5344b435fe4ae2827e8c5acaf2ccf57dbcca66a88a72cd6068dd787ceb2ce"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "backend-benchmark-cli",
+        "command": [
+          "/bin/sh",
+          "dev/tests/backend_benchmark_cli.sh",
+          "build/slice-s4b/engine-tests/backend-benchmark",
+          "dev/tests/fixtures/model-configs"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:04:06.212175+00:00",
+        "ended": "2026-11-27T09:04:06.624889+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770246212187000-backend-benchmark-cli.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "6ad978a15d9aad091d4573ca236f25e7016d63c45f210e68769b305c60f3dec3",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/backend-benchmark": "26a5344b435fe4ae2827e8c5acaf2ccf57dbcca66a88a72cd6068dd787ceb2ce"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "runtime-resources": {
+      "command": [
+        "build/slice-s4b/engine-tests/runtime-resources",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/runtime-resources": "e0b6a83f046bc6073d4755fc6cc24e36ef9be04169fc135ecd67fcf3dd3cfa05",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "runtime-resources",
+        "command": [
+          "build/slice-s4b/engine-tests/runtime-resources",
+          "build/slice-s4b/splash.metallib"
+        ],
+        "env": {
+          "MTL_SHADER_VALIDATION": "1"
+        },
+        "started": "2026-11-27T09:04:06.670547+00:00",
+        "ended": "2026-11-27T09:04:48.796601+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770246670563000-runtime-resources.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "c5ad571db68bfd4f5d71d03226cce522225a821eddefc923a993e809c7aaf228",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/runtime-resources": "e0b6a83f046bc6073d4755fc6cc24e36ef9be04169fc135ecd67fcf3dd3cfa05",
+          "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "pressure-serving": {
+      "command": [
+        "build/slice-s4b/engine-tests/pressure-serving",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "pressure-serving",
+        "command": [
+          "build/slice-s4b/engine-tests/pressure-serving",
+          "build/slice-s4b/splash.metallib"
+        ],
+        "env": {
+          "MTL_SHADER_VALIDATION": "1"
+        },
+        "started": "2026-11-27T09:04:48.838875+00:00",
+        "ended": "2026-11-27T09:05:20.780210+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770288838896000-pressure-serving.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "97f04cd10f4cf4a4326633c750de3d356500f4728b7c042c0d6bed323d236866",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+          "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "qwen-state-storage": {
+      "command": [
+        "build/slice-s4b/engine-tests/qwen-state-storage",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/qwen-state-storage": "d22711cfbd962816a47be2b2347d7a86872bdafab4d4eb7e2c412a68c1aa3991",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "qwen-state-storage",
+        "command": [
+          "build/slice-s4b/engine-tests/qwen-state-storage",
+          "build/slice-s4b/splash.metallib"
+        ],
+        "env": {
+          "MTL_SHADER_VALIDATION": "1"
+        },
+        "started": "2026-11-26T22:50:06.631057+00:00",
+        "ended": "2026-11-26T22:51:04.867972+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733406631061000-qwen-state-storage.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "b6c7169d0c9cb497b58472a324be23139da2d81630596cd2fbc2d65e7d4277a2",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "metal-backend": {
+      "command": [
+        "build/slice-s4b/engine-tests/metal-backend",
+        "build/slice-s4b/engine-tests/metal-backend.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e",
+        "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+        "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "metal-backend",
+        "command": [
+          "build/slice-s4b/engine-tests/metal-backend",
+          "build/slice-s4b/engine-tests/metal-backend.metallib"
+        ],
+        "env": {
+          "MTL_SHADER_VALIDATION": "1"
+        },
+        "started": "2026-11-27T09:20:39.089781+00:00",
+        "ended": "2026-11-27T09:21:10.323887+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/completion-010-metal-backend.log",
+        "logSha256": "090816e6d611b114e5dfa39b742d87fcfa78dfeff4f9b86cf2f54cc582430b3f",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+          "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+          "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+        },
+        "sourceManifestSha256": "c7dff8710fd3cfc149d7a96c55ab1d97a7e7dba3a29595e920bf851594a7a939"
+      },
+      "appliesBy": "final input hashes"
+    },
+    "handoff": {
+      "command": [
+        "build/slice-s4b/engine-tests/handoff",
+        "build/slice-s4b/engine-tests/metal-backend.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+        "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e",
+        "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "handoff",
+        "command": [
+          "build/slice-s4b/engine-tests/handoff",
+          "build/slice-s4b/engine-tests/metal-backend.metallib"
+        ],
+        "env": {
+          "MTL_SHADER_VALIDATION": "1"
+        },
+        "started": "2026-11-27T09:15:02.174772+00:00",
+        "ended": "2026-11-27T09:15:06.710011+00:00",
+        "exitCode": 0,
+        "logSha256": "b782a6471caaed8fec5009161f81709cae0b6dd8c3226fba0b53e88b9967dbc8",
+        "artifactIdentities": {
+          "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+          "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+          "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+        },
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/shader-correction-handoff.log",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+          "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+          "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+        }
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-kernels": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "kernels"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-kernels",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn",
+          "build/slice-s4b/splash.metallib",
+          "kernels"
+        ],
+        "env": {
+          "MTL_SHADER_VALIDATION": "1"
+        },
+        "started": "2026-11-27T09:05:30.899259+00:00",
+        "ended": "2026-11-27T09:05:33.568871+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770330899287000-ane-ffn-kernels.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "77cc9610ebfd4d873e26bc5f3e97fcf41141d5051ac6e0ec2ee11155f5f0ba25",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+          "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-split": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "split"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-split",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn",
+          "build/slice-s4b/splash.metallib",
+          "split"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:05:33.609068+00:00",
+        "ended": "2026-11-27T09:05:54.080591+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770333609085000-ane-ffn-split.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "0f757764cc29b91bca0af7dc7fa364f655fcdab86069ffc8bdad705e6df6c836",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+          "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-faults": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "faults"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-faults",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn",
+          "build/slice-s4b/splash.metallib",
+          "faults"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:05:54.120529+00:00",
+        "ended": "2026-11-27T09:07:25.586947+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770354120548000-ane-ffn-faults.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "12fd57087e050442fc188fd78d4aa1309d6da141d302bd2317fe833ce21295c5",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+          "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-ffn-program": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "program"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-ffn-program",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-ffn",
+          "build/slice-s4b/splash.metallib",
+          "program"
+        ],
+        "env": {},
+        "started": "2026-11-27T09:07:25.626879+00:00",
+        "ended": "2026-11-27T09:07:25.886983+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795770445626895000-ane-ffn-program.log",
+        "source": "717e055927e525ec8053dbc1d8392658ad490f184f9aaf6b4dc1ebd510fa3cd5",
+        "logSha256": "dfceee3a8f65010f50b12a589bcbd24a76f5172d90bbeb11a2957d6ac10da948",
+        "artifacts": {
+          "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+          "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+        },
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    },
+    "ane-program-faults": {
+      "command": [
+        "build/slice-s4b/engine-tests/ane-program-faults",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {},
+      "artifactIdentities": {
+        "build/slice-s4b/engine-tests/ane-program-faults": "e40052f3cdb2548fe2d7396de3ca1f19660e2d85d97d5935867950815750e0c2",
+        "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd"
+      },
+      "exitCode": 0,
+      "attempt": {
+        "name": "ane-program-faults",
+        "command": [
+          "build/slice-s4b/engine-tests/ane-program-faults",
+          "build/slice-s4b/splash.metallib"
+        ],
+        "env": {},
+        "started": "2026-11-26T22:52:50.219545+00:00",
+        "ended": "2026-11-26T22:52:52.076712+00:00",
+        "exitCode": 0,
+        "log": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733570219549000-ane-program-faults.log",
+        "source": "510f704331981b134e7dda2b90bb5022fa524491afe82d72a2a98cd7cd0e40bd",
+        "logSha256": "94a02c173d1282c9b73912593a9f192fdf755717f70249fef2e16a0e7474fe1f",
+        "outputs": {}
+      },
+      "appliesBy": "final input hashes"
+    }
+  },
+  "conditional": [
+    {
+      "name": "engine-memory-plan",
+      "triggers": []
+    },
+    {
+      "name": "memory-audit",
+      "triggers": []
+    },
+    {
+      "name": "weight-residency",
+      "triggers": []
+    },
+    {
+      "name": "execution-plans",
+      "triggers": []
+    },
+    {
+      "name": "verify-budget",
+      "triggers": []
+    },
+    {
+      "name": "model-loading",
+      "triggers": []
+    }
+  ],
+  "realModelOracle": {
+    "linkRequired": true,
+    "execution": "S6 real-model gates; no model root supplied to S4b",
+    "waived": false
+  },
+  "attemptLedger": "gate-attempts.jsonl",
+  "shaderCorrectionAttempts": "shader-correction.json",
+  "installedModelWitnesses": {
+    "record": "installed-model-witnesses-011.json",
+    "status": "HOLD_NO_ELIGIBLE_INSTALLED_MODEL"
+  }
+}

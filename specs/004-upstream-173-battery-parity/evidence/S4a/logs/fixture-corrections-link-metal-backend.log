@@ -1,0 +1,7 @@
+python3 dev/tools/build_config.py record --output 'build/slice-s4a/engine-tests/metal-backend' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/tests/engine/metal_backend_test.mm build/slice-s4a/engine/metal/MetalBackendInstrumented.o build/slice-s4a/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load -o build/slice-s4a/engine-tests/metal-backend
+dev/tests/engine/metal_backend_test.mm:354:17: error: use of undeclared identifier 'waitFor'
+  354 |         require(waitFor([&] { return backend.callbacksRetired(); }, std::chrono::seconds(5)),
+      |                 ^~~~~~~
+1 error generated.
+make: *** [build/slice-s4a/engine-tests/metal-backend] Error 1

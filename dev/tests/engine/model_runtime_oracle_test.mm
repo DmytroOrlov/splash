@@ -6082,7 +6082,8 @@ void requireBudgetedCyclesAreWellFormed(model::Runtime &executor, const model::Q
 // not the cycle is no sample. A forced cycle of the lanes and a constrained
 // lane's cycle, which that k prices too, leave it as it was: the lanes' next
 // cycle weighs it still.
-void requireServedCyclesTeachHistoryCost(model::Runtime &executor, std::span<const uint32_t> seed) {
+void requireServedCyclesTeachHistoryCost(model::Runtime &executor, std::span<const uint32_t> seed,
+                                         bool requireEligible = false) {
   constexpr uint32_t kRows = model::ExecutionLimits::targetVerifyRows;
   struct Lane final {
     EngineRequest request;
@@ -6157,6 +6158,7 @@ void requireServedCyclesTeachHistoryCost(model::Runtime &executor, std::span<con
     passes += (model::RuntimeInstrumentation::lastVerifyRows(executor, index) + model::StepCosts::kNarrowCap - 1) /
               model::StepCosts::kNarrowCap * (double(histories[index]) / 1000.0);
   const double k = first[0].verified == first[0].rows ? first[0].cost / passes : 0.0;
+  require(!requireEligible || k > 0.0, "warm reconstruction did not exercise an eligible learning cycle");
   model::RuntimeInstrumentation::forceStepRows(executor, 2);
   cycle({});
   model::RuntimeInstrumentation::forceStepRows(executor, std::nullopt);
@@ -9631,6 +9633,22 @@ int main(int argc, char **argv) {
       std::cout << "step_costs_level_ratio=" << followsTheRule(first, "a start that recalled its step costs") << '\n';
       // That start's runtime has served no cycle: its cost of history is none.
       requireServedCyclesTeachHistoryCost(*runtime, samplingSeedTokens);
+      // Reconstruct with generation-local measured dispositions only, as the
+      // warm loader does. Leave one unused width explicitly unmeasured.
+      auto accepted = runtime->acceptedStepCosts();
+      require(accepted.size() >= 3, "recovery oracle needs an unused width");
+      accepted.back().reset();
+      const auto recall = context.recallStepCosts;
+      context.recallStepCosts = [&accepted](uint32_t width) { return accepted.at(width - 1); };
+      remembers.clear();
+      budgeted();
+      context.recallStepCosts = recall;
+      require(runtime->acceptedStepCosts() == accepted && remembers.empty(),
+              "warm reconstruction imported another table or executed startup calibration");
+      requireServedCyclesTeachHistoryCost(*runtime, samplingSeedTokens, true);
+      require(runtime->acceptedStepCosts() == accepted && remembers.empty(),
+              "adaptive learning replaced the accepted base tables");
+      std::cout << "reconstructed_history_cost=PASS\n";
       // Tables remembered at twice their cost, as a start on a busy Mac would
       // measure them: the next start finds them stale, as no Mac halves its
       // speed between two starts of one run, and measures them all again.

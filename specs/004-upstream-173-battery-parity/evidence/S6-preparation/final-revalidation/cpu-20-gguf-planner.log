@@ -1,0 +1,270 @@
+planner plans the dense target                                   ok
+planner keeps F32 values as stored: blk.0.attn_norm.weight       ok
+planner keeps F32 values as stored: blk.0.ssm_norm.weight        ok
+planner keeps F32 values as stored: blk.0.post_attention_norm.weight ok
+planner keeps F32 values as stored: blk.1.attn_norm.weight       ok
+planner keeps F32 values as stored: blk.1.attn_q_norm.weight     ok
+planner keeps F32 values as stored: blk.1.attn_k_norm.weight     ok
+planner keeps F32 values as stored: blk.1.post_attention_norm.weight ok
+planner keeps F32 values as stored: output_norm.weight           ok
+planner narrows the convolution to bf16 and groups its value heads ok
+planner keeps the decay F32 and groups its value heads           ok
+planner narrows the time bias to bf16 and groups its value heads ok
+planner copies a token table as stored: Q4_K                     ok
+planner copies a token table as stored: IQ4_XS                   ok
+planner copies a token table as stored: IQ4_NL                   ok
+planner copies a token table as stored: Q5_K                     ok
+planner copies a token table as stored: Q6_K                     ok
+planner copies a token table as stored: Q3_K                     ok
+planner copies a token table as stored: Q8_0                     ok
+planner copies a token table as stored: IQ3_S                    ok
+planner copies a token table as stored: Q2_K                     ok
+planner copies a token table as stored: IQ3_XXS                  ok
+planner copies a token table as stored: IQ2_XXS                  ok
+planner copies a token table as stored: IQ2_XS                   ok
+planner copies a token table as stored: IQ2_S                    ok
+planner copies a token table as stored: IQ1_S                    ok
+planner copies a token table as stored: IQ1_M                    ok
+planner copies a token table as stored: Q4_0                     ok
+planner copies a token table as stored: Q4_1                     ok
+planner copies a token table as stored: MXFP4                    ok
+planner copies a token table as stored: PQ2_0                    ok
+planner copies a token table as stored: Q5_0                     ok
+planner copies a token table as stored: Q5_1                     ok
+planner copies a token table as stored: BF16                     ok
+planner copies a token table as stored: F16                      ok
+planner copies a token table as stored: Q2_0                     ok
+planner refuses mismatched KV rows by name: blk.1.attn_k.weight rows=256 ok
+planner refuses mismatched KV rows by name: blk.1.attn_k.weight rows=768 ok
+planner refuses mismatched KV rows by name: blk.1.attn_v.weight rows=256 ok
+planner refuses mismatched KV rows by name: blk.1.attn_v.weight rows=768 ok
+planner names a metadata mismatch                                ok
+planner checks the architecture against the model's target       ok
+planner plans the MoE target                                     ok
+planner F32 alpha/beta tensor: beta then alpha rows in grouped order ok
+planner copies the F32 tensor as stored: blk.0.ffn_gate_inp.weight ok
+planner copies the F32 tensor as stored: blk.0.ffn_gate_inp_shexp.weight ok
+planner plans 16-bit float routers, gates and norms              ok
+planner keeps a BF16 router as stored                            ok
+planner widens the BF16 blk.0.ffn_gate_inp_shexp.weight to F32   ok
+planner widens the F16 blk.0.attn_norm.weight to F32             ok
+planner widens the BF16 blk.0.post_attention_norm.weight to F32  ok
+planner decodes a Q8_0 shared-expert scalar gate to F32          ok
+planner refuses an F16 router by name                            ok
+planner keeps a BF16 router of 320 columns as stored             ok
+planner repacks blk.0.attn_qkv.weight as 1024 rows of 512        ok
+planner repacks blk.0.attn_gate.weight as 512 rows of 512        ok
+planner repacks blk.0.ssm_out.weight as 512 rows of 512          ok
+planner repacks blk.0.ffn_gate_exps.weight as 1024 rows of 512   ok
+planner repacks blk.0.ffn_up_exps.weight as 1024 rows of 512     ok
+planner repacks blk.0.ffn_down_exps.weight as 2048 rows of 256   ok
+planner repacks blk.0.ffn_gate_shexp.weight as 256 rows of 512   ok
+planner repacks blk.0.ffn_up_shexp.weight as 256 rows of 512     ok
+planner repacks blk.0.ffn_down_shexp.weight as 512 rows of 256   ok
+planner repacks only the layer's quantized tensors               ok
+planner leaves streamed experts out of the layers' images, as the repacks it would write, and declares the images' bytes with them ok
+planner gives the weights the same manifest whether the experts stream or not ok
+planner splits llama.cpp's fused gate/up experts into each expert's gate and up rows ok
+planner streams fused gate/up experts as each expert's gate and up rows ok
+planner refuses a fused gate/up experts tensor of a type it does not read by name ok
+planner alpha/beta: one plane tile of Q4_K beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ4_XS beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ4_NL beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q5_K beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q6_K beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q3_K beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q8_0 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ3_S beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q2_K beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ3_XXS beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ2_XXS beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ2_XS beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ2_S beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ1_S beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of IQ1_M beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q4_0 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q4_1 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of MXFP4 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of PQ2_0 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of NVFP4 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q5_0 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q5_1 beta then alpha rows (qwen35) ok
+planner alpha/beta: one plane tile of Q2_0 beta then alpha rows (qwen35) ok
+planner makes alpha/beta one F32 tensor: IQ4_XS beta, Q8_0 alpha ok
+planner makes alpha/beta one F32 tensor: Q4_K beta, F32 alpha    ok
+planner makes alpha/beta one F32 tensor: BF16 beta, NVFP4 alpha  ok
+planner makes alpha/beta one F32 tensor: F32 beta, BF16 alpha    ok
+planner makes alpha/beta one F32 tensor: F16 beta, Q8_0 alpha    ok
+planner makes alpha/beta one BF16 tensor: BF16 beta, BF16 alpha  ok
+planner makes alpha/beta one F32 tensor: F16 beta, F16 alpha     ok
+planner refuses an alpha of a type it does not read by its name alone ok
+planner alpha/beta: one plane tile of Q4_K beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ4_XS beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ4_NL beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q5_K beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q6_K beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q3_K beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q8_0 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ3_S beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q2_K beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ3_XXS beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ2_XXS beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ2_XS beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ2_S beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ1_S beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of IQ1_M beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q4_0 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q4_1 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of MXFP4 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of PQ2_0 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of NVFP4 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q5_0 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q5_1 beta then alpha rows (qwen35moe) ok
+planner alpha/beta: one plane tile of Q2_0 beta then alpha rows (qwen35moe) ok
+planner makes alpha/beta one F32 tensor: IQ4_XS beta, Q8_0 alpha ok
+planner makes alpha/beta one F32 tensor: Q4_K beta, F32 alpha    ok
+planner makes alpha/beta one F32 tensor: BF16 beta, NVFP4 alpha  ok
+planner makes alpha/beta one F32 tensor: F32 beta, BF16 alpha    ok
+planner makes alpha/beta one F32 tensor: F16 beta, Q8_0 alpha    ok
+planner makes alpha/beta one BF16 tensor: BF16 beta, BF16 alpha  ok
+planner makes alpha/beta one F32 tensor: F16 beta, F16 alpha     ok
+planner refuses an alpha of a type it does not read by its name alone ok
+planner accepts a GGUF that declares no RoPE scaling             ok
+planner refuses RoPE scaling                                     ok
+planner names another rotated width, RoPE base and RMS epsilon   ok
+planner requires the rotary and norm metadata                    ok
+planner plans a rotation of F32 alpha/beta                       ok
+planner plans a rotation of BF16 alpha/beta                      ok
+planner plans a rotation of F16 alpha/beta                       ok
+planner plans a rotation that names Q8_0 alpha/beta              ok
+planner refuses a rotation that leaves out Q8_0 alpha/beta       ok
+planner plans a rotation that names IQ4_XS alpha/beta            ok
+planner refuses a rotation that leaves out IQ4_XS alpha/beta     ok
+planner refuses a rotation whose prism.hadamard.version the kernels do not run ok
+planner refuses a rotation whose prism.hadamard.seed the kernels do not run ok
+planner refuses a rotation whose prism.hadamard.sign_mode the kernels do not run ok
+planner refuses a rotation whose prism.hadamard.gdn_v_grouped the kernels do not run ok
+planner refuses a rotated MoE target                             ok
+an IQ4_NL PLE table streams as 90-byte rows                      ok
+the streamed PLE rows are where the file holds the table         ok
+a Q8_0 PLE table streams as 170-byte rows                        ok
+a BF16 PLE table streams as 320-byte rows                        ok
+a F16 PLE table streams as 320-byte rows                         ok
+an F32 PLE table does not stream                                 ok
+a PLE table of another width does not stream                     ok
+planner plans a target of BF16, F16 and Q8_0 hyper-connections   ok
+planner repacks Q8_0 output_hc_down.weight as stored             ok
+planner repacks Q8_0 output_hc_up.weight as stored               ok
+planner repacks BF16 blk.0.hc_attn_down.weight as the reference Q8_0 of its values ok
+planner repacks BF16 blk.0.hc_attn_up.weight as the reference Q8_0 of its values ok
+planner repacks F16 blk.0.hc_ffn_down.weight as the reference Q8_0 of its values ok
+planner repacks F16 blk.0.hc_ffn_up.weight as the reference Q8_0 of its values ok
+planner repacks BF16 blk.1.hc_attn_down.weight as the reference Q8_0 of its values ok
+planner repacks BF16 blk.1.hc_attn_up.weight as the reference Q8_0 of its values ok
+planner repacks F16 blk.1.hc_ffn_down.weight as the reference Q8_0 of its values ok
+planner repacks F16 blk.1.hc_ffn_up.weight as the reference Q8_0 of its values ok
+planner refuses an F32 hyper-connection projection by name       ok
+planner plans the PLE embedding                                  ok
+planner plans the PLE embedding                                  ok
+planner plans the PLE projections, norms and convolution in the layer they feed ok
+planner copies the PLE table's rows as stored into an image after the embedding's ok
+planner streams the PLE table's rows instead of loading its image, which its record keeps ok
+planner loads an NVFP4 PLE table and refuses by name to stream it ok
+planner loads and streams a BF16 PLE table of 160 values as stored ok
+planner loads and streams a F16 PLE table of 160 values as stored ok
+planner refuses a GGUF that declares another PLE layer           ok
+findTargetGgufs takes a split GGUF's parts in split order        ok
+findTargetGgufs refuses another GGUF beside a split GGUF's parts ok
+findTargetGgufs refuses the parts of a split GGUF of another count ok
+findTargetGgufs refuses the parts of several names               ok
+findTargetGgufs refuses the parts of several names               ok
+planner reads each tensor of a split GGUF from its part into the whole file's images ok
+planner plans the Flint target                                   ok
+planner plans layer 0's queries without a gate                   ok
+planner copies the F32 tensor as stored: blk.0.attn_norm.weight  ok
+planner copies the F32 tensor as stored: blk.0.attn_sinks.weight ok
+planner copies the F32 tensor as stored: blk.0.ffn_norm.weight   ok
+planner plans layer 0's dense FFN                                ok
+planner plans layer 1's queries without a gate                   ok
+planner copies the F32 tensor as stored: blk.1.attn_norm.weight  ok
+planner copies the F32 tensor as stored: blk.1.attn_sinks.weight ok
+planner copies the F32 tensor as stored: blk.1.ffn_norm.weight   ok
+planner plans layer 1's dense FFN                                ok
+planner plans layer 2's queries without a gate                   ok
+planner copies the F32 tensor as stored: blk.2.attn_norm.weight  ok
+planner copies the F32 tensor as stored: blk.2.attn_sinks.weight ok
+planner copies the F32 tensor as stored: blk.2.ffn_norm.weight   ok
+planner plans layer 2's MoE                                      ok
+planner plans layer 2's shared expert as two slices of the routed width ok
+planner plans layer 3's queries without a gate                   ok
+planner copies the F32 tensor as stored: blk.3.attn_norm.weight  ok
+planner copies the F32 tensor as stored: blk.3.attn_sinks.weight ok
+planner copies the F32 tensor as stored: blk.3.ffn_norm.weight   ok
+planner plans layer 3's MoE                                      ok
+planner plans layer 3's shared expert as two slices of the routed width ok
+planner streams the experts of the MoE layers alone              ok
+planner names a RoPE pattern of other layers                     ok
+planner names each missing layer pattern                         ok
+planner refuses a softmax router                                 ok
+planner names other leading dense layers                         ok
+planner refuses scaled routing weights                           ok
+planner plans a Flint GGUF that states its rotated dimensions    ok
+planner names a RoPE over part of the head                       ok
+planner names a missing sink                                     ok
+planner refuses sinks of BF16                                    ok
+planner refuses a router bias no block reads                     ok
+planner leaves the declared prediction block alone and refuses one past it ok
+planner leaves the declared prediction block alone and refuses one past it ok
+planner plans the dense target's NVFP4 weights beside an .input_scale ok
+planner refuses an .input_scale of another count than its .scale: blk.0.ffn_up.input_scale ok
+planner refuses an .input_scale beside a Q4_K weight as unused   ok
+planner refuses an .input_scale with no weight as unused         ok
+planner plans the MoE target's NVFP4 weights beside an .input_scale ok
+planner refuses an .input_scale of another count than its .scale: blk.0.ffn_gate_exps.input_scale ok
+planner gathers a section from rows of shared tensors            ok
+planner copies layer 0's gathered rows in order into one section ok
+planner copies layer 1's gathered rows in order into one section ok
+planner refuses gathered rows past their tensor's                ok
+planner names a missing gathered tensor                          ok
+planner plans the Inkling-2-Mini target, an image per weight layer ok
+planner plans layer 0's relative scores and its BF16 sink projection as stored ok
+planner plans layer 0's input norms, taps and block mix queries by its kind ok
+planner plans layer 0's message gates where it loops             ok
+planner reads layer 0's experts and their scales, the fused gate/up's for gate and up, 1s without ok
+planner plans layer 1's relative scores and its BF16 sink projection as stored ok
+planner plans layer 1's input norms, taps and block mix queries by its kind ok
+planner plans layer 1's message gates where it loops             ok
+planner reads layer 1's experts and their scales, the fused gate/up's for gate and up, 1s without ok
+planner plans layer 2's relative scores and its BF16 sink projection as stored ok
+planner plans layer 2's input norms, taps and block mix queries by its kind ok
+planner plans layer 2's message gates where it loops             ok
+planner reads layer 2's experts and their scales, the fused gate/up's for gate and up, 1s without ok
+planner plans layer 3's relative scores and its BF16 sink projection as stored ok
+planner plans layer 3's input norms, taps and block mix queries by its kind ok
+planner plans layer 3's message gates where it loops             ok
+planner reads layer 3's experts and their scales, the fused gate/up's for gate and up, 1s without ok
+planner plans layer 4's relative scores and its BF16 sink projection as stored ok
+planner plans layer 4's input norms, taps and block mix queries by its kind ok
+planner plans layer 4's message gates where it loops             ok
+planner reads layer 4's experts and their scales, the fused gate/up's for gate and up, 1s without ok
+planner plans layer 5's relative scores and its BF16 sink projection as stored ok
+planner plans layer 5's input norms, taps and block mix queries by its kind ok
+planner plans layer 5's message gates where it loops             ok
+planner reads layer 5's experts and their scales, the fused gate/up's for gate and up, 1s without ok
+planner streams the experts of every weight layer, their scales in its image ok
+planner reads the scales of Q5_K and Q8_0 experts                ok
+planner holds NVFP4 rows that are not whole 256-element blocks in NVFP4's 64-element form ok
+planner plans the engine test's Inkling-2-Mini target            ok
+planner names a layer's other head count                         ok
+planner names other loop passes                                  ok
+planner names other tokens of the vocabulary                     ok
+planner names a missing sink projection                          ok
+planner refuses a shared expert no section reads                 ok
+planner decodes Q8_0 and Q5_0 message gates to F32, F32 ones as stored ok
+planner decodes Q8_0, Q4_K and IQ4_NL sink projections to F32    ok
+planner plans Unsloth's layout as the converter's                ok
+planner plans Unsloth's layout as the converter's, experts streamed ok
+planner names Unsloth's layout's other loop passes               ok
+planner holds Unsloth's layout's sliding layers per application  ok
+planner reads Unsloth's layout by its own names                  ok
+GGUF planner tests passed (0 failures)

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "S6-R017-F01",
+    "slice": "S6",
+    "severity": "HIGH",
+    "evidenceRequired": "Python public status: one coherent validated view; three HTTP regressions and complete server union",
+    "owner": "agent",
+    "status": "OPEN",
+    "closureEvidence": null,
+    "kind": "implementation"
+  },
+  {
+    "id": "S6-R017-F02",
+    "slice": "S6",
+    "severity": "MEDIUM",
+    "evidenceRequired": "Raw filesystem byte digest; LF/CRLF/CR and wrong-path negatives; architecture suite and operator source gate",
+    "owner": "agent + operator",
+    "status": "OPEN",
+    "closureEvidence": null,
+    "kind": "static gate"
+  },
+  {
+    "id": "S6-R017-F03",
+    "slice": "S6",
+    "severity": "HIGH",
+    "evidenceRequired": "Historical case 18: distinct held worker and real admitted request in Draining; terminal supersession and unfiltered bootstrap",
+    "owner": "agent",
+    "status": "OPEN",
+    "closureEvidence": null,
+    "kind": "assertion"
+  },
+  {
+    "id": "S6-R017-F04",
+    "slice": "S6",
+    "severity": "MEDIUM",
+    "evidenceRequired": "Historical case 34: factory-entry barrier, runtime deadline while blocked, single child and no early wire; server union",
+    "owner": "agent",
+    "status": "OPEN",
+    "closureEvidence": null,
+    "kind": "assertion"
+  },
+  {
+    "id": "S6-R017-F05",
+    "slice": "S6",
+    "severity": "HIGH",
+    "evidenceRequired": "Original ordinary ANE faults command, exit zero and actual fault markers; exact input identities",
+    "owner": "agent",
+    "status": "OPEN",
+    "closureEvidence": null,
+    "kind": "execution"
+  },
+  {
+    "id": "S6-R017-F06",
+    "slice": "S6",
+    "severity": "APPROVAL",
+    "evidenceRequired": "Explicit S6-only disposition for eight Python and fourteen Swift conditional skips; no execution claim",
+    "owner": "operator",
+    "status": "OPEN",
+    "closureEvidence": null,
+    "kind": "approval"
+  }
+]

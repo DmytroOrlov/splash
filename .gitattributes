@@ -7,3 +7,18 @@
 /.gitattributes export-ignore
 *.patch -whitespace
 *.pdf binary
+
+# Byte-exact, operator-approved historical S6 evidence representation.
+/specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff whitespace=-blank-at-eof,-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/correction.diff whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-test-union-acceptance.md whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S2/test-union-acceptance.md whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S3/targeted-execution.md whitespace=-blank-at-eof
+/specs/004-upstream-173-battery-parity/evidence/S4b/1795733265067529000-runtime-bootstrap.log whitespace=-blank-at-eof
+/specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S5/1795779748642574000-server-union.log whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S5/R015-history/01/original-swift.log whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S5/R015-history/04/swift-drawer.log whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S5/R015-history/05/swift-drawer-detached.log whitespace=-blank-at-eol
+/specs/004-upstream-173-battery-parity/evidence/S5/operator-swift.log whitespace=-blank-at-eol

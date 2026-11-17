@@ -1,0 +1,624 @@
+--- a/server/backend.py
++++ b/server/backend.py
+@@ -1085,7 +1085,6 @@
+ 
+     def status(self, timeout=supervision.STATUS_PROBE_SECONDS):
+         stale_error = None
+-        stale_age_ms = None
+         with self.lock:
+             # The worker refreshes status unless a relaunch is owed. A probe
+             # would wait behind its request in a busy loop.
+@@ -1101,81 +1100,111 @@
+         except Exception as error:
+             stale_error = error
+             busy = isinstance(error, TimeoutError)
+-            now = time.monotonic()
+             with self.lock:
+                 if not busy:
+                     self._invalidate_status_locked(restarts, ordinal)
+-                record = self._current_status_locked()
+-                snapshot = record.status_document() if record is not None else None
+-                captured_at = record.captured_at if record is not None else None
+-                transport_ready = not self.closing and self.runtime.ready
+                 # A probe skipped behind the refresh sent nothing to answer.
+                 if busy and not refresh_pending:
+                     if self.status_unanswered_since is None:
+-                        self.status_unanswered_since = now
++                        self.status_unanswered_since = time.monotonic()
+                     # The refresh waits as long as a busy loop may take, and
+                     # fails the engine of a loop that never answers.
+-                    if transport_ready:
++                    if not self.closing and self.runtime.ready:
+                         self.refresh_due = True
+-                unanswered = self.status_unanswered_since
+                 self._ensure_recovery_locked()
+-            if snapshot is None or captured_at is None:
+-                snapshot = {
+-                    "schema_version": wire.STATUS_SCHEMA_VERSION,
+-                    "ready": False,
+-                }
+-            else:
+-                stale_age_ms = max(0.0, (now - captured_at) * 1000.0)
+-                # A busy loop keeps its last readiness until it has left a
+-                # status request unanswered as long as a refresh waits for one;
+-                # any other failure is not evidence of readiness.
+-                snapshot["ready"] = (
+-                    busy
+-                    and snapshot.get("ready") is True
+-                    and (
+-                        unanswered is None
+-                        or now - unanswered < self.policy.thresholds.status_answer
++        else:
++            self._cache_status(snapshot, restarts, ordinal)
++
++        with self.lock:
++            # One live binding provides both generation and transport readiness.
++            # Select the immutable native record and project all serving fields
++            # at this boundary, never by a second frontend readiness read.
++            binding = self.runtime.live_ready_binding()
++            generation = binding[0] if binding is not None else self.runtime.restart_count
++            record = self.status_snapshot
++            if record is not None and record.generation != generation:
++                record = None
++            transport_ready = not self.closing and binding is not None
++            engine_error = self.engine_error
++            stopped = self.stop_reason is not None
++            now = time.monotonic()
++            confirmed = (
++                transport_ready
++                and engine_error is None
++                and not stopped
++                and record is not None
++                and record.confirmed_at is not None
++                and not record.conflicted
++            )
++            fresh = (
++                confirmed
++                and now - record.confirmed_at <= STATUS_LIFECYCLE_FRESHNESS_SECONDS
++            )
++            serving = fresh and record.inference_ready
++            snapshot = (
++                record.status_document()
++                if record is not None
++                else {"schema_version": wire.STATUS_SCHEMA_VERSION}
++            )
++            # Keep the upstream busy-loop health grace for backend diagnostics.
++            # It never grants serving capacity; the public ready bit below the
++            # frontend boundary also requires the captured serving authority.
++            unanswered = self.status_unanswered_since
++            snapshot["ready"] = (
++                confirmed
++                and record.inference_ready
++                and snapshot.get("ready") is True
++                and (
++                    stale_error is None
++                    or (
++                        isinstance(stale_error, TimeoutError)
++                        and (
++                            unanswered is None
++                            or now - unanswered < self.policy.thresholds.status_answer
++                        )
+                     )
+                 )
+-        else:
+-            self._cache_status(snapshot, restarts, ordinal)
+-            with self.lock:
+-                record = self._current_status_locked()
+-                snapshot = (
+-                    record.status_document()
+-                    if record is not None
+-                    else {
+-                        "schema_version": wire.STATUS_SCHEMA_VERSION,
+-                        "ready": False,
+-                    }
+-                )
+-        with self.lock:
+-            transport_ready = not self.closing and self.runtime.ready
+-            engine_error = self.engine_error
+-            stopped = self.stop_reason is not None
+-        snapshot["transport"] = {
+-            "ready": transport_ready,
+-            "recovering": not self.closing and not stopped and not transport_ready,
+-            "stopped": stopped,
+-            "pending": self.runtime.pending_count,
+-            "pending_limit": self.runtime.pending_limit,
+-            "restarts": self.runtime.restart_count,
+-            "last_crash_trace": self.runtime.last_crash_trace,
+-            "status_stale": stale_error is not None,
+-            "status_age_ms": (
+-                0.0 if stale_error is None or stale_age_ms is None else stale_age_ms
+-            ),
+-        }
+-        if stale_error is not None:
+-            snapshot["transport"]["error"] = engine_error or str(stale_error)
+-        if (
+-            not transport_ready
+-            or engine_error is not None
+-            or record is None
+-            or record.confirmed_at is None
+-            or not record.inference_ready
+-        ):
+-            snapshot["ready"] = False
++            )
++            lifecycle = snapshot.get("lifecycle")
++            if not fresh:
++                # No current authority for these observations. Do not fabricate
++                # a suspended state or assert that a model has been released.
++                for source in (snapshot, lifecycle):
++                    if source is not None:
++                        for key in ("control_ready", "model_resident", "state", "power"):
++                            source.pop(key, None)
++                        source["maximum_context_tokens"] = None
++            if not serving:
++                for source in (snapshot, lifecycle):
++                    if source is not None:
++                        source["inference_ready"] = False
++                        source["effective_context_tokens"] = None
++            # The stopped-server capability is deliberately static metadata,
++            # not a serving capacity. This is the existing app contract.
++            _, last_ready = self._ready_binding
++            context = (
++                last_ready.max_context_tokens
++                if stopped and last_ready is not None
++                else record.effective_context_tokens if serving else None
++            )
++            snapshot["capabilities"] = {"max_context_tokens": context}
++            stale = stale_error is not None or not fresh
++            snapshot["transport"] = {
++                "ready": transport_ready,
++                "recovering": not self.closing and not stopped and not transport_ready,
++                "stopped": stopped,
++                "pending": self.runtime.pending_count,
++                "pending_limit": self.runtime.pending_limit,
++                "restarts": generation,
++                "last_crash_trace": self.runtime.last_crash_trace,
++                "status_stale": stale,
++                "status_age_ms": (
++                    max(0.0, (now - record.captured_at) * 1000.0)
++                    if stale and record is not None else 0.0
++                ),
++            }
++            if stale_error is not None:
++                snapshot["transport"]["error"] = engine_error or str(stale_error)
+         return snapshot
+ 
+     @staticmethod
+--- a/server/frontend.py
++++ b/server/frontend.py
+@@ -339,14 +339,9 @@
+ 
+     def status(self):
+         status = self.backend.status()
+-        # A stopped server reports its last configured ceiling to the app.
+-        # While live, report only the validated serving context.
+-        context = (
+-            self.configured_context_ceiling
+-            if status["transport"]["stopped"]
+-            else self.max_context
+-        )
+-        status["capabilities"] = {"max_context_tokens": context}
++        # Backend projected capacity and lifecycle together. In particular, a
++        # busy-loop health grace is not current inference readiness.
++        status["ready"] = status.get("ready") is True and status.get("inference_ready") is True
+         status["vision"] = self.vision
+         status["input_modalities"] = self.input_modalities
+         status["reasoning_switch"] = self.reasoning_switch
+--- a/dev/tests/server_fixtures.py
++++ b/dev/tests/server_fixtures.py
+@@ -1035,7 +1035,13 @@
+             runtime.capabilities = capabilities
+     if not isinstance(backend, backend_api.NativeBackend):
+         status = getattr(backend, "status", dict)
+-        backend.status = lambda: {"transport": {"stopped": False}, **status()}
++        backend.status = lambda: {
++            "transport": {"stopped": False},
++            "capabilities": {"max_context_tokens": max_context},
++            "ready": True,
++            "inference_ready": True,
++            **status(),
++        }
+         snapshot = backend_api.ServingSnapshot(
+             generation=0,
+             order=(1, 1),
+--- a/dev/tests/server/test_status_contract.py
++++ b/dev/tests/server/test_status_contract.py
+@@ -1,6 +1,7 @@
+ """The engine's status document as the server reads it, and the routes
+ that report it: the probes, /status and /metrics."""
+ 
++import dataclasses
+ import json
+ import os
+ import re
+@@ -152,6 +153,100 @@
+         )
+         # The one capability the app reads: the context served now.
+         self.assertEqual(snapshot["capabilities"], {"max_context_tokens": 128})
++
++    def test_public_status_conflict_cannot_advertise_old_serving_authority(self):
++        runtime = FakeRuntime()
++        harness = self.harness(runtime)
++        before = json.loads(harness.request("GET", "/status")[2])
++        self.assertTrue(before["inference_ready"])
++        self.assertEqual(before["capabilities"]["max_context_tokens"], 128)
++        changed = json.loads(runtime.status_event.json)
++        changed["effective_context_tokens"] = 64
++        changed["maximum_context_tokens"] = 64
++        runtime.status_event = wire.StatusJsonEvent(1, json.dumps(changed).encode())
++        code, _, payload = harness.request("GET", "/status")
++        self.assertEqual(code, 200)
++        status = json.loads(payload)
++        self.assertFalse(status["ready"])
++        self.assertIs(status["inference_ready"], False)
++        self.assertIs(status["lifecycle"]["inference_ready"], False)
++        self.assertIsNone(status["effective_context_tokens"])
++        self.assertIsNone(status["lifecycle"]["effective_context_tokens"])
++        self.assertIsNone(status["maximum_context_tokens"])
++        self.assertIsNone(status["capabilities"]["max_context_tokens"])
++        self.assertTrue(status["transport"]["status_stale"])
++        self.assertTrue(status["transport"]["ready"])
++        self.assertTrue(harness.backend.status_snapshot.conflicted)
++        self.assertEqual(harness.backend.status_snapshot.effective_context_tokens, 128)
++        self.assertEqual(runtime.requests, [])
++
++    def test_public_status_uses_one_view_across_newer_order_or_generation(self):
++        for replacement in (False, True):
++            with self.subTest(replacement=replacement):
++                runtime = FakeRuntime()
++                harness = self.harness(runtime)
++                backend = harness.backend
++                original = backend.status
++                changed = json.loads(runtime.status_event.json)
++                changed.update(effective_context_tokens=64, maximum_context_tokens=64)
++                changed["lifecycle"].update(revision=2, observation_sequence=2)
++                if replacement:
++                    changed["lifecycle"].update(revision=0, observation_sequence=0)
++
++                def publish_after_capture():
++                    document = original()
++                    if replacement:
++                        runtime.restart_count += 1
++                        runtime.capabilities = dataclasses.replace(runtime.capabilities)
++                    generation, ordinal = backend._issue_status_request()
++                    self.assertTrue(backend._cache_status(changed, generation, ordinal))
++                    runtime.status_event = wire.StatusJsonEvent(
++                        1, json.dumps(changed).encode()
++                    )
++                    return document
++
++                with mock.patch.object(backend, "status", side_effect=publish_after_capture):
++                    code, _, payload = harness.request("GET", "/status")
++                self.assertEqual(code, 200)
++                old = json.loads(payload)
++                self.assertTrue(old["ready"])
++                self.assertIs(old["inference_ready"], True)
++                self.assertEqual(old["transport"]["restarts"], 0)
++                self.assertEqual(old["lifecycle"]["revision"], 1)
++                self.assertEqual(old["effective_context_tokens"], 128)
++                self.assertEqual(old["capabilities"]["max_context_tokens"], 128)
++                current = json.loads(harness.request("GET", "/status")[2])
++                self.assertTrue(current["ready"])
++                self.assertEqual(current["transport"]["restarts"], int(replacement))
++                self.assertEqual(current["lifecycle"]["revision"], 0 if replacement else 2)
++                self.assertEqual(current["effective_context_tokens"], 64)
++                self.assertEqual(current["capabilities"]["max_context_tokens"], 64)
++                self.assertEqual(runtime.requests, [])
++
++    def test_public_status_discards_old_record_if_child_replaces_before_projection(self):
++        runtime = FakeRuntime()
++        harness = self.harness(runtime)
++        backend = harness.backend
++        original = backend._cache_status
++
++        def replace_after_cache(*args):
++            result = original(*args)
++            runtime.restart_count += 1
++            runtime.capabilities = dataclasses.replace(runtime.capabilities)
++            return result
++
++        with mock.patch.object(backend, "_cache_status", side_effect=replace_after_cache):
++            code, _, payload = harness.request("GET", "/status")
++        self.assertEqual(code, 200)
++        status = json.loads(payload)
++        self.assertEqual(status["transport"]["restarts"], 1)
++        self.assertTrue(status["transport"]["ready"])
++        self.assertFalse(status["ready"])
++        self.assertIs(status["inference_ready"], False)
++        self.assertIsNone(status["effective_context_tokens"])
++        self.assertIsNone(status["capabilities"]["max_context_tokens"])
++        self.assertNotIn("lifecycle", status)
++        self.assertEqual(runtime.requests, [])
+ 
+     def test_a_stopped_servers_sections_are_the_golden_the_app_reads(self):
+         """What /status says of a server that stopped restarting its engine,
+--- a/dev/tools/check_architecture.py
++++ b/dev/tools/check_architecture.py
+@@ -581,7 +581,12 @@
+ 
+ 
+ def note_references(
+-    name: str, text: str, files: set[str], directories: set[str]
++    name: str,
++    text: str,
++    files: set[str],
++    directories: set[str],
++    *,
++    source_bytes: bytes | None = None,
+ ) -> list[str]:
+     """A file's references to notes outside the repository: their names
+     anywhere, and paths in its prose that name no repository file."""
+@@ -662,7 +667,11 @@
+         if not any(each in files or each in directories for each in candidates):
+             found.append(f"names a missing repository file ({path})")
+     frozen = FROZEN_SOURCE_NOTE_REFERENCES.get(name)
+-    if frozen and hashlib.sha256(text.encode()).hexdigest() == frozen[0]:
++    if (
++        frozen
++        and source_bytes is not None
++        and hashlib.sha256(source_bytes).hexdigest() == frozen[0]
++    ):
+         # Do not discard other diagnostics, even on the archived source.
+         if found.count(frozen[1]) == 1:
+             found.remove(frozen[1])
+@@ -683,10 +692,13 @@
+     errors = []
+     for name in files:
+         try:
+-            text = (ROOT / name).read_text()
++            source_bytes = (ROOT / name).read_bytes()
++            text = source_bytes.decode().replace("\r\n", "\n").replace("\r", "\n")
+         except UnicodeDecodeError:
+             continue
+-        found = note_references(name, text, known, directories)
++        found = note_references(
++            name, text, known, directories, source_bytes=source_bytes
++        )
+         allowance = NOTE_ALLOWANCE.get(name, 0)
+         if len(found) > allowance:
+             errors += [f"{name}: {reference}" for reference in found]
+--- a/dev/tests/tools/test_architecture.py
++++ b/dev/tests/tools/test_architecture.py
+@@ -988,22 +988,36 @@
+ 
+         name = "archive.cpp"
+         reference = "am" + "end/"
+-        text = "// " + reference + "M.md"
++        text = "// " + reference + "M.md\n"
++        raw = text.encode()
+         error = f"refers to a note outside the repository ({reference})"
+-        with mock.patch.object(
+-            check_architecture,
+-            "FROZEN_SOURCE_NOTE_REFERENCES",
+-            {name: (hashlib.sha256(text.encode()).hexdigest(), error)},
++        with (
++            tempfile.TemporaryDirectory() as temporary,
++            mock.patch.object(
++                check_architecture,
++                "FROZEN_SOURCE_NOTE_REFERENCES",
++                {name: (hashlib.sha256(raw).hexdigest(), error)},
++            ),
++            mock.patch.object(check_architecture, "NOTE_ALLOWANCE", {}),
++            mock.patch.object(check_architecture, "repository_files", return_value=[name]),
++            mock.patch.object(check_architecture, "ROOT", Path(temporary)),
+         ):
++            path = Path(temporary) / name
++            path.write_bytes(raw)
++            self.assertEqual(check_architecture.check_note_references(), [])
++            for changed in (raw + b"\n", raw.replace(b"\n", b"\r\n"), raw.replace(b"\n", b"\r")):
++                with self.subTest(changed=changed):
++                    path.write_bytes(changed)
++                    self.assertEqual(
++                        check_architecture.check_note_references(), [f"{name}: {error}"]
++                    )
+             self.assertEqual(
+-                check_architecture.note_references(name, text, set(), set()), []
++                check_architecture.note_references(name, text, set(), set()), [error]
+             )
+             self.assertEqual(
+-                check_architecture.note_references(name, text + "\n", set(), set()),
+-                [error],
+-            )
+-            self.assertEqual(
+-                check_architecture.note_references("live.cpp", text, set(), set()),
++                check_architecture.note_references(
++                    "live.cpp", text, set(), set(), source_bytes=raw
++                ),
+                 [error],
+             )
+ 
+--- a/dev/tests/engine/runtime_bootstrap_test.mm
++++ b/dev/tests/engine/runtime_bootstrap_test.mm
+@@ -1810,11 +1810,9 @@
+ // intent; a construction never overlaps a disposal.
+ void testResidencyWorkerIsSingleAndSerial() {
+   const test::TemporaryDirectory root("splash-native-lifecycle-serial");
+-  LifecycleHarness harness(root.path());
+-  RuntimeBootstrap &bootstrap = *harness.bootstrap;
+-
+   std::atomic<bool> releaseDispose{false};
+   std::atomic<bool> disposeEntered{false};
++  std::atomic<bool> disposeCancelled{false};
+   std::mutex orderMutex;
+   std::vector<std::string> order;
+   std::atomic<int> overlap{0};
+@@ -1823,6 +1821,10 @@
+     std::lock_guard lock(orderMutex);
+     order.emplace_back(name);
+   };
++  // The captured gates and order ledger must outlive worker teardown, even
++  // when a require throws while the worker is held.
++  LifecycleHarness harness(root.path());
++  RuntimeBootstrap &bootstrap = *harness.bootstrap;
+ 
+   RuntimeBootstrapTestAccess::installWorkerSeams(
+       bootstrap,
+@@ -1835,6 +1837,7 @@
+         // must never join this running worker.
+         while (!releaseDispose.load() && !cancelled())
+           std::this_thread::yield();
++        if (cancelled()) disposeCancelled = true;
+         note("dispose");
+         --overlap;
+         DisposalReceipt receipt;
+@@ -1878,25 +1881,36 @@
+   }, "the disposed operation never published after release");
+   require(!sawOverlap, "a disposal overlapped another residency operation");
+ 
+-  // Shutdown mid-construction invalidates the in-flight intent before teardown
+-  // joins it: the candidate a shutdown-cancelling build might produce is dropped
+-  // on the worker, and Shutdown is terminal (later power never revives it).
++  // Shutdown during a distinct second disposal invalidates the in-flight
++  // intent before teardown joins it. Reset both gates before the new Battery
++  // observation; the first disposal cannot satisfy the second entry witness.
+   bootstrap.observePower(LifecyclePower::AC);
+   pumpUntil(bootstrap, [&] { return RuntimeBootstrapTestAccess::state(bootstrap) ==
+                              LifecycleState::Ready; }, "AC did not recover to Ready");
++  disposeEntered = false;
++  releaseDispose = false;
+   bootstrap.observePower(LifecyclePower::Battery);
+   pumpUntil(bootstrap, [&] { return disposeEntered.load(); }, "second disposal never started");
++  const auto revision = RuntimeBootstrapTestAccess::revision(bootstrap);
++  require(RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Draining &&
++              RuntimeBootstrapTestAccess::workerRunning(bootstrap) &&
++              !releaseDispose.load() && overlap.load() == 1,
++          "shutdown fixture did not hold the second disposal in Draining");
+   require(static_cast<bool>(bootstrap.shutdownLifecycle()), "shutdown was not taken");
+   require(RuntimeBootstrapTestAccess::shutdown(bootstrap), "shutdown did not mark the pump");
+   // Later power never revives a shutdown lifecycle.
+   bootstrap.observePower(LifecyclePower::AC);
+-  pumpUntil(bootstrap, [&] { return true; }, "no-op safe point");
+-  require(RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Shutdown,
++  static_cast<void>(bootstrap.controlPass(MemoryPressure::Normal));
++  require(RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Shutdown &&
++              RuntimeBootstrapTestAccess::revision(bootstrap) == revision + 1 &&
++              !bootstrap.nativeLoop().admissionOpen(),
+           "a power observation revived a shutdown lifecycle");
+   // ~RuntimeBootstrap joins the (intent-invalid) worker; the test just checks
+   // teardown does not hang or strand authority (holder ends Owner in ~ResourceDomainLease).
+   harness.bootstrap.reset();
+-  require(true, "shutdown teardown completed");
++  require(disposeCancelled.load() && overlap.load() == 0 && !sawOverlap.load() &&
++              order == std::vector<std::string>{"dispose", "build", "dispose"},
++          "shutdown did not cancel and join the distinct second disposal in order");
+   std::cout << "PASS residency worker: one operation, never joined from a safe point, "
+                "shutdown terminal\n";
+ }
+@@ -4098,7 +4112,7 @@
+           "disabled startup changed residency, lifecycle, or Ready count");
+ }
+ 
+-void testAdmittedRequestDrainsAcrossBattery() {
++void testAdmittedRequestDrainsAcrossBattery(bool shutdownDuringDrain = false) {
+   const test::TemporaryDirectory root("splash-admitted-battery");
+   LifecycleHarness harness(root.path());
+   auto &bootstrap = *harness.bootstrap;
+@@ -4155,12 +4169,53 @@
+           "pending request did not hold the drain barrier before disposal");
+   require(terminals(911) == std::pair{0u, 1u} && terminals(910) == std::pair{0u, 0u},
+           "closed admission did not distinguish the new request from queued work");
++  const auto drainRevision = RuntimeBootstrapTestAccess::revision(bootstrap);
++  if (shutdownDuringDrain) {
++    require(RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Draining &&
++                engine->requestDrain().queued == 1 && drainRevision == firstRevision + 1,
++            "shutdown witness did not hold admitted work in Draining");
++    require(bootstrap.shutdownLifecycle(), "shutdown did not supersede Draining");
++    require(RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Shutdown &&
++                RuntimeBootstrapTestAccess::revision(bootstrap) == drainRevision + 1 &&
++                !bootstrap.lifecycleStatus().inferenceReady && !loop.admissionOpen() &&
++                loop.publishedEngine() == engine && graph->modelResident() &&
++                !RuntimeBootstrapTestAccess::pumpOperationStarted(bootstrap) &&
++                terminals(910) == std::pair{0u, 0u},
++            "shutdown lost admitted ownership or opened serving");
++    require(!loop.destroyEngine() && loop.publishedEngine() == engine,
++            "shutdown allowed premature detach of the admitted request");
++    mailbox->record(LifecyclePower::AC);
++    if (auto observation = mailbox->take()) bootstrap.observePower(*observation);
++    static_cast<void>(bootstrap.controlPass(MemoryPressure::Normal));
++    require(RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Shutdown &&
++                RuntimeBootstrapTestAccess::revision(bootstrap) == drainRevision + 1 &&
++                !loop.admissionOpen() && loop.publishedEngine() == engine &&
++                engine->requestDrain().queued == 1 && graph->modelResident(),
++            "late AC revived shutdown before the admitted request drained");
++  }
+   const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+   while (terminals(910) == std::pair{0u, 0u} && std::chrono::steady_clock::now() < deadline) {
+     static_cast<void>(loop.tick());
+     std::this_thread::yield();
+   }
+   require(terminals(910) == std::pair{1u, 0u}, "admitted request did not finish exactly once");
++  if (shutdownDuringDrain) {
++    static_cast<void>(bootstrap.controlPass(MemoryPressure::Normal));
++    request(913);
++    require(terminals(913) == std::pair{0u, 1u} && terminals(910) == std::pair{1u, 0u} &&
++                RuntimeBootstrapTestAccess::state(bootstrap) == LifecycleState::Shutdown &&
++                RuntimeBootstrapTestAccess::revision(bootstrap) == drainRevision + 1 &&
++                !loop.admissionOpen() && loop.publishedEngine() == engine &&
++                graph->modelResident() && readyEventCount(harness.output) == 1 &&
++                !RuntimeBootstrapTestAccess::pumpOperationStarted(bootstrap),
++            "shutdown did not stay terminal after safe request retirement");
++    for (const auto &event : protocol::peer::decodeEvents(harness.output))
++      if (const auto *error = std::get_if<protocol::ErrorEvent>(&event);
++          error && error->requestId == 913)
++        require(error->code == "inference_unavailable", "wrong terminal refusal code");
++    std::cout << "PASS shutdown supersedes real admitted Draining: retained until Done, late AC refused, one ReadyEvent\n";
++    return;
++  }
+   pumpReal(bootstrap, [&] { return bootstrap.lifecycleStatus().state == LifecycleState::Suspended &&
+                                 !loop.hasEngine() && !graph->modelResident(); },
+            "drained graph did not suspend");
+@@ -5058,6 +5134,7 @@
+       testCancelledColdAuthorityReturnsOnShutdown();
+       testDisabledPolicyRealStartup();
+       testAdmittedRequestDrainsAcrossBattery();
++      testAdmittedRequestDrainsAcrossBattery(true);
+       testRealColdAndWarmAdoption();
+       testColdCancellationBeforeEngine();
+       testColdStartupKeepsPersistedRestorePoint(false);
+--- a/dev/tests/server/test_runtime.py
++++ b/dev/tests/server/test_runtime.py
+@@ -2484,26 +2484,37 @@
+         self.assertFalse(runtime.ready)
+ 
+     def test_slow_process_factory_does_not_hold_a_waiter(self):
++        entered = threading.Event()
+         release = threading.Event()
+         factory = FakeFactory()
+ 
+         def slow_factory():
+-            release.wait(1)
++            entered.set()
++            if not release.wait(2):
++                raise AssertionError("test did not release the factory")
+             return factory()
+ 
+         runtime = engine_runtime.MultiplexedRuntime(
+             process_factory=slow_factory, startup_timeout=1
+         )
+         self.addCleanup(runtime.close)
+-        try:
+-            with ThreadPoolExecutor(max_workers=1) as executor:
+-                future = executor.submit(runtime.wait_ready, 0.01)
+-                with self.assertRaises(TimeoutError):
+-                    future.result(0.5)
+-        finally:
+-            release.set()
++        with ThreadPoolExecutor(max_workers=2) as executor:
++            long = executor.submit(runtime.wait_ready, 1.0)
++            try:
++                self.assertTrue(entered.wait(0.5))
++                short = executor.submit(runtime.wait_ready, 0.01)
++                with self.assertRaisesRegex(TimeoutError, "native ready wait timed out"):
++                    short.result(0.5)
++                self.assertFalse(release.is_set())
++                self.assertFalse(long.done())
++                self.assertFalse(runtime.ready)
++                self.assertEqual(factory.processes, [])
++            finally:
++                release.set()
++            self.assertTrue(long.result(0.5))
+         self.assertTrue(runtime.wait_ready(0.5))
+         self.assertEqual(len(factory.processes), 1)
++        self.assertEqual(factory.processes[0].stdin.messages(wire.RequestFrame), [])
+ 
+     def test_submit_on_a_not_ready_runtime_fails_fast_and_launches_nothing(self):
+         factory = FakeFactory()

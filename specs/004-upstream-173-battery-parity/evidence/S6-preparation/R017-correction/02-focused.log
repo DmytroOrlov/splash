@@ -1,0 +1,10 @@
+test_public_status_conflict_cannot_advertise_old_serving_authority (dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_conflict_cannot_advertise_old_serving_authority) ... ok
+test_public_status_uses_one_view_across_newer_order_or_generation (dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_uses_one_view_across_newer_order_or_generation) ... ok
+test_public_status_discards_old_record_if_child_replaces_before_projection (dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_discards_old_record_if_child_replaces_before_projection) ... ok
+test_slow_process_factory_does_not_hold_a_waiter (dev.tests.server.test_runtime.RuntimeTests.test_slow_process_factory_does_not_hold_a_waiter) ... ok
+test_submit_on_a_not_ready_runtime_fails_fast_and_launches_nothing (dev.tests.server.test_runtime.RuntimeTests.test_submit_on_a_not_ready_runtime_fails_fast_and_launches_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.074s
+
+OK

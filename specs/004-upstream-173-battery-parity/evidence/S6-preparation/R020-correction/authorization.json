@@ -1,0 +1,35 @@
+{
+  "decision": "OPERATOR_APPROVED_R020_BOUNDED_CORRECTION_AND_D04_TEST_ONLY_EQUIVALENCE",
+  "timestamp": "2026-11-28T10:20:35.177757+00:00",
+  "predecessorManifestSha256": "fec77f7c50da2bfd587225777efdef283e70f2134afce1a8b7100010e46117a2",
+  "authorizedSourcePaths": [
+    "dev/tests/server/test_status_contract.py"
+  ],
+  "authorizedDocumentPaths": [
+    "specs/004-upstream-173-battery-parity/evidence/S6/repository-gates.md"
+  ],
+  "findings": [
+    {
+      "id": "S6-SLICE-020-F01",
+      "slice": "S6",
+      "severity": "High",
+      "owner": "dev/tests/server/test_status_contract.py",
+      "status": "OPEN",
+      "evidenceRequired": "Same-generation newer-order publication inside real status call, before projection; preserve old backend/frontend witness, new exact focused and status module receipts, explicit D04 equivalence.",
+      "closureEvidence": null
+    },
+    {
+      "id": "S6-SLICE-020-F02",
+      "slice": "S6",
+      "severity": "Medium",
+      "owner": "specs/004-upstream-173-battery-parity/evidence/S6/repository-gates.md",
+      "status": "OPEN",
+      "evidenceRequired": "Per-command exact argv, actual exit, source identity, skip reason and receipt; 117 row applicability, no fabricated individual exits.",
+      "closureEvidence": null
+    }
+  ],
+  "rationale": "Only one existing unittest method is extended; no production, shared fixture, test setup, registration, or discovery rule changes. Re-execute complete status owner and exact five focused tests. Retain the 1240-test R017 union for all untouched registrations. Carry unchanged conditional skip approvals; no new waiver.",
+  "physicalValidation": "DEFERRED_OPEN",
+  "G4": "OPEN",
+  "G5": "OPEN"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "S5-R015-F01",
+    "slice": "S5",
+    "severity": "LOW",
+    "owner": "external reviewer/operator",
+    "status": "CLOSED",
+    "evidenceRequired": "Correct witness attribution, actual executed mask assertion and T084 reconciliation",
+    "closureEvidence": [
+      "test-union-acceptance.md",
+      "final-gate-applicability.json",
+      "R015-independent-verdict-original.md",
+      "slice-close-hold.md"
+    ]
+  }
+]

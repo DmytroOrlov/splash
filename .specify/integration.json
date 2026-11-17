@@ -1,15 +1,15 @@
 {
-  "version": "1.0.4",
+  "version": "1.4.3",
   "integration_state_schema": 1,
   "installed_integrations": [
-    "codex"
+    "opencode"
   ],
   "integration_settings": {
-    "codex": {
+    "opencode": {
       "script": "sh",
-      "invoke_separator": "-"
+      "invoke_separator": "."
     }
   },
-  "integration": "codex",
-  "default_integration": "codex"
+  "integration": "opencode",
+  "default_integration": "opencode"
 }

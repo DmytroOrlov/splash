@@ -1,0 +1,22 @@
+16:37:51 Weights released after 1 s without a request; the next request restores them
+16:37:51 Weights restored in 0.10 s
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights restored in 0.02 s
+16:37:51 Weights released after 2 s without a request; the next request restores them
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights wait for memory to be restored: host memory reserve protected
+16:37:51 Weights wait for memory to be restored: host memory reserve protected
+16:37:51 Weights not restored: no request waits for them
+16:37:51 Weights restored in 0.00 s
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights wait for memory to be restored: host memory reserve protected
+16:37:51 Weights wait for memory to be restored: host memory reserve protected
+16:37:51 Weights not restored: the requests waiting for them failed for want of memory; the next request restores them
+16:37:51 Weights restored in 0.00 s
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights restored in 0.00 s
+16:37:51 Weights released on request; the next request restores them
+16:37:51 Weights restored in 0.00 s
+weight-residency: 7 passed, 0 failed

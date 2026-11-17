@@ -1,0 +1,114 @@
+2026-11-27 18:23:38.091 runtime-resources[68576:14210196] Metal GPU Validation Enabled
+18:23:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:6.121541 8:8:5.96475 16:16:8.0865
+18:23:38 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 11.47 9.83 8.76 ms, the table's 8.09 ms
+18:23:38 Decode step costs of 1 lane measured: 2:8:5.222291 8:8:5.401333 16:16:7.265375
+18:23:38 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.222291 8:8:5.401333 16:16:7.265375
+18:23:40 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.490208 8:8:5.579041 16:16:7.549
+18:23:40 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 8.02 7.60 7.57 ms, the table's 7.55 ms
+18:23:40 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.490208 8:8:5.579041 16:16:7.549
+18:23:41 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.82 7.37 7.47 ms, the table's 7.55 ms
+18:23:42 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.058833 8:8:5.264041 16:16:7.311042
+18:23:42 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.95 7.62 7.58 ms, the table's 7.31 ms
+18:23:42 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.278708 8:8:5.432208 16:16:7.519792
+18:23:43 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.54 7.60 7.69 ms, the table's 7.52 ms
+18:23:43 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.346875 8:8:5.563334 16:16:7.434375
+18:23:43 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.56 7.61 7.59 ms, the table's 7.43 ms
+18:23:45 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.385542 8:8:5.488958 16:16:7.732209
+18:23:45 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.50 7.66 7.66 ms, the table's 7.73 ms
+18:23:55 Weights loaded in 0.06 s.
+18:23:55 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:55 Kernel policy for GPU family 9 with 20 cores.
+18:23:55 The GPU runs the prefill FFN alone, as given.
+18:23:55 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.498541 8:8:5.77325 16:16:7.823584
+18:23:55 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 8.03 7.59 7.53 ms, the table's 7.82 ms
+18:23:55 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.498541 8:8:5.77325 16:16:7.823584
+18:23:55 Decode step costs of 2 lanes as an earlier start measured them: 8:8:6.717209 16:8:8.626792 16:16:8.801666 24:16:10.728666 32:16:12.87325
+18:23:56 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.48 7.53 7.35 ms, the table's 7.82 ms
+18:23:56 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.498541 8:8:5.77325 16:16:7.823584
+18:23:56 Decode step costs of 2 lanes as an earlier start measured them: 8:8:6.717209 16:8:8.626792 16:16:8.801666 24:16:10.728666 32:16:12.87325
+18:23:56 Decode step costs of 3 lanes as an earlier start measured them: 8:8:7.919917 16:8:9.535 24:8:11.369458 24:16:11.653209 32:16:13.8065 48:16:14.19275
+18:23:56 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.97 7.53 7.49 ms, the table's 7.82 ms
+18:23:57 Decode step costs of 1 lane as an earlier start measured them: 2:8:5.498541 8:8:5.77325 16:16:7.823584
+18:23:57 Decode step costs of 2 lanes as an earlier start measured them: 8:8:6.717209 16:8:8.626792 16:16:8.801666 24:16:10.728666 32:16:12.87325
+18:23:57 Decode step costs of 3 lanes as an earlier start measured them: 8:8:7.919917 16:8:9.535 24:8:11.369458 24:16:11.653209 32:16:13.8065 48:16:14.19275
+18:23:57 Decode step costs of 4 lanes as an earlier start measured them: 8:8:8.878875 16:8:10.55075 24:8:12.367292 32:8:14.7435 32:16:14.961125 48:16:15.374459 64:16:21.3525
+18:23:57 Decode step costs of 5 lanes as an earlier start measured them: 8:8:10.08575 16:8:11.590667 24:8:13.664125 32:8:15.79525 40:8:16.022959 40:16:16.294917 48:16:16.496667 64:16:22.506709 80:16:23.506292
+18:23:57 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 7.94 7.54 7.65 ms, the table's 7.82 ms
+18:23:58 Weights loaded in 0.04 s.
+18:23:58 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 144 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts stream from their files: 4 slots for 32 experts (12%) in 0 MiB, a store of 1 MiB in 1 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 1 MiB, 100% of its slots, being all of it.
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 131057, spilled 262144, disk 262144); hot block cache 325 MiB (floor 325 MiB); history staging in 1 buffers; SSD room for active KV 32.0 GiB.
+18:23:58 Weights loaded in 0.04 s.
+18:23:58 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 144 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts stream from their files: 4 slots for 32 experts (12%) in 0 MiB, a store of 1 MiB in 1 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 1 MiB, 100% of its slots, being all of it.
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 131057, spilled 262144, disk 262144); hot block cache 325 MiB (floor 325 MiB); history staging in 1 buffers; SSD room for active KV 32.0 GiB.
+18:23:58 Weights loaded in 0.05 s.
+18:23:58 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 258033, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:58 Weights loaded in 0.06 s.
+18:23:58 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 259057, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:58 Weights loaded in 0.05 s.
+18:23:58 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 259057, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:58 Weights loaded in 0.05 s.
+18:23:58 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 261105, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:58 Weights loaded in 0.05 s.
+18:23:58 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:58 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:58 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:58 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:58 Kernel policy for GPU family 9 with 20 cores.
+18:23:58 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 262129, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:59 Weights loaded in 0.05 s.
+18:23:59 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:59 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:59 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:59 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:59 Kernel policy for GPU family 9 with 20 cores.
+18:23:59 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 262129, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:59 Weights loaded in 0.06 s.
+18:23:59 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:59 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:59 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:59 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:59 Kernel policy for GPU family 9 with 20 cores.
+18:23:59 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 262129, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:23:59 Weights loaded in 0.06 s.
+18:23:59 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:23:59 SSD cache: up to 32.0 GiB of temporary files in /var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/ (its automatic quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 272 KiB and states of 3 MiB, a state's write staging through 3 MiB of the memory plan; --max-cache-disk 0 turns it off.
+18:23:59 The PLE table loads with the weights: memory holds its 0 MiB (--ple-memory auto).
+18:23:59 Routed experts load with their layers: memory holds their 6 MiB (--expert-memory auto).
+18:23:59 Kernel policy for GPU family 9 with 20 cores.
+18:23:59 Long requests keep their KV on the SSD cache: 262144 tokens of context (bound: model; window 262144, resident 262129, spilled 262144, disk 262144); hot block cache 1049 MiB (floor 552 MiB); history staging in 2 buffers; SSD room for active KV 32.0 GiB.
+18:24:03 Weights loaded in 0.11 s.
+18:24:03 Decode cycles verify the rows their cost line's floor passes (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:24:03 Routed experts stream from their files: 621 slots for 1024 experts (60%) in 1047 MiB, a store of 1467 MiB in 2 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it starts at its floor and grows toward its cap as memory allows; while memory is short it gives chunks back down to its floor, 1281 MiB, 85% of its slots.
+18:24:03 Kernel policy for GPU family 9 with 20 cores.
+18:24:03 Expert store took back a chunk of 185 MiB, its slots empty; 2 of 2 chunks hold 731 slots.
+18:24:03 Expert store gave back a chunk of 185 MiB while memory is short, in 0.0 ms: 0 experts moved below it and 0 evicted; 1 of 2 chunks hold 621 slots.
+PASS warm loaded-whole and streamed placement survived inverse SSD planning drift
+runtime resources tests passed

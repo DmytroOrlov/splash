@@ -1,0 +1,3 @@
+native bootstrap tests failed: runtime bootstrap failed [resource_assembly/model_loading]: Qwen target layout is inconsistent
+native bootstrap tests failed: blocked-gate child lacked expected completion: slot (status 256)
+

@@ -16,7 +16,7 @@ from dataclasses import dataclass, fields
 from enum import IntEnum, IntFlag
 from typing import TypeAlias
 
-PROTOCOL_VERSION = 16
+PROTOCOL_VERSION = 17
 # A frame is its header, the magic, the protocol version, the frame type and
 # the payload length, then the payload.
 FRAME_HEADER_BYTES = 16
@@ -47,6 +47,8 @@ NO_PARENT = 0xFFFFFFFF
 MAX_FORCED_WORDS = 2 * (MAX_SIMULATION_TOKENS + 1) * MAX_SIMULATION_TOKENS
 MAX_IMAGE_SPANS = 64
 MAX_MASK_WORDS = 1 << 20
+# Wire lane index limit, matching SPLASH_MAXIMUM_BATCH_WIDTH.
+MAX_START_LANES = 8
 
 _MAGIC = b"SPLH"
 _HEADER = struct.Struct("<4sHHQ")
@@ -62,8 +64,8 @@ _STATUS_REQUEST = struct.Struct("<Q")
 _RELEASE_REQUEST = struct.Struct("<Q")
 # Concurrent requests, context, vision, vocabulary, mask rows, stop count.
 _READY = struct.Struct("<IIBIII")
-# Request, lane, matched prompt tokens, prefix tokens, state source, lost state.
-_START = struct.Struct("<QIIIBB")
+# Request, lane, matched, capacity, prefix, state source, lost state.
+_START = struct.Struct("<QIIIIBB")
 _PROMPT_PROGRESS = struct.Struct("<QIQ")
 _TOKENS = struct.Struct("<QII")
 _MASK_REQUEST = struct.Struct("<QQII")
@@ -84,7 +86,7 @@ assert _HEADER.size == FRAME_HEADER_BYTES
 assert _REQUEST.size == 118
 assert _IMAGE_SPAN.size == 40
 assert _READY.size == 21
-assert _START.size == 22
+assert _START.size == 26
 assert _DONE.size == 62
 assert _ERROR.size == 22
 assert _STATUS_JSON.size == 8
@@ -374,8 +376,7 @@ class WarmingEvent:
 @dataclass(slots=True, frozen=True)
 class ReadyEvent:
     max_concurrent_requests: int
-    # The context this start serves: the one asked for, or what its plan
-    # holds; a relaunch may serve less than the first engine did.
+    # Context advertised at initial readiness; current request capacity is in StartEvent.
     max_context_tokens: int
     # Requests may carry image spans; false for a model serving without vision.
     vision: bool
@@ -406,6 +407,8 @@ class StartEvent:
     # matched block past the state once held a state that is gone from both
     # tiers.
     matched_prompt_tokens: int
+    # Capacity of the engine serving this request, independent of Ready.
+    capacity_tokens: int
     prefix_tokens: int = 0
     state_source: StateSource = StateSource.NONE
     lost_state: bool = False
@@ -1277,19 +1280,44 @@ def _decode_event(frame: Frame) -> EngineEvent:
             kind, bound, required, budget, plan_context, payload[_START_FAILED.size :]
         )
     if frame_type is FrameType.START:
-        request_id, lane, matched, prefix, source, lost = _START.unpack(payload)
+        request_id, lane, matched, capacity, prefix, source, lost = _START.unpack(
+            payload
+        )
+
         if not request_id:
             _fatal(
-                IssueCode.INVALID_REQUEST_ID, "start event request id must be non-zero"
+                IssueCode.INVALID_REQUEST_ID,
+                "start event request id must be non-zero",
             )
+
+        if lane >= MAX_START_LANES:
+            _fatal(
+                IssueCode.INVALID_COUNT,
+                "start event lane is invalid",
+                request_id,
+            )
+
+        if not capacity or matched > capacity:
+            _fatal(
+                IssueCode.INVALID_COUNT,
+                "start event capacity is invalid",
+            )
+
         if source > max(StateSource) or lost > 1:
             _fatal(
                 IssueCode.INVALID_ENUM_VALUE,
                 "start state source or lost state is invalid",
                 request_id,
             )
+
         return StartEvent(
-            request_id, lane, matched, prefix, StateSource(source), bool(lost)
+            request_id,
+            lane,
+            matched,
+            capacity,
+            prefix,
+            StateSource(source),
+            bool(lost),
         )
     if frame_type is FrameType.PROMPT_PROGRESS:
         request_id, processed, elapsed = _PROMPT_PROGRESS.unpack(payload)

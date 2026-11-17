@@ -1,0 +1,15 @@
+round trips int8 slot format v0
+teardown int8
+round trips int8 slot format v0
+teardown int8
+forms count what they store int8
+round trips int8 slot format v1
+teardown int8
+round trips bf16 slot format v0
+teardown bf16
+round trips bf16 slot format v0
+teardown bf16
+forms count what they store bf16
+round trips bf16 slot format v1
+teardown bf16
+kv page tier host tests passed

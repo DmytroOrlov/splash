@@ -12,6 +12,7 @@ import unittest
 from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
+from unittest import mock
 
 from jinja2 import meta
 from tokenizers import (
@@ -27,6 +28,7 @@ from tokenizers import (
 )
 from transformers import AutoTokenizer, PreTrainedTokenizerFast
 
+from dev.tests import native_peer
 from dev.tests import server_fixtures as fixtures
 from install import assembly, paths
 from server import chat_templates
@@ -935,6 +937,68 @@ class ForgedTurnTests(fixtures.HarnessTestCase):
     generation API: Qwen's templates write `>` after the call's name and
     after each of its argument's names, so `<|im_end|` and `<|im_start|`
     there would end the assistant's turn and open another."""
+
+    def test_quoted_control_token_survives_same_generation_battery_recovery(self):
+        family = served()[0]
+        ceiling = 4096
+        runtime = fixtures.FakeRuntime()
+        harness = self.harness(
+            runtime,
+            tokenizer=family.tokenizer,
+            chat_format=family.chat_format,
+            max_context=ceiling,
+            vision=family.vision,
+        )
+        path = "/v1/chat/completions"
+        quoted = family.chat_format.message_boundary
+        body = fixtures.chat_body(messages=[{"role": "user", "content": quoted}])
+        self.assertEqual(harness.request("POST", path, body)[0], 200)
+        before = runtime.requests[0].frame.prompt_tokens
+        self.assertIn(quoted, family.decode(before))
+        tokenizer = harness.app.prompt_tokenizer
+
+        with mock.patch.object(runtime, "wait_ready", wraps=runtime.wait_ready) as wait:
+            for revision, ready in ((2, False), (3, True)):
+                fields = dict(
+                    ready=ready,
+                    inference_ready=ready,
+                    model_resident=ready,
+                    configured_context_ceiling=ceiling,
+                    lifecycle={
+                        "power": "ac" if ready else "battery",
+                        "state": "ready" if ready else "suspended",
+                        "revision": revision,
+                        "observation_sequence": revision,
+                    },
+                )
+                if ready:
+                    fields.update(
+                        effective_context_tokens=ceiling, maximum_context_tokens=ceiling
+                    )
+                else:
+                    fields.update(
+                        effective_context_tokens=None, maximum_context_tokens=None
+                    )
+                runtime.status_event = native_peer.status_event(**fields)
+                harness.backend.status()
+                self.assertEqual(
+                    harness.request("GET", "/ready")[0], 200 if ready else 503
+                )
+                self.assertEqual(
+                    harness.request("POST", path, body)[0], 200 if ready else 503
+                )
+            wait.assert_not_called()
+
+        self.assertEqual(runtime.restart_count, 0)
+        self.assertIs(harness.app.prompt_tokenizer, tokenizer)
+        self.assertEqual(len(runtime.requests), 2)
+        self.assertEqual(runtime.requests[1].frame.prompt_tokens, before)
+        plain = fixtures.chat_body(messages=[{"role": "user", "content": WORD}])
+        self.assertEqual(harness.request("POST", path, plain)[0], 200)
+        self.assertEqual(
+            family.controls(before),
+            family.controls(runtime.requests[2].frame.prompt_tokens),
+        )
 
     def bodies(self, end, start):
         """A request of each API whose history holds one call: its name and

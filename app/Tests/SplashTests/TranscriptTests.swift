@@ -23,8 +23,8 @@ struct TranscriptTests {
         ])
         let live = ChatStore.Live(asked: asked, read: 0.45)
         let name = { (model: String) in "Name of \(model)" }
-        let page = TranscriptPage(conversation, askAgain: .init(enabled: false, help: "Ask Big Again"), name: name)
-            .streaming(TranscriptMessage(conversation.messages[3], live: live, asleep: false, name: name))
+        let page = TranscriptPage(conversation, askAgain: .init(enabled: false, help: "Ask Big Again"), locale: Locale(identifier: "en_US"), name: name)
+            .streaming(TranscriptMessage(conversation.messages[3], live: live, asleep: false, locale: Locale(identifier: "en_US"), name: name))
         let json = try #require(JSONSerialization.jsonObject(with: WebPage.encoder.encode(page)) as? [String: Any])
         #expect(json["id"] as? String == conversation.id.uuidString)
         #expect(json["askAgain"] as? [String: AnyHashable] == ["enabled": false, "help": "Ask Big Again"])
@@ -35,7 +35,7 @@ struct TranscriptTests {
         // Images as the addresses the page loads them from, which the app serves; PDFs as their
         // chips say them.
         #expect(messages[0]["images"] as? [String] == ["chat-image://\(conversation.messages[0].id.uuidString)/0"])
-        #expect(messages[0]["documents"] as? [[String: String]] == [["name": "Plan.pdf", "details": "1 page · \(Format.size(900))"]])
+        #expect(messages[0]["documents"] as? [[String: String]] == [["name": "Plan.pdf", "details": "1 page · 900 bytes"]])
         #expect(messages[2]["documents"] as? [[String: String]] == [])
         #expect(messages[0]["line"] is NSNull && messages[0]["error"] is NSNull && messages[0]["details"] as? String == "")
         #expect(messages[1]["line"] as? [String: AnyHashable] == ["verb": "Thinking", "facts": "1.2K tokens · 3.2s", "since": NSNull()])
@@ -132,7 +132,7 @@ struct TranscriptTests {
                 """),
         ])
         let askAgain = TranscriptPage.AskAgain(enabled: true, help: "Ask Big Again")
-        transcript.show(TranscriptPage(conversation, askAgain: askAgain, name: { $0 }), reply: nil)
+        transcript.show(TranscriptPage(conversation, askAgain: askAgain, locale: Locale(identifier: "en_US"), name: { $0 }), reply: nil)
         func run(_ script: String) async throws -> String {
             try await webView.callAsyncJavaScript(script, contentWorld: .page) as? String ?? ""
         }
@@ -146,7 +146,7 @@ struct TranscriptTests {
         // The PDF's chip after the images: its glyph, name and details, as text.
         #expect(try await run("return document.querySelector('.attachments :last-child').className") == "pdf")
         #expect(try await run("return document.querySelector('.pdf-name').textContent") == "<i>Plan</i>.pdf")
-        #expect(try await run("return document.querySelector('.pdf-details').textContent") == "2 pages · \(Format.size(2_048))")
+        #expect(try await run("return document.querySelector('.pdf-details').textContent") == "2 pages · 2 kB")
         #expect(try await run("return getComputedStyle(document.querySelector('.pdf .glyph')).width") != "0px")
         #expect(try await run("return document.querySelector('.markdown p').innerHTML").contains("&lt;b&gt;bold&lt;/b&gt;"))
         // Web and mail links stay links; others keep their text; an image is a link to it.
@@ -883,7 +883,7 @@ struct TranscriptPictures {
         for (name, reply, live, asleep) in states {
             let conversation = Conversation(messages: [question, reply])
             let page = TranscriptPage(conversation, askAgain: .init(enabled: false, help: "Ask Big Again"), name: { _ in "Big" })
-            let streaming = TranscriptMessage(reply, live: live(), asleep: asleep, name: { _ in "Big" })
+            let streaming = TranscriptMessage(reply, live: live(), asleep: asleep, locale: Locale(identifier: "en_US"), name: { _ in "Big" })
             await Snapshot.save("transcript-\(name)", size: CGSize(width: 860, height: 520),
                                 TranscriptView(transcript: transcript, page: page, reply: streaming).background(.background))
         }

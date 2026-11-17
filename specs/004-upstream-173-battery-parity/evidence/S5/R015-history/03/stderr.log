@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 406, in <module>
+  File "<stdin>", line 376, in verify_run
+  File "<stdin>", line 38, in require
+RuntimeError: swift-three-failures: nonzero exit

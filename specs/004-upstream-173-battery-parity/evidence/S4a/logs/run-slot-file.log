@@ -1,0 +1,3 @@
+19:48:43 An SSD cache file takes no more writes after one failed (File too large); what it holds stays readable.
+19:48:44 The SSD cache's volume returns no blocks of its files (Inappropriate ioctl for device): each copy counts a whole slot, and disk use may exceed the cache's limit.
+Slot file tests passed

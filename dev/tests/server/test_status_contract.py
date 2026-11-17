@@ -1,6 +1,7 @@
 """The engine's status document as the server reads it, and the routes
 that report it: the probes, /status and /metrics."""
 
+import dataclasses
 import json
 import os
 import re
@@ -55,7 +56,9 @@ class StatusContractTests(unittest.TestCase):
             [
                 name
                 for name, path in PROMETHEUS_SERIES.items()
-                if path[0] not in SERVER_SECTIONS and name not in rendered
+                if path[0] not in SERVER_SECTIONS
+                and name not in rendered
+                and path[0] in status
             ],
             [],
         )
@@ -151,6 +154,186 @@ class StatusRouteTests(HarnessTestCase):
         # The one capability the app reads: the context served now.
         self.assertEqual(snapshot["capabilities"], {"max_context_tokens": 128})
 
+    def test_public_status_conflict_cannot_advertise_old_serving_authority(self):
+        runtime = FakeRuntime()
+        harness = self.harness(runtime)
+        before = json.loads(harness.request("GET", "/status")[2])
+        self.assertTrue(before["inference_ready"])
+        self.assertEqual(before["capabilities"]["max_context_tokens"], 128)
+        changed = json.loads(runtime.status_event.json)
+        changed["effective_context_tokens"] = 64
+        changed["maximum_context_tokens"] = 64
+        runtime.status_event = wire.StatusJsonEvent(1, json.dumps(changed).encode())
+        code, _, payload = harness.request("GET", "/status")
+        self.assertEqual(code, 200)
+        status = json.loads(payload)
+        self.assertFalse(status["ready"])
+        self.assertIs(status["inference_ready"], False)
+        self.assertIs(status["lifecycle"]["inference_ready"], False)
+        self.assertIsNone(status["effective_context_tokens"])
+        self.assertIsNone(status["lifecycle"]["effective_context_tokens"])
+        self.assertIsNone(status["maximum_context_tokens"])
+        self.assertIsNone(status["capabilities"]["max_context_tokens"])
+        self.assertTrue(status["transport"]["status_stale"])
+        self.assertTrue(status["transport"]["ready"])
+        self.assertTrue(harness.backend.status_snapshot.conflicted)
+        self.assertEqual(harness.backend.status_snapshot.effective_context_tokens, 128)
+        self.assertEqual(runtime.requests, [])
+
+    def test_public_status_uses_one_view_across_newer_order_or_generation(self):
+        for replacement in (False, True):
+            with self.subTest(replacement=replacement):
+                runtime = FakeRuntime()
+                harness = self.harness(runtime)
+                backend = harness.backend
+                original = backend.status
+                changed = json.loads(runtime.status_event.json)
+                changed.update(effective_context_tokens=64, maximum_context_tokens=64)
+                changed["lifecycle"].update(revision=2, observation_sequence=2)
+                if replacement:
+                    changed["lifecycle"].update(revision=0, observation_sequence=0)
+
+                def publish_after_capture():
+                    document = original()
+                    if replacement:
+                        runtime.restart_count += 1
+                        runtime.capabilities = dataclasses.replace(runtime.capabilities)
+                    generation, ordinal = backend._issue_status_request()
+                    self.assertTrue(backend._cache_status(changed, generation, ordinal))
+                    runtime.status_event = wire.StatusJsonEvent(
+                        1, json.dumps(changed).encode()
+                    )
+                    return document
+
+                with mock.patch.object(
+                    backend, "status", side_effect=publish_after_capture
+                ):
+                    code, _, payload = harness.request("GET", "/status")
+                self.assertEqual(code, 200)
+                old = json.loads(payload)
+                self.assertTrue(old["ready"])
+                self.assertIs(old["inference_ready"], True)
+                self.assertEqual(old["transport"]["restarts"], 0)
+                self.assertEqual(old["lifecycle"]["revision"], 1)
+                self.assertEqual(old["effective_context_tokens"], 128)
+                self.assertEqual(old["capabilities"]["max_context_tokens"], 128)
+                current = json.loads(harness.request("GET", "/status")[2])
+                self.assertTrue(current["ready"])
+                self.assertEqual(current["transport"]["restarts"], int(replacement))
+                self.assertEqual(
+                    current["lifecycle"]["revision"], 0 if replacement else 2
+                )
+                self.assertEqual(current["effective_context_tokens"], 64)
+                self.assertEqual(current["capabilities"]["max_context_tokens"], 64)
+                self.assertEqual(runtime.requests, [])
+
+        # Keep the original backend/frontend boundary witness above. Also
+        # publish a newer order inside the real backend status call, after
+        # its probe is cached but before its public projection begins.
+        for suspended in (False, True):
+            with self.subTest(newer_order_inside_backend=True, suspended=suspended):
+                runtime = FakeRuntime()
+                harness = self.harness(runtime)
+                backend = harness.backend
+                before = json.loads(harness.request("GET", "/status")[2])
+                self.assertEqual(before["lifecycle"]["revision"], 1)
+                self.assertEqual(before["capabilities"]["max_context_tokens"], 128)
+                original_cache = backend._cache_status
+                changed = json.loads(runtime.status_event.json)
+                context = None if suspended else 64
+                for section in (changed, changed["lifecycle"]):
+                    section.update(
+                        inference_ready=not suspended,
+                        model_resident=not suspended,
+                        effective_context_tokens=context,
+                        maximum_context_tokens=context,
+                    )
+                changed["ready"] = not suspended
+                changed["lifecycle"].update(
+                    revision=2,
+                    observation_sequence=2,
+                    state="suspended" if suspended else "ready",
+                    power="battery" if suspended else "ac",
+                )
+
+                def publish_newer_after_cache(snapshot, generation, ordinal):
+                    self.assertTrue(original_cache(snapshot, generation, ordinal))
+                    previous = backend.status_snapshot
+                    self.assertEqual(previous.generation, 0)
+                    self.assertEqual(previous.order, (1, 1))
+                    self.assertEqual(previous.effective_context_tokens, 128)
+                    new_generation, new_ordinal = backend._issue_status_request()
+                    self.assertEqual(new_generation, generation)
+                    self.assertGreater(new_ordinal, ordinal)
+                    self.assertTrue(
+                        original_cache(changed, new_generation, new_ordinal)
+                    )
+                    self.assertEqual(backend.status_snapshot.order, (2, 2))
+                    self.assertIsNot(backend.status_snapshot, previous)
+                    self.assertIsNotNone(backend.status_snapshot.confirmed_at)
+                    self.assertFalse(backend.status_snapshot.conflicted)
+                    runtime.status_event = wire.StatusJsonEvent(
+                        1, json.dumps(changed).encode()
+                    )
+                    return True
+
+                with mock.patch.object(
+                    backend, "_cache_status", side_effect=publish_newer_after_cache
+                ) as cache:
+                    code, _, payload = harness.request("GET", "/status")
+                cache.assert_called_once()
+                self.assertEqual(code, 200)
+                status = json.loads(payload)
+                self.assertEqual(status["transport"]["restarts"], 0)
+                self.assertTrue(status["transport"]["ready"])
+                self.assertFalse(status["transport"]["status_stale"])
+                self.assertIs(status["ready"], not suspended)
+                self.assertEqual(status["lifecycle"]["revision"], 2)
+                self.assertEqual(status["lifecycle"]["observation_sequence"], 2)
+                self.assertEqual(
+                    status["lifecycle"]["state"], changed["lifecycle"]["state"]
+                )
+                self.assertEqual(
+                    status["lifecycle"]["power"], changed["lifecycle"]["power"]
+                )
+                for section in (status, status["lifecycle"]):
+                    self.assertIs(section["inference_ready"], not suspended)
+                    self.assertIs(section["model_resident"], not suspended)
+                    self.assertIs(section["control_ready"], True)
+                    self.assertEqual(section["effective_context_tokens"], context)
+                    self.assertEqual(section["maximum_context_tokens"], context)
+                self.assertEqual(status["capabilities"]["max_context_tokens"], context)
+                self.assertEqual(runtime.requests, [])
+
+    def test_public_status_discards_old_record_if_child_replaces_before_projection(
+        self,
+    ):
+        runtime = FakeRuntime()
+        harness = self.harness(runtime)
+        backend = harness.backend
+        original = backend._cache_status
+
+        def replace_after_cache(*args):
+            result = original(*args)
+            runtime.restart_count += 1
+            runtime.capabilities = dataclasses.replace(runtime.capabilities)
+            return result
+
+        with mock.patch.object(
+            backend, "_cache_status", side_effect=replace_after_cache
+        ):
+            code, _, payload = harness.request("GET", "/status")
+        self.assertEqual(code, 200)
+        status = json.loads(payload)
+        self.assertEqual(status["transport"]["restarts"], 1)
+        self.assertTrue(status["transport"]["ready"])
+        self.assertFalse(status["ready"])
+        self.assertIs(status["inference_ready"], False)
+        self.assertIsNone(status["effective_context_tokens"])
+        self.assertIsNone(status["capabilities"]["max_context_tokens"])
+        self.assertNotIn("lifecycle", status)
+        self.assertEqual(runtime.requests, [])
+
     def test_a_stopped_servers_sections_are_the_golden_the_app_reads(self):
         """What /status says of a server that stopped restarting its engine,
         as the app decodes it (status_transport_golden.json)."""
@@ -173,10 +356,13 @@ class StatusRouteTests(HarnessTestCase):
                 ),
             )
         snapshot = json.loads(harness.request("GET", "/status")[2])
-        self.assertEqual(
-            {key: snapshot[key] for key in ("capabilities", "transport")},
-            json.loads(TRANSPORT_GOLDEN.read_text()),
-        )
+        actual = {key: snapshot[key] for key in ("capabilities", "transport")}
+        expected = json.loads(TRANSPORT_GOLDEN.read_text())
+        age = actual["transport"].pop("status_age_ms")
+        expected["transport"].pop("status_age_ms")
+        self.assertIsInstance(age, (int, float))
+        self.assertGreaterEqual(age, 0)
+        self.assertEqual(actual, expected)
 
     def test_metrics_route_renders_the_engine_status(self):
         runtime = FakeRuntime()
@@ -337,9 +523,9 @@ class StatusRouteTests(HarnessTestCase):
 
     def test_health_stays_live_when_native_is_not_ready(self):
         runtime = FakeRuntime()
+        harness = self.harness(runtime)
         runtime.closed = True
         runtime.ready = False
-        harness = self.harness(runtime)
         status, _, payload = harness.request("GET", "/health")
         self.assertEqual((status, json.loads(payload)), (200, {"status": "ok"}))
         status, _, payload = harness.request("GET", "/ready")

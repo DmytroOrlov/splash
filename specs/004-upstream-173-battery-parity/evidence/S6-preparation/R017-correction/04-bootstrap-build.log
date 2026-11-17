@@ -1,0 +1,2 @@
+python3 dev/tools/build_config.py record --output 'build/engine-tests/runtime-bootstrap' --config 22e3d101d37ced19 -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/tests/engine/runtime_bootstrap_test.mm dev/tests/engine/ProtocolPeer.cpp build/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -o build/engine-tests/runtime-bootstrap

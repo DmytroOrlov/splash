@@ -1,0 +1,92 @@
+--- before/dev/tests/engine/engine_commands_test.cpp
++++ after/dev/tests/engine/engine_commands_test.cpp
+@@ -1680,6 +1680,81 @@
+           "the superseded-wait request did not end exactly once");
+ }
+ 
++void testDeferredWriterMasksReplayInArrivalOrder() {
++  for (int mode : {0, 1, 2}) {
++    const bool cancelFirst = mode == 2;
++    test::TestKvStorage storage(32, 4096, 4);
++    KvPool pool(storage, 0);
++    Cache cache(pool, nullptr, nullptr);
++    test::RetainedPersistence persistence(cache);
++    Executor executor(2);
++    Events events;
++    test::ControlledWriterInterval writer;
++    auto config = test::engineConfig();
++    config.weights = WeightResidencyConfig{
++        .weights = &writer,
++        .admit = test::admitAll,
++    };
++    Engine engine(config, cache, persistence, executor, events);
++    guardReleases(storage, engine);
++    using Seen = std::tuple<uint64_t, std::vector<uint32_t>,
++                            std::vector<uint32_t>>;
++    std::vector<Seen> seen;
++    executor.maskObserver = [&](uint64_t id, std::span<const uint32_t> words,
++                               std::span<const uint32_t> forced) {
++      seen.emplace_back(id, std::vector<uint32_t>(words.begin(), words.end()),
++                        std::vector<uint32_t>(forced.begin(), forced.end()));
++    };
++    engine.submit(constrainedRequest(201, 100000));
++    auto second = constrainedRequest(202, 100000);
++    second.prompt = {2};
++    engine.submit(std::move(second));
++    double now = 1;
++    tickUntil(engine, now, [&] { return events.maskRequests.size() == 2; },
++              "both initial mask waits must be outstanding");
++    require(engine.requestDrain().masks == 2 && !engine.commandInFlight(),
++            "two independently live initial waits are required");
++    require(events.maskRequests[0].first != events.maskRequests[1].first &&
++                events.maskRequests[0].second.empty() &&
++                events.maskRequests[1].second.empty(),
++            "the waits must belong to different initial anchors");
++    const uint64_t first = mode == 1 ? 201 : 202;
++    const uint64_t last = mode == 1 ? 202 : 201;
++    require((events.maskRequests[0].first == first && events.maskRequests[1].first == last) ||
++                (events.maskRequests[0].first == last && events.maskRequests[1].first == first),
++            "the expected request IDs must own the two waits");
++    std::vector<uint32_t> words{1}, forced{0, 40};
++    const Seen a{first, words, forced};
++    const Seen b{last, {2}, {0, 41}};
++    writer.active = true;
++    engine.provideMask(first, words, forced);
++    words[0] = 2;
++    forced[1] = 41;
++    engine.provideMask(last, words, forced);
++    words[0] = 0;
++    forced.clear();
++    if (cancelFirst)
++      engine.cancel(first);
++    require(seen.empty() && events.completedCount == 0 && events.failedCount == 0,
++            "writer ownership forbids delivery and premature terminal events");
++    writer.active = false;
++    static_cast<void>(engine.tick(now++));
++    require(seen == (cancelFirst ? std::vector<Seen>{b} : std::vector<Seen>{a, b}),
++            "replay must preserve arrival order and both vectors, skipping cancelled waits");
++    if (!cancelFirst)
++      engine.cancel(first);
++    engine.cancel(last);
++    tickUntil(engine, now, [&] { return engine.requestDrained(); },
++              "both requests must drain after cancellation");
++    require(events.completedCount == 2 && events.failedCount == 0 &&
++                events.reasons.at(first) == EngineFinishReason::Cancelled &&
++                events.reasons.at(last) == EngineFinishReason::Cancelled,
++            "exactly one cancelled terminal per request");
++    require(seen == (cancelFirst ? std::vector<Seen>{b} : std::vector<Seen>{a, b}),
++            "no deferred response may be delivered twice");
++  }
++}
++
+ void testRequestDrainRefusesACompletionRecordUntilTheSweep() {
+   test::TestKvStorage storage(8, 4096, 4);
+   KvPool pool(storage, 0);
+@@ -1717,6 +1792,7 @@
+       {"testRequestDrainRefusesAnUnansweredMaskWait", testRequestDrainRefusesAnUnansweredMaskWait},
+       {"testDeferredWriterMasksKeepTheirWaitAndBothVectors", testDeferredWriterMasksKeepTheirWaitAndBothVectors},
+       {"testDeferredWriterMaskCannotSatisfyASupersededWait", testDeferredWriterMaskCannotSatisfyASupersededWait},
++      {"testDeferredWriterMasksReplayInArrivalOrder", testDeferredWriterMasksReplayInArrivalOrder},
+       {"testRequestDrainRefusesACompletionRecordUntilTheSweep", testRequestDrainRefusesACompletionRecordUntilTheSweep},
+ 
+       {"testImagePromptsRunPrefillGroups", testImagePromptsRunPrefillGroups},

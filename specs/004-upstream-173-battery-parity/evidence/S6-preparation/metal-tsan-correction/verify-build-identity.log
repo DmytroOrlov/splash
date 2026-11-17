@@ -1,0 +1,4 @@
+python3 dev/tools/build_identity.py check --root . \
+		--header build/engine/BuildIdentity.hpp --stamp build/engine/build-identity.json \
+		--constant 'runtime=qwen-hybrid-dflash8' --constant 'engine_cxxflags=-std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4' --constant 'engine_objcxxflags=-std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -fobjc-arc' --constant 'engine_linkflags=-framework Foundation -framework Metal -framework IOKit -framework IOSurface' --constant 'production_metalflags=-std=metal4.0 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4' --binary build/splash
+{"build_id": "src-a4a42c9b6b850fb76dbc56162d573d34b902a91620bb2ec45ff4cebe2ef85abe", "verified": true}

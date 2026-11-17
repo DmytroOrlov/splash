@@ -1,0 +1,13 @@
+2026-11-27 18:23:34.937 kv-block-cache[68570:14209928] Metal GPU Validation Enabled
+kv_block_cache_test: resolves PASS
+kv_block_cache_test: a page's misses in one read PASS
+kv_block_cache_test: growth and release PASS
+kv_block_cache_test: shortfall, admitted growth and the pool PASS
+kv_block_cache_test: a target at the floors PASS
+kv_block_cache_test: read failures PASS
+kv_block_cache_test: located attention int8, lanes of 8 rows at a cap of 8, 315 blocks read, 180 paged PASS
+kv_block_cache_test: located attention int8, lanes of 12 rows at a cap of 16, 315 blocks read, 361 paged PASS
+kv_block_cache_test: located attention bf16, lanes of 12 rows at a cap of 16, 315 blocks read, 361 paged PASS
+kv_block_cache_test: located attention bf16, lanes of 5 rows at a cap of 16, 315 blocks read, 178 paged PASS
+kv_block_cache_test: refusals PASS
+kv_block_cache_test: PASS

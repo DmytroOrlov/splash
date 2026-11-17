@@ -1,0 +1,14 @@
+{
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "app",
+    "--no-parallel"
+  ],
+  "env": {},
+  "exitCode": 0,
+  "log": "specs/004-upstream-173-battery-parity/evidence/S5/operator-swift.log",
+  "logSha256": "6741de5d1994e9659023a6db761a3ed398b50df46866c389712b7284e6c0c2e4",
+  "sourceManifestSha256": "e551238d9b41a49bae00d0bab07c6ec8319cfdbc3b2055dbd80ceb4bc581ef11"
+}

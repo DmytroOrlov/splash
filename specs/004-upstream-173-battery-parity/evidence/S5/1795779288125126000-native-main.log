@@ -1,0 +1,3 @@
+PASS pending power observation is record+wake only
+PASS observer teardown order: stop before Bootstrap teardown, late callbacks suppressed, callback owns only the handoff
+native main tests passed

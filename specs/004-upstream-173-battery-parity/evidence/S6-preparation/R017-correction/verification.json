@@ -1,0 +1,186 @@
+{
+  "gate_exit_codes": {
+    "01-ruff-format": 0,
+    "02-focused": 0,
+    "03-architecture-tests": 0,
+    "04-bootstrap-build": 0,
+    "05-bootstrap": 0,
+    "07-ane-faults": 0,
+    "08-server-union": 0,
+    "09-compileall": 0,
+    "10-ruff-check": 0,
+    "11-ruff-format-check": 0
+  },
+  "gate_log_sha256": {
+    "01-ruff-format": "f508d2a9ba24357ba05a6f93dc221465581516ed5c410c6d607b84e9977c12bc",
+    "02-focused": "c8d6e72076dcfe02b3d28da514f5f21d91f560193b657e5c9ae4b7c0bb12c9d0",
+    "03-architecture-tests": "3d2dbd3b9da949680e230e69fc5590a2ca95021b0f49333c54d662ff96c3e49b",
+    "04-bootstrap-build": "82c35e7c1cfdb622ef2f26d9f2db2d41243ebcf92cc2323eece87101d3341447",
+    "05-bootstrap": "6c65bf5311db07079c46fb0c2385e6f728692e3413a26624b7b85f146ce352a7",
+    "07-ane-faults": "0baaa30c8da0990d87cade68557caba2202ca54bb5c8cd0be443fb5d15a95091",
+    "08-server-union": "827d41f2b8d618f8d7af4c684173c318bab0ff93e3c51c6cfa5cf110efcd6901",
+    "09-compileall": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "10-ruff-check": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "11-ruff-format-check": "a8f2267c8f86187fe855b6c5b72db28a98f8d05a5aaddb426317a28f387455d8"
+  },
+  "terminal_markers": {
+    "focused_ran_5": true,
+    "architecture_ran_32": true,
+    "bootstrap_required": true,
+    "bootstrap_final": true,
+    "ane_verified_replacement": true,
+    "ane_partial_queue": true,
+    "ane_notification_refusal": true,
+    "ane_all": true,
+    "server_ran_1240": true,
+    "server_ok": true,
+    "compileall_clean": true,
+    "ruff_check": true,
+    "ruff_format_check": true
+  },
+  "architecture": {
+    "ran": 32,
+    "ok": true
+  },
+  "bootstrap": {
+    "required_marker": true,
+    "final_marker": true
+  },
+  "ane": {
+    "markers": {
+      "ane_verified_replacement": true,
+      "ane_partial_queue": true,
+      "ane_notification_refusal": true,
+      "ane_all": true
+    },
+    "inputs_unchanged": true,
+    "inputs_before": {
+      "build/engine-tests/ane-ffn": {
+        "sha256": "dab2bfb3a163fd301c575b5b36f03d1cf2ca65e131476d2e1694f928d5b2a0ff",
+        "size": 1065736
+      },
+      "build/splash.metallib": {
+        "sha256": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+        "size": 74629502
+      },
+      "build/engine-tests/host-step.metallib": {
+        "sha256": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e",
+        "size": 4084
+      },
+      "build/engine-tests/ane-ffn.config": {
+        "sha256": "c98ac7bd568133a0309fff6f839a76582e9aa7fb4fa70d027345a71ee31eb7f9",
+        "size": 17
+      }
+    },
+    "inputs_after": {
+      "build/engine-tests/ane-ffn": {
+        "sha256": "dab2bfb3a163fd301c575b5b36f03d1cf2ca65e131476d2e1694f928d5b2a0ff",
+        "size": 1065736
+      },
+      "build/splash.metallib": {
+        "sha256": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+        "size": 74629502
+      },
+      "build/engine-tests/host-step.metallib": {
+        "sha256": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e",
+        "size": 4084
+      },
+      "build/engine-tests/ane-ffn.config": {
+        "sha256": "c98ac7bd568133a0309fff6f839a76582e9aa7fb4fa70d027345a71ee31eb7f9",
+        "size": 17
+      }
+    }
+  },
+  "server_union": {
+    "ran": 1240,
+    "ok": true
+  },
+  "static": {
+    "compileall": true,
+    "ruff_check": true,
+    "ruff_format_check": true
+  },
+  "source_manifest_after_R017_sha256": "fec77f7c50da2bfd587225777efdef283e70f2134afce1a8b7100010e46117a2",
+  "source_manifest_entries": 950,
+  "source_manifest_mismatches": [],
+  "documentary_identities": {
+    "tasks.md": "ecdfa1210e7ad52932f09b1f769e4904cf60da9e14a4b02ef992f71347171809",
+    "contracts/S6-integration-evidence.md": "d154fd9b59945bf3d970f6bbfa5e7d43f2e66f6e799062619ae7378bf6ff2122",
+    "task_markers_checked": 88,
+    "task_markers_open": 14
+  },
+  "MetalBackend.mm": "e753d9cf7c6a181d588dea4dda973688eded9a24df88d7afce870ede6699cd41",
+  "archives": {
+    "pre-F01-operator-archive.zip": {
+      "members": 32,
+      "manifest_entries": 31,
+      "mismatches": [],
+      "receipt_sha256": {
+        "outcome.json": "9b0d8bdb1a30f7e21c47cd89034ad754133e1b771a456a22c8654cfb90d1d75c"
+      },
+      "nested_source_manifest_sha256": {
+        "checkout/specs/004-upstream-173-battery-parity/evidence/S6-preparation/source-manifest-after-static.json": "39f67686551b10c8a5d5cf7ce7d6c2bcdfaec0f2c9651a926d4b4d21c398fad2"
+      }
+    },
+    "F01-operator-archive.zip": {
+      "members": 14,
+      "manifest_entries": 13,
+      "mismatches": [],
+      "receipt_sha256": {
+        "collection.json": "2ab770f78a0647d56b81376c065d94e19dbee6f8e9199e6966860352cd93c7a4"
+      },
+      "nested_source_manifest_sha256": {
+        "specs/004-upstream-173-battery-parity/evidence/S6-preparation/metal-tsan-correction/source-manifest-after-F01.json": "50d0ee7c54206061762aa845756efaa0329d02c5996ca13ae47e5c66687326ab",
+        "specs/004-upstream-173-battery-parity/evidence/S6-preparation/source-manifest-after-static.json": "39f67686551b10c8a5d5cf7ce7d6c2bcdfaec0f2c9651a926d4b4d21c398fad2"
+      }
+    }
+  },
+  "artifact_comparison": {
+    "currentOrdinaryArtifacts": 298,
+    "currentOrdinaryChanged": [
+      "build/engine-tests/runtime-bootstrap"
+    ],
+    "preF01SanitizerOutputs": 51,
+    "sanitizerChanged": [],
+    "ordinaryConfigRecords": 298,
+    "ordinaryConfigChanged": [],
+    "sanitizerConfigRecords": 51,
+    "sanitizerConfigChanged": [],
+    "f01MetalTsanArtifacts": 8,
+    "metalTsanChanged": [],
+    "f01NativeArtifacts": 6,
+    "nativeChanged": [],
+    "preF01MetalTsanOutputs": 9,
+    "preF01MetalTsanChangedSinceF01": [
+      "build/metal-tsan/engine-tests/expert-store",
+      "build/metal-tsan/engine-tests/kv-block-cache",
+      "build/metal-tsan/engine-tests/kv-history-stream",
+      "build/metal-tsan/engine-tests/metal-backend",
+      "build/metal-tsan/engine/libsplash.a"
+    ]
+  },
+  "final_source_sha256": {
+    "server/backend.py": "2427dd32854c5eb632f22f8b3b3a8fa445f3662b9690ce0fe2879896dfe24a1c",
+    "server/frontend.py": "f0b896f876d2681dd8c01edd7d85132a27a8bef5f77107ecba3c69592383b5e7",
+    "dev/tests/server_fixtures.py": "8e22090379bc2b2b3dc047e35dd2c9fa4619c216355f2250fa9cc538cb17cddb",
+    "dev/tests/server/test_status_contract.py": "6d3e5b7d39dbf43c59c34f14b7bef45bcc59a218abaca1a831e4634dbb52ed83",
+    "dev/tools/check_architecture.py": "e2870d3906bbd66dcd272f177eb1494c7f737652406df2da1b6c85853987bb52",
+    "dev/tests/tools/test_architecture.py": "79f603e69e86d94667a5b95398702f1fcd3366940dfd7fbf0ba00c6f5207ba9c",
+    "dev/tests/server/test_runtime.py": "d819ebe8227af500d9a874fb2be2b8ac12ed0539bb18bef02505c682210af142",
+    "dev/tests/engine/runtime_bootstrap_test.mm": "84430835d2ead59702a97b910788c9b41e21c6ac64970483fb582554757cd83e"
+  },
+  "gates": {
+    "focused": {
+      "ran": 5,
+      "ok": true
+    },
+    "architecture": {
+      "ran": 32,
+      "ok": true
+    },
+    "server_union": {
+      "ran": 1240,
+      "ok": true
+    }
+  }
+}

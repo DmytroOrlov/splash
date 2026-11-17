@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "finding": "S3-F01",
+  "sourceManifestSha256": "57f337db6ad550ab23e137b0b1ee7e60a553a6fb5206cf5fd90f5814c33152d3",
+  "verifiedSourceCount": 950,
+  "changedSourcePaths": [
+    "dev/tests/engine/native_fd_transport_test.cpp",
+    "dev/tests/engine/native_loop_battery_test.cpp",
+    "dev/tests/engine/native_loop_wire_test.cpp",
+    "dev/tests/engine/persistent_cache_test.cpp",
+    "dev/tests/engine/runtime_status_test.cpp",
+    "runtime/engine/Bootstrap.mm",
+    "runtime/engine/NativeRuntime.cpp",
+    "runtime/engine/NativeRuntime.hpp",
+    "runtime/engine/RuntimeResources.hpp",
+    "runtime/engine/Status.cpp"
+  ],
+  "correctionSourceDelta": [],
+  "gateObservations": [
+    {
+      "gate": "native-engine-loop",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "d47db8e8671530a5343ab4b88821ad8c5cc96bdfc36356444b22d3367f4d439c",
+      "reexecuted": false
+    },
+    {
+      "gate": "native-fd-transport",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "1634992922ff1b767d5e05ee07a79741020a2bd3b9db85d654ab11c0e5f60e20",
+      "reexecuted": false
+    },
+    {
+      "gate": "native-lifecycle-focused",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "84e9431a5da0b60dab5fe68e0e7f2ccbabec4be148b6c324c3218714857ea395",
+      "reexecuted": false
+    },
+    {
+      "gate": "runtime-status",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "395467300cd197fc04d02b4a2bf9a32ad1cd42b2ed7a591bb7112666e694e4b8",
+      "reexecuted": false
+    },
+    {
+      "gate": "runtime-metrics",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "15b98b0dfac1b97f330ef33c8911b346d27ad3a8ad2e79b758449f07fe725734",
+      "reexecuted": false
+    },
+    {
+      "gate": "fake-memory",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "340dfa0065b3493ee2be5898a358ee711f5ec734f216a2304238bcba7ba966c2",
+      "reexecuted": false
+    },
+    {
+      "gate": "engine-sim",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "571baceebc96c4c083846820a47261f80b9309679e6115b4bbf377c6d2b4799d",
+      "reexecuted": false
+    },
+    {
+      "gate": "persistent-cache",
+      "compileExitCode": 0,
+      "runExitCode": 0,
+      "binarySha256": "a37a1286df5ef837dd9669d8c2cdfe1655819373e285365f2934409aae2817c4",
+      "reexecuted": false
+    }
+  ],
+  "freshGateExecutions": [],
+  "independentClosure": "CLOSED",
+  "timestamp": "2026-11-26T17:28:26.588257+00:00",
+  "closureReviewer": "external ChatGPT source reviewer",
+  "additionalAgentInvocation": false,
+  "operatorApprovedInvocationException": true,
+  "closureTimestamp": "2026-11-26T17:38:42.260732+00:00"
+}

@@ -1,0 +1,4 @@
+python3 dev/tools/build_config.py record --output 'build/engine-tests/ane-program-faults' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/tests/engine/ane_program_faults_test.mm build/engine/ane/ProgramInstrumented.o build/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load -o build/engine-tests/ane-program-faults
+'__ZN6splash5metal11MetalBufferC1EOS1_' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[113](MetalBackend.o)
+'__ZNK6splash18DeviceCapabilities17validationMessageEv' caused load of /private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-prototype-p9lbmspb/build/engine/libsplash.a[34](DeviceCapabilities.o)

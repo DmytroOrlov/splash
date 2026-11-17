@@ -1,0 +1,28 @@
+takes: models of one splittable shape, and units that leave each part channels ok
+keys: a calibration's key holds its layers and the int8-activation setting ok
+  MLX af4g64, 2048 rows: 1.81646% RMS from the GPU alone, 90.5718 ms
+  MLX af4g64, 512 rows: 1.81599% RMS from the GPU alone, 24.2737 ms
+  MLX af4g64, 700 rows: 1.81524% RMS from the GPU alone, 33.5122 ms
+split: MLX af4g64 layers at share 0.5 from layers gone before it runs, its planned memory, chunks of 2048, 512 and 700 rows ok
+  MLX af4g64: verified in 532.044 ms, 2.55419% from the GPU alone on the Neural Engine's part
+  MLX af4g64, gate and up whole: 2.55419% from the GPU alone on the Neural Engine's part
+  MLX af4g64, gate and up in blocks: 2.55419% from the GPU alone on the Neural Engine's part
+split: MLX af4g64 least chunk rows, a chunk's rows on the GPU alone as a full chunk's, and verify() of every function, gate and up whole and in blocks ok
+  GGUF, 2048 rows: 0.602467% RMS from the GPU alone, 90.8095 ms
+  GGUF, 512 rows: 0.662701% RMS from the GPU alone, 24.5683 ms
+  GGUF, 700 rows: 0.656044% RMS from the GPU alone, 34.3005 ms
+split: GGUF layers at share 0.5 from layers gone before it runs, its planned memory, chunks of 2048, 512 and 700 rows ok
+  GGUF: verified in 555.869 ms, 1.26943% from the GPU alone on the Neural Engine's part
+  GGUF, gate and up whole: 1.26943% from the GPU alone on the Neural Engine's part
+  GGUF, gate and up in blocks: 1.26943% from the GPU alone on the Neural Engine's part
+split: GGUF least chunk rows, a chunk's rows on the GPU alone as a full chunk's, and verify() of every function, gate and up whole and in blocks ok
+  MLX af4g64, 2048 rows in two steps: 0% RMS from one step, 89.285 ms against 88.5015 ms
+  MLX af4g64, 1100 rows in two steps: 0% RMS from one step, 52.1873 ms against 50.664 ms
+  MLX af4g64, 1024 rows in two steps: 0% RMS from one step, 46.1694 ms against 46.0627 ms
+pipelined: MLX af4g64 commands of 2048, 1100 and 1024 rows in two steps compute what one step does, two shares in one program what each computes alone, and a step joins before the next and the commit ok
+  GGUF, 2048 rows in two steps: 0% RMS from one step, 90.055 ms against 99.0138 ms
+  GGUF, 1100 rows in two steps: 0% RMS from one step, 52.9039 ms against 51.2408 ms
+  GGUF, 1024 rows in two steps: 0% RMS from one step, 46.8852 ms against 46.6968 ms
+pipelined: GGUF commands of 2048, 1100 and 1024 rows in two steps compute what one step does, two shares in one program what each computes alone, and a step joins before the next and the commit ok
+program and in flight: a split's functions are its shares' alone, two steps of 64 layers and one of 128 are the most the ANE holds in flight, and a command of 127 evaluations runs, one of 128 is refused ok
+FAIL verify() passed a function bound to another's procedure: failed with "ANE FFN preparation failed (the Neural Engine's output or its scales were not finite)", not "split of 640 rows failed"

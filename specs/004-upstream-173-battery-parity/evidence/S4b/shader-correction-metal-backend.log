@@ -1,0 +1,75 @@
+2026-11-27 10:14:30.596 metal-backend[16831:13477265] Metal GPU Validation Enabled
+PASS a command out of GPU memory is classed
+PASS GPU completion independent of memory telemetry
+PASS terminal command completes without its callback
+PASS late completion preserves the next watchdog
+PASS delayed GPU failure preserves its error
+PASS pending GPU command watchdog and resource lifetime
+PASS synchronous wait obeys the command watchdog
+PASS abandoned ticket returns after the command watchdog
+PASS stopped backend refuses submission
+PASS shutdown interrupts a command wait
+PASS shutdown leaves ticket teardown to the command
+PASS shutdown spares a command that completes
+PASS dispatch profiling covers every command
+PASS prepared pipelines compile ahead
+PASS function constants specialize pipelines
+PASS pipelines created together
+PASS buffers stay resident keep_alive_seconds=1 lapsed_after_seconds=1.04235
+PASS infinite keep-alive holds residency
+PASS released memory
+PASS reserved memory
+PASS wrapped memory
+PASS shared event notifies
+PASS event steps
+PASS 100 event pairs run in order
+PASS malformed event steps are refused
+PASS a failed command buffer still delivers its signal
+PASS a fresh backend's first command runs its awake host step
+  50 host steps of a plain command: 320.306 us each
+  pickup 33.2447 us, resume 150.757 us per step
+  50 host steps of a awake command: 262.599 us each
+  pickup 31.1713 us, resume 137.653 us per step
+PASS host steps run in order between a command's work
+PASS awake host steps run as plain ones without a spin that sees its release
+PASS a spin check whose spins all ended before their release decides nothing
+PASS pipelines created while serving are counted
+PASS a spin check's spins outlast their release
+PASS a command's early buffers run while the rest encodes
+PASS a command in two parts runs its first while its second is built
+PASS an unbuilt second part leaves the command its first part alone
+PASS an encoding failure keeps the submission only after a commit
+PASS a throwing host step fails its command
+PASS a failed command runs no later host step
+PASS a host step's then runs once the work after it went
+PASS a host step's beside dispatches run while its work runs
+PASS beside dispatches use no line of what their host step's work writes
+PASS a failed buffer of beside dispatches skips the later host steps
+PASS a host step after a long wait runs (pickup 148.666 us)
+PASS a held GPU completion callback keeps retirement pending past the ticket
+PASS a host step's then parked past GPU completion keeps retirement pending
+PASS a parked host-step timing report keeps its command's callback owed
+PASS an abandoned command keeps its callback owed until it came back
+PASS a failed command's host-step closures retire truthfully
+PASS resource-domain lease gates every mutating backend operation
+PASS the watchdog follows a command's host steps
+PASS a host step may outlast Metal's wait limit
+PASS a blocked host-step runner stops (7.44058 ms)
+PASS allocation does not request residency allocations=20 requests=0
+PASS residency races the heartbeat rounds=24 lapses=8
+PASS residency ends without blits
+PASS residency returns removed buffers
+PASS buffers reached through tables rounds=60 regrown=12 lapsed_round=1
+PASS address tables
+PASS tables bring what they reach
+PASS encoders declare each use once
+PASS MetalBackend device="Apple M4 Pro" apple_gpu_family=9 gpu_core_count=20 macos=26.7.0 recommended_working_set=40200896512 last_wall_seconds=0.000926667
+  50 host steps of a plain command: 395.093 us each
+  pickup 43.3129 us, resume 198.888 us per step
+  50 host steps of a awake command: 431.483 us each
+  pickup 39.783 us, resume 211.405 us per step
+PASS host steps run in order between a command's work
+PASS a fresh backend's first command runs its awake host step
+PASS a host step after a long wait runs (pickup 79.2913 us)
+PASS a blocked host-step runner stops (9.14408 ms)
+FAIL: the work after an awake host step beside long work resumed as late as 0.056611 s

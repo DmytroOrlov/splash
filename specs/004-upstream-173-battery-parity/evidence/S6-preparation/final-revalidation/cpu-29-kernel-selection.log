@@ -1,0 +1,5 @@
+PASS kernel selection: 5145 groups of 15 devices match the golden; with int8 activations off every plan is its plan in bf16 activations
+PASS kernel selection: the int8 expert passes take af4g64 experts under the routings they compile alone, Q8_0 ones under none
+PASS kernel selection: warmup's prefill chunks select every plan of 15 devices, int8 activations on and off
+PASS kernel selection: every decode step selects its class's last step's plans on 15 devices, int8 activations on and off
+PASS kernel selection: a rotated PQ2_0 unit's decode plans of 16 to 128 rows run int8 activations on Apple10 and Apple11 alone, within the decode arena's bound, on 15 devices

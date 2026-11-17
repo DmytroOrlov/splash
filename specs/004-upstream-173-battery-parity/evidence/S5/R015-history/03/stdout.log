@@ -1,0 +1,57 @@
+{
+  "exitCode": 1,
+  "attempts": [
+    {
+      "name": "swift-three-failures",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "app",
+        "--no-parallel",
+        "--filter",
+        "installerErrorsAreWordedByKind|theProgramsGetTheLoginShellsHuggingFaceSettings|theTitleFadesInAtItsPlaceAsItsChatOpens"
+      ],
+      "env": {},
+      "started": "2026-11-27T13:00:51.009994+00:00",
+      "ended": "2026-11-27T13:01:25.191941+00:00",
+      "exitCode": 1,
+      "log": "swift-three-failures.log",
+      "logSha256": "ae669f65bb72ed7a19c56ec8c17e7031853717b4663b3a6657952f241ddc6a3c",
+      "sourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+      "terminalSummaries": [
+        "\u2718 Test run with 3 tests in 3 suites failed after 16.651 seconds with 2 issues."
+      ],
+      "skippedLines": [],
+      "failureLines": [
+        "\u2718 Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:244:9: Expectation failed: settings == [\"HF_HUB_CACHE\": \"/Volumes/Models/hub\", \"HUGGINGFACE_HUB_VERBOSITY\": \"info\",",
+        "\u2718 Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:248:9: Expectation failed: runtime.environment[\"HF_HUB_CACHE\"] == \"/Volumes/Models/hub\" && runtime.environment[\"OTHER\"] == nil",
+        "\u2718 Test theProgramsGetTheLoginShellsHuggingFaceSettings() failed after 5.982 seconds with 2 issues.",
+        "\u2718 Suite DrawerTests failed after 5.982 seconds with 2 issues.",
+        "\u2718 Test run with 3 tests in 3 suites failed after 16.651 seconds with 2 issues."
+      ],
+      "requiredTestsPassed": {
+        "installerErrorsAreWordedByKind": true,
+        "theProgramsGetTheLoginShellsHuggingFaceSettings": false,
+        "theTitleFadesInAtItsPlaceAsItsChatOpens": true
+      }
+    }
+  ],
+  "applied": true,
+  "S5Accepted": false,
+  "taskMarkerChanges": [],
+  "sourceDelta": [
+    "app/Sources/Splash/Installer.swift",
+    "app/Tests/SplashTests/SplashTests.swift"
+  ],
+  "sourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "verifiedSourceCount": 950,
+  "verifiedArtifactCount": 24,
+  "optionalEnvironmentPresence": {
+    "SPLASH_RUNTIME": false,
+    "SPLASH_APP_MODELS": false,
+    "SPLASH_APP_SNAPSHOTS": false,
+    "SPLASH_APP_DOWNLOAD": false
+  },
+  "error": "Traceback (most recent call last):\n  File \"<stdin>\", line 406, in <module>\n  File \"<stdin>\", line 376, in verify_run\n  File \"<stdin>\", line 38, in require\nRuntimeError: swift-three-failures: nonzero exit\n"
+}

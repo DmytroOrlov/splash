@@ -1,0 +1,40 @@
+[
+  {
+    "name": "link-qwen-state-storage",
+    "argv": [
+      "/usr/bin/make",
+      "--no-print-directory",
+      "-f",
+      "Makefile",
+      "BUILD=build",
+      "MODEL=",
+      "MODEL_ROOT=",
+      "RELEASE_VERSION=1.7.3",
+      "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+      "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+      "-j4",
+      "build/engine-tests/qwen-state-storage"
+    ],
+    "cwd": "/private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-retained-prototype-moo4ds2u",
+    "timestamp": "2026-11-26T18:19:41.214548+00:00",
+    "artifactPath": "logs/link-qwen-state-storage.log",
+    "exitCode": 0,
+    "logSha256": "d3c83ca6379c64878cc9f849362d42634353915fc9e21a40c50375c1c8ab1dd2"
+  },
+  {
+    "name": "archive-members",
+    "argv": [
+      "xcrun",
+      "-sdk",
+      "macosx",
+      "ar",
+      "-t",
+      "build/engine/libsplash.a"
+    ],
+    "cwd": "/private/var/folders/yg/jt10cw_114z0fdrh_bmbzlsh0000gn/T/splash-S4a-retained-prototype-moo4ds2u",
+    "timestamp": "2026-11-26T18:20:13.914732+00:00",
+    "artifactPath": "logs/archive-members.log",
+    "exitCode": 0,
+    "logSha256": "727d18654d78a44453191ad41b5e9d92c2cf69a7c35e99d16fc6192779d8df23"
+  }
+]

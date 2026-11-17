@@ -1,0 +1,12 @@
+# Strategy B — scoped external delta Analyze
+
+Disposition: planning delta consistent with operator D01–D05; no new full Analyze command claimed. Existing G2 acceptance remains historical, and S1–S4a remain accepted. This is a source-grounded external assessment of the approved change only, not implementation authorization or execution proof.
+
+- 184 FR/NFR IDs and 17 SC IDs retained, with identical identity/order; 124 coverage rows retain identical requirement-ID groups including U/E/GOV/NFR; 102 task IDs and checkbox states unchanged. All T001–T061 task lines byte-for-byte preserved.
+- D01: FR-B05-02, FR-B15-04/05, S4 §3.3, current Research PR-04 disposition, T062/T065–T068/T070/T071/T092, Quickstart E/G and coverage agree: first-load private bounded upstream preparation only; exclusive scratch every pass, no external or surviving entries, no adopted user-backing writes, actual retirement, no extra handshake. SC-007 and populated warm no-replay/no-warmup remain unchanged.
+- D02: S4 §3.3, Research, Plan, Data Model and T067/T068 agree on resolved placement and accepted base calibration/ANE safety, explicit adaptive relearning; no warm scratch, no placement-mode drift, no stale record mutation.
+- D03: S5, FR-B03-04/FR-B19-02, Data Model, T076/T077/T079/T081/T084 agree on one validated backend view, replacement-child rebind and removal of only optional JSONL trace; native admission, v17, native status and Swift toggle remain intact.
+- D04/D05: GOV/coverage, S6, Quickstart, T089/T091/T092/T099–T101 preserve distinct assurance and actual evidence, frozen-source equivalence conditional, physical mechanisms and two cycles, explicit separate budget decision. Neither actual alias equivalence, installed models nor any budget allowance has yet been established.
+- No changes to historical Battery text, S1/S2/S3 contracts or requirements checklist. 950/950 current accepted source bytes verified at application; old planning/evidence records preserved and successor hashes recorded. Existing historical PR-04 wording and pre-authorization register are superseded only by the explicit current decision record and revised contract, not erased.
+
+Open owning authorization conditions, not planning contradictions: exact exception-safe cold runway and pre-Engine/partial ANE retirement; resolved load inputs and base-table/split installation; remaining link closure and exact run applicability. T062 is HOLD. No implementation agent may select these decisions. No new product exception, execution waiver or source change is authorized here.

@@ -1,0 +1,37 @@
+test_dialects_render_without_the_handler_or_the_engine (dev.tests.tools.test_architecture.ArchitectureTests.test_dialects_render_without_the_handler_or_the_engine) ... ok
+test_engine_includes_model_headers_from_the_interface (dev.tests.tools.test_architecture.ArchitectureTests.test_engine_includes_model_headers_from_the_interface) ... ok
+test_engine_policy_names_no_model_family (dev.tests.tools.test_architecture.ArchitectureTests.test_engine_policy_names_no_model_family) ... ok
+test_engine_policy_names_no_model_mechanism (dev.tests.tools.test_architecture.ArchitectureTests.test_engine_policy_names_no_model_mechanism) ... ok
+test_engine_size_stays_within_its_budget (dev.tests.tools.test_architecture.ArchitectureTests.test_engine_size_stays_within_its_budget) ... ok
+test_every_family_names_itself_with_a_family_word (dev.tests.tools.test_architecture.ArchitectureTests.test_every_family_names_itself_with_a_family_word) ... ok
+test_every_runtime_source_belongs_to_a_layer (dev.tests.tools.test_architecture.ArchitectureTests.test_every_runtime_source_belongs_to_a_layer) ... ok
+test_family_words_are_brands_and_what_a_concrete_model_goes_by (dev.tests.tools.test_architecture.ArchitectureTests.test_family_words_are_brands_and_what_a_concrete_model_goes_by) ... ok
+test_frontend_reaches_the_runtime_through_the_wire_protocol_alone (dev.tests.tools.test_architecture.ArchitectureTests.test_frontend_reaches_the_runtime_through_the_wire_protocol_alone) ... ok
+test_frozen_migration_source_note_is_hash_and_path_bound (dev.tests.tools.test_architecture.ArchitectureTests.test_frozen_migration_source_note_is_hash_and_path_bound) ... ok
+test_historical_and_template_paths_do_not_hide_current_broken_links (dev.tests.tools.test_architecture.ArchitectureTests.test_historical_and_template_paths_do_not_hide_current_broken_links) ... ok
+test_identifiers_split_into_words (dev.tests.tools.test_architecture.ArchitectureTests.test_identifiers_split_into_words) ... ok
+test_includes_are_read_where_the_compiler_finds_them (dev.tests.tools.test_architecture.ArchitectureTests.test_includes_are_read_where_the_compiler_finds_them) ... ok
+test_layer_exceptions_name_crossings_that_exist (dev.tests.tools.test_architecture.ArchitectureTests.test_layer_exceptions_name_crossings_that_exist) ... ok
+test_layers_depend_only_on_the_layers_below (dev.tests.tools.test_architecture.ArchitectureTests.test_layers_depend_only_on_the_layers_below) ... ok
+test_migration_document_references_are_resolved_not_ignored (dev.tests.tools.test_architecture.ArchitectureTests.test_migration_document_references_are_resolved_not_ignored) ... ok
+test_no_residency_set_is_attached_to_a_queue_or_command_buffer (dev.tests.tools.test_architecture.ArchitectureTests.test_no_residency_set_is_attached_to_a_queue_or_command_buffer) ... ok
+test_no_workflow_passes_a_hugging_face_token (dev.tests.tools.test_architecture.ArchitectureTests.test_no_workflow_passes_a_hugging_face_token) ... ok
+test_note_allowance_only_shrinks (dev.tests.tools.test_architecture.ArchitectureTests.test_note_allowance_only_shrinks) ... ok
+test_notes_outside_the_repository_are_reported (dev.tests.tools.test_architecture.ArchitectureTests.test_notes_outside_the_repository_are_reported) ... ok
+test_only_page_storage_writes_gpu_addresses (dev.tests.tools.test_architecture.ArchitectureTests.test_only_page_storage_writes_gpu_addresses) ... ok
+test_package_modules_import_their_siblings_relatively (dev.tests.tools.test_architecture.ArchitectureTests.test_package_modules_import_their_siblings_relatively) ... ok
+test_plan_orchestration_and_storage_geometry_remain_allowed (dev.tests.tools.test_architecture.ArchitectureTests.test_plan_orchestration_and_storage_geometry_remain_allowed) ... ok
+test_production_cannot_include_test_code (dev.tests.tools.test_architecture.ArchitectureTests.test_production_cannot_include_test_code) ... ok
+test_production_measures_time_the_mac_is_awake (dev.tests.tools.test_architecture.ArchitectureTests.test_production_measures_time_the_mac_is_awake) ... ok
+test_rules_name_paths_that_exist (dev.tests.tools.test_architecture.ArchitectureTests.test_rules_name_paths_that_exist) ... ok
+test_serving_entrypoint_is_not_a_shared_module (dev.tests.tools.test_architecture.ArchitectureTests.test_serving_entrypoint_is_not_a_shared_module) ... ok
+test_serving_modules_depend_on_lower_layers (dev.tests.tools.test_architecture.ArchitectureTests.test_serving_modules_depend_on_lower_layers) ... ok
+test_startup_and_status_name_no_concrete_model (dev.tests.tools.test_architecture.ArchitectureTests.test_startup_and_status_name_no_concrete_model) ... ok
+test_workspace_policy_belongs_to_operators (dev.tests.tools.test_architecture.ArchitectureTests.test_workspace_policy_belongs_to_operators) ... ok
+test_workspace_policy_names_exist_in_operators (dev.tests.tools.test_architecture.ArchitectureTests.test_workspace_policy_names_exist_in_operators) ... ok
+test_workspace_policy_reports_a_vanished_name (dev.tests.tools.test_architecture.ArchitectureTests.test_workspace_policy_reports_a_vanished_name) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.575s
+
+OK

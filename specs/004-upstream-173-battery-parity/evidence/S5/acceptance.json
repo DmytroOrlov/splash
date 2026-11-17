@@ -1,0 +1,23 @@
+{
+  "status": "ACCEPTED",
+  "review": "S5-CLOSE-HOLD-016",
+  "reviewProvenance": "operator-supplied verbatim independent verdict; no session export supplied",
+  "sourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "sourceCount": 950,
+  "finalGateApplicabilitySha256": "dc67fc0cc80f07a9f2974ba61636d1f7ce9a81b3ddc98c6f50da8b9979fde017",
+  "externalSourceReviewSha256": "d74b0f0863a354579773af789c8e8d775f47c59a89d0500c671c33d097fef363",
+  "closeHoldSha256": "794113b00771633ed71cd2905344655447923f3d5d4901f184c04015513c8997",
+  "closedFindings": [
+    "S5-R015-F01"
+  ],
+  "gateCount": 5,
+  "nativeArtifactCount": 24,
+  "conditionalSwiftSkipsApprovedForS5Only": 14,
+  "swiftKnownIssues": 1,
+  "D06": {
+    "owner": "S6/T092",
+    "reconstructed_history_cost=PASS": "OPEN",
+    "installed_ane_recovery=verified_split_adopted": "OPEN"
+  },
+  "G4G5Accepted": false
+}

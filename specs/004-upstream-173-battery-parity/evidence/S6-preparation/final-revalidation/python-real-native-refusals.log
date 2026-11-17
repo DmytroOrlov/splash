@@ -1,0 +1,8 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+test_the_engines_refusals_before_it_plans_reach_the_serve_record (dev.tests.server.test_server_main.ServerMainTests.test_the_engines_refusals_before_it_plans_reach_the_serve_record)
+The engine (build/splash, which make test-python builds) refuses a ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.641s
+
+OK

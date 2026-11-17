@@ -1,0 +1,526 @@
+[
+  {
+    "name": "engine-cache",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/KvPool.cpp",
+        "runtime/engine/KvCache.cpp",
+        "runtime/engine/StateCache.cpp",
+        "runtime/engine/Cache.cpp",
+        "runtime/engine/WriteBehind.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/model/SlotFile.cpp",
+        "dev/tests/engine/engine_cache_test.cpp",
+        "-o",
+        "build/engine-tests/engine-cache"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/engine-cache-compile.log",
+      "timestamp": "2026-11-26T14:34:44.110121+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/engine-cache"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/engine-cache-run.log",
+      "timestamp": "2026-11-26T14:34:44.776312+00:00"
+    },
+    "binarySha256": "2a49bdeff417143f0279cc6210bad590a1a40213d4f36757928f6a27e68b5bf3"
+  },
+  {
+    "name": "cache-property",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/KvPool.cpp",
+        "runtime/engine/KvCache.cpp",
+        "runtime/engine/StateCache.cpp",
+        "runtime/engine/Cache.cpp",
+        "runtime/engine/WriteBehind.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/model/SlotFile.cpp",
+        "dev/tests/engine/cache_property_test.cpp",
+        "-o",
+        "build/engine-tests/cache-property"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/cache-property-compile.log",
+      "timestamp": "2026-11-26T14:34:58.730917+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/cache-property"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/cache-property-run.log",
+      "timestamp": "2026-11-26T14:35:04.508100+00:00"
+    },
+    "binarySha256": "19378af843b1d62befb838a2a8fd085367e716d3206eabca7c0bcafd59d9719c"
+  },
+  {
+    "name": "kv-page-cache",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/KvPool.cpp",
+        "runtime/engine/KvCache.cpp",
+        "dev/tests/engine/kv_page_cache_test.cpp",
+        "-o",
+        "build/engine-tests/kv-page-cache"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/kv-page-cache-compile.log",
+      "timestamp": "2026-11-26T14:35:09.155335+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/kv-page-cache"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/kv-page-cache-run.log",
+      "timestamp": "2026-11-26T14:35:09.648772+00:00"
+    },
+    "binarySha256": "0952b8b25742e6730fecf89a7d24d745a2bf340871f50476eef447d7e7dd2ad9"
+  },
+  {
+    "name": "kv-page-tier-host",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/ops/KvSlotFormat.cpp",
+        "runtime/model/SlotFile.cpp",
+        "runtime/model/SsdReaders.cpp",
+        "runtime/model/KvCopyRead.cpp",
+        "dev/tests/engine/kv_page_tier_host_test.cpp",
+        "-o",
+        "build/engine-tests/kv-page-tier-host"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/kv-page-tier-host-compile.log",
+      "timestamp": "2026-11-26T14:35:14.741541+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/kv-page-tier-host"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/kv-page-tier-host-run.log",
+      "timestamp": "2026-11-26T14:35:16.119598+00:00"
+    },
+    "binarySha256": "a8b858a8a0d64336cbd158a35a06fbccc1601218fc8d090026ced61665cd6fc1"
+  },
+  {
+    "name": "engine",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/Scheduler.cpp",
+        "runtime/model/DraftContextPlan.cpp",
+        "runtime/engine/KvPool.cpp",
+        "runtime/engine/KvCache.cpp",
+        "runtime/engine/StateCache.cpp",
+        "runtime/engine/Cache.cpp",
+        "runtime/engine/WriteBehind.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "runtime/engine/Engine.cpp",
+        "runtime/engine/EngineMemory.cpp",
+        "runtime/engine/PassCommand.cpp",
+        "runtime/engine/WeightResidency.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/model/SlotFile.cpp",
+        "dev/tests/engine/engine_requests_test.cpp",
+        "dev/tests/engine/engine_checkpoints_test.cpp",
+        "dev/tests/engine/engine_commands_test.cpp",
+        "dev/tests/engine/engine_memory_test.cpp",
+        "dev/tests/engine/engine_spill_test.cpp",
+        "dev/tests/engine/engine_disk_test.cpp",
+        "dev/tests/engine/engine_memory_rules_test.cpp",
+        "dev/tests/engine/engine_release_property_test.cpp",
+        "dev/tests/engine/TimingProfile.cpp",
+        "dev/tests/engine/engine_test_main.cpp",
+        "-o",
+        "build/engine-tests/engine"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/engine-compile.log",
+      "timestamp": "2026-11-26T14:36:28.761088+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/engine"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/engine-run.log",
+      "timestamp": "2026-11-26T14:36:33.649411+00:00"
+    },
+    "binarySha256": "2640c1a12c328dcc7f305d8c9c53f3b35855071727874ade5c9046263e3c1efd"
+  },
+  {
+    "name": "memory-governor",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/metal/DeviceCapabilities.cpp",
+        "runtime/engine/MemoryPlan.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "dev/tests/engine/memory_governor_test.cpp",
+        "-o",
+        "build/engine-tests/memory-governor"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/memory-governor-compile.log",
+      "timestamp": "2026-11-26T14:36:40.391086+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/memory-governor"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/memory-governor-run.log",
+      "timestamp": "2026-11-26T14:36:40.738169+00:00"
+    },
+    "binarySha256": "a3a95a80e197c18a89080cfa893bda88cec3d940ad9a629eeeb4c4b71b2bd76b"
+  },
+  {
+    "name": "memory-ledger",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/metal/DeviceCapabilities.cpp",
+        "runtime/engine/MemoryPlan.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "dev/tests/engine/memory_ledger_test.cpp",
+        "-o",
+        "build/engine-tests/memory-ledger"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/memory-ledger-compile.log",
+      "timestamp": "2026-11-26T14:36:48.845257+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/memory-ledger"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/memory-ledger-run.log",
+      "timestamp": "2026-11-26T14:36:49.249861+00:00"
+    },
+    "binarySha256": "5d93bf73993ec044c6614fef7696966d65bc1e760886182382eb4dc39c6b570c"
+  },
+  {
+    "name": "weight-residency",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/WeightResidency.cpp",
+        "dev/tests/engine/weight_residency_test.cpp",
+        "-o",
+        "build/engine-tests/weight-residency"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/weight-residency-compile.log",
+      "timestamp": "2026-11-26T14:36:51.334233+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/weight-residency"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/weight-residency-run.log",
+      "timestamp": "2026-11-26T14:36:51.696027+00:00"
+    },
+    "binarySha256": "676babda762826f19e69214ea51078b226f9ab6adf746eecce0ff22326ae58a5"
+  },
+  {
+    "name": "writer-authority",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "dev/tests/engine/writer_authority_test.cpp",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "IOKit",
+        "-framework",
+        "IOSurface",
+        "-o",
+        "build/engine-tests/writer-authority"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/writer-authority-compile.log",
+      "timestamp": "2026-11-26T14:36:53.359978+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/writer-authority"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/writer-authority-run.log",
+      "timestamp": "2026-11-26T14:36:53.697954+00:00"
+    },
+    "binarySha256": "ce597f30dd4bd21b8dde2361d73d82fd5f3831b423c6c179bf121c3e5a2e600d"
+  },
+  {
+    "name": "domain-governor-scope",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/metal/DeviceCapabilities.cpp",
+        "runtime/engine/MemoryPlan.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "dev/tests/engine/resource_domain_governor_scope_test.cpp",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "IOKit",
+        "-framework",
+        "IOSurface",
+        "-o",
+        "build/engine-tests/domain-governor-scope"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/domain-governor-scope-compile.log",
+      "timestamp": "2026-11-26T14:36:59.746662+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/domain-governor-scope"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/domain-governor-scope-run.log",
+      "timestamp": "2026-11-26T14:37:00.075355+00:00"
+    },
+    "binarySha256": "f2d6a6d8dcbb899f6fea797aecf79bb082fe93168a80a0a1ffac04d3adb26357"
+  },
+  {
+    "name": "memory-snapshot-publication",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/metal/DeviceCapabilities.cpp",
+        "runtime/engine/MemoryPlan.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "dev/tests/engine/memory_snapshot_publication_test.cpp",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "IOKit",
+        "-framework",
+        "IOSurface",
+        "-o",
+        "build/engine-tests/memory-snapshot-publication"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/memory-snapshot-publication-compile.log",
+      "timestamp": "2026-11-26T14:37:06.158225+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/memory-snapshot-publication"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/memory-snapshot-publication-run.log",
+      "timestamp": "2026-11-26T14:37:06.544036+00:00"
+    },
+    "binarySha256": "f853e677fc9e9c2687e2d9d322a079bb414a4524865d361560bb24a9208757d9"
+  },
+  {
+    "name": "engine-writer",
+    "compile": {
+      "command": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "clang++",
+        "-std=c++20",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iruntime",
+        "-Idev",
+        "-mmacosx-version-min=26.4",
+        "runtime/engine/Scheduler.cpp",
+        "runtime/model/DraftContextPlan.cpp",
+        "runtime/engine/KvPool.cpp",
+        "runtime/engine/KvCache.cpp",
+        "runtime/engine/StateCache.cpp",
+        "runtime/engine/Cache.cpp",
+        "runtime/engine/WriteBehind.cpp",
+        "runtime/engine/ResourceDomainLease.cpp",
+        "runtime/engine/Engine.cpp",
+        "runtime/engine/EngineMemory.cpp",
+        "runtime/engine/PassCommand.cpp",
+        "runtime/engine/WeightResidency.cpp",
+        "runtime/engine/MemoryGovernor.cpp",
+        "runtime/engine/MemoryLedger.cpp",
+        "runtime/model/SlotFile.cpp",
+        "dev/tests/engine/TimingProfile.cpp",
+        "dev/tests/engine/engine_writer_test.cpp",
+        "-framework",
+        "Foundation",
+        "-framework",
+        "Metal",
+        "-framework",
+        "IOKit",
+        "-framework",
+        "IOSurface",
+        "-o",
+        "build/engine-tests/engine-writer"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/engine-writer-compile.log",
+      "timestamp": "2026-11-26T14:37:30.976848+00:00"
+    },
+    "run": {
+      "command": [
+        "build/engine-tests/engine-writer"
+      ],
+      "exitCode": 0,
+      "log": "specs/004-upstream-173-battery-parity/evidence/S2/logs/engine-writer-run.log",
+      "timestamp": "2026-11-26T14:37:31.354458+00:00"
+    },
+    "binarySha256": "921ee3b3c4355511c8bcb36b5c4f8d8b50027a3f7449d7833af2cace6705c5de"
+  }
+]

@@ -24,6 +24,7 @@
 
 using namespace splash;
 using namespace splash::engine;
+using splash::test::constrainedRequest;
 using splash::test::Events;
 using splash::test::Executor;
 using splash::test::guardReleases;
@@ -127,11 +128,12 @@ void testImagePromptsRunPrefillGroups() {
     test::TestKvStorage storage(512, 4096, 4);
     KvPool pool(storage, 0);
     engine::Cache cache(pool, nullptr, nullptr);
+    test::RetainedPersistence persistence_cache{cache};
     Executor model;
     model.groupRows = 4 * model::ExecutionLimits::prefillTokenBudget;
     model.streamedExperts = true;
     Events events;
-    engine::Engine engine(test::engineConfig(), cache, model, events);
+    engine::Engine engine(test::engineConfig(), cache, persistence_cache, model, events);
     guardReleases(storage, engine);
     model.time(test::passingTarget());
     auto value = request(1, std::vector<uint32_t>(8193, 7));
@@ -154,10 +156,11 @@ void testTicketAdvancesOnTheEngineWakes() {
   test::TestKvStorage storage(64, 4096, 4);
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   model.stagePrefillUntil = std::make_shared<std::atomic<bool>>(false);
   Events events;
-  engine::Engine engine(test::engineConfig(), cache, model, events);
+  engine::Engine engine(test::engineConfig(), cache, persistence_cache, model, events);
   guardReleases(storage, engine);
   engine.submit(request(1, std::vector<uint32_t>(100, 7)));
   double now = 1;
@@ -180,6 +183,7 @@ void testPrefillPassesInterleaveDecodeAndEndAtACancel() {
     test::TestKvStorage storage(512, 4096, 4);
     KvPool pool(storage, 0);
     engine::Cache cache(pool, nullptr, nullptr);
+    test::RetainedPersistence persistence_cache{cache};
     Executor model;
     model.groupRows = 4 * model::ExecutionLimits::prefillTokenBudget;
     model.streamedExperts = true;
@@ -199,7 +203,7 @@ void testPrefillPassesInterleaveDecodeAndEndAtACancel() {
                                            : test::CommandTimes{500.0, 300.0};
     };
     Events events;
-    engine::Engine engine(test::engineConfig({.decodeShare = 0.5}), cache, model, events);
+    engine::Engine engine(test::engineConfig({.decodeShare = 0.5}), cache, persistence_cache, model, events);
     guardReleases(storage, engine);
     model.time(test::passingTarget());
     EngineRequest decoding = request(1, std::vector<uint32_t>(100, 3));
@@ -216,6 +220,10 @@ void testPrefillPassesInterleaveDecodeAndEndAtACancel() {
     if (cancel) {
       tickUntil(engine, now, [&] { return passes() == 3 && !engine.commandInFlight(); },
                 "the long prompt did not run three passes");
+      const auto passDrain = engine.requestDrain();
+      require(!passDrain.drained() && passDrain.commands == 0 && passDrain.tickets == 1 &&
+                  passDrain.resident == 2,
+              "saved pass state did not independently hold the request drain between passes");
       engine.cancel(2);
       require(engine.snapshot().cancelled == 1, "a cancel between passes did not end the request at once");
       const size_t ran = commands.size();
@@ -246,6 +254,8 @@ void testPrefillPassesInterleaveDecodeAndEndAtACancel() {
     engine.cancel(1);
     if (!cancel) engine.cancel(2);
     runUntilIdle(engine);
+    tickUntil(engine, now, [&] { return engine.requestDrained(); },
+              "retired pass ownership still prevented the request drain");
   }
 }
 
@@ -264,7 +274,7 @@ struct PassingEngine {
     std::vector<size_t> captures;
   };
   explicit PassingEngine(bool governed = false)
-      : engine(governed ? host.connect({.decodeShare = 0.5}) : test::engineConfig({.decodeShare = 0.5}), cache,
+      : engine(governed ? host.connect({.decodeShare = 0.5}) : test::engineConfig({.decodeShare = 0.5}), cache, persistence_cache,
                model, events) {
     model.decodeFinishes = false;
     model.commandTimes = [this](const BatchPlan &plan, std::span<const ModelBatchItem> items) {
@@ -306,6 +316,7 @@ struct PassingEngine {
   test::TestKvStorage storage{512, 4096, 4};
   KvPool pool{storage, 0};
   engine::Cache cache{pool, nullptr, nullptr};
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   // What a command may hold, which the engine takes as it is built.
   bool shaped = (test::commandShape(4 * model::ExecutionLimits::prefillTokenBudget, 6, true)(model), true);
@@ -580,6 +591,7 @@ void testLaterPassesFollowEveryLanesMovedPages() {
   test::TestKvStorage storage(16, 4096, 4);
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   model.kv = &storage;
   model.groupRows = 4 * model::ExecutionLimits::prefillTokenBudget;
@@ -599,7 +611,7 @@ void testLaterPassesFollowEveryLanesMovedPages() {
   };
   Events events;
   const EngineConfig config = test::engineConfig();
-  engine::Engine engine(config, cache, model, events);
+  engine::Engine engine(config, cache, persistence_cache, model, events);
   guardReleases(storage, engine);
   model.time(test::passingTarget());
   double now = 1;
@@ -1046,6 +1058,7 @@ void testALaneJoinsWithTheRowsThatSpareItACommand() {
   test::TestKvStorage storage(512, 4096, 4);
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   // Each prefill command's rows, by lane in submission order.
   std::vector<std::vector<uint32_t>> commands;
@@ -1059,7 +1072,7 @@ void testALaneJoinsWithTheRowsThatSpareItACommand() {
     return test::CommandTimes{};
   };
   Events events;
-  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, model, events);
+  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, model, events);
   guardReleases(storage, engine);
   engine.submit(request(1, std::vector<uint32_t>(2060, 7)));
   engine.submit(request(2, std::vector<uint32_t>(30, 8)));
@@ -1095,13 +1108,14 @@ void testACaptureCutReplansWithARowCap() {
   test::TestKvStorage storage(512, 4096, 4);
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   test::commandShape(4 * model::ExecutionLimits::prefillTokenBudget, 1, true)(model);
   RanRows commands;
   recordPrefills(model, commands);
   model.denyReservationAt = engine::kPrefillCheckpointTokens;
   Events events;
-  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, model, events);
+  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, model, events);
   guardReleases(storage, engine);
   model.time(test::passingTarget());
   engine.submit(request(1, std::vector<uint32_t>(7000, 7)));
@@ -1123,13 +1137,14 @@ void testARowCapEndsWithItsTick() {
   test::TestKvStorage storage(2048, 4096, 4);
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   test::commandShape(4 * model::ExecutionLimits::prefillTokenBudget, 1, true)(model);
   RanRows commands;
   recordPrefills(model, commands);
   model.denyReservationAt = engine::kPrefillCheckpointTokens;
   Events events;
-  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, model, events);
+  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, model, events);
   guardReleases(storage, engine);
   model.time(test::kM6FlashNextQ2);
   engine.submit(request(1, std::vector<uint32_t>(18'096, 7)));
@@ -1154,11 +1169,12 @@ void testAPartialAdmissionReplansWithoutTheDeniedLane() {
   storage.budgetPages = 52;
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor model;
   RanRows commands;
   recordPrefills(model, commands);
   Events events;
-  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, model, events);
+  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, model, events);
   guardReleases(storage, engine);
   engine.submit(request(1, std::vector<uint32_t>(300, 7)));
   engine.submit(request(2, std::vector<uint32_t>(1500, 8)));
@@ -1186,11 +1202,12 @@ void testReplansPerTickAreBounded() {
     test::TestKvStorage storage(2048, 4096, 4);
     KvPool pool(storage, 0);
     engine::Cache cache(pool, nullptr, nullptr);
+    test::RetainedPersistence persistence_cache{cache};
     Executor model;
     test::commandShape(groupRows, 1, true)(model);
     model.reservationRoom = [&] { return random() % 3 != 0; };
     Events events;
-    engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, model, events);
+    engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, model, events);
     guardReleases(storage, engine);
     model.time(test::passingTarget());
     for (uint64_t id = 1; id <= prompts.size(); ++id)
@@ -1237,10 +1254,11 @@ void testAPreemptingStartWaitsUntilItLeads() {
     test::TestKvStorage storage(1024, 4096, 4);
     KvPool pool(storage, 0);
     engine::Cache cache(pool, nullptr, nullptr);
+    test::RetainedPersistence persistence_cache{cache};
     Executor executor;
     executor.decodeFinishes = false;
     Events events;
-    engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, executor, events);
+    engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, executor, events);
     guardReleases(storage, engine);
     const auto submit = [&](uint64_t id, uint32_t tokens, RequestPriority priority, uint32_t output) {
       EngineRequest value = request(id, std::vector<uint32_t>(tokens, static_cast<uint32_t>(id)));
@@ -1292,10 +1310,11 @@ void testPreemptingStartsAreJudgedTogether() {
   test::TestKvStorage storage(1024, 4096, 4);
   KvPool pool(storage, 0);
   engine::Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence_cache{cache};
   Executor executor;
   executor.decodeFinishes = false;
   Events events;
-  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, executor, events);
+  engine::Engine engine(test::engineConfig({.maxContext = 102400}), cache, persistence_cache, executor, events);
   guardReleases(storage, engine);
   const auto submit = [&](uint64_t id, uint32_t tokens, RequestPriority priority, uint32_t output) {
     EngineRequest value = request(id, std::vector<uint32_t>(tokens, static_cast<uint32_t>(id)));
@@ -1351,10 +1370,431 @@ void testSpillPromptsTriedTogetherPrefillApart() {
           "two Spill prompts tried together prefilled together, the later one behind");
 }
 
+void testRequestDrainRefusesHeldRequestsAndAParkedTicket() {
+  test::TestKvStorage storage(64, 4096, 4);
+  KvPool pool(storage, 0);
+  engine::Cache resources(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence(resources);
+  Executor executor(1);
+  Events events;
+  engine::Engine engine(test::engineConfig(), resources, persistence, executor, events);
+  guardReleases(storage, engine);
+  double now = 1;
+  require(engine.requestDrained() && engine.idle(), "a fresh engine does not drain");
+
+  const auto parked = executor.holdCommands();
+  engine.submit(request(1, std::vector<uint32_t>(65, 1)));
+  require(engine.tick(now++) && engine.commandInFlight(), "the fixture's command did not park");
+  engine.submit(request(2, std::vector<uint32_t>(65, 2)));
+  static_cast<void>(engine.tick(now++));
+  {
+    const auto drain = engine.requestDrain();
+    require(!drain.drained() && !engine.requestDrained(),
+            "a parked command with a queued peer drained");
+    require(drain.commands == 1 && drain.tickets == 1,
+            "the parked command did not refuse as both a command and an unretired ticket");
+    require(drain.resident == 1, "the lane that command holds did not refuse the drain");
+    require(drain.queued == 1, "the request that could not take a lane did not refuse the drain");
+    require(drain.records == 0 && drain.masks == 0 && drain.restores == 0 && drain.ends == 0,
+            "categories nothing in this fixture owns reported work");
+  }
+
+  *parked = true;              // the parked ticket retires
+  executor.holdPrefillUntil = {};  // later commands run at once
+  tickUntil(engine, now, [&] { return engine.requestDrained(); },
+            "the drain never accepted the retired requests and command");
+  require(engine.idle() && engine.requestDrained(),
+          "the drain accepted while request-side ownership remained");
+}
+
+void testRequestDrainRefusesAnUnansweredMaskWait() {
+  test::TestKvStorage storage(8, 4096, 4);
+  KvPool pool(storage, 0);
+  engine::Cache resources(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence(resources);
+  Executor executor(1);
+  Events events;
+  engine::Engine engine(test::engineConfig(), resources, persistence, executor, events);
+  guardReleases(storage, engine);
+  engine.submit(constrainedRequest(203, 100'000.0));
+  require(engine.tick(1) && engine.tick(2), "the request did not reach its initial mask");
+  {
+    const auto drain = engine.requestDrain();
+    require(!drain.drained(), "an unanswered mask drained");
+    require(drain.masks == 1 && drain.resident == 1,
+            "the mask wait and the lane holding it were not both counted");
+    require(drain.commands == 0 && drain.tickets == 0,
+            "a mask wait was reported as a command the engine does not have");
+  }
+  const std::array<uint32_t, 1> initialMask{1};
+  engine.provideMask(203, initialMask, {});
+  require(engine.tick(3) && engine.tick(4) && engine.tick(5) && engine.tick(6),
+          "the request did not launch its overlapped verification");
+  {
+    const auto drain = engine.requestDrain();
+    require(drain.masks == 1 && drain.commands == 1 && drain.tickets == 1 && drain.resident == 1,
+            "the verify mask inside its command did not refuse on all three owners");
+  }
+  const std::array<uint32_t, 8> verifyMask{1, 2, 3, 4, 5, 6, 7, 8};
+  engine.provideMask(203, verifyMask, {});
+  double now = 7;
+  tickUntil(engine, now, [&] { return engine.requestDrained(); },
+            "the drain never accepted the answered mask and its retired command");
+  require(events.completedCount == 1 && events.maskRequests.size() == 2,
+          "the drain accepted without the constrained request finishing its masks");
+}
+
+void testDeferredWriterMasksKeepTheirWaitAndBothVectors() {
+  for (int mode : {0, 1, 2, 3, 4}) {
+    test::TestKvStorage storage(8, 4096, 4);
+    KvPool pool(storage, 0);
+    Cache cache(pool, nullptr, nullptr);
+    test::RetainedPersistence persistence(cache);
+    Executor executor(1);
+    Events events;
+    test::ControlledWriterInterval writer;
+
+    auto config = test::engineConfig();
+    config.weights = WeightResidencyConfig{
+        .weights = &writer,
+        .admit = test::admitAll,
+    };
+
+    Engine engine(config, cache, persistence, executor, events);
+    guardReleases(storage, engine);
+
+    using Seen = std::tuple<
+        uint64_t,
+        std::vector<uint32_t>,
+        std::vector<uint32_t>>;
+
+    std::vector<Seen> seen;
+
+    executor.maskObserver =
+        [&](uint64_t id,
+            std::span<const uint32_t> words,
+            std::span<const uint32_t> forced) {
+          seen.emplace_back(
+              id,
+              std::vector<uint32_t>(words.begin(), words.end()),
+              std::vector<uint32_t>(forced.begin(), forced.end()));
+        };
+
+    engine.submit(constrainedRequest(
+        203, mode == 2 ? 100.0 : 100000.0));
+
+    require(engine.tick(1) && engine.tick(2),
+            "initial mask wait must be reached");
+    require(events.maskRequests.size() == 1,
+            "one initial mask request");
+
+    std::vector<uint32_t> initial{1};
+    std::vector<uint32_t> initialForced{0, 40};
+
+    if (mode == 0 || mode == 4) {
+      engine.provideMask(203, initial, initialForced);
+
+      require(engine.tick(3) && engine.tick(4) &&
+                  engine.tick(5) && engine.tick(6),
+              "active batch mask wait must be reached");
+
+      require(executor.overlap &&
+                  executor.overlap->emitted &&
+                  !executor.overlap->provided,
+              "the active batch owns an unanswered wait");
+    }
+
+    seen.clear();
+
+    std::vector<uint32_t> words =
+        (mode == 0 || mode == 4)
+            ? std::vector<uint32_t>{1, 2, 3, 4, 5, 6, 7, 8}
+            : initial;
+
+    std::vector<uint32_t> forced{0, 40, 1, 41};
+
+    const Seen expected{203, words, forced};
+
+    writer.active = true;
+
+    engine.provideMask(203, words, forced);
+    engine.provideMask(203, initial, initialForced);
+
+    words.assign(1, 0);
+    forced.clear();
+
+    require(seen.empty(),
+            "no model mask delivery under writer ownership");
+
+    if (mode == 3 || mode == 4)
+      engine.cancel(203);
+
+    writer.active = false;
+
+    double now =
+        mode == 1 ? 5002 :
+        mode == 2 ? 100 : 7;
+
+    (void)engine.tick(now++);
+
+    if (mode == 0) {
+      require(seen == std::vector<Seen>{expected},
+              "one live wait receives both original owning vectors");
+
+      tickUntil(
+          engine, now,
+          [&] { return engine.requestDrained(); },
+          "deferred active-batch request must drain");
+
+      require(events.completedCount == 1 &&
+                  events.failedCount == 0,
+              "exactly one successful terminal outcome");
+    } else {
+      tickUntil(
+          engine, now,
+          [&] { return engine.requestDrained(); },
+          "expired or cancelled request must drain");
+
+      require(seen.empty() &&
+                  events.completedCount + events.failedCount == 1,
+              "no stale delivery and exactly one terminal outcome");
+
+      if (mode == 1 || mode == 2) {
+        require(
+            events.failures == std::vector<std::string>{
+                mode == 1 ? "mask_timeout" : "deadline_exceeded"},
+            "the original expiration classification is preserved");
+      } else {
+        require(events.reasons.at(203) ==
+                    EngineFinishReason::Cancelled,
+                "cancelled request remains cancelled");
+      }
+    }
+  }
+}
+
+void testDeferredWriterMaskCannotSatisfyASupersededWait() {
+  using splash::engine::detail::deferredMaskReplayEligible;
+  // Isolate the identity check: the newer wait is live, unanswered and
+  // unexpired. Only its sequence differs from the queued response's.
+  require(deferredMaskReplayEligible(false, false, 2.0, 11, 11, 10000, 7, 5000),
+          "the current live wait was refused");
+  require(!deferredMaskReplayEligible(false, false, 2.0, 11, 10, 10000, 7, 5000),
+          "a response for a superseded wait was eligible for replay");
+  require(!deferredMaskReplayEligible(false, false, std::nullopt, 11, 11, 10000, 7, 5000),
+          "a consumed wait was eligible for replay");
+  test::TestKvStorage storage(8, 4096, 4);
+  KvPool pool(storage, 0);
+  Cache cache(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence(cache);
+  Executor executor(1);
+  executor.decodeFinishes = false;
+  Events events;
+  test::ControlledWriterInterval writer;
+
+  auto config = test::engineConfig();
+  config.weights = WeightResidencyConfig{
+      .weights = &writer,
+      .admit = test::admitAll,
+  };
+
+  Engine engine(config, cache, persistence, executor, events);
+  guardReleases(storage, engine);
+
+  using Seen = std::tuple<
+      uint64_t,
+      std::vector<uint32_t>,
+      std::vector<uint32_t>>;
+
+  std::vector<Seen> seen;
+
+  executor.maskObserver =
+      [&](uint64_t id,
+          std::span<const uint32_t> words,
+          std::span<const uint32_t> forced) {
+        seen.emplace_back(
+            id,
+            std::vector<uint32_t>(words.begin(), words.end()),
+            std::vector<uint32_t>(forced.begin(), forced.end()));
+      };
+
+  engine.submit(constrainedRequest(203, 100000.0));
+
+  require(engine.tick(1) && engine.tick(2),
+          "initial mask wait must be reached");
+  require(events.maskRequests.size() == 1,
+          "one initial mask request");
+
+  const std::vector<uint32_t> initial{1};
+  const std::vector<uint32_t> initialForced{0, 40};
+  engine.provideMask(203, initial, initialForced);
+
+  require(engine.tick(3) && engine.tick(4) &&
+              engine.tick(5) && engine.tick(6),
+          "active batch mask wait must be reached");
+  require(events.maskRequests.size() == 2 &&
+              executor.overlap && executor.overlap->emitted &&
+              !executor.overlap->provided,
+          "the active batch owns an unanswered wait");
+
+  writer.active = true;
+
+  const std::vector<uint32_t> queued{7, 7, 7, 7, 7, 7, 7, 7};
+  const std::vector<uint32_t> queuedForced{9, 9};
+  engine.provideMask(203, queued, queuedForced);
+
+  writer.active = false;
+
+  seen.clear();
+
+  // The old wait is consumed through the ordinary valid path while the
+  // deferred response is still queued: it alone reaches the model.
+  const std::vector<uint32_t> oldWords{1, 2, 3, 4, 5, 6, 7, 8};
+  const std::vector<uint32_t> oldForced{0, 40, 1, 41};
+  const Seen oldExpected{203, oldWords, oldForced};
+  engine.provideMask(203, oldWords, oldForced);
+  require(seen == std::vector<Seen>{oldExpected},
+          "consuming the old wait did not deliver its actual response");
+
+  double now = 7;
+  tickUntil(engine, now,
+            [&] { return events.maskRequests.size() == 3; },
+            "a genuinely newer mask wait must be reached");
+  require(seen == std::vector<Seen>{oldExpected},
+          "the queued response for the consumed wait satisfied a newer wait");
+  require(executor.overlap && executor.overlap->emitted &&
+              !executor.overlap->provided,
+          "the newer wait did not remain outstanding");
+
+  const std::vector<uint32_t> newWords{2, 3, 4, 5, 6, 7, 8, 9};
+  const std::vector<uint32_t> newForced{1, 2};
+  const Seen newExpected{203, newWords, newForced};
+  engine.provideMask(203, newWords, newForced);
+
+  tickUntil(engine, now,
+            [&] { return engine.requestDrained(); },
+            "the superseded-wait request must drain");
+  require(seen == std::vector<Seen>{oldExpected, newExpected},
+          "the newer wait did not receive exactly its own response");
+  require(events.completedCount == 1 && events.failedCount == 0,
+          "the superseded-wait request did not end exactly once");
+}
+
+void testDeferredWriterMasksReplayInArrivalOrder() {
+  for (int mode : {0, 1, 2}) {
+    const bool cancelFirst = mode == 2;
+    test::TestKvStorage storage(32, 4096, 4);
+    KvPool pool(storage, 0);
+    Cache cache(pool, nullptr, nullptr);
+    test::RetainedPersistence persistence(cache);
+    Executor executor(2);
+    Events events;
+    test::ControlledWriterInterval writer;
+    auto config = test::engineConfig();
+    config.weights = WeightResidencyConfig{
+        .weights = &writer,
+        .admit = test::admitAll,
+    };
+    Engine engine(config, cache, persistence, executor, events);
+    guardReleases(storage, engine);
+    using Seen = std::tuple<uint64_t, std::vector<uint32_t>,
+                            std::vector<uint32_t>>;
+    std::vector<Seen> seen;
+    executor.maskObserver = [&](uint64_t id, std::span<const uint32_t> words,
+                               std::span<const uint32_t> forced) {
+      seen.emplace_back(id, std::vector<uint32_t>(words.begin(), words.end()),
+                        std::vector<uint32_t>(forced.begin(), forced.end()));
+    };
+    engine.submit(constrainedRequest(201, 100000));
+    auto second = constrainedRequest(202, 100000);
+    second.prompt = {2};
+    engine.submit(std::move(second));
+    double now = 1;
+    tickUntil(engine, now, [&] { return events.maskRequests.size() == 2; },
+              "both initial mask waits must be outstanding");
+    require(engine.requestDrain().masks == 2 && !engine.commandInFlight(),
+            "two independently live initial waits are required");
+    require(events.maskRequests[0].first != events.maskRequests[1].first &&
+                events.maskRequests[0].second.empty() &&
+                events.maskRequests[1].second.empty(),
+            "the waits must belong to different initial anchors");
+    const uint64_t first = mode == 1 ? 201 : 202;
+    const uint64_t last = mode == 1 ? 202 : 201;
+    require((events.maskRequests[0].first == first && events.maskRequests[1].first == last) ||
+                (events.maskRequests[0].first == last && events.maskRequests[1].first == first),
+            "the expected request IDs must own the two waits");
+    std::vector<uint32_t> words{1}, forced{0, 40};
+    const Seen a{first, words, forced};
+    const Seen b{last, {2}, {0, 41}};
+    writer.active = true;
+    engine.provideMask(first, words, forced);
+    words[0] = 2;
+    forced[1] = 41;
+    engine.provideMask(last, words, forced);
+    words[0] = 0;
+    forced.clear();
+    if (cancelFirst)
+      engine.cancel(first);
+    require(seen.empty() && events.completedCount == 0 && events.failedCount == 0,
+            "writer ownership forbids delivery and premature terminal events");
+    writer.active = false;
+    static_cast<void>(engine.tick(now++));
+    require(seen == (cancelFirst ? std::vector<Seen>{b} : std::vector<Seen>{a, b}),
+            "replay must preserve arrival order and both vectors, skipping cancelled waits");
+    if (!cancelFirst)
+      engine.cancel(first);
+    engine.cancel(last);
+    tickUntil(engine, now, [&] { return engine.requestDrained(); },
+              "both requests must drain after cancellation");
+    require(events.completedCount == 2 && events.failedCount == 0 &&
+                events.reasons.at(first) == EngineFinishReason::Cancelled &&
+                events.reasons.at(last) == EngineFinishReason::Cancelled,
+            "exactly one cancelled terminal per request");
+    require(seen == (cancelFirst ? std::vector<Seen>{b} : std::vector<Seen>{a, b}),
+            "no deferred response may be delivered twice");
+  }
+}
+
+void testRequestDrainRefusesACompletionRecordUntilTheSweep() {
+  test::TestKvStorage storage(8, 4096, 4);
+  KvPool pool(storage, 0);
+  engine::Cache resources(pool, nullptr, nullptr);
+  test::RetainedPersistence persistence(resources);
+  Executor executor(1);
+  Events events;
+  engine::Engine engine(test::engineConfig(), resources, persistence, executor, events);
+  guardReleases(storage, engine);
+  engine.submit(constrainedRequest(203, 100'000.0));
+  require(engine.tick(1) && engine.tick(2), "the request did not reach its mask wait");
+  require(engine.requestDrain().masks == 1, "the fixture's mask wait did not stand");
+  engine.cancel(203);  // no command and no restore in its way: the end lands now
+  {
+    const auto drain = engine.requestDrain();
+    require(!drain.drained() && drain.records == 1,
+            "the ended request's record did not refuse the drain");
+    require(drain.resident == 0 && drain.queued == 0 && drain.masks == 0 && drain.commands == 0 &&
+                drain.tickets == 0 && drain.restores == 0 && drain.ends == 0,
+            "other categories of a request that gave its lane and mask back");
+    const EngineSnapshot counts = engine.snapshot();
+    require(counts.activeRequests.empty() && counts.cancelled == 1 && counts.submitted == 1 &&
+                !engine.commandInFlight(),
+            "the refused record already reads as finished work to the other views");
+  }
+  static_cast<void>(engine.tick(3));
+  require(engine.requestDrained(), "the drain refused after sweepTerminal took the record");
+}
+
 } // namespace
 
 std::span<const test::TestCase> commandsTests() {
   static constexpr test::TestCase kTests[] = {
+      {"testRequestDrainRefusesHeldRequestsAndAParkedTicket", testRequestDrainRefusesHeldRequestsAndAParkedTicket},
+      {"testRequestDrainRefusesAnUnansweredMaskWait", testRequestDrainRefusesAnUnansweredMaskWait},
+      {"testDeferredWriterMasksKeepTheirWaitAndBothVectors", testDeferredWriterMasksKeepTheirWaitAndBothVectors},
+      {"testDeferredWriterMaskCannotSatisfyASupersededWait", testDeferredWriterMaskCannotSatisfyASupersededWait},
+      {"testDeferredWriterMasksReplayInArrivalOrder", testDeferredWriterMasksReplayInArrivalOrder},
+      {"testRequestDrainRefusesACompletionRecordUntilTheSweep", testRequestDrainRefusesACompletionRecordUntilTheSweep},
+
       {"testImagePromptsRunPrefillGroups", testImagePromptsRunPrefillGroups},
       {"testAPassCommandReleasesAnEndedLaneOnlyWhenGivenUp", testAPassCommandReleasesAnEndedLaneOnlyWhenGivenUp},
       {"testAPassCommandWhoseLanesAllEndedIsGivenUp", testAPassCommandWhoseLanesAllEndedIsGivenUp},

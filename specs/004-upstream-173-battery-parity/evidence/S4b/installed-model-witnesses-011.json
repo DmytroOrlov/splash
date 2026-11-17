@@ -1,0 +1,197 @@
+{
+  "status": "HOLD_NO_ELIGIBLE_INSTALLED_MODEL",
+  "recorded": "2026-11-27T09:35:53.617599+00:00",
+  "roots": [
+    "/Users/do/git/splash/install/models",
+    "/Users/do/Library/Application Support/Splash/models"
+  ],
+  "aliases": [
+    {
+      "path": "/Users/do/git/splash/install/models/incoai/Qwen3.6-35B-A3B-Splash",
+      "target": "/Users/do/.cache/huggingface/hub/models--incoai--Qwen3.6-35B-A3B-Splash/snapshots/0f4714b2db37b5f3c42a10de07281e74f88e4adc",
+      "exists": false
+    },
+    {
+      "path": "/Users/do/git/splash/install/models/incoai/Qwen3.8-27B-Splash",
+      "target": "/Users/do/.cache/huggingface/hub/models--incoai--Qwen3.8-27B-Splash/snapshots/9d27070b71f7142c6b6025f03ac011d70a73cb48",
+      "exists": false
+    },
+    {
+      "path": "/Users/do/Library/Application Support/Splash/models/incoai/Qwen3.6-35B-A3B-Splash",
+      "target": "/Users/do/.cache/huggingface/hub/models--incoai--Qwen3.6-35B-A3B-Splash/snapshots/0f4714b2db37b5f3c42a10de07281e74f88e4adc",
+      "exists": false
+    },
+    {
+      "path": "/Users/do/Library/Application Support/Splash/models/incoai/Qwen3.8-27B-Splash",
+      "target": "/Users/do/.cache/huggingface/hub/models--incoai--Qwen3.8-27B-Splash/snapshots/9d27070b71f7142c6b6025f03ac011d70a73cb48",
+      "exists": false
+    }
+  ],
+  "resolved": [
+    {
+      "root": "/Users/do/git/splash/install/models/.resolved/13996bb63ab3161358614f31906c5388760bc05751cf8ddb80201d003efce230",
+      "manifestSha256": "13996bb63ab3161358614f31906c5388760bc05751cf8ddb80201d003efce230",
+      "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF:IQ1_M",
+      "family": "Qwen3.8-Flash-Next",
+      "sources": {
+        "draft": {
+          "repo": "incoai/Qwen3.8-Flash-Next-DFlash2",
+          "revision": "a22a1744e85c17364dcc54a6a420af7135d4c7f6"
+        },
+        "target": {
+          "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+          "revision": "bba88856f8c3c0c9e40e45f82d05e228b814ac43"
+        }
+      },
+      "experts": 256,
+      "files": [
+        {
+          "name": "config.json",
+          "size": 316,
+          "manifestDigest": "5f0695fb0fb01b3941479c7bcbe7c820a8f6ed79ffedc4ad503648f5188f2789"
+        },
+        {
+          "name": "draft/config.json",
+          "size": 1236,
+          "manifestDigest": "b370fddafd42756538af6e1cbe8273cab6e6d803"
+        },
+        {
+          "name": "draft/model.safetensors",
+          "size": 1206140008,
+          "manifestDigest": "d6723f2a359eaf33ec0c95f22ae8edda896774020c552296a85e1913b4d3186f"
+        },
+        {
+          "name": "target/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "size": 29608446496,
+          "manifestDigest": "bfa3644db4adfff072fc946c20994f2909d2cf89879d83f80a4c811d4016c211"
+        },
+        {
+          "name": "target/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf",
+          "size": 28800138432,
+          "manifestDigest": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113"
+        },
+        {
+          "name": "tokenizer/chat_template.jinja",
+          "size": 9993,
+          "manifestDigest": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce"
+        },
+        {
+          "name": "tokenizer/config.json",
+          "size": 316,
+          "manifestDigest": "5f0695fb0fb01b3941479c7bcbe7c820a8f6ed79ffedc4ad503648f5188f2789"
+        },
+        {
+          "name": "tokenizer/tokenizer.json",
+          "size": 10085571,
+          "manifestDigest": "8e852142d8ab38bb7678f650bd504ba28c29d9c6357e6ed762bebdbd474689eb"
+        },
+        {
+          "name": "tokenizer/tokenizer_config.json",
+          "size": 6197,
+          "manifestDigest": "c0398d4e3a44b70c94a4f14c7b5a8d2fa653c6e6d2ed327a0138ba0ef59cd400"
+        }
+      ]
+    },
+    {
+      "root": "/Users/do/Library/Application Support/Splash/models/.resolved/dbada5b99edf3722bf8ea99352982bb9f1758493d211701a16b2e403536707f0",
+      "manifestSha256": "dbada5b99edf3722bf8ea99352982bb9f1758493d211701a16b2e403536707f0",
+      "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF:IQ1_M",
+      "family": "Qwen3.8-Flash-Next",
+      "sources": {
+        "draft": {
+          "repo": "incoai/Qwen3.8-Flash-Next-DFlash2",
+          "revision": "a22a1744e85c17364dcc54a6a420af7135d4c7f6"
+        },
+        "target": {
+          "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+          "revision": "bba88856f8c3c0c9e40e45f82d05e228b814ac43"
+        }
+      },
+      "experts": 256,
+      "files": [
+        {
+          "name": "config.json",
+          "size": 316,
+          "manifestDigest": "5f0695fb0fb01b3941479c7bcbe7c820a8f6ed79ffedc4ad503648f5188f2789"
+        },
+        {
+          "name": "draft/config.json",
+          "size": 1236,
+          "manifestDigest": "b370fddafd42756538af6e1cbe8273cab6e6d803"
+        },
+        {
+          "name": "draft/model.safetensors",
+          "size": 1206140008,
+          "manifestDigest": "d6723f2a359eaf33ec0c95f22ae8edda896774020c552296a85e1913b4d3186f"
+        },
+        {
+          "name": "target/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "size": 29608446496,
+          "manifestDigest": "bfa3644db4adfff072fc946c20994f2909d2cf89879d83f80a4c811d4016c211"
+        },
+        {
+          "name": "target/Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf",
+          "size": 28800138432,
+          "manifestDigest": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113"
+        },
+        {
+          "name": "tokenizer/chat_template.jinja",
+          "size": 9993,
+          "manifestDigest": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce"
+        },
+        {
+          "name": "tokenizer/config.json",
+          "size": 316,
+          "manifestDigest": "5f0695fb0fb01b3941479c7bcbe7c820a8f6ed79ffedc4ad503648f5188f2789"
+        },
+        {
+          "name": "tokenizer/tokenizer.json",
+          "size": 10085571,
+          "manifestDigest": "8e852142d8ab38bb7678f650bd504ba28c29d9c6357e6ed762bebdbd474689eb"
+        },
+        {
+          "name": "tokenizer/tokenizer_config.json",
+          "size": 6197,
+          "manifestDigest": "c0398d4e3a44b70c94a4f14c7b5a8d2fa653c6e6d2ed327a0138ba0ef59cd400"
+        }
+      ]
+    }
+  ],
+  "historicalRoot": "/Users/do/Library/Application Support/Splash/models/.resolved/bddecda3abbdbfe69e0840a0452a50d5bbe750ca7f479a08b54bd7c38eeade73",
+  "historicalManifestPresent": false,
+  "physicalMemoryBytes": 51539607552,
+  "targetAndDraftFileBytes": 59614724936,
+  "sourceManifestSha256": "92f1b8bb726be452734a9932c2eb34073e6a3b11e808cb79c06d9ac6d9c1c415",
+  "artifacts": {
+    "build/slice-s4b/engine-tests/model-runtime-oracle": "8d9c4010f3bb82979fe47a448aa04334714c21681ece9fc2991a877a4f8a8f2a",
+    "build/slice-s4b/engine-tests/runtime-bootstrap": "581f0b9f4335224194b979a064ead4858ebfe3838625c790d009d6a347a397ef",
+    "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+    "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d"
+  },
+  "attempts": [],
+  "commands": [
+    {
+      "name": "adaptive-relearning",
+      "argv": [
+        "build/slice-s4b/engine-tests/model-runtime-oracle",
+        "build/slice-s4b/splash.metallib",
+        "<prepared-dense-model-root>",
+        "--ane-ffn-share",
+        "0"
+      ],
+      "env": {},
+      "requiredMarker": "reconstructed_history_cost=PASS"
+    },
+    {
+      "name": "runnable-ane-owner-adoption",
+      "argv": [
+        "build/slice-s4b/engine-tests/runtime-bootstrap",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "SPLASH_INSTALLED_RECOVERY_MODEL": "<prepared-dense-model-root>"
+      },
+      "requiredMarker": "installed_ane_recovery=verified_split_adopted"
+    }
+  ]
+}

@@ -12,6 +12,13 @@
 namespace splash::ops::ane_ffn {
 namespace {
 
+// Declared before temporary programs so their deferred service teardown
+// retires before the caller proceeds to reuse the preparation buffers.
+struct RetirePreparation {
+  metal::MetalBackend &backend;
+  ~RetirePreparation() { AneFfn::waitForPreparation(backend); }
+};
+
 // The layers time() and chunks() spread over the model; each of their
 // commands takes all but the last, which gives the last one's next weights
 // to stage.
@@ -72,16 +79,19 @@ double Measurement::layer(std::span<const SwiGluProjections> layers, uint32_t co
         linear_.addSwiGlu(graph, layers[index], ffn_, hidden_[1], hidden_[0], rows);
       }
     }
+    if (split)
+      return split->runPreparation(graph, rows) / count;
     const auto start = AwakeClock::now();
-    if (split) {
-      static_cast<void>(split->commit(graph, {}).wait());
-      if (!split->completed())
-        throw std::runtime_error("ANE FFN split of " + std::to_string(rows) + " rows failed (" + split->reason() +
-                                 ")");
-    } else {
+    double elapsed;
+    try {
       static_cast<void>(backend_.submitCommandAsync(graph.command()).wait());
+      elapsed = millisecondsSince(start);
+    } catch (...) {
+      AneFfn::waitForPreparation(backend_);
+      throw;
     }
-    return millisecondsSince(start) / count;
+    AneFfn::waitForPreparation(backend_);
+    return elapsed / count;
   };
   return usable(median(command) - standIn);
 }
@@ -102,9 +112,7 @@ double Measurement::gpuPart(std::span<const SwiGluProjections> layers, AneFfn &s
                      AneFfn::Parts::Gpu);
         split.join(graph);
       }
-      const auto start = AwakeClock::now();
-      static_cast<void>(backend_.submitCommandAsync(graph.command()).wait());
-      return millisecondsSince(start);
+      return split.runPreparation(graph);
     });
   };
   const auto count = static_cast<uint32_t>(layers.size() - 1);
@@ -124,6 +132,7 @@ Readers Measurement::readers(std::span<const SwiGluProjections> layers, std::uni
   return {[this, layers, &split](uint32_t aneUnits, bool half) {
             // No two splits are held at once.
             split.reset();
+            AneFfn::waitForPreparation(backend_);
             split.reset(new AneFfn(backend_, linear_, layers, {aneUnits, 0}, interrupted_,
                                    {half ? std::vector{kRows / 2, kRows} : std::vector{kRows}, {}}));
           },
@@ -135,12 +144,14 @@ Readers Measurement::readers(std::span<const SwiGluProjections> layers, std::uni
 }
 
 Timings Measurement::time() {
+  const RetirePreparation retire{backend_};
   const std::vector<SwiGluProjections> layers = sampled();
   std::unique_ptr<AneFfn> split;
   return ane_ffn::time(AneFfn::units(layers_), AneFfn::kMaximumRows, readers(layers, split));
 }
 
 Timing Measurement::time(uint32_t aneUnits) {
+  const RetirePreparation retire{backend_};
   const std::vector<SwiGluProjections> layers = sampled();
   std::unique_ptr<AneFfn> split;
   return ane_ffn::time(aneUnits, AneFfn::units(layers_), AneFfn::kMaximumRows, readers(layers, split));
@@ -158,6 +169,7 @@ Timing Measurement::time(uint32_t aneUnits) {
 // 4-bit's least rows on a 20-core M5 Pro from 1.7.0's 533 to 653, a command
 // of 544 to 640 rows 5-12% slower on the GPU alone.
 ChunkTimings Measurement::chunks(AneFfn::Shares shares) {
+  const RetirePreparation retire{backend_};
   const std::vector<SwiGluProjections> layers = sampled();
   const std::array<std::vector<uint32_t>, 2> functionRows = AneFfn::programRows(shares);
   const std::vector<uint32_t> &rows = functionRows[static_cast<size_t>(AneFfn::Steps::One)];

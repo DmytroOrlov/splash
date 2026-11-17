@@ -101,8 +101,11 @@ FrameType write(Writer &out, const RequestFrame &request) {
   out.u32(request.flags);
   out.u64(request.cacheSalt.lo);
   out.u64(request.cacheSalt.hi);
-  const ThinkingBudget thinking =
-      request.thinkingBudget.value_or(ThinkingBudget{.tokens = kNoThinkingBudget});
+  const ThinkingBudget thinking = request.thinkingBudget.value_or(
+      ThinkingBudget{
+          .tokens = kNoThinkingBudget,
+          .end = {},
+          .alsoEnds = 0});
   out.u32(thinking.tokens);
   out.u32(static_cast<uint32_t>(thinking.end.size()));
   out.u32(thinking.alsoEnds);
@@ -188,9 +191,19 @@ EngineEvent decodeEvent(FrameType type, Reader &in) {
     event.requestId = in.u64();
     event.lane = in.u32();
     event.matchedPromptTokens = in.u32();
+    event.capacityTokens = in.u32();
     event.prefixTokens = in.u32();
-    event.stateSource = static_cast<engine::StateSource>(in.u8());
-    event.lostState = in.u8() != 0;
+    const auto source = in.u8();
+    const auto lost = in.u8();
+    if (!event.requestId ||
+        event.lane >= model::ExecutionLimits::maximumBatchWidth ||
+        !event.capacityTokens ||
+        event.matchedPromptTokens > event.capacityTokens ||
+        source > static_cast<uint8_t>(engine::StateSource::Disk) ||
+        lost > 1)
+      throw std::runtime_error("invalid start event");
+    event.stateSource = static_cast<engine::StateSource>(source);
+    event.lostState = lost != 0;
     return event;
   }
   case FrameType::PromptProgress: {

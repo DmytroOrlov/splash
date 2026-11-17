@@ -1,0 +1,462 @@
+{
+  "buildRoot": "build/slice-s4a",
+  "base": [
+    "/usr/bin/make",
+    "--no-print-directory",
+    "-f",
+    "Makefile",
+    "BUILD=build/slice-s4a",
+    "MODEL=",
+    "MODEL_ROOT=",
+    "RELEASE_VERSION=1.7.3",
+    "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+    "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+    "-j4",
+    "build/slice-s4a/engine/libsplash.a",
+    "build/slice-s4a/engine/metal/MetalBackendInstrumented.o",
+    "build/slice-s4a/engine/ane/ProgramInstrumented.o",
+    "build/slice-s4a/splash.metallib",
+    "build/slice-s4a/host-step.metallib",
+    "build/slice-s4a/engine-tests/metal-backend.metallib",
+    "build/slice-s4a/engine-tests/production-and-test.metallib",
+    "build/slice-s4a/engine-tests/host-step.metallib"
+  ],
+  "baseOutputs": [
+    "build/slice-s4a/engine/libsplash.a",
+    "build/slice-s4a/engine/metal/MetalBackendInstrumented.o",
+    "build/slice-s4a/engine/ane/ProgramInstrumented.o",
+    "build/slice-s4a/splash.metallib",
+    "build/slice-s4a/host-step.metallib",
+    "build/slice-s4a/engine-tests/metal-backend.metallib",
+    "build/slice-s4a/engine-tests/production-and-test.metallib",
+    "build/slice-s4a/engine-tests/host-step.metallib"
+  ],
+  "productionObjects": [
+    "build/slice-s4a/engine/ops/AneFfn.o",
+    "build/slice-s4a/engine/ops/AneFfnCalibration.o",
+    "build/slice-s4a/engine/ops/AneFfnMeasurement.o",
+    "build/slice-s4a/engine/ops/DenseAttention.o",
+    "build/slice-s4a/engine/ops/DenseLinear.o",
+    "build/slice-s4a/engine/ops/DraftAttention.o",
+    "build/slice-s4a/engine/ops/DraftSelector.o",
+    "build/slice-s4a/engine/ops/Embedding.o",
+    "build/slice-s4a/engine/ops/ExecutionPlans.o",
+    "build/slice-s4a/engine/ops/GDN.o",
+    "build/slice-s4a/engine/ops/InklingVision.o",
+    "build/slice-s4a/engine/ops/Linear.o",
+    "build/slice-s4a/engine/ops/LinearGguf.o",
+    "build/slice-s4a/engine/ops/KernelSelection.o",
+    "build/slice-s4a/engine/ops/MoE.o",
+    "build/slice-s4a/engine/ops/Normalization.o",
+    "build/slice-s4a/engine/ops/HyperConnection.o",
+    "build/slice-s4a/engine/ops/NgramEmbedding.o",
+    "build/slice-s4a/engine/ops/ShortConvolution.o",
+    "build/slice-s4a/engine/ops/BlockResidualMix.o",
+    "build/slice-s4a/engine/ops/MessageGate.o",
+    "build/slice-s4a/engine/ops/LogitFinish.o",
+    "build/slice-s4a/engine/ops/RelativeAttention.o",
+    "build/slice-s4a/engine/ops/BlockIndexer.o",
+    "build/slice-s4a/engine/ops/PagedAttention.o",
+    "build/slice-s4a/engine/ops/PageStorage.o",
+    "build/slice-s4a/engine/ops/KvSlotFormat.o",
+    "build/slice-s4a/engine/ops/RoPE.o",
+    "build/slice-s4a/engine/ops/RowCopy.o",
+    "build/slice-s4a/engine/ops/Sampling.o",
+    "build/slice-s4a/engine/ops/StateCodec.o",
+    "build/slice-s4a/engine/ops/Vision.o",
+    "build/slice-s4a/engine/metal/DeviceCapabilities.o",
+    "build/slice-s4a/engine/engine/MemoryPlan.o",
+    "build/slice-s4a/engine/engine/StreamedMemoryPlan.o",
+    "build/slice-s4a/engine/engine/AneFfnStartup.o",
+    "build/slice-s4a/engine/engine/Scheduler.o",
+    "build/slice-s4a/engine/engine/Cache.o",
+    "build/slice-s4a/engine/engine/WriteBehind.o",
+    "build/slice-s4a/engine/engine/Engine.o",
+    "build/slice-s4a/engine/engine/EngineMemory.o",
+    "build/slice-s4a/engine/engine/PassCommand.o",
+    "build/slice-s4a/engine/engine/WeightResidency.o",
+    "build/slice-s4a/engine/engine/MemoryGovernor.o",
+    "build/slice-s4a/engine/engine/MemoryLedger.o",
+    "build/slice-s4a/engine/engine/ResourceDomainLease.o",
+    "build/slice-s4a/engine/engine/MemoryControl.o",
+    "build/slice-s4a/engine/engine/KvPool.o",
+    "build/slice-s4a/engine/engine/KvCache.o",
+    "build/slice-s4a/engine/engine/KvPageTier.o",
+    "build/slice-s4a/engine/engine/CacheDirectory.o",
+    "build/slice-s4a/engine/engine/DiskSpace.o",
+    "build/slice-s4a/engine/engine/StateCache.o",
+    "build/slice-s4a/engine/model/DraftContextPlan.o",
+    "build/slice-s4a/engine/engine/Protocol.o",
+    "build/slice-s4a/engine/engine/NativeRuntime.o",
+    "build/slice-s4a/engine/engine/NativeArguments.o",
+    "build/slice-s4a/engine/engine/FdTransport.o",
+    "build/slice-s4a/engine/engine/MemoryAudit.o",
+    "build/slice-s4a/engine/engine/Status.o",
+    "build/slice-s4a/engine/model/WeightStore.o",
+    "build/slice-s4a/engine/model/GgufFile.o",
+    "build/slice-s4a/engine/model/GgufImage.o",
+    "build/slice-s4a/engine/model/GgufTarget.o",
+    "build/slice-s4a/engine/model/SafetensorsImage.o",
+    "build/slice-s4a/engine/model/SafetensorsTarget.o",
+    "build/slice-s4a/engine/model/DraftCheckpoint.o",
+    "build/slice-s4a/engine/model/WeightSource.o",
+    "build/slice-s4a/engine/model/SsdReaders.o",
+    "build/slice-s4a/engine/model/SparseRowStore.o",
+    "build/slice-s4a/engine/model/WeightImages.o",
+    "build/slice-s4a/engine/model/GgufPreparation.o",
+    "build/slice-s4a/engine/model/SlotRecycler.o",
+    "build/slice-s4a/engine/model/ExpertStore.o",
+    "build/slice-s4a/engine/model/StepCosts.o",
+    "build/slice-s4a/engine/model/VerifyBudget.o",
+    "build/slice-s4a/engine/model/LookupProposals.o",
+    "build/slice-s4a/engine/model/Qwen3_6Moe.o",
+    "build/slice-s4a/engine/model/Qwen3_8.o",
+    "build/slice-s4a/engine/model/Qwen4Exp.o",
+    "build/slice-s4a/engine/model/Qwen4Steps.o",
+    "build/slice-s4a/engine/model/Qwen4ExpTarget.o",
+    "build/slice-s4a/engine/model/Flint.o",
+    "build/slice-s4a/engine/model/Inkling2Loop.o",
+    "build/slice-s4a/engine/model/Inkling2LoopGguf.o",
+    "build/slice-s4a/engine/model/Inkling2LoopSafetensors.o",
+    "build/slice-s4a/engine/model/Inkling2LoopSteps.o",
+    "build/slice-s4a/engine/model/Inkling2LoopTarget.o",
+    "build/slice-s4a/engine/model/InklingVision.o",
+    "build/slice-s4a/engine/model/QwenVision.o",
+    "build/slice-s4a/engine/model/VisionPreparation.o",
+    "build/slice-s4a/engine/model/VisionLoader.o",
+    "build/slice-s4a/engine/model/QwenTarget.o",
+    "build/slice-s4a/engine/model/QwenTargetLoader.o",
+    "build/slice-s4a/engine/model/DFlashDraft.o",
+    "build/slice-s4a/engine/model/ModelFactory.o",
+    "build/slice-s4a/engine/model/ModelSizing.o",
+    "build/slice-s4a/engine/model/SlotFile.o",
+    "build/slice-s4a/engine/model/KvCopyRead.o",
+    "build/slice-s4a/engine/model/KvBlockCache.o",
+    "build/slice-s4a/engine/model/KvHistoryStream.o",
+    "build/slice-s4a/engine/model/SpilledKvReads.o",
+    "build/slice-s4a/engine/model/QwenState.o",
+    "build/slice-s4a/engine/model/Runtime.o",
+    "build/slice-s4a/engine/model/RuntimeArenas.o",
+    "build/slice-s4a/engine/ane/Handoff.o",
+    "build/slice-s4a/engine/ane/Program.o",
+    "build/slice-s4a/engine/model/SafetensorsCheckpoint.o",
+    "build/slice-s4a/engine/model/ModelDescriptor.o",
+    "build/slice-s4a/engine/engine/ThermalState.o",
+    "build/slice-s4a/engine/engine/PowerSource.o",
+    "build/slice-s4a/engine/metal/MetalBackend.o"
+  ],
+  "links": [
+    {
+      "name": "metal-backend",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/metal-backend"
+      ],
+      "output": "build/slice-s4a/engine-tests/metal-backend"
+    },
+    {
+      "name": "handoff",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/handoff"
+      ],
+      "output": "build/slice-s4a/engine-tests/handoff"
+    },
+    {
+      "name": "ane-ffn",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/ane-ffn"
+      ],
+      "output": "build/slice-s4a/engine-tests/ane-ffn"
+    },
+    {
+      "name": "ane-program-faults",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/ane-program-faults"
+      ],
+      "output": "build/slice-s4a/engine-tests/ane-program-faults"
+    },
+    {
+      "name": "weight-images-writer",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/weight-images-writer"
+      ],
+      "output": "build/slice-s4a/engine-tests/weight-images-writer"
+    },
+    {
+      "name": "writer-authority",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/writer-authority"
+      ],
+      "output": "build/slice-s4a/engine-tests/writer-authority"
+    },
+    {
+      "name": "qwen-state-storage",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/qwen-state-storage"
+      ],
+      "output": "build/slice-s4a/engine-tests/qwen-state-storage"
+    },
+    {
+      "name": "state-codec-metal",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/state-codec-metal"
+      ],
+      "output": "build/slice-s4a/engine-tests/state-codec-metal"
+    },
+    {
+      "name": "model-execution-plans",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/model-execution-plans"
+      ],
+      "output": "build/slice-s4a/engine-tests/model-execution-plans"
+    },
+    {
+      "name": "slot-file",
+      "command": [
+        "/usr/bin/make",
+        "--no-print-directory",
+        "-f",
+        "Makefile",
+        "BUILD=build/slice-s4a",
+        "MODEL=",
+        "MODEL_ROOT=",
+        "RELEASE_VERSION=1.7.3",
+        "ENGINE_MM_SOURCES=runtime/ane/Handoff.mm runtime/ane/Program.mm runtime/model/SafetensorsCheckpoint.mm runtime/model/ModelDescriptor.mm runtime/engine/ThermalState.mm runtime/engine/PowerSource.mm",
+        "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+        "-j4",
+        "build/slice-s4a/engine-tests/slot-file"
+      ],
+      "output": "build/slice-s4a/engine-tests/slot-file"
+    }
+  ],
+  "runs": [
+    {
+      "name": "metal-backend",
+      "binary": "metal-backend",
+      "command": [
+        "build/slice-s4a/engine-tests/metal-backend",
+        "build/slice-s4a/engine-tests/metal-backend.metallib"
+      ],
+      "environment": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "handoff",
+      "binary": "handoff",
+      "command": [
+        "build/slice-s4a/engine-tests/handoff",
+        "build/slice-s4a/engine-tests/metal-backend.metallib"
+      ],
+      "environment": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "ane-ffn-kernels",
+      "binary": "ane-ffn",
+      "command": [
+        "build/slice-s4a/engine-tests/ane-ffn",
+        "build/slice-s4a/splash.metallib",
+        "kernels"
+      ],
+      "environment": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "ane-ffn-split",
+      "binary": "ane-ffn",
+      "command": [
+        "build/slice-s4a/engine-tests/ane-ffn",
+        "build/slice-s4a/splash.metallib",
+        "split"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "ane-ffn-faults",
+      "binary": "ane-ffn",
+      "command": [
+        "build/slice-s4a/engine-tests/ane-ffn",
+        "build/slice-s4a/splash.metallib",
+        "faults"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "ane-ffn-program",
+      "binary": "ane-ffn",
+      "command": [
+        "build/slice-s4a/engine-tests/ane-ffn",
+        "build/slice-s4a/splash.metallib",
+        "program"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "ane-program-faults",
+      "binary": "ane-program-faults",
+      "command": [
+        "build/slice-s4a/engine-tests/ane-program-faults",
+        "build/slice-s4a/splash.metallib"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "weight-images-writer",
+      "binary": "weight-images-writer",
+      "command": [
+        "build/slice-s4a/engine-tests/weight-images-writer",
+        "build/slice-s4a/splash.metallib"
+      ],
+      "environment": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "writer-authority",
+      "binary": "writer-authority",
+      "command": [
+        "build/slice-s4a/engine-tests/writer-authority"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "qwen-state-storage",
+      "binary": "qwen-state-storage",
+      "command": [
+        "build/slice-s4a/engine-tests/qwen-state-storage",
+        "build/slice-s4a/splash.metallib"
+      ],
+      "environment": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "state-codec-metal",
+      "binary": "state-codec-metal",
+      "command": [
+        "build/slice-s4a/engine-tests/state-codec-metal",
+        "build/slice-s4a/engine-tests/production-and-test.metallib"
+      ],
+      "environment": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "model-execution-plans",
+      "binary": "model-execution-plans",
+      "command": [
+        "build/slice-s4a/engine-tests/model-execution-plans"
+      ],
+      "environment": {}
+    },
+    {
+      "name": "slot-file",
+      "binary": "slot-file",
+      "command": [
+        "build/slice-s4a/engine-tests/slot-file"
+      ],
+      "environment": {}
+    }
+  ]
+}

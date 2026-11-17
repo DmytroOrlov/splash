@@ -1,0 +1,201 @@
+{
+  "agentCommands": [
+    [
+      "ruff-format",
+      [
+        ".venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--config",
+        "dev/ruff.toml",
+        "server/backend.py",
+        "server/frontend.py",
+        "dev/tests/server_fixtures.py",
+        "dev/tests/server/test_status_contract.py",
+        "dev/tools/check_architecture.py",
+        "dev/tests/tools/test_architecture.py",
+        "dev/tests/server/test_runtime.py"
+      ]
+    ],
+    [
+      "focused",
+      [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_conflict_cannot_advertise_old_serving_authority",
+        "dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_uses_one_view_across_newer_order_or_generation",
+        "dev.tests.server.test_status_contract.StatusRouteTests.test_public_status_discards_old_record_if_child_replaces_before_projection",
+        "dev.tests.server.test_runtime.RuntimeTests.test_slow_process_factory_does_not_hold_a_waiter",
+        "dev.tests.server.test_runtime.RuntimeTests.test_submit_on_a_not_ready_runtime_fails_fast_and_launches_nothing"
+      ]
+    ],
+    [
+      "architecture-tests",
+      [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "dev.tests.tools.test_architecture"
+      ]
+    ],
+    [
+      "bootstrap-build",
+      [
+        "make",
+        "--no-print-directory",
+        "-j4",
+        "build/engine-tests/runtime-bootstrap"
+      ]
+    ],
+    [
+      "bootstrap",
+      [
+        "build/engine-tests/runtime-bootstrap"
+      ]
+    ],
+    [
+      "ane-faults",
+      [
+        "build/engine-tests/ane-ffn",
+        "build/splash.metallib",
+        "faults"
+      ]
+    ],
+    [
+      "server-union",
+      [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "dev/tests/server",
+        "-t",
+        "."
+      ]
+    ],
+    [
+      "compileall",
+      [
+        ".venv/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "server",
+        "install/*.py",
+        "dev/tools",
+        "dev/tests",
+        "dev/benchmarks"
+      ]
+    ],
+    [
+      "ruff-check",
+      [
+        ".venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--config",
+        "dev/ruff.toml",
+        "server",
+        "install/*.py",
+        "dev/tools",
+        "dev/tests",
+        "dev/benchmarks"
+      ]
+    ],
+    [
+      "ruff-format-check",
+      [
+        ".venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--config",
+        "dev/ruff.toml",
+        "server",
+        "install/*.py",
+        "dev/tools",
+        "dev/tests",
+        "dev/benchmarks"
+      ]
+    ]
+  ],
+  "operatorCommand": [
+    "make",
+    "--no-print-directory",
+    "check-source"
+  ],
+  "globNote": "expand install/*.py into sorted paths before subprocess invocation",
+  "noGit": true,
+  "skipApproval": "PENDING",
+  "pythonSkips": [
+    {
+      "id": "dev.tests.install.test_clients.InstalledCodexTests.test_config_overrides_keep_requests_on_the_local_provider",
+      "reason": "set SPLASH_CODEX_BINARY for CLI routing test"
+    },
+    {
+      "id": "dev.tests.install.test_clients.InstalledCodexTests.test_truncated_response_has_a_bounded_client_outcome",
+      "reason": "set SPLASH_CODEX_BINARY for CLI routing test"
+    },
+    {
+      "id": "dev.tests.install.test_clients.InstalledOpenCodeTests.test_private_server_configuration_is_isolated_from_the_existing_service",
+      "reason": "set SPLASH_OPENCODE_BINARY for private-server configuration test"
+    },
+    {
+      "id": "dev.tests.install.test_clients.InstalledPiTests.test_text_tools_and_session_resume_against_splash_http",
+      "reason": "set SPLASH_PI_BINARY for Pi HTTP test"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_actual_fish_completion",
+      "reason": "fish is not installed"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_fish_autoload_through_global_symlink_survives_upgrade",
+      "reason": "fish is not installed"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_fish_completes_local_model_paths_with_spaces",
+      "reason": "fish is not installed"
+    },
+    {
+      "id": "dev.tests.install.test_completion.CompletionTests.test_fish_loaded_completion_survives_release_upgrade",
+      "reason": "fish is not installed"
+    }
+  ],
+  "swiftSkips": {
+    "AppFlowTests": {
+      "reason": "SPLASH_APP_MODELS absent; SPLASH_RUNTIME absent",
+      "tests": [
+        "thisMacIsSupportedAndGetsSuggestions",
+        "aModelInstallsStartsServesAndStops",
+        "switchingStopsOneModelAndStartsTheNext",
+        "modelFilesOnThisMacStartAndAnswer",
+        "aStartThatFailsSaysWhy",
+        "aBusyPortFailsAtOnce",
+        "quittingStopsEverythingAndStartsNothing",
+        "aRelaunchStopsTheServerACrashLeftBehind",
+        "aDownloadReportsProgressCancelsAndResumes"
+      ],
+      "disposition": "conditional not executed; integrated/physical evidence remains S6/T092"
+    },
+    "snapshotExports": {
+      "reason": "SPLASH_APP_SNAPSHOTS absent",
+      "tests": [
+        "aRefusalAStopAndATakeFrameByFrame",
+        "atItsTopAndScrolled",
+        "aSwitchFrameByFrame",
+        "showcase",
+        "whileAReplyStreams"
+      ],
+      "disposition": "conditional export-only not executed"
+    }
+  },
+  "knownIssue": "WaitForTests.aConditionThatStaysFalseStillTimesOut intentionally expects failure of bounded wait, executed and passed"
+}

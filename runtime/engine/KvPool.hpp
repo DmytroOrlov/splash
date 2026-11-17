@@ -130,7 +130,9 @@ public:
   // Rethrows, holding none, when the pool refuses one.
   class RunwayHold final {
   public:
-    explicit RunwayHold(KvPool &pool, std::optional<uint32_t> pages = std::nullopt);
+    explicit RunwayHold(KvPool &pool,
+                        std::optional<uint32_t> pages = std::nullopt,
+                        bool exclusive = false);
     ~RunwayHold();
     RunwayHold(const RunwayHold &) = delete;
     RunwayHold &operator=(const RunwayHold &) = delete;

@@ -1,0 +1,288 @@
+{
+  "decision": "APPROVED_EXACT_ARCHIVAL_GIT_REPRESENTATION",
+  "diagnostics": [
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 5,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 18,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 24,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 26,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 39,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 45,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 67,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 73,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 175,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "new blank line at EOF.",
+      "line": 175,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 6,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 91,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/correction.diff"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 3,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 4,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 5,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 6,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 7,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 8,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 3,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 4,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 5,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 6,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 7,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 8,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 9,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 10,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S2/test-union-acceptance.md"
+    },
+    {
+      "diagnostic": "new blank line at EOF.",
+      "line": 464,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S3/targeted-execution.md"
+    },
+    {
+      "diagnostic": "new blank line at EOF.",
+      "line": 3,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S4b/1795733265067529000-runtime-bootstrap.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1199,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1208,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1217,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1267,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1276,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1285,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1294,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1303,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1312,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1321,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1330,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1339,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 1039,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/1795779748642574000-server-union.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 81,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/R015-history/01/original-swift.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 11,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/R015-history/04/swift-drawer.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 11,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/R015-history/05/swift-drawer-detached.log"
+    },
+    {
+      "diagnostic": "trailing whitespace.",
+      "line": 81,
+      "path": "specs/004-upstream-173-battery-parity/evidence/S5/operator-swift.log"
+    }
+  ],
+  "operatorConfirmation": "ARCHIVAL",
+  "paths": {
+    "specs/004-upstream-173-battery-parity/evidence/S2/F01-F02/correction.diff": {
+      "attribute": "whitespace=-blank-at-eof,-blank-at-eol",
+      "sha256": "dca08e9ef5963e5454974c3fb8b5a8c5a6a15b2044ace7ef4e07d0db463bf7b7"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/correction.diff": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "9fffff3e59f5f95f02ea1ee76d00757ce78ca37ca218fd118319d792aad8287c"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-targeted-execution.md": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "0b79cd6400358f23a67a13d05e1dc7f5ae8c387e5c3f1efc9df66d5189e49a22"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S2/F03-F05/historical-test-union-acceptance.md": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "f6d02e9a76a6a573d34ba91f2cbe3208775cf3b50e03532d8da91b675f60fe9d"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S2/test-union-acceptance.md": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "d5e0eef9482aa58fcfe7eae399d6b7c0e0a37d5f8e2ca001b73bb8cf0c991f38"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S3/targeted-execution.md": {
+      "attribute": "whitespace=-blank-at-eof",
+      "sha256": "46eabdd4843e68c372126efb0c272cf3b71f98b23ac17d2b894680900610c0c9"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S4b/1795733265067529000-runtime-bootstrap.log": {
+      "attribute": "whitespace=-blank-at-eof",
+      "sha256": "8971781cfd8daac06c4cb76939dc0a9478436801518ffcbf5f5be3ea57c26f9c"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S5/1795779284796436000-server-union.log": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "9fd2e40d8e1f01357d572aa3089c7a53b2ef3d2b300a9e3a1a5889600fb5cff8"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S5/1795779748642574000-server-union.log": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "3407c564173d5cdffcb79548a74168799310b8c4fa14dc2390fae6326702e0b7"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S5/R015-history/01/original-swift.log": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "6741de5d1994e9659023a6db761a3ed398b50df46866c389712b7284e6c0c2e4"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S5/R015-history/04/swift-drawer.log": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "3c98d4cd2bdfaa44a375482710247c9e7cb456731b030d3c471f3d58e53c7326"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S5/R015-history/05/swift-drawer-detached.log": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "ad7d9afa2add43f82fe0fd3126553e440905c6bb50dd668c96ee880cc62a6f9f"
+    },
+    "specs/004-upstream-173-battery-parity/evidence/S5/operator-swift.log": {
+      "attribute": "whitespace=-blank-at-eol",
+      "sha256": "6741de5d1994e9659023a6db761a3ed398b50df46866c389712b7284e6c0c2e4"
+    }
+  },
+  "productionOrTestWaiver": false,
+  "sourceManifestSha256": "ef842abbeb9d60b1cf40d2423fbc01bdf2bc4e98ff73527e5d8fbf9402c953f2",
+  "timestamp": "2026-11-28T17:31:31.848086+00:00"
+}

@@ -1,0 +1,45 @@
+test_an_image_s_content_lies_inside_its_grid (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_an_image_s_content_lies_inside_its_grid) ... ok
+test_an_inkling_image_request_round_trips_with_its_patch_side (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_an_inkling_image_request_round_trips_with_its_patch_side) ... ok
+test_client_frames_and_events_each_share_one_stream (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_client_frames_and_events_each_share_one_stream) ... ok
+test_client_frames_match_golden (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_client_frames_match_golden) ... ok
+test_done_option_logits_validation (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_done_option_logits_validation) ... ok
+test_done_option_logits_wire_layout_and_roundtrip (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_done_option_logits_wire_layout_and_roundtrip) ... ok
+test_done_speculative_counts_round_trip_and_reject_inconsistent_totals (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_done_speculative_counts_round_trip_and_reject_inconsistent_totals) ... ok
+test_events_decode_from_golden (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_events_decode_from_golden) ... ok
+test_every_nonempty_truncation_is_fatal (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_every_nonempty_truncation_is_fatal) ... ok
+test_failure_taxonomy (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_failure_taxonomy) ... ok
+test_generation_prompt_must_leave_a_prompt_token (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_generation_prompt_must_leave_a_prompt_token) ... ok
+test_head_must_leave_a_prompt_token (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_head_must_leave_a_prompt_token) ... ok
+test_header_failures_are_protocol_fatal (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_header_failures_are_protocol_fatal) ... ok
+test_malformed_payloads_have_strict_classification (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_malformed_payloads_have_strict_classification) ... ok
+test_maximum_score_domain_roundtrips_without_truncation (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_maximum_score_domain_roundtrips_without_truncation) ... ok
+test_one_byte_incremental_parser (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_one_byte_incremental_parser) ... ok
+test_overflow_lengths_fail_before_allocation (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_overflow_lengths_fail_before_allocation) ... ok
+test_penalty_and_min_p_ranges_are_refused_by_the_encoder (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_penalty_and_min_p_ranges_are_refused_by_the_encoder) ... ok
+test_progress_wire_validation (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_progress_wire_validation) ... ok
+test_random_malformed_inputs_and_valid_frame_mutations_do_not_crash (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_random_malformed_inputs_and_valid_frame_mutations_do_not_crash) ... ok
+test_ready_and_start_failure_validation (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_ready_and_start_failure_validation)
+Warming counts its steps, Ready names its tokens and the start ... ok
+test_ready_and_start_wire_offsets (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_ready_and_start_wire_offsets) ... ok
+test_refresh_request_deadline_changes_only_the_absolute_deadline (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_refresh_request_deadline_changes_only_the_absolute_deadline) ... ok
+test_refresh_request_deadline_leaves_an_unparsable_frame_alone (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_refresh_request_deadline_leaves_an_unparsable_frame_alone) ... ok
+test_refresh_request_deadline_preserves_invalid_sampling_bits (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_refresh_request_deadline_preserves_invalid_sampling_bits) ... ok
+test_request_flags_follow_the_generation_prompt (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_request_flags_follow_the_generation_prompt) ... ok
+test_request_frame_copies_pixels_once (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_request_frame_copies_pixels_once) ... ok
+test_request_header_and_binary_prompt (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_request_header_and_binary_prompt) ... ok
+test_request_validation_runs_once (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_request_validation_runs_once) ... ok
+test_score_request_rejects_generation_combinations (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_score_request_rejects_generation_combinations) ... ok
+test_score_request_wire_layout_and_roundtrip (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_score_request_wire_layout_and_roundtrip) ... ok
+test_start_capacity_validation (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_start_capacity_validation) ... ok
+test_status_json_is_opaque_length_delimited_and_bounded (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_status_json_is_opaque_length_delimited_and_bounded) ... ok
+test_the_server_times_the_engine_by_its_own_budgets (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_the_server_times_the_engine_by_its_own_budgets)
+SUPERVISION is runtime/Supervision.hpp's, as the golden's ... ok
+test_thinking_budget_follows_the_cache_salt (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_thinking_budget_follows_the_cache_salt) ... ok
+test_token_words_must_be_exact_uint32_ints (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_token_words_must_be_exact_uint32_ints) ... ok
+test_unnamed_request_failures_are_fatal (dev.tests.server.test_protocol_python.ProtocolPythonTests.test_unnamed_request_failures_are_fatal)
+A client frame's failure is its request's error only when the ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.053s
+
+OK

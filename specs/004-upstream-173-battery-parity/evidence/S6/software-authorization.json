@@ -1,0 +1,61 @@
+{
+  "sourceManifestSha256": "fec77f7c50da2bfd587225777efdef283e70f2134afce1a8b7100010e46117a2",
+  "historicalCasesAccepted": 36,
+  "nativeRowsApplicable": 117,
+  "R_AS": "ACCEPT",
+  "R_T1": "ACCEPT",
+  "R_T3": "ACCEPT",
+  "R_T4": "ACCEPT",
+  "R_P": "OPEN_DEFERRED",
+  "physicalValidation": "DEFERRED_OPEN",
+  "G4": "OPEN",
+  "G5": "OPEN",
+  "softwareDeliveryAccepted": false,
+  "R018": "ACCEPT finding scope only",
+  "R018Provenance": "Operator supplied R018 verdict in conversation; this record is a reviewer transcription, not the original session export.",
+  "findings": {
+    "S6-R017-F01": "CLOSED",
+    "S6-R017-F02": "CLOSED",
+    "S6-R017-F03": "CLOSED",
+    "S6-R017-F04": "CLOSED",
+    "S6-R017-F05": "CLOSED",
+    "S6-R017-F06": "CLOSED"
+  },
+  "correctionReceiptSha256": "5f6b172c418cf852c0d416dca21986a669133867bfe852a0f3c014fa75c1d740",
+  "operatorReceiptSha256": "a401388da76fde3244d7d1845712023226f6c8051e8e86117eaeccc7dbc6e94e",
+  "skipApprovalSha256": "4f48b1547a63836bf886ecd4d11cd6b1fcd1b8061541af395b2893cfbb896add",
+  "nativeCommandProof": "R017 section 5 classes A/B/C and exact final reruns; R018 F05 closes row 9; R018 Bootstrap rerun supersedes prior CPU owner receipt.",
+  "python": "1891 distinct registrations across applicable receipts (1888 original + 3); 8 approved conditional skips, not a single new discovery.",
+  "swift": "268 registrations, 14 approved skips and separately recorded known issue.",
+  "T089Authorized": true,
+  "completedTasks": [
+    "T089",
+    "T090",
+    "T091"
+  ],
+  "prerequisite": {
+    "FEATURE_DIR": "/Users/do/git/splash/specs/004-upstream-173-battery-parity",
+    "AVAILABLE_DOCS": [
+      "research.md",
+      "data-model.md",
+      "contracts/",
+      "quickstart.md",
+      "tasks.md"
+    ]
+  },
+  "prerequisiteArgv": [
+    "bash",
+    ".specify/scripts/bash/check-prerequisites.sh",
+    "--json",
+    "--require-spec",
+    "--require-tasks",
+    "--include-tasks"
+  ],
+  "prerequisiteExit": 0,
+  "prerequisiteStdoutSha256": "a7f64e656e1586b22d4665d9402cfc71eb503b6555b046789619c74627cc7d39",
+  "tasksSha256": "1ee0334a9a408b1bee1f8cd84c678bf71134a720a37970156d6b615b8dfaf2b5",
+  "newDocumentaryGateExit": 0,
+  "hooksPresent": false,
+  "softwareConvergence": "PENDING",
+  "separateSliceReview": "PENDING"
+}

@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "baseline_manifest_sha256": "39f67686551b10c8a5d5cf7ce7d6c2bcdfaec0f2c9651a926d4b4d21c398fad2",
+  "source_manifest_sha256": "50d0ee7c54206061762aa845756efaa0329d02c5996ca13ae47e5c66687326ab",
+  "source_sha256": "e753d9cf7c6a181d588dea4dda973688eded9a24df88d7afce870ede6699cd41",
+  "attempts": [
+    {
+      "gate": "metal-tsan",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j4",
+        "-B",
+        "test-sanitizers-metal"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "log": "metal-tsan.log",
+      "log_sha256": "1a6ced80719f2d1feded86e80f62b17360ee7d511ca15cad5b1242fbf579d8dc",
+      "source_sha256": "e753d9cf7c6a181d588dea4dda973688eded9a24df88d7afce870ede6699cd41",
+      "terminal_test_summary": [
+        "kv_block_cache_test: PASS",
+        "kv_history_stream_test: PASS",
+        "expert_store_test: PASS",
+        "metal-backend: 58 passed, 0 failed"
+      ]
+    },
+    {
+      "gate": "check-native-build",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j4",
+        "check-native-build"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "log": "check-native-build.log",
+      "log_sha256": "ea8bb8367de3e57f56c29f8c96a92ea5db19fe948efc80741955b644da288b1b",
+      "source_sha256": "e753d9cf7c6a181d588dea4dda973688eded9a24df88d7afce870ede6699cd41",
+      "terminal_test_summary": [
+        "\t\t-framework Foundation -framework Metal -framework IOKit -framework IOSurface -o build/engine-tests/vision-tower-benchmark",
+        "python3 dev/tools/build_config.py record --output 'build/engine-tests/dense-linear-benchmark' --config 22e3d101d37ced19 -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/benchmarks/dense_linear_benchmark.mm build/engine/libsplash.a \\",
+        "\t\t-framework Foundation -framework Metal -framework IOKit -framework IOSurface -o build/engine-tests/dense-linear-benchmark",
+        "python3 dev/tools/build_config.py record --output 'build/engine-tests/backend-benchmark' --config 39a2aab9f19331b4 -- xcrun -sdk macosx clang++ -std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -fobjc-arc -include build/engine/BuildIdentity.hpp dev/benchmarks/backend_benchmark.mm \\",
+        "\t\tbuild/engine/libsplash.a \\",
+        "\t\t-framework Foundation -framework Metal -framework IOKit -framework IOSurface -o build/engine-tests/backend-benchmark",
+        "python3 dev/tools/build_config.py record --output 'build/engine-tests/weight-digests' --config 39a2aab9f19331b4 -- xcrun -sdk macosx clang++ -std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -fobjc-arc -Idev dev/tools/weight_digests.mm build/engine/libsplash.a \\",
+        "\t\t-framework Foundation -framework Metal -framework IOKit -framework IOSurface -o build/engine-tests/weight-digests"
+      ]
+    },
+    {
+      "gate": "verify-build-identity",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "verify-build-identity"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "log": "verify-build-identity.log",
+      "log_sha256": "4d9fb6f33434fa04c991d324a6d9849142597c73b73666e3d052607641d4a2ea",
+      "source_sha256": "e753d9cf7c6a181d588dea4dda973688eded9a24df88d7afce870ede6699cd41",
+      "terminal_test_summary": [
+        "python3 dev/tools/build_identity.py check --root . \\",
+        "\t\t--header build/engine/BuildIdentity.hpp --stamp build/engine/build-identity.json \\",
+        "\t\t--constant 'runtime=qwen-hybrid-dflash8' --constant 'engine_cxxflags=-std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4' --constant 'engine_objcxxflags=-std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -fobjc-arc' --constant 'engine_linkflags=-framework Foundation -framework Metal -framework IOKit -framework IOSurface' --constant 'production_metalflags=-std=metal4.0 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4' --binary build/splash",
+        "{\"build_id\": \"src-a4a42c9b6b850fb76dbc56162d573d34b902a91620bb2ec45ff4cebe2ef85abe\", \"verified\": true}"
+      ]
+    },
+    {
+      "gate": "metal-backend",
+      "argv": [
+        "build/engine-tests/metal-backend",
+        "build/engine-tests/metal-backend.metallib"
+      ],
+      "environment_overrides": {
+        "MTL_SHADER_VALIDATION": "1"
+      },
+      "exit_code": 0,
+      "log": "metal-backend.log",
+      "log_sha256": "1c323ee401df4edc101e9e810bf7633dfa6438754abd6eb0022b35dec6828b90",
+      "source_sha256": "e753d9cf7c6a181d588dea4dda973688eded9a24df88d7afce870ede6699cd41",
+      "terminal_test_summary": [
+        "metal-backend: 63 passed, 0 failed"
+      ]
+    }
+  ],
+  "binary_identities": {
+    "metal_tsan": {
+      "build/metal-tsan/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+      "build/metal-tsan/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d",
+      "build/metal-tsan/engine-tests/kv-block-cache": "dc079018714675af87093ac3ccb1e388882d59cbe5f63f5d8c55e20c23244144",
+      "build/metal-tsan/engine-tests/kv-history-stream": "372169cd566280ac5bcff1b7e47406670af1b563af9e8b750efe30bebb23f345",
+      "build/metal-tsan/engine-tests/expert-store": "9299eb8b0295cd7b653e62bc042800af68802e251c549c1c6a91e0f07255d801",
+      "build/metal-tsan/engine-tests/metal-backend": "b4332622c47417d05db644738fb61f8bfb3926f8df0b255610aa70b80bd6252e",
+      "build/metal-tsan/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+      "build/metal-tsan/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+    },
+    "native": {
+      "build/splash": "7f06bdcf4a7cdebdf350af2bb5e95d41fc0c5a52e8e486530bd4ca5afbb5b5cb",
+      "build/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+      "build/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d",
+      "build/engine-tests/metal-backend": "5b7969f1f337fb3fea27ebb60dcb7f1eb5301e9bfce268464c4ff5d06d22ab67",
+      "build/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+      "build/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+    }
+  },
+  "source_verification": {
+    "count": 950,
+    "mismatches": []
+  },
+  "gates_not_run": []
+}

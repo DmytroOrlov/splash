@@ -1,0 +1,25 @@
+{
+  "origin": "Operator-supplied S6-SLICE-REVIEW-020 HOLD, bounded transcription",
+  "findings": [
+    {
+      "id": "S6-SLICE-020-F01",
+      "slice": "S6",
+      "severity": "High",
+      "owner": "dev/tests/server/test_status_contract.py",
+      "status": "OPEN",
+      "evidenceRequired": "Same-generation newer-order publication inside real status call, before projection; preserve old backend/frontend witness, new exact focused and status module receipts, explicit D04 equivalence.",
+      "closureEvidence": null
+    },
+    {
+      "id": "S6-SLICE-020-F02",
+      "slice": "S6",
+      "severity": "Medium",
+      "owner": "specs/004-upstream-173-battery-parity/evidence/S6/repository-gates.md",
+      "status": "OPEN",
+      "evidenceRequired": "Per-command exact argv, actual exit, source identity, skip reason and receipt; 117 row applicability, no fabricated individual exits.",
+      "closureEvidence": null
+    }
+  ],
+  "priorReview": "R018",
+  "priorConvergence": "S6-CONVERGENCE-019"
+}

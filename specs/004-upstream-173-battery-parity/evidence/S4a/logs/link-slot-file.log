@@ -1,0 +1,1 @@
+python3 dev/tools/build_config.py record --output 'build/slice-s4a/engine-tests/slot-file' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 runtime/model/SlotFile.cpp runtime/model/SsdReaders.cpp dev/tests/engine/slot_file_test.cpp -o build/slice-s4a/engine-tests/slot-file

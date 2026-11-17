@@ -1,0 +1,32 @@
+{
+  "command": [
+    ".specify/scripts/bash/check-prerequisites.sh",
+    "--json",
+    "--require-tasks",
+    "--include-tasks"
+  ],
+  "exitCode": 0,
+  "result": {
+    "FEATURE_DIR": "/Users/do/git/splash/specs/004-upstream-173-battery-parity",
+    "AVAILABLE_DOCS": [
+      "research.md",
+      "data-model.md",
+      "contracts/",
+      "quickstart.md",
+      "tasks.md"
+    ]
+  },
+  "stdout": "{\"FEATURE_DIR\":\"/Users/do/git/splash/specs/004-upstream-173-battery-parity\",\"AVAILABLE_DOCS\":[\"research.md\",\"data-model.md\",\"contracts/\",\"quickstart.md\",\"tasks.md\"]}\n",
+  "stderr": "",
+  "checklists": {
+    "specs/004-upstream-173-battery-parity/checklists/requirements.md": {
+      "unchecked": 0,
+      "checked": 55,
+      "sha256": "7f80f2be7e34c866938df37c14b94f159b3e9cfe5c836cd23a889bdf89cb02a5"
+    }
+  },
+  "operatorExecuted": true,
+  "repositoryDirectoryPresent": true,
+  "gitDirectory": ".git",
+  "head": "d4f5773f5997e0a5a35ce2415a617dd676d740c3"
+}

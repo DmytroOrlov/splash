@@ -1,0 +1,147 @@
+{
+  "exitCode": 0,
+  "S5Accepted": false,
+  "drawerFixtureRestored": true,
+  "productionEdits": [],
+  "probes": [
+    {
+      "mode": "process-group",
+      "exitCode": -9,
+      "timedOut": true,
+      "seconds": 5.026,
+      "processState": "27876 27876 T    ttys002  /bin/zsh",
+      "markerPairPresent": false,
+      "exactSettings": false
+    },
+    {
+      "mode": "detached",
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.072,
+      "processState": "",
+      "markerPairPresent": true,
+      "exactSettings": true
+    }
+  ],
+  "attempts": [
+    {
+      "name": "swift-drawer-detached",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "app",
+        "--no-parallel",
+        "--filter",
+        "theProgramsGetTheLoginShellsHuggingFaceSettings"
+      ],
+      "env": {},
+      "startNewSession": true,
+      "stdin": "/dev/null",
+      "exitCode": 0,
+      "elapsedSeconds": 5.8692889580270275,
+      "sourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+      "log": "swift-drawer-detached.log",
+      "logSha256": "ad7d9afa2add43f82fe0fd3126553e440905c6bb50dd668c96ee880cc62a6f9f",
+      "terminalSummaries": [
+        "\u2714 Test run with 1 test in 1 suite passed after 0.667 seconds."
+      ],
+      "skippedLines": [],
+      "knownIssueLines": [],
+      "failureLines": [],
+      "requiredTestsPassed": {
+        "theProgramsGetTheLoginShellsHuggingFaceSettings": true
+      }
+    },
+    {
+      "name": "swift-full-detached",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "app",
+        "--no-parallel"
+      ],
+      "env": {},
+      "startNewSession": true,
+      "stdin": "/dev/null",
+      "exitCode": 0,
+      "elapsedSeconds": 388.7520012500463,
+      "sourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+      "log": "swift-full-detached.log",
+      "logSha256": "32c05fb1720a6fb65d1ea9a37582147e562c343cc6e792e02cd4e242a6dbae15",
+      "terminalSummaries": [
+        "\u2501 Test run with 268 tests in 28 suites passed after 387.032 seconds with 1 known issue."
+      ],
+      "skippedLines": [
+        "\u279c Suite AppFlowTests skipped.",
+        "\u279c Test thisMacIsSupportedAndGetsSuggestions() skipped.",
+        "\u279c Test aModelInstallsStartsServesAndStops() skipped.",
+        "\u279c Test switchingStopsOneModelAndStartsTheNext() skipped.",
+        "\u279c Test modelFilesOnThisMacStartAndAnswer() skipped.",
+        "\u279c Test aStartThatFailsSaysWhy() skipped.",
+        "\u279c Test aBusyPortFailsAtOnce() skipped.",
+        "\u279c Test quittingStopsEverythingAndStartsNothing() skipped.",
+        "\u279c Test aRelaunchStopsTheServerACrashLeftBehind() skipped.",
+        "\u279c Test aDownloadReportsProgressCancelsAndResumes() skipped.",
+        "\u279c Suite FirstMessagePictures skipped.",
+        "\u279c Test aRefusalAStopAndATakeFrameByFrame() skipped.",
+        "\u279c Suite ServerPictures skipped.",
+        "\u279c Test atItsTopAndScrolled() skipped.",
+        "\u279c Suite ServerSwitchPictures skipped.",
+        "\u279c Test aSwitchFrameByFrame() skipped.",
+        "\u279c Suite TranscriptPictures skipped.",
+        "\u279c Test showcase() skipped.",
+        "\u279c Test whileAReplyStreams() skipped."
+      ],
+      "knownIssueLines": [
+        "\u2501 Test aConditionThatStaysFalseStillTimesOut() recorded a known issue at WaitForTests.swift:28:30: Expectation failed: await condition()",
+        "\u2501 Test aConditionThatStaysFalseStillTimesOut() passed after 0.020 seconds with 1 known issue.",
+        "\u2501 Suite WaitForTests passed after 0.044 seconds with 1 known issue.",
+        "\u2501 Test run with 268 tests in 28 suites passed after 387.032 seconds with 1 known issue."
+      ],
+      "failureLines": [],
+      "requiredTestsPassed": {
+        "theProgramsGetTheLoginShellsHuggingFaceSettings": true,
+        "installerErrorsAreWordedByKind": true,
+        "theTitleFadesInAtItsPlaceAsItsChatOpens": true
+      }
+    }
+  ],
+  "processGroupProbePassed": false,
+  "detachedSessionProbePassed": true,
+  "sourceManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "optionalEnvironmentPresence": {
+    "SPLASH_RUNTIME": false,
+    "SPLASH_APP_MODELS": false,
+    "SPLASH_APP_SNAPSHOTS": false,
+    "SPLASH_APP_DOWNLOAD": false
+  },
+  "finalArtifacts": {
+    "build/slice-s4b/splash": "3d51b9b9a95ac7e6261b3f9b79d677d413c66aa91945421aaefd4694e39c2cce",
+    "build/slice-s4b/engine/libsplash.a": "d8c567f10c9e9d28271b00cb824b991707057b58f5668bdd83b6d46d8e467024",
+    "build/slice-s4b/splash.metallib": "868ec4fa4d0a00c1348d9fb842d16c138bb20664832f2ab5d65220545d900afd",
+    "build/slice-s4b/host-step.metallib": "dc7d6916fbae274bdcff3f3dcf16838a777ae6772f2457c926d839f13833967d",
+    "build/slice-s4b/engine-tests/metal-backend.metallib": "344616f1fa5e8c0a5e3145faeb43094dd63e9f8b2165f4d3a67ddd82367b92d2",
+    "build/slice-s4b/engine-tests/runtime-bootstrap": "2295cd40495585b1feebb40205dae83121b4f79074233fe84983dad041b80e64",
+    "build/slice-s4b/engine-tests/runtime-resources": "e0b6a83f046bc6073d4755fc6cc24e36ef9be04169fc135ecd67fcf3dd3cfa05",
+    "build/slice-s4b/engine-tests/native-main": "2f3da65ed21765528830fcaf01f68542d4de81ab81ccfd055e8c649a1bbf89bd",
+    "build/slice-s4b/engine-tests/native-arguments": "b66a0689c9b2ce69475b05675a1ebbaf7f52947a594dea040c2a5eea5f4df78f",
+    "build/slice-s4b/engine-tests/model-configuration": "69b1abc06c1accebff7d47b6eb757130a5321c38ce4f67997cf1cdedbb9b5c04",
+    "build/slice-s4b/engine-tests/pressure-serving": "906f07e25339dd4ff9507a2fee2a27916cc30ec81bbb198fa0691ec19c3dd2f4",
+    "build/slice-s4b/engine-tests/ane-ffn-startup": "6b324e7bddeed297cd034899c2fdccd1a8e90a60043e08056e981cd3f3e217e8",
+    "build/slice-s4b/engine-tests/backend-benchmark": "26a5344b435fe4ae2827e8c5acaf2ccf57dbcca66a88a72cd6068dd787ceb2ce",
+    "build/slice-s4b/engine-tests/model-runtime-oracle": "8d9c4010f3bb82979fe47a448aa04334714c21681ece9fc2991a877a4f8a8f2a",
+    "build/slice-s4b/engine-tests/elastic-kv-pool": "827b8969effc3d8bdfae47b2f25c16348e1f0dd354379dedf87a44ad7ca7b65e",
+    "build/slice-s4b/engine-tests/ane-ffn": "392aa0774eabfd4f216b7d09cfa5314a0051b7b06c048a6acfd3569c845c2177",
+    "build/slice-s4b/engine-tests/ane-ffn-breaker": "5eaa7834fb9ec0714f27283f49306d47da79ea2812cdd13fa15fcf413fcca591",
+    "build/slice-s4b/engine-tests/ane-ffn-calibration": "2f4da22a554ee410c4559629084b52520fad96f59f44412eb16c72cf40160b41",
+    "build/slice-s4b/engine-tests/ane-program-faults": "e40052f3cdb2548fe2d7396de3ca1f19660e2d85d97d5935867950815750e0c2",
+    "build/slice-s4b/engine-tests/model-execution-plans": "eb3fa4482b4f53542f2bed7a755d435bdde84a035e9580c97663b3391902ca32",
+    "build/slice-s4b/engine-tests/qwen-state-storage": "d22711cfbd962816a47be2b2347d7a86872bdafab4d4eb7e2c412a68c1aa3991",
+    "build/slice-s4b/engine-tests/metal-backend": "a82ffb6a86b48a5941a525aaeb2c8a2b5a77110f6961274749242d287a275d11",
+    "build/slice-s4b/engine-tests/handoff": "6c409e4a8178b2e6b43c8a009aa7b0a4a5db8cf9566026c4e403050a0747e716",
+    "build/slice-s4b/engine-tests/host-step.metallib": "48fdb81d2970411d6427d73c6bc3e8af993f07607d33584c4e6bc2843a822d1e"
+  },
+  "status": "SWIFT_PASS_PENDING_FINAL_RECONCILIATION"
+}

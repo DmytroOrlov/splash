@@ -1,0 +1,153 @@
+17:42:05 TTFT of request 1: 2.25 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1
+17:42:05 TTFT of request 2: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 3: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 7: 250 ms: own prefill 250, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 2: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 1: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 2: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 3: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 4: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 5: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 6: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 1: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 2: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 1: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 2: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 1: 6 ms: own prefill 2.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 2.75
+17:42:05 TTFT of request 2: 3 ms: own prefill 1, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.5
+17:42:05 TTFT of request 3: 2.5 ms: own prefill 0.75, claim wait 0, decode 0.5, other prefill 0, unit wait 0, rest 1.25
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 2: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 7: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 5: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 5: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 41: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 5 ms: own prefill 3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 2
+17:42:05 TTFT of request 22: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 23: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 22: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 23: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 7: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 7: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 901: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 TTFT of request 801: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 803: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 2: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 4: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 91: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 9: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 91: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 12: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 13: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 22: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 93: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 7: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 8: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 2: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 3: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 4: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Memory: growth available; waiting=1; suspended=0
+17:42:05 Weights restored in 0.40 s
+17:42:05 TTFT of request 1: 399 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 399
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Memory: growth available; resource wait cleared
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Memory: growth available; waiting=2; suspended=0
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights not restored: the requests waiting for them failed for want of memory; the next request restores them
+17:42:05 Memory: growth available; resource wait cleared
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Memory: growth available; waiting=1; suspended=0
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 3: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released after 2 s without a request; the next request restores them
+17:42:05 Memory: growth available; resource wait cleared
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights not restored: no request waits for them
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 2: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 TTFT of request 2: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights not restored: no request waits for them
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.20 s
+17:42:05 TTFT of request 1: 200 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 200
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights restored in 0.40 s
+17:42:05 TTFT of request 2: 200 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 200
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights restored in 0.40 s
+17:42:05 TTFT of request 1: 400 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 400
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights wait for memory to be restored: host memory reserve protected
+17:42:05 Weights restored in 0.30 s
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Weights released on request; the next request restores them
+17:42:05 Weights restored in 0.00 s
+17:42:05 TTFT of request 1: 0 ms: own prefill 0, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Memory: growth available; resource wait cleared
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+17:42:05 Memory: growth paused; waiting=0; suspended=0
+native-engine-loop: 79 passed, 0 failed

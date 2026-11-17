@@ -1,0 +1,15 @@
+make: `build/slice-s4b/splash.metallib' is up to date.
+make: `build/slice-s4b/host-step.metallib' is up to date.
+make: `build/slice-s4b/engine-tests/metal-backend.metallib' is up to date.
+make: `build/slice-s4b/engine-tests/elastic-kv-pool' is up to date.
+make: `build/slice-s4b/engine-tests/ane-ffn-breaker' is up to date.
+make: `build/slice-s4b/engine-tests/ane-ffn-calibration' is up to date.
+python3 dev/tools/build_config.py record --output 'build/slice-s4b/engine/engine/RuntimeResources.o' --config ce926cff97ab8b5f -- xcrun -sdk macosx clang++ -std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -fobjc-arc -MMD -MP -c runtime/engine/RuntimeResources.mm -o build/slice-s4b/engine/engine/RuntimeResources.o
+python3 dev/tools/build_config.py record --output 'build/slice-s4b/engine/main.o' --config ce926cff97ab8b5f -- xcrun -sdk macosx clang++ -std=c++20 -O3 -Wall -Wextra -Werror -Iruntime -mmacosx-version-min=26.4 -fobjc-arc -MMD -MP \
+		-include build/slice-s4b/engine/BuildIdentity.hpp -c runtime/main.mm -o build/slice-s4b/engine/main.o
+runtime/engine/RuntimeResources.mm:1926:47: error: no member named 'aneFfnLayers' in 'splash::model::LoadedModel'
+ 1926 |       ops::AneFfn::plannedBytes(storage.model.aneFfnLayers(), accepted.shares),
+      |                                 ~~~~~~~~~~~~~ ^
+1 error generated.
+make: *** [build/slice-s4b/engine/engine/RuntimeResources.o] Error 1
+make: *** Waiting for unfinished jobs....

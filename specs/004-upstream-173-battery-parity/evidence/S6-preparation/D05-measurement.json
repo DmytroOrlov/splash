@@ -1,0 +1,872 @@
+{
+  "reference": "d40c250f",
+  "upstreamCount": 31209,
+  "resolvedCount": 38080,
+  "delta": 6871,
+  "upstreamFiles": 66,
+  "resolvedFiles": 72,
+  "historicalBatteryBudget": 36606,
+  "historicalBudgetDelta": 1474,
+  "countingRule": "check_architecture.py production_sources and engine_lines: all engine files with SOURCE_SUFFIXES, splitlines, comments and blanks counted",
+  "verifiedUpstreamTreeBlobIdentities": true,
+  "resolvedManifestSha256": "60f9c53301bbc8d63da1aefb82dc79d289bda62baf4a812d025ed115d5af19b1",
+  "checkerConflictSha256": "b24c5d894bd580b3b05d1fbb11d44aa72ade18b4bd11de8ad02e9aa5be7ebc2f",
+  "proposedCheckerSha256": "59fbc338674adb29f379f9a53a4239796a3e276885ef06c37e607dbbd3a0a2f3",
+  "partialStaticDiagnostic": {
+    "check": [],
+    "stale_layer_exceptions": [],
+    "stale_policy_names": [],
+    "missing_listed_paths": [],
+    "notFullGate": true,
+    "workflowFilesNotCaptured": true,
+    "gitDependentNoteAndFrontendChecksNotRun": true
+  },
+  "files": [
+    {
+      "path": "runtime/engine/AneFfnStartup.cpp",
+      "upstream": {
+        "blob": "c12e7eb72de820db907c9efdd7153e7e0de368e3",
+        "lines": 490
+      },
+      "resolved": {
+        "sha256": "945a2b17b9fea5b0e9952b7059def582234f3488cada472151129220619d490b",
+        "lines": 490
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/AneFfnStartup.hpp",
+      "upstream": {
+        "blob": "8f3371e599de938d1d87987d4af19f084517b6ce",
+        "lines": 195
+      },
+      "resolved": {
+        "sha256": "ae108f925c292f8168df497f6e8d6ee9ad49708cbc09f32264d1233fe1b7aeec",
+        "lines": 195
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/Bootstrap.hpp",
+      "upstream": {
+        "blob": "ced9ec1970c8b18dee1c1a131cef5c6cf40063e5",
+        "lines": 218
+      },
+      "resolved": {
+        "sha256": "da1213cc377c6d057fd7cec2c17eab919d266044b061aa59927d27ea72e6fa5b",
+        "lines": 696
+      },
+      "delta": 478
+    },
+    {
+      "path": "runtime/engine/Bootstrap.mm",
+      "upstream": {
+        "blob": "218f421392c439f133d437bf3eae4afa563f1e4b",
+        "lines": 582
+      },
+      "resolved": {
+        "sha256": "11bc9c9005393823cf27ba100446ed8c7b94e403c34e72b3098105a23fc5368d",
+        "lines": 2572
+      },
+      "delta": 1990
+    },
+    {
+      "path": "runtime/engine/Cache.cpp",
+      "upstream": {
+        "blob": "c720a6a2a4d3ae7a3a34bf56084b499ccd4150ed",
+        "lines": 3235
+      },
+      "resolved": {
+        "sha256": "86c55700c8b2abd38fe17f0910e80c0628f7f5be5429d78815cbb1fb3304e034",
+        "lines": 3284
+      },
+      "delta": 49
+    },
+    {
+      "path": "runtime/engine/Cache.hpp",
+      "upstream": {
+        "blob": "b0166a544c3a936ea9638584c3fe137f9252a0db",
+        "lines": 1743
+      },
+      "resolved": {
+        "sha256": "d613ce5779841909a907f0db30a017e0af12e0434d21350ff0aab20dc4d72667",
+        "lines": 1846
+      },
+      "delta": 103
+    },
+    {
+      "path": "runtime/engine/CacheDirectory.cpp",
+      "upstream": {
+        "blob": "9ad4a59726ba377a793f5601647f56f7f7aec0be",
+        "lines": 307
+      },
+      "resolved": {
+        "sha256": "987a6c65c9953425f7e0325471d4eb40ef04b4f3d91c5981e86a864dee49414d",
+        "lines": 307
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/CacheDirectory.hpp",
+      "upstream": {
+        "blob": "2631688fbecb4d55cdc5bebd67d57e89abf2d764",
+        "lines": 115
+      },
+      "resolved": {
+        "sha256": "d8f8822027894549b52de7886498e52fd32972d941c9f7167db807618569a14a",
+        "lines": 115
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/CacheRecency.hpp",
+      "upstream": {
+        "blob": "8a6e0c8c9894a4171bbcda3b151e89dff42f0bd1",
+        "lines": 32
+      },
+      "resolved": {
+        "sha256": "77bf37b62aa46526e8e4e4b3f390ec4c27c0395892cf324088df0d6e73a71c6e",
+        "lines": 32
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/Capture.hpp",
+      "upstream": {
+        "blob": "3a5ef0d894a33734b3ac69d08330958d4d621720",
+        "lines": 21
+      },
+      "resolved": {
+        "sha256": "2030b9b71fd4ce92f833b962560390e75dddc2afcaeeb6f1fca72e3eeebe4408",
+        "lines": 21
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/DiskLabels.hpp",
+      "upstream": {
+        "blob": "06ea2148c6e80810360eb21b9e168291bbb9cc86",
+        "lines": 92
+      },
+      "resolved": {
+        "sha256": "32da7cab7c99601ea315a20b6c65caad27cac963553f5480f56b6124831b3fad",
+        "lines": 92
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/DiskSpace.cpp",
+      "upstream": {
+        "blob": "1ecc95d41167742392fa4cb20cfba82896eeb68e",
+        "lines": 166
+      },
+      "resolved": {
+        "sha256": "700de554b0ad62b9b80cb42e66b04dfc3f60de3ef27b2d420bbe076c5298f514",
+        "lines": 166
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/DiskSpace.hpp",
+      "upstream": {
+        "blob": "737b391edced02902b023becb4ff54eb84825e87",
+        "lines": 149
+      },
+      "resolved": {
+        "sha256": "7c1a9e7ef40d022e68b69b0cc019e95d631a1dcbbee656d33f55264eda2e7957",
+        "lines": 149
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/Engine.cpp",
+      "upstream": {
+        "blob": "50ccdd1e92cbe860f619c2bb3bfb16d401efaf21",
+        "lines": 2386
+      },
+      "resolved": {
+        "sha256": "a680417c89edf3f776073466876f8aa19cffae4974c6391739598e83525854a7",
+        "lines": 2780
+      },
+      "delta": 394
+    },
+    {
+      "path": "runtime/engine/Engine.hpp",
+      "upstream": {
+        "blob": "55d7a50d04e0df66ba2f9aa950dae0a0056c7811",
+        "lines": 1387
+      },
+      "resolved": {
+        "sha256": "45670b7155e9754f822b9f7c7e4405b48221259113fe69cbf52737ce55c8a65a",
+        "lines": 1655
+      },
+      "delta": 268
+    },
+    {
+      "path": "runtime/engine/EngineAllocate.hpp",
+      "upstream": {
+        "blob": "2add3d4a8bea275e07aebfdb589e4cc3f7d024b4",
+        "lines": 180
+      },
+      "resolved": {
+        "sha256": "6a975c9abe7e735d964c11ab0c1b75b5a0b9dcd32f957f8a0cee1303b62b2ceb",
+        "lines": 180
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/EngineMemory.cpp",
+      "upstream": {
+        "blob": "4d433c191c7e4afc91d1d6dc1f47f5bcb1045a98",
+        "lines": 1335
+      },
+      "resolved": {
+        "sha256": "073ac9e7fa5fa023ed185cc36d03d6cc21920e545ad71f4afee0faed5072f684",
+        "lines": 1335
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/FdTransport.cpp",
+      "upstream": {
+        "blob": "6af27a73ae7f82de073265213f683e7323f876d2",
+        "lines": 441
+      },
+      "resolved": {
+        "sha256": "318b6b6ea20007227afe47c3d03778c78c2b714d01e4fe0e65fc3ee89f02fe34",
+        "lines": 449
+      },
+      "delta": 8
+    },
+    {
+      "path": "runtime/engine/FdTransport.hpp",
+      "upstream": {
+        "blob": "5ed6ac314055136cf22a7c3571576c0202156b73",
+        "lines": 104
+      },
+      "resolved": {
+        "sha256": "9e8b1ef7c76424d93e59c4f3e858cce57d1a838e516594c06b5f13c8faa73e84",
+        "lines": 104
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/Json.hpp",
+      "upstream": {
+        "blob": "186787ef5aee42db8c046de221db844368573559",
+        "lines": 230
+      },
+      "resolved": {
+        "sha256": "8dd696fa67da26873224d514b3d1b5bf4c695c66742bef8997df039f8e208b7f",
+        "lines": 230
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/KvCache.cpp",
+      "upstream": {
+        "blob": "7cc6db27af5f42f68f372ede950d9101bcf808be",
+        "lines": 1370
+      },
+      "resolved": {
+        "sha256": "6508441aba8af5b687472abe63483a95b6d12059d0a73f48b9ca75fbc65f3b8f",
+        "lines": 1370
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/KvCache.hpp",
+      "upstream": {
+        "blob": "407abeaf4553d5c446be18f5b698763fb7c8b7b0",
+        "lines": 651
+      },
+      "resolved": {
+        "sha256": "843e91e5ba6015768c47660eb71c8003dc2da1eeccd18905a5b5f26a4f834722",
+        "lines": 651
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/KvPageTier.cpp",
+      "upstream": {
+        "blob": "92a88f3902a425e932958a8e84aa3cd8fc50296f",
+        "lines": 7
+      },
+      "resolved": {
+        "sha256": "258d20082617e256cd93dddfe4d207e0921d93f2037c94069144d0816f7dd6df",
+        "lines": 7
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/KvPageTier.hpp",
+      "upstream": {
+        "blob": "169759bb20bf153ed8ffa9abb40b0bf4c0956c6e",
+        "lines": 372
+      },
+      "resolved": {
+        "sha256": "80a082042c80bd345070ab07ad3e49dd393c3da00fcaf09758c61dcbe45323d3",
+        "lines": 383
+      },
+      "delta": 11
+    },
+    {
+      "path": "runtime/engine/KvPool.cpp",
+      "upstream": {
+        "blob": "a2db62b3ef76c277bb2da39e85fec6d0cc2b7f98",
+        "lines": 610
+      },
+      "resolved": {
+        "sha256": "f4937fed97cd0574680b286c47f3c609e0f54f7a075b0cd64a7cbe0e4e04566b",
+        "lines": 620
+      },
+      "delta": 10
+    },
+    {
+      "path": "runtime/engine/KvPool.hpp",
+      "upstream": {
+        "blob": "2408011e0e2647968f35ae5783d994de1083d80c",
+        "lines": 364
+      },
+      "resolved": {
+        "sha256": "7ddcb3cc583399aa60ab4c3b5ca848012e6704ac915c185cf2009e89f951694f",
+        "lines": 366
+      },
+      "delta": 2
+    },
+    {
+      "path": "runtime/engine/KvTier.hpp",
+      "upstream": {
+        "blob": "6a502813eb4ecd7b2af77ee8cfe3343ea739e0ed",
+        "lines": 101
+      },
+      "resolved": {
+        "sha256": "bed24ca9ae1284a4d67195fa2c13c3f6a0f62d60f6169e1e2201edf4a558b14d",
+        "lines": 118
+      },
+      "delta": 17
+    },
+    {
+      "path": "runtime/engine/MemoryAudit.cpp",
+      "upstream": {
+        "blob": "4768ec15d6fc0d2e4a43c0eb03680a3cffdc2c61",
+        "lines": 235
+      },
+      "resolved": {
+        "sha256": "bced03a7377a0cf131007ad72f41245ad59848ff70a692ce0faade4e2a3fe38e",
+        "lines": 235
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/MemoryAudit.hpp",
+      "upstream": {
+        "blob": "7c1e95739b487a8c90f94b440615f184729cfd87",
+        "lines": 88
+      },
+      "resolved": {
+        "sha256": "658ebe9b444976811976f157dca35f43b3245b91fd083cfd434a8bdcb071dcf5",
+        "lines": 88
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/MemoryControl.cpp",
+      "upstream": {
+        "blob": "bf12fd52d0d6d5b177e3b8b38e9f1a11592f191b",
+        "lines": 48
+      },
+      "resolved": {
+        "sha256": "945b76b946152c0bf142ad5a7b01d8ad938631cd01cc054472aa9c4d21e9ba9b",
+        "lines": 48
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/MemoryControl.hpp",
+      "upstream": {
+        "blob": "0664581d6032902c915643b0c46a045ee14588d9",
+        "lines": 46
+      },
+      "resolved": {
+        "sha256": "0320a94198e3ece0afc63093cf97299755189d326192171e91b5b66e37b462d2",
+        "lines": 46
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/MemoryGovernor.cpp",
+      "upstream": {
+        "blob": "aa2842b847750e0686799cd32f3aa049a6695ae5",
+        "lines": 538
+      },
+      "resolved": {
+        "sha256": "82619fa6efd6fbef6f981213c934510854b913afc4097509bebd62cf1dd5e9ab",
+        "lines": 616
+      },
+      "delta": 78
+    },
+    {
+      "path": "runtime/engine/MemoryGovernor.hpp",
+      "upstream": {
+        "blob": "87d63ef0c91bcce02c6c5eeef1026764f31bbeea",
+        "lines": 413
+      },
+      "resolved": {
+        "sha256": "5b674fa5537dc61b8e8dd39ef48a77237d5856a6bcf68de1a3bd15251dad7b7e",
+        "lines": 436
+      },
+      "delta": 23
+    },
+    {
+      "path": "runtime/engine/MemoryLedger.cpp",
+      "upstream": {
+        "blob": "eca5e612b4f3b6857833d0125b36bf3400c3b8d4",
+        "lines": 1048
+      },
+      "resolved": {
+        "sha256": "bc7dee2a1f6d1197dcf22429fdf3b6bfb8d5afd28e930b4dc1c551f3c187498c",
+        "lines": 1157
+      },
+      "delta": 109
+    },
+    {
+      "path": "runtime/engine/MemoryLedger.hpp",
+      "upstream": {
+        "blob": "081f38fbb13ca1fa7b5edcfbe1f0f7b4b6ec395a",
+        "lines": 628
+      },
+      "resolved": {
+        "sha256": "baa330f6275b6240d06385c43721e89461fc235c68263d3d5a2ea73e13b2946c",
+        "lines": 671
+      },
+      "delta": 43
+    },
+    {
+      "path": "runtime/engine/MemoryPlan.cpp",
+      "upstream": {
+        "blob": "1e4f86bf88f96f8ba75301af940eee9110ee13d6",
+        "lines": 504
+      },
+      "resolved": {
+        "sha256": "8297573c43fcc61df75c656dd29c1afd0d4d62c115201ce05f256981eaf87593",
+        "lines": 504
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/MemoryPlan.hpp",
+      "upstream": {
+        "blob": "91231e1b7fc88365932ab67dd3f3974bd200ad94",
+        "lines": 435
+      },
+      "resolved": {
+        "sha256": "2c2d0568ddc7749c7f4507c28aea04b91248a2507247345aa113add0b4aea2b8",
+        "lines": 435
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/ModelResidency.hpp",
+      "upstream": null,
+      "resolved": {
+        "sha256": "1e9fb4999797bd95f8237d7ab9deb321427b2888a268ee0b113d587c758bae00",
+        "lines": 63
+      },
+      "delta": 63
+    },
+    {
+      "path": "runtime/engine/NativeArguments.cpp",
+      "upstream": {
+        "blob": "e9ef4ff9561ca146fe9f8d0031c9dc8665efaa31",
+        "lines": 236
+      },
+      "resolved": {
+        "sha256": "bbac37bbf7c228d825811f95a408bcb1eaa28ab16bcdd14b937c5dda822effdd",
+        "lines": 242
+      },
+      "delta": 6
+    },
+    {
+      "path": "runtime/engine/NativeArguments.hpp",
+      "upstream": {
+        "blob": "4fe1970b54765931d910ae158bb7db1cfb329d2f",
+        "lines": 113
+      },
+      "resolved": {
+        "sha256": "ac6e2ef8fcb96fc1b4a150191a25989778c5e16f7f8750f3c029eee1326d1db1",
+        "lines": 115
+      },
+      "delta": 2
+    },
+    {
+      "path": "runtime/engine/NativeRuntime.cpp",
+      "upstream": {
+        "blob": "3c14927dff7002017f0c847766d8e44a39f12c13",
+        "lines": 529
+      },
+      "resolved": {
+        "sha256": "294bd410f38b914a7bf54459e703eac892e30839951090380b35a05067394c9a",
+        "lines": 1040
+      },
+      "delta": 511
+    },
+    {
+      "path": "runtime/engine/NativeRuntime.hpp",
+      "upstream": {
+        "blob": "2049862549f3f205029f7fab5f347be9e3b413f2",
+        "lines": 199
+      },
+      "resolved": {
+        "sha256": "f09aba07cd81f6151c82105455fb579854ce6809ac37023004c622bfc743b1ca",
+        "lines": 517
+      },
+      "delta": 318
+    },
+    {
+      "path": "runtime/engine/PassCommand.cpp",
+      "upstream": {
+        "blob": "7875317cc1c7742981a679d61a69bb31f9495ce5",
+        "lines": 96
+      },
+      "resolved": {
+        "sha256": "0aeafb9caaffd3d75d4abb23c8032c29045683fec726872d3226f8a65e37113d",
+        "lines": 96
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/PassCommand.hpp",
+      "upstream": {
+        "blob": "9233bdff278b21941ab662de10cbf69675ac56cd",
+        "lines": 72
+      },
+      "resolved": {
+        "sha256": "018c6da31fc339eeca1d9a124dde981979b85da555b4cbf684ec36e6210c102c",
+        "lines": 72
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/PowerSource.hpp",
+      "upstream": null,
+      "resolved": {
+        "sha256": "7e9d97bf5445e1a27544bbafa9eeb8f381e0ecfa9405ad9083d6bd6d828bc289",
+        "lines": 74
+      },
+      "delta": 74
+    },
+    {
+      "path": "runtime/engine/PowerSource.mm",
+      "upstream": null,
+      "resolved": {
+        "sha256": "868e35aca73867e73010edbbc089c2549e6feba21f4f0b617e75fac6ff5566a4",
+        "lines": 255
+      },
+      "delta": 255
+    },
+    {
+      "path": "runtime/engine/Protocol.cpp",
+      "upstream": {
+        "blob": "a91111f9f35b31a3161f5e40d66417166ee591c7",
+        "lines": 1274
+      },
+      "resolved": {
+        "sha256": "862c57c0ac613212a72a69eaf5055d99efc867f2822039d982541fb13a8781a7",
+        "lines": 1282
+      },
+      "delta": 8
+    },
+    {
+      "path": "runtime/engine/Protocol.hpp",
+      "upstream": {
+        "blob": "2a2afbd2912be61ddf0c261307001efc7fbe44e6",
+        "lines": 505
+      },
+      "resolved": {
+        "sha256": "f36487e5297cb53d63ce0f1897c825316fec33c0871562a58cd1282c4bc5dc65",
+        "lines": 507
+      },
+      "delta": 2
+    },
+    {
+      "path": "runtime/engine/RecencyOrder.hpp",
+      "upstream": {
+        "blob": "166cf393c28dd866dbcbeaffe1e8f1ffb7987026",
+        "lines": 81
+      },
+      "resolved": {
+        "sha256": "fbe4ccab4ee3f648cbf840f001ba62998d700093426115f9d7303a6b5f3f8ddb",
+        "lines": 81
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/ReclaimClass.hpp",
+      "upstream": {
+        "blob": "18210d2a875b9ace956dca72a09cb58d0b05a14f",
+        "lines": 20
+      },
+      "resolved": {
+        "sha256": "4be0f60222d69c9350b388f33a75e2e01f369b4ee56a3ce17fba9e886c7a5317",
+        "lines": 20
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/RecoveryCandidate.hpp",
+      "upstream": null,
+      "resolved": {
+        "sha256": "895150f375fef7c33ae5cbd518d81d7212a8aa7d1cfd0964b9e551c3c316cae8",
+        "lines": 234
+      },
+      "delta": 234
+    },
+    {
+      "path": "runtime/engine/ReleasableMemory.hpp",
+      "upstream": {
+        "blob": "2fc26e794088004ad6c5e33b2a7c21169d4949a6",
+        "lines": 79
+      },
+      "resolved": {
+        "sha256": "4d3ed7377dd181f1a1605f15a8b3d9c46dfe75fed3f73e8e90bf6df455418c93",
+        "lines": 123
+      },
+      "delta": 44
+    },
+    {
+      "path": "runtime/engine/ResourceDomainLease.cpp",
+      "upstream": null,
+      "resolved": {
+        "sha256": "4549676619201649d81eca50d3bc177d20d03f81b70e15031ae8fa616dc37a3c",
+        "lines": 430
+      },
+      "delta": 430
+    },
+    {
+      "path": "runtime/engine/ResourceDomainLease.hpp",
+      "upstream": null,
+      "resolved": {
+        "sha256": "1ca64daecdfba182dc2d2b9c7dd02f979b19e4c361f6fece3d8440657d9cc602",
+        "lines": 323
+      },
+      "delta": 323
+    },
+    {
+      "path": "runtime/engine/RuntimeMetrics.hpp",
+      "upstream": {
+        "blob": "5eb61dae55d6dbf74399050a5bfcbfa70a7493cd",
+        "lines": 256
+      },
+      "resolved": {
+        "sha256": "fdccdc6fad4e1de0ece969bac2010acab1e4259324d1721b7f2fd08b75eb3b69",
+        "lines": 256
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/RuntimeResources.hpp",
+      "upstream": {
+        "blob": "641b216f9f9672c360178c55be296a76a59b7c09",
+        "lines": 460
+      },
+      "resolved": {
+        "sha256": "cf6552a148b2cf4fdaf04a92c970c6befc2ebe886131f85c13520fd240696aff",
+        "lines": 587
+      },
+      "delta": 127
+    },
+    {
+      "path": "runtime/engine/RuntimeResources.mm",
+      "upstream": {
+        "blob": "a3f32cbd1295501fc91eeee0ff3032df85b5f34c",
+        "lines": 1647
+      },
+      "resolved": {
+        "sha256": "e6994f3d78421c2348d4341bafdfa96d6743d39ab39f960bec61805821c13303",
+        "lines": 2194
+      },
+      "delta": 547
+    },
+    {
+      "path": "runtime/engine/Scheduler.cpp",
+      "upstream": {
+        "blob": "8cb4d03125ee8c2dfb53500b695bc1c48bd33a14",
+        "lines": 915
+      },
+      "resolved": {
+        "sha256": "cc0605833c9122218610273417821030a834ac979a17d8faa122cc0246928a64",
+        "lines": 915
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/Scheduler.hpp",
+      "upstream": {
+        "blob": "0e80336750c2813eaff665ccc97737e93e12ebee",
+        "lines": 408
+      },
+      "resolved": {
+        "sha256": "1c70d8bc99484f87bb861b46ec501289b76b83dc69426ae2558524901b8afda8",
+        "lines": 408
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/StateCache.cpp",
+      "upstream": {
+        "blob": "6440aeb80adb8dec71851ef97d92617619f66a18",
+        "lines": 805
+      },
+      "resolved": {
+        "sha256": "f8e0d85bd9752331c04d30901f0d65a76f32f8ea709e04c94c7ea091bd95d732",
+        "lines": 810
+      },
+      "delta": 5
+    },
+    {
+      "path": "runtime/engine/StateCache.hpp",
+      "upstream": {
+        "blob": "758af7ca3fea0e03170a22f36b5f7b298a10bfc3",
+        "lines": 465
+      },
+      "resolved": {
+        "sha256": "856a2002bb0593cd58409f5af655ea5b04a7756dad382e665ee827bccc2624d3",
+        "lines": 501
+      },
+      "delta": 36
+    },
+    {
+      "path": "runtime/engine/Status.cpp",
+      "upstream": {
+        "blob": "eb8c15246d745bb6e5306ea867498d553a51ad3b",
+        "lines": 860
+      },
+      "resolved": {
+        "sha256": "8b4667bd76b6524d026c6900845f0618dd0fa6ad50721e0df0b8f8e1e66319c2",
+        "lines": 1018
+      },
+      "delta": 158
+    },
+    {
+      "path": "runtime/engine/Status.hpp",
+      "upstream": {
+        "blob": "8d31e14a71656a00154d8c255775a2c4a502794d",
+        "lines": 82
+      },
+      "resolved": {
+        "sha256": "6559e396bf80dbe8c460a76cb5026d9fe582cb815fa093248f4cb532cb72b387",
+        "lines": 210
+      },
+      "delta": 128
+    },
+    {
+      "path": "runtime/engine/StreamedMemoryPlan.cpp",
+      "upstream": {
+        "blob": "6b210252d0841f7367da0fa5c74916e1ef577359",
+        "lines": 337
+      },
+      "resolved": {
+        "sha256": "8728a07dffdac8d2fc3ed09d61b053f5fbfebf994ad480f3d1c60cbcb963b843",
+        "lines": 337
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/StreamedMemoryPlan.hpp",
+      "upstream": {
+        "blob": "5d3173a4c371ddf09a39e2afc95b8a43ab05856b",
+        "lines": 127
+      },
+      "resolved": {
+        "sha256": "bac276c6f4cf95064c912899298a29b8d721db9e16af0fe4f8bc1a2054492d93",
+        "lines": 127
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/ThermalState.hpp",
+      "upstream": {
+        "blob": "865d9244926d669904d2788ed51637f62587d510",
+        "lines": 64
+      },
+      "resolved": {
+        "sha256": "c95ef8f6870ecc230f248dd1fa3d8aa10f3bf0601d133c6229b97d34f2646b7d",
+        "lines": 64
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/ThermalState.mm",
+      "upstream": {
+        "blob": "36144b2c89f4272f0168b4e97671d7f28a174765",
+        "lines": 26
+      },
+      "resolved": {
+        "sha256": "2c2730e28bbe344b463c02a758fa2e8fc0f1b648ae387b6887732558f248517c",
+        "lines": 26
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/Types.hpp",
+      "upstream": {
+        "blob": "9a127119c49f48c311e4667c0e945ea927a4376c",
+        "lines": 231
+      },
+      "resolved": {
+        "sha256": "307817f51cc343db9011dbb63b3b559eb7a05d52ef65eeb76d977d08b6455071",
+        "lines": 231
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/WeightResidency.cpp",
+      "upstream": {
+        "blob": "11fde17dfe21c7753998123eba15c8e91c5f0e55",
+        "lines": 82
+      },
+      "resolved": {
+        "sha256": "f30af0e5f9afb5a92021efa3590ef3b854075c74e616c318645f4edec6cfae3a",
+        "lines": 86
+      },
+      "delta": 4
+    },
+    {
+      "path": "runtime/engine/WeightResidency.hpp",
+      "upstream": {
+        "blob": "b2ca521de42a9e559f3296f88c26f120544d1bcc",
+        "lines": 99
+      },
+      "resolved": {
+        "sha256": "f702ccc9e5b4640ea889984f129f62b3eb42ad9950c28ecb4e3d7f75f05b5986",
+        "lines": 112
+      },
+      "delta": 13
+    },
+    {
+      "path": "runtime/engine/WriteBehind.cpp",
+      "upstream": {
+        "blob": "44518ea805387a4ae81545c319ed6a07845ff333",
+        "lines": 140
+      },
+      "resolved": {
+        "sha256": "fb761c3b61bdf025126ff0809877057e3e0dfe6f38020c0e4a8ade5589b2b9d1",
+        "lines": 140
+      },
+      "delta": 0
+    },
+    {
+      "path": "runtime/engine/WriteBehind.hpp",
+      "upstream": {
+        "blob": "a9fb6e839d4f45d50f3c5756b59d2f7b91bd7544",
+        "lines": 135
+      },
+      "resolved": {
+        "sha256": "dfc7e2408a8d9f869eff385b2d0d8bca0cde340756f99be142000d11f8cc7529",
+        "lines": 135
+      },
+      "delta": 0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+Building for debugging...
+[2 / 17] SwiftTerm
+[3 / 8] SplashTests-product
+[5 / 10] SplashTests-product
+/Users/do/git/splash/app/Tests/SplashTests/DrawerTests.swift:719:16: [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m717 |[0;0m         var name = [CChar](repeating: 0, count: 256)
+[0;36m718 |[0;0m         proc_name(pid, &name, UInt32(name.count))
+[0;36m719 |[0;0m         return String(cString: name)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m720 |[0;0m     }
+[0;36m721 |[0;0m 
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[8 / 11] SplashTests-product
+[10 / 14] SplashTests-product
+warning: missing creator for mutated node: ('/Users/do/git/splash/app/.build/out/Products/Debug/SwiftTerm_SwiftTerm.bundle/Contents/MacOS')
+Build complete! (3,91 sec)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite DrawerTests started.
+◇ Test theProgramsGetTheLoginShellsHuggingFaceSettings() started.
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:250:9: Expectation failed: settings == ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                             "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"]
+↳ settings == ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                               "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"] → false
+↳   settings → [:]
+↳   ["HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info",
+                                 "HUGGING_FACE_HUB_TOKEN": "hf_fake", "XDG_CACHE_HOME": "/Volumes/Cache"] → ["HUGGING_FACE_HUB_TOKEN": "hf_fake", "HF_HUB_CACHE": "/Volumes/Models/hub", "HUGGINGFACE_HUB_VERBOSITY": "info", "XDG_CACHE_HOME": "/Volumes/Cache"]
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() recorded an issue at DrawerTests.swift:254:9: Expectation failed: runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" && runtime.environment["OTHER"] == nil
+↳ runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" && runtime.environment["OTHER"] == nil → false
+↳   runtime.environment["HF_HUB_CACHE"] == "/Volumes/Models/hub" → false
+↳   runtime.environment["OTHER"] == nil → <not evaluated>
+✘ Test theProgramsGetTheLoginShellsHuggingFaceSettings() failed after 5.721 seconds with 2 issues.
+↳ /// The programs the app runs get the Hugging Face settings of the user's login shell, as its
+↳ /// startup files make them, an app getting none: the variables the app takes alone, whatever
+↳ /// else the shell prints; none from a shell that doesn't answer in time. No other variable
+↳ /// leaves the shell, whatever its value holds.
+✘ Suite DrawerTests failed after 5.721 seconds with 2 issues.
+↳ /// The drawer's terminals and logs, as its tabs, the menus and the app's end drive them; each
+↳ /// terminal runs `Shell.bare`.
+✘ Test run with 1 test in 1 suite failed after 5.722 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - SplashTests (Swift Testing)

@@ -915,6 +915,118 @@ class ArchitectureTests(unittest.TestCase):
                             ],
                         )
 
+    def test_historical_and_template_paths_do_not_hide_current_broken_links(self):
+        files = set()
+        directories = set()
+        skill = ".agents/skills/speckit-analyze/SKILL.md"
+        text = '---\nsource: "templates/commands/analyze.md"\n---\nFEATURE_DIR/spec.md\nSee docs/missing.md\n'
+        self.assertEqual(
+            check_architecture.note_references(skill, text, files, directories),
+            ["names a missing repository file (docs/missing.md)"],
+        )
+        document = "specs/001-battery-aware-suspension/plan.md"
+        text = "dev/tests/test_server.py and docs/missing.md"
+        self.assertEqual(
+            check_architecture.note_references(document, text, files, directories),
+            ["names a missing repository file (docs/missing.md)"],
+        )
+        self.assertEqual(
+            check_architecture.note_references(
+                ".specify/templates/spec-template.md",
+                "FEATURE_DIR/spec.md and docs/missing.md",
+                files,
+                directories,
+            ),
+            ["names a missing repository file (docs/missing.md)"],
+        )
+        self.assertEqual(
+            check_architecture.note_references(
+                "docs/current.md", "FEATURE_DIR/spec.md", files, directories
+            ),
+            ["names a missing repository file (FEATURE_DIR/spec.md)"],
+        )
+
+    def test_migration_document_references_are_resolved_not_ignored(self):
+        feature = "specs/004-upstream-173-battery-parity"
+        paths = {
+            f"{feature}/contracts/coverage.md",
+            f"{feature}/evidence/S2/test-union-acceptance.md",
+            f"{feature}/evidence/S4b/R012-pre-correction/targeted-execution.md",
+        }
+        directories = {str(p) for name in paths for p in Path(name).parents}
+        self.assertEqual(
+            check_architecture.note_references(
+                f"{feature}/evidence/S4b/R013-pre-closure/targeted-execution.md",
+                "contracts/coverage.md ../S2/test-union-acceptance.md "
+                "R012-pre-correction/targeted-execution.md docs/missing.md",
+                paths,
+                directories,
+            ),
+            ["names a missing repository file (docs/missing.md)"],
+        )
+        self.assertEqual(
+            check_architecture.note_references(
+                ".opencode/commands/speckit.analyze.md",
+                "FEATURE_DIR/spec.md FEATURE_DIR/nonexistent.md docs/missing.md",
+                paths,
+                directories,
+            ),
+            [
+                "names a missing repository file (FEATURE_DIR/nonexistent.md)",
+                "names a missing repository file (docs/missing.md)",
+            ],
+        )
+        self.assertEqual(
+            check_architecture.note_references(
+                "docs/current.md", "contracts/coverage.md", paths, directories
+            ),
+            ["names a missing repository file (contracts/coverage.md)"],
+        )
+
+    def test_frozen_migration_source_note_is_hash_and_path_bound(self):
+        import hashlib
+
+        name = "archive.cpp"
+        reference = "am" + "end/"
+        text = "// " + reference + "M.md\n"
+        raw = text.encode()
+        error = f"refers to a note outside the repository ({reference})"
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            mock.patch.object(
+                check_architecture,
+                "FROZEN_SOURCE_NOTE_REFERENCES",
+                {name: (hashlib.sha256(raw).hexdigest(), error)},
+            ),
+            mock.patch.object(check_architecture, "NOTE_ALLOWANCE", {}),
+            mock.patch.object(
+                check_architecture, "repository_files", return_value=[name]
+            ),
+            mock.patch.object(check_architecture, "ROOT", Path(temporary)),
+        ):
+            path = Path(temporary) / name
+            path.write_bytes(raw)
+            self.assertEqual(check_architecture.check_note_references(), [])
+            for changed in (
+                raw + b"\n",
+                raw.replace(b"\n", b"\r\n"),
+                raw.replace(b"\n", b"\r"),
+            ):
+                with self.subTest(changed=changed):
+                    path.write_bytes(changed)
+                    self.assertEqual(
+                        check_architecture.check_note_references(), [f"{name}: {error}"]
+                    )
+            self.assertEqual(
+                check_architecture.note_references(name, text, set(), set()), [error]
+            )
+            self.assertEqual(
+                check_architecture.note_references(
+                    "live.cpp", text, set(), set(), source_bytes=raw
+                ),
+                [error],
+            )
+
     def test_note_allowance_only_shrinks(self):
         note = "# " + "am" + "end/V.md\n"
         allowed = {"dev/benchmarks/run.py": 2}

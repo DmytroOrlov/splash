@@ -182,7 +182,7 @@ class Frontend:
         # the ones the start runs (--max-concurrent-requests) and its vision
         # the model's. Without vision, message normalization
         # rejects image and PDF input before any decoding.
-        served = backend.runtime.capabilities
+        generation, served = backend.ready_binding()
         preparation_capacity = served.max_concurrent_requests
         self.vision = served.vision
         self.latencies = LatencyMetrics()
@@ -193,9 +193,11 @@ class Frontend:
         # The served family's: how its output reasons and calls tools.
         self.chat_format = chat_format
         # Sized by the first engine's context, which every relaunch asks for.
-        self.prompt_tokenizer = PromptTokenizer(
+        self._prompt_tokenizer = PromptTokenizer(
             tokenizer, chat_format.message_boundary, served.max_context_tokens
         )
+        self._tokenizer_binding = generation, served
+        self._tokenizer_lock = threading.Lock()
         # The tokens of each of its turn openings, where a prompt's head ends.
         self.turn_openings = tuple(
             tuple(tokenizer(text, add_special_tokens=False)["input_ids"])
@@ -238,6 +240,7 @@ class Frontend:
         for name, value in self.sampling_defaults.items():
             if request_fields.sampling_refusal(name, value) is not None:
                 raise ValueError(f"invalid sampling default {name}={value!r}")
+
         self.request_timeout = request_timeout
         self.constraint_factory = constraint_factory
         self.max_image_pixels = max_image_pixels
@@ -252,6 +255,35 @@ class Frontend:
         # The Responses API's stored responses, which /status reports.
         self.response_store = response_store
         self.thinking_codec = thinking_codec
+
+    @property
+    def configured_context_ceiling(self):
+        _, ready = self.backend.ready_binding()
+        return ready.max_context_tokens
+
+    @property
+    def prompt_tokenizer(self):
+        with self._tokenizer_lock:
+            generation, ready = self.backend.ready_binding()
+            old_generation, old_ready = self._tokenizer_binding
+            if generation != old_generation and ready is not old_ready:
+                self._prompt_tokenizer = PromptTokenizer(
+                    self.tokenizer,
+                    self.chat_format.message_boundary,
+                    ready.max_context_tokens,
+                )
+                self._tokenizer_binding = generation, ready
+            return self._prompt_tokenizer
+
+    def _serving_context(self):
+        context = self.max_context
+        if context is None:
+            raise APIError(
+                503,
+                "native inference context is unavailable",
+                "engine_recovering",
+            )
+        return context
 
     def accepts_model(self, model):
         """Whether a request may name `model`: a name the server answers to,
@@ -270,7 +302,8 @@ class Frontend:
     def max_context(self):
         """The context the latest engine serves: a relaunch whose plan holds
         less serves that, until a later one regains the first's."""
-        return self.backend.runtime.capabilities.max_context_tokens
+        snapshot = self.backend.serving_snapshot()
+        return snapshot.effective_context_tokens if snapshot is not None else None
 
     @property
     def input_modalities(self):
@@ -306,8 +339,11 @@ class Frontend:
 
     def status(self):
         status = self.backend.status()
-        # The app shows the context the server serves now.
-        status["capabilities"] = {"max_context_tokens": self.max_context}
+        # Backend projected capacity and lifecycle together. In particular, a
+        # busy-loop health grace is not current inference readiness.
+        status["ready"] = (
+            status.get("ready") is True and status.get("inference_ready") is True
+        )
         status["vision"] = self.vision
         status["input_modalities"] = self.input_modalities
         status["reasoning_switch"] = self.reasoning_switch
@@ -373,9 +409,10 @@ class Frontend:
         check_context=True,
         image_tokens_only=False,
     ):
-        if check_context and tokens >= self.max_context:
+        max_context = self._serving_context() if check_context else None
+        if check_context and tokens >= max_context:
             raise ContextLengthError(
-                tokens, self.max_context - 1, image_tokens_only=image_tokens_only
+                tokens, max_context - 1, image_tokens_only=image_tokens_only
             )
         # A thinking budget's end tokens follow, at most this many.
         frame_bytes = (
@@ -698,13 +735,13 @@ class Frontend:
         with self.latencies.measure("tokenization"):
             return self.tokenizer(tokenizable(text), **options)
 
-    def _apply_chat_template(self, messages, source, options):
+    def _apply_chat_template(self, messages, source, options, prompt_tokenizer=None):
         """The prompt the template `source` renders from the request's
         messages and template variables, each quoted (PromptTokenizer.quote)
         as text a client sent: what a message, a tool definition or a
         variable spells is never the template's own tag."""
         with self.latencies.measure("template"):
-            quote = self.prompt_tokenizer.quote
+            quote = (prompt_tokenizer or self.prompt_tokenizer).quote
             return render_chat_template(
                 self.tokenizer,
                 quote(messages),
@@ -738,11 +775,12 @@ class Frontend:
             )
         remaining_request_time(deadline)
         try:
+            prompt_tokenizer = self.prompt_tokenizer
             rendered = self._apply_chat_template(
-                prompt.messages, chat_template.source, options
+                prompt.messages, chat_template.source, options, prompt_tokenizer
             )
             with self.latencies.measure("tokenization"):
-                tokens = self.prompt_tokenizer.encode(rendered)
+                tokens = prompt_tokenizer.encode(rendered)
         except APIError:
             raise
         except Exception as error:
@@ -1035,9 +1073,10 @@ class Frontend:
         """The output token budget requested under the API's field name. It is
         a ceiling: a request generates up to the end of the context window
         its prompt leaves, all of it when the request names no budget."""
-        if len(prompt_tokens) >= self.max_context:
-            raise ContextLengthError(len(prompt_tokens), self.max_context - 1)
-        remaining = self.max_context - len(prompt_tokens)
+        context = self._serving_context()
+        if len(prompt_tokens) >= context:
+            raise ContextLengthError(len(prompt_tokens), context - 1)
+        remaining = context - len(prompt_tokens)
         max_new = remaining if requested is None else requested
         if not isinstance(max_new, int) or isinstance(max_new, bool) or max_new <= 0:
             raise APIError(400, f"{field} must be a positive integer")

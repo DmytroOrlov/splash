@@ -1,0 +1,3 @@
+construction: an exception raised and a changed encoding throw std::runtime_error, once
+evaluations: an exception raised, a throwing enqueue(), a failed, a stalled and a late evaluation
+ane-program-faults: all checks passed

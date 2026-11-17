@@ -1,0 +1,26 @@
+2026-11-26 20:04:33.921 state-codec-metal[87947:12813776] Metal GPU Validation Enabled
+6144 rows x 1 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00486595
+6144 rows x 3 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00485586
+4096 rows x 1 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00485438
+4096 rows x 3 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00485567
+8192 rows x 1 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00487472
+8192 rows x 3 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00485394
+6144 rows x 1 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00486595
+6144 rows x 3 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00485586
+3 rows x 3 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.0044899
+37 rows x 3 layers fp32 state: codes, scales and decoded values are the reference's, relative error 0.00482983
+fp32 state with values not finite: its blocks that are not restore as NaN
+fp32 state the decode fold codes with values not finite: its blocks that are not restore as NaN
+6144 rows x 1 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00487587
+6144 rows x 3 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00488526
+4096 rows x 1 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00487876
+4096 rows x 3 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00487502
+8192 rows x 1 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00489365
+8192 rows x 3 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00487783
+6144 rows x 1 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00487587
+6144 rows x 3 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00488526
+3 rows x 3 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.0045684
+37 rows x 3 layers bf16 state: codes, scales and decoded values are the reference's, relative error 0.00477024
+bf16 state with values not finite: its blocks that are not restore as NaN
+bf16 state the decode fold codes with values not finite: its blocks that are not restore as NaN
+state_codec_metal_test passed

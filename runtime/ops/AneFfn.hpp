@@ -99,6 +99,16 @@ public:
     uint32_t oneStep = 0, twoSteps = 0;
   };
 
+  struct OperatingState {
+    Shares shares;
+    Rows rows;
+    ane_ffn::Breaker breaker;
+    ane_ffn::Pause pause;
+    std::optional<std::string> stopped;
+  };
+  [[nodiscard]] OperatingState operatingState() const;
+  void restoreOperatingState(const OperatingState &state);
+
   // The ANE takes `shares` of the units() of intermediate channels, and the
   // GPU the rest through `linear`'s prefill plans, in commands of `rows`:
   // its program holds the functions programRows(shares) gives. The program
@@ -191,6 +201,20 @@ public:
   // Whether the split stopped, and why.
   [[nodiscard]] bool retired() const { return handoff_.retired(); }
   [[nodiscard]] std::string reason() const { return handoff_.reason(); }
+  // [Gate 4 / U-01] The evaluations this split's handoff has started, or queued
+  // for the agent, and has not been told back (ane::Handoff::outstanding): each
+  // one keeps the surfaces, the shared event and the program it runs on borrowed
+  // until its report arrives. Passive: it waits for no report and starts no
+  // evaluation, and together with ane::serviceQueueWork() it is the ANE half of
+  // the callback/descendant retirement receipt (the GPU half is
+  // MetalBackend::callbackRetirement()).
+  // Synchronous preparation keeps its program and scratch alive until the
+  // driver callback and service reports have actually retired.
+  static void waitForPreparation(metal::MetalBackend &backend, const AneFfn *split = nullptr);
+  void abandonPreparation(std::string reason);
+  double runPreparation(const metal::CommandGraph &graph, uint32_t splitRows = 0);
+
+  [[nodiscard]] uint32_t agentJobs() const noexcept { return handoff_.outstanding(); }
 
   // Starts encoding a command of `steps`, whose share its layers take; false
   // once the split stopped. A command of a kind the split takes none of adds
@@ -367,6 +391,7 @@ private:
   const Linear linear_;
   // The surfaces' channels: the most units of the shares.
   Shape shape_;
+  Shares configuredShares_;
   Rows rows_;
   // Each layer's planes, from which the GPU stages the ANE's int8 weights.
   std::vector<std::array<Planes, 3>> planes_;

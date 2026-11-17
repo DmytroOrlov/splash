@@ -1,0 +1,41 @@
+[
+  {
+    "id": "S4B-R012-F01",
+    "slice": "S4b",
+    "severity": "BLOCKING",
+    "owner": "operator/external reviewer",
+    "status": "CLOSED",
+    "evidenceRequired": "Fresh receipts for four identified suites and three additional missing executed hashes.",
+    "closureEvidence": [
+      "R012-F01/outcome.json",
+      "final-gate-applicability.json",
+      "slice-close-hold.md"
+    ]
+  },
+  {
+    "id": "S4B-R012-F02",
+    "slice": "S4b",
+    "severity": "BLOCKING",
+    "owner": "external reviewer",
+    "status": "CLOSED",
+    "evidenceRequired": "Reconciled NoGain row, assertion-level comparison and complete cross-slice capability ledger.",
+    "closureEvidence": [
+      "test-union-acceptance.md",
+      "R012-assertion-comparison.json",
+      "D06-nogain-execution.json",
+      "slice-close-hold.md"
+    ]
+  },
+  {
+    "id": "S4B-R012-F03",
+    "slice": "S4b",
+    "severity": "BLOCKING",
+    "owner": "external source reviewer",
+    "status": "CLOSED",
+    "evidenceRequired": "Separate actual source-level review.",
+    "closureEvidence": [
+      "source-review.md",
+      "slice-close-hold.md"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 84, in <module>
+  File "<stdin>", line 38, in expect
+  File "<stdin>", line 35, in require
+RuntimeError: Identity mismatch: app/Sources/Splash/Installer.swift

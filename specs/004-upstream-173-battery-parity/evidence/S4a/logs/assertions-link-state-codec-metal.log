@@ -1,0 +1,5 @@
+python3 dev/tools/build_config.py record --output 'build/slice-s4a/engine-tests/state-codec-metal' --config 94158d1ca7f5cb1c -- xcrun -sdk macosx clang++ -std=c++20 -O2 -Wall -Wextra -Werror -Iruntime -Idev -mmacosx-version-min=26.4 -fobjc-arc dev/tests/engine/state_codec_metal_test.mm build/slice-s4a/engine/libsplash.a \
+		-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load -o build/slice-s4a/engine-tests/state-codec-metal
+'__ZN6splash3ops10StateCodec11addQuantizeERNS_5metal12CommandGraphENS2_11MetalBufferES5_NS0_15StateCodecShapeE' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[32](StateCodec.o)
+'__ZN6splash5metal11MetalBufferC1EOS1_' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[113](MetalBackend.o)
+'__ZNK6splash18DeviceCapabilities17validationMessageEv' caused load of /Users/do/git/splash/build/slice-s4a/engine/libsplash.a[34](DeviceCapabilities.o)

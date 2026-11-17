@@ -1,0 +1,256 @@
+{
+  "build": [
+    "/usr/bin/make",
+    "--no-print-directory",
+    "-f",
+    "Makefile",
+    "BUILD=build/slice-s4b",
+    "MODEL=",
+    "MODEL_ROOT=",
+    "RELEASE_VERSION=1.7.3",
+    "ENGINE_LINKFLAGS=-framework Foundation -framework Metal -framework IOKit -framework IOSurface -Wl,-why_load",
+    "-j4",
+    "build/slice-s4b/splash",
+    "build/slice-s4b/engine/libsplash.a",
+    "build/slice-s4b/splash.metallib",
+    "build/slice-s4b/host-step.metallib",
+    "build/slice-s4b/engine-tests/metal-backend.metallib",
+    "build/slice-s4b/engine-tests/runtime-bootstrap",
+    "build/slice-s4b/engine-tests/runtime-resources",
+    "build/slice-s4b/engine-tests/native-main",
+    "build/slice-s4b/engine-tests/native-arguments",
+    "build/slice-s4b/engine-tests/model-configuration",
+    "build/slice-s4b/engine-tests/pressure-serving",
+    "build/slice-s4b/engine-tests/ane-ffn-startup",
+    "build/slice-s4b/engine-tests/backend-benchmark",
+    "build/slice-s4b/engine-tests/model-runtime-oracle",
+    "build/slice-s4b/engine-tests/elastic-kv-pool",
+    "build/slice-s4b/engine-tests/ane-ffn",
+    "build/slice-s4b/engine-tests/ane-ffn-breaker",
+    "build/slice-s4b/engine-tests/ane-ffn-calibration",
+    "build/slice-s4b/engine-tests/ane-program-faults",
+    "build/slice-s4b/engine-tests/model-execution-plans",
+    "build/slice-s4b/engine-tests/qwen-state-storage",
+    "build/slice-s4b/engine-tests/metal-backend",
+    "build/slice-s4b/engine-tests/handoff"
+  ],
+  "outputs": [
+    "build/slice-s4b/splash",
+    "build/slice-s4b/engine/libsplash.a",
+    "build/slice-s4b/splash.metallib",
+    "build/slice-s4b/host-step.metallib",
+    "build/slice-s4b/engine-tests/metal-backend.metallib",
+    "build/slice-s4b/engine-tests/runtime-bootstrap",
+    "build/slice-s4b/engine-tests/runtime-resources",
+    "build/slice-s4b/engine-tests/native-main",
+    "build/slice-s4b/engine-tests/native-arguments",
+    "build/slice-s4b/engine-tests/model-configuration",
+    "build/slice-s4b/engine-tests/pressure-serving",
+    "build/slice-s4b/engine-tests/ane-ffn-startup",
+    "build/slice-s4b/engine-tests/backend-benchmark",
+    "build/slice-s4b/engine-tests/model-runtime-oracle",
+    "build/slice-s4b/engine-tests/elastic-kv-pool",
+    "build/slice-s4b/engine-tests/ane-ffn",
+    "build/slice-s4b/engine-tests/ane-ffn-breaker",
+    "build/slice-s4b/engine-tests/ane-ffn-calibration",
+    "build/slice-s4b/engine-tests/ane-program-faults",
+    "build/slice-s4b/engine-tests/model-execution-plans",
+    "build/slice-s4b/engine-tests/qwen-state-storage",
+    "build/slice-s4b/engine-tests/metal-backend",
+    "build/slice-s4b/engine-tests/handoff"
+  ],
+  "runs": [
+    {
+      "name": "runtime-bootstrap",
+      "command": [
+        "build/slice-s4b/engine-tests/runtime-bootstrap"
+      ],
+      "env": {}
+    },
+    {
+      "name": "native-main",
+      "command": [
+        "build/slice-s4b/engine-tests/native-main"
+      ],
+      "env": {}
+    },
+    {
+      "name": "ane-ffn-startup",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-startup"
+      ],
+      "env": {}
+    },
+    {
+      "name": "elastic-kv-pool",
+      "command": [
+        "build/slice-s4b/engine-tests/elastic-kv-pool"
+      ],
+      "env": {}
+    },
+    {
+      "name": "ane-ffn-breaker",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-breaker"
+      ],
+      "env": {}
+    },
+    {
+      "name": "ane-ffn-calibration",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn-calibration"
+      ],
+      "env": {}
+    },
+    {
+      "name": "model-execution-plans",
+      "command": [
+        "build/slice-s4b/engine-tests/model-execution-plans"
+      ],
+      "env": {}
+    },
+    {
+      "name": "native-arguments",
+      "command": [
+        "build/slice-s4b/engine-tests/native-arguments",
+        "dev/tests/engine/native_command_golden.txt",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {}
+    },
+    {
+      "name": "model-configuration",
+      "command": [
+        "build/slice-s4b/engine-tests/model-configuration",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {}
+    },
+    {
+      "name": "backend-benchmark-cli",
+      "command": [
+        "/bin/sh",
+        "dev/tests/backend_benchmark_cli.sh",
+        "build/slice-s4b/engine-tests/backend-benchmark",
+        "dev/tests/fixtures/model-configs"
+      ],
+      "env": {}
+    },
+    {
+      "name": "runtime-resources",
+      "command": [
+        "build/slice-s4b/engine-tests/runtime-resources",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "pressure-serving",
+      "command": [
+        "build/slice-s4b/engine-tests/pressure-serving",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "qwen-state-storage",
+      "command": [
+        "build/slice-s4b/engine-tests/qwen-state-storage",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "metal-backend",
+      "command": [
+        "build/slice-s4b/engine-tests/metal-backend",
+        "build/slice-s4b/engine-tests/metal-backend.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "handoff",
+      "command": [
+        "build/slice-s4b/engine-tests/handoff",
+        "build/slice-s4b/engine-tests/metal-backend.metallib"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "ane-ffn-kernels",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "kernels"
+      ],
+      "env": {
+        "MTL_SHADER_VALIDATION": "1"
+      }
+    },
+    {
+      "name": "ane-ffn-split",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "split"
+      ],
+      "env": {}
+    },
+    {
+      "name": "ane-ffn-faults",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "faults"
+      ],
+      "env": {}
+    },
+    {
+      "name": "ane-ffn-program",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-ffn",
+        "build/slice-s4b/splash.metallib",
+        "program"
+      ],
+      "env": {}
+    },
+    {
+      "name": "ane-program-faults",
+      "command": [
+        "build/slice-s4b/engine-tests/ane-program-faults",
+        "build/slice-s4b/splash.metallib"
+      ],
+      "env": {}
+    }
+  ],
+  "archiveMembers": [
+    "xcrun",
+    "-sdk",
+    "macosx",
+    "ar",
+    "-t",
+    "build/slice-s4b/engine/libsplash.a"
+  ],
+  "realModelOracle": {
+    "linkRequired": true,
+    "execution": "S6 real-model gates; no model root supplied to S4b",
+    "waived": false
+  },
+  "rules": [
+    "Run complete suites, serial GPU execution.",
+    "Preserve every attempt and real exit code.",
+    "Repeat only affected commands after source correction.",
+    "No generic Make targets or indirect Git.",
+    "No stale objects, filtered suites or substituted stubs."
+  ]
+}

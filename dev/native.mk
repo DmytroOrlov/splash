@@ -141,7 +141,7 @@ TOOLS := model-runtime-oracle vision-encoder draft-attention-sweep draft-selecto
 	message-gate-benchmark weight-digests write-test-clip
 
 # What the lists build, by the configuration it records.
-TEST_CONFIG_TARGETS := $(sort $(addprefix $T/,$(CPU_TESTS) $(TOOLS)) $(filter-out %.metallib,$(METAL_TEST_INPUTS)))
+TEST_CONFIG_TARGETS := $(BUILD)/splash-power-test $(sort $(addprefix $T/,$(CPU_TESTS) $(TOOLS)) $(filter-out %.metallib,$(METAL_TEST_INPUTS)))
 TEST_AIRS := $(patsubst dev/tests/engine/%.metal,$T/%.air,$(wildcard dev/tests/engine/*.metal))
 TEST_LIBS := $T/metal-backend.metallib $T/production-and-test.metallib
 TEST_KERNEL_CONFIG_TARGETS := $(TEST_AIRS) $(TEST_LIBS) $T/host-step.metallib
@@ -152,6 +152,9 @@ NATIVE_HEADERS := $(shell find runtime dev -name '*.h' -o -name '*.hpp')
 $(TEST_CONFIG_TARGETS): $(ENGINE_LIBRARY) $(NATIVE_HEADERS)
 	$(RUN_CONFIGURED) $(CXX) $(ENGINE_TEST_CXXFLAGS) $(addprefix -include ,$(filter $(BUILD_ID_HEADER),$^)) \
 		$(filter-out %.h %.hpp %.a %.metallib,$(BUILD_INPUTS)) $(ENGINE_LIBRARY) $(ENGINE_LINKFLAGS) -o $@
+
+# A private FIFO replaces only the IOKit source. Keep both Metal libraries beside this test executable.
+$(BUILD)/splash-power-test: dev/tests/engine/TestPowerSource.cpp $(ENGINE_MAIN_OBJECT) $(LIB) | $(HOST_STEP_LIB)
 
 # CPU tests.
 $T/kv-slot-format: dev/tests/engine/kv_slot_format_test.cpp
@@ -184,6 +187,7 @@ $T/elastic-kv-pool: dev/tests/engine/elastic_kv_pool_test.cpp
 $T/protocol: dev/tests/engine/ProtocolPeer.cpp dev/tests/engine/protocol_test.cpp
 $T/native-engine-loop: dev/tests/engine/ProtocolPeer.cpp dev/tests/engine/native_loop_wire_test.cpp \
 	dev/tests/engine/native_loop_weights_test.cpp dev/tests/engine/native_loop_memory_test.cpp \
+	dev/tests/engine/native_loop_power_test.cpp \
 	dev/tests/engine/native_loop_test_main.cpp
 $T/native-fd-transport: dev/tests/engine/metal_stand_in.cpp dev/tests/engine/ProtocolPeer.cpp \
 	dev/tests/engine/native_fd_transport_test.cpp

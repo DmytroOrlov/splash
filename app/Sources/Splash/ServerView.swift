@@ -282,7 +282,7 @@ private struct ControlBar: View {
         case .ready where !server.recovering:
             HStack(spacing: 4) {
                 Text(verbatim: "\(server.serving.rawValue) · Port \(server.settings.port)")
-                    .help(server.asleep ? "It freed its memory while idle and loads again with the next message." : "")
+                    .help(server.serving.help)
                 CopyButton(copy: state.copyAPIAddress)
                     .buttonStyle(.hover)
                     .help("Copy API Address: \(state.apiAddress)")

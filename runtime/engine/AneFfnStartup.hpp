@@ -77,6 +77,8 @@ struct AneFfnSnapshot {
   uint32_t minimumRows = 0;
   uint64_t commands = 0, evaluations = 0;
   double aneMilliseconds = 0.0;
+  bool programReleased = false;
+  uint64_t allocatedBytes = 0;
 };
 
 // The split and its memory plan, both none without one. A Pending start's plan holds `maxAneUnits` units.

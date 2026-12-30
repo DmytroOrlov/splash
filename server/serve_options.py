@@ -430,8 +430,8 @@ class EngineArgument:
 
     # The flag, or the slot of a positional argument after MODEL_DIRECTORY.
     at: str | int
-    # A parsed value as the engine's command line spells it.
-    text: Callable[[object], str] = str
+    # None for a switch that takes no value.
+    text: Callable[[object], str] | None = str
     # Written at the default too.
     required: bool = False
 
@@ -708,6 +708,17 @@ SERVE_OPTIONS = (
         ),
         engine=EngineArgument("--cached-states"),
         needs="recurrent_state",
+    ),
+    ServeOption(
+        "--pause-on-battery",
+        "memory",
+        dict(
+            action="store_true",
+            default=False,
+            help="finish admitted requests and free model weights on battery or "
+            "unknown power, restore automatically on AC (default: off)",
+        ),
+        engine=EngineArgument("--pause-on-battery", text=None),
     ),
     ServeOption(
         "--idle-release",
@@ -1209,7 +1220,9 @@ def engine_argv(args):
         value = getattr(args, option.dest)
         if engine is None or (value == option.default() and not engine.required):
             continue
-        if isinstance(engine.at, int):
+        if engine.text is None:
+            flags.append(engine.at)
+        elif isinstance(engine.at, int):
             positional[engine.at] = engine.text(value)
         else:
             flags.extend((engine.at, engine.text(value)))

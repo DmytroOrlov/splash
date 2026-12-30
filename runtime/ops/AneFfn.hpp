@@ -137,6 +137,7 @@ public:
 
   // Between commands: unloads the program, not the split's memory. True once unloaded; a failure stops the split.
   [[nodiscard]] bool release();
+  [[nodiscard]] bool programReleased() const noexcept { return released_; }
   // Loads the program release() unloaded; one that does not load stops the split.
   void restore() noexcept;
 

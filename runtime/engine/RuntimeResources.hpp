@@ -207,6 +207,8 @@ public:
   RuntimeResources &operator=(const RuntimeResources &) = delete;
   ~RuntimeResources();
 
+  // Joins any asynchronous image writer before stopping the backend.
+  void stop();
   // Call when the engine is ready: ends the start's memory claim and marks a persistent tier in use.
   void beginServing();
   // Call at a clean stop, after the engine flushed its restore points. False if the files did not reach the drive.

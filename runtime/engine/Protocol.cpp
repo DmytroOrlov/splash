@@ -31,7 +31,7 @@ constexpr uint64_t kReleaseRequestFixedBytes = 8;
 constexpr uint64_t kGpuShareFixedBytes = 12;
 constexpr uint64_t kImagePixelsFixedBytes = 12;
 constexpr uint64_t kReadyFixedBytes = 21;
-constexpr uint64_t kStartFixedBytes = 27;
+constexpr uint64_t kStartFixedBytes = 31;
 constexpr uint64_t kPromptProgressFixedBytes = 20;
 constexpr uint64_t kTokensFixedBytes = 16;
 constexpr uint64_t kMaskRequestFixedBytes = 24;
@@ -402,7 +402,25 @@ std::optional<ProtocolIssue> validate(const ReadyEvent &event, const ProtocolLim
   return std::nullopt;
 }
 
-std::optional<ProtocolIssue> validate(const StartEvent &event, const ProtocolLimits &) {
+std::optional<ProtocolIssue> validate(const PowerEvent &event, const ProtocolLimits &limits) {
+  if (event.state > PowerState::Failed)
+    return invalidEvent(IssueCode::InvalidEnumValue, 0, "invalid power state");
+  if (!event.revision || event.repliesFile.find('\0') != std::string::npos)
+    return invalidEvent(IssueCode::InvalidCount, 0, "invalid power revision or replies path");
+  if ((event.state == PowerState::Available) != (event.context != 0) || event.context > limits.maxPromptTokens)
+    return invalidEvent(IssueCode::InvalidCount, 0, "inconsistent serving context");
+  return std::nullopt;
+}
+
+std::optional<ProtocolIssue> validate(const AcceptedEvent &event, const ProtocolLimits &) {
+  if (!event.requestId)
+    return invalidEvent(IssueCode::InvalidRequestId, 0, "accepted request id must be non-zero");
+  return std::nullopt;
+}
+
+std::optional<ProtocolIssue> validate(const StartEvent &event, const ProtocolLimits &limits) {
+  if (event.capacityTokens > limits.maxPromptTokens)
+    return invalidEvent(IssueCode::InvalidCount, event.requestId, "invalid serving capacity");
   if (!event.requestId) {
     return invalidEvent(IssueCode::InvalidRequestId, 0,
                         "start event request id must be non-zero");
@@ -622,6 +640,21 @@ Writer encode(const ReadyEvent &event) {
   return writer;
 }
 
+Writer encode(const PowerEvent &event) {
+  Writer writer = frameWriter(FrameType::Power, 13 + event.repliesFile.size());
+  writer.u8(static_cast<uint8_t>(event.state));
+  writer.u32(event.context);
+  writer.u64(event.revision);
+  writer.text(event.repliesFile);
+  return writer;
+}
+
+Writer encode(const AcceptedEvent &event) {
+  Writer writer = frameWriter(FrameType::Accepted, 8);
+  writer.u64(event.requestId);
+  return writer;
+}
+
 Writer encode(const StartEvent &event) {
   Writer writer = frameWriter(FrameType::Start, kStartFixedBytes);
   writer.u64(event.requestId);
@@ -632,6 +665,7 @@ Writer encode(const StartEvent &event) {
   writer.u8(event.lostState);
   writer.u8(static_cast<uint8_t>(event.reuseEnd));
   writer.u32(event.reuseEndTokens);
+  writer.u32(event.capacityTokens);
   return writer;
 }
 
@@ -969,6 +1003,10 @@ std::string_view frameTypeName(FrameType type) {
     return "image_pixels";
   case FrameType::Ready:
     return "ready";
+  case FrameType::Power:
+    return "power";
+  case FrameType::Accepted:
+    return "accepted";
   case FrameType::PromptProgress:
     return "prompt_progress";
   case FrameType::Start:

@@ -996,6 +996,11 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
   }
 }
 
+void RuntimeResources::stop() {
+  model_.images->finishWritesForShutdown();
+  backend_->stop();
+}
+
 RuntimeResources::~RuntimeResources() {
   stopProbation();
   if (persistentCache_.directory) {
@@ -1166,7 +1171,9 @@ AneFfnSnapshot RuntimeResources::aneFfnSnapshot() const {
           aneFfn_->minimumRows(),
           served.commands,
           served.evaluations,
-          served.milliseconds};
+          served.milliseconds,
+          aneFfn_->programReleased(),
+          aneFfn_->allocatedBytes()};
 }
 
 ActualMemoryReport RuntimeResources::actualMemoryReport(

@@ -63,6 +63,20 @@ final class Server {
         case running = "Running"
         case sleeping = "Sleeping"
         case recovering = "Recovering…"
+        case battery = "Paused on battery"
+        case unknownPower = "Power source unknown"
+        case restoring = "Loading on external power…"
+        case restoreFailed = "Model recovery failed"
+
+        var help: String {
+            switch self {
+            case .sleeping: "It freed its memory while idle and loads again with the next message."
+            case .battery, .unknownPower: "Current requests can finish. Connect to power to resume local inference."
+            case .restoring: "Splash will take new requests when the model is ready."
+            case .restoreFailed: "Check the server log. Reconnect to power or restart the server to try again."
+            default: ""
+            }
+        }
     }
 
     private(set) var phase = Phase.stopped {
@@ -93,6 +107,7 @@ final class Server {
     /// Whether the engine has given the weights back while idle.
     private(set) var asleep = false
     private(set) var recovering = false
+    private var powerPause: Serving?
     private(set) var context: Int?
     /// Why the SSD cache asked for is off, in the engine's words; nil while it is on or set Off.
     private(set) var cacheOff: String?
@@ -113,8 +128,8 @@ final class Server {
     }
     private(set) var reasoning: ModelReasoning?
     private(set) var activity = Activity()
-    var serving: Serving { recovering ? .recovering : asleep ? .sleeping : .running }
-    var answers: Bool { phase == .ready && !recovering }
+    var serving: Serving { recovering ? .recovering : powerPause ?? (asleep ? .sleeping : .running) }
+    var answers: Bool { phase == .ready && !recovering && powerPause == nil }
 
     /// What the window shows of the server; a start's step is left out, as it changes words alone.
     struct Stage: Equatable {
@@ -222,6 +237,7 @@ final class Server {
         self.settings = settings
         asleep = false
         recovering = false
+        powerPause = settings["--pause-on-battery"] == "true" ? .unknownPower : nil
         context = nil
         cacheOff = nil
         lanesCost = nil
@@ -535,7 +551,7 @@ final class Server {
     }
 
     private func sendShare() {
-        guard sharing, answers else { return }
+        guard sharing, phase == .ready, !recovering else { return }
         let percent = settings["--gpu-share"]
         var request = settings.request("v1/gpu-share")
         request.httpMethod = "POST"
@@ -552,10 +568,12 @@ final class Server {
         guard let report = await status(), phase == .ready else { return }
         asleep = report.asleep
         recovering = report.recovering
+        powerPause = report.powerPause
         activity = report.activity
         requests = ServedRequest.taking(report.live, taken: report.taken, into: requests)
         // A relaunched engine may serve less context than the first did.
-        if let served = report.context { context = served }
+        if powerPause != nil { context = nil }
+        else if let served = report.context { context = served }
         cacheOff = report.cacheOff
         plainCacheDeleted = plainCacheDeleted ?? report.plainCacheDeleted
         lanesCost = report.lanesCost
@@ -585,6 +603,7 @@ final class Server {
         var activity: Activity
         var asleep: Bool
         var recovering = false
+        var powerPause: Serving?
         var context: Int?
         var cacheOff: String?
         var plainCacheDeleted: Int64?
@@ -598,6 +617,16 @@ final class Server {
     nonisolated static func report(_ data: Data, at now: Date = .now) -> Report? {
         guard let status = try? JSONDecoder().decode(Status.self, from: data) else { return nil }
         let metrics = status.metrics
+        // On a missed first probe the server knows inference is closed and has no native power sample yet.
+        let managed = status.power != nil || status.inference_ready != nil
+        let context = managed ? status.effective_context_tokens : status.capabilities?.max_context_tokens
+        let pause: Serving?
+        if let power = status.power {
+            // A cached AC sample can still say "ready" after the server closed inference.
+            pause = power.pause(ready: status.inference_ready == true && (context ?? 0) > 0)
+        } else {
+            pause = managed ? .recovering : nil
+        }
         let taken = now.addingTimeInterval(-(status.transport?.status_age_ms ?? 0) / 1000)
         return Report(
             activity: Activity(
@@ -613,12 +642,13 @@ final class Server {
             ),
             asleep: status.weights?.released ?? false,
             recovering: status.transport?.recovering ?? false,
-            context: status.capabilities?.max_context_tokens,
+            powerPause: pause,
+            context: pause == nil ? context : nil,
             cacheOff: status.disk?.off_reason,
             plainCacheDeleted: status.disk?.plain_deleted_bytes,
             lanesCost: status.memory_plan?.budget.flatMap { budget in
                 guard let lanes = budget.maximum_batch_width, let more = budget.default_lanes_context_tokens,
-                      more > 0, let context = status.capabilities?.max_context_tokens else { return nil }
+                      more > 0, let context else { return nil }
                 return LanesCost(lanes: lanes, context: context, defaultContext: more)
             },
             concurrency: status.memory_plan?.budget.flatMap { budget in
@@ -643,6 +673,17 @@ final class Server {
     private struct Status: Decodable {
         struct Capabilities: Decodable { let max_context_tokens: Int? }
         struct Weights: Decodable { let released: Bool? }
+        struct Power: Decodable {
+            let source: String
+            let state: String
+            func pause(ready: Bool) -> Serving? {
+                if source == "battery" { return .battery }
+                if source != "ac" { return .unknownPower }
+                if state == "failed" { return .restoreFailed }
+                if state != "ready" { return .restoring }
+                return ready ? nil : .recovering
+            }
+        }
         struct Transport: Decodable {
             let recovering: Bool?
             /// The age of the snapshot it answered from; none where the engine answered then.
@@ -685,6 +726,9 @@ final class Server {
             let budget: Budget?
         }
         let capabilities: Capabilities?
+        let effective_context_tokens: Int?
+        let inference_ready: Bool?
+        let power: Power?
         let weights: Weights?
         let transport: Transport?
         let requests: Requests?
@@ -712,7 +756,7 @@ final class Server {
         acceptsImages = served.input_modalities?.contains("image") ?? false
         limits = served.limits
         reasoning = served.reasoning
-        context = served.context_length
+        if settings["--pause-on-battery"] != "true" { context = served.context_length }
         return true
     }
 

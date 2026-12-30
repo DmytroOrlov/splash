@@ -5,6 +5,7 @@
 #include "engine/MemoryAudit.hpp"
 #include "engine/MemoryGovernor.hpp"
 #include "engine/MemoryPlan.hpp"
+#include "engine/PowerControl.hpp"
 #include "engine/RuntimeMetrics.hpp"
 #include "engine/ThermalState.hpp"
 #include "engine/WeightResidency.hpp"
@@ -74,6 +75,8 @@ struct StatusSample final {
 };
 
 // Serves both /status and the protocol's status events.
-[[nodiscard]] std::string runtimeStatusJson(const StatusStart &start, const StatusSample &sample);
+[[nodiscard]] std::string runtimeStatusJson(const StatusStart &start, const StatusSample &sample,
+                                             const std::optional<PowerSnapshot> &power = {});
+[[nodiscard]] std::string coldStatusJson(const PowerSnapshot &power, uint32_t gpuShare);
 
 } // namespace splash::engine

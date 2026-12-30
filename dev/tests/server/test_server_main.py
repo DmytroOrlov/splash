@@ -45,7 +45,9 @@ GOLDEN = Path(__file__).parent
 def ready_runtime(window=131072, **capabilities):
     """A runtime whose engine is Ready with these capabilities."""
     ready = dataclasses.replace(engine_ready(window), **capabilities)
-    return mock.Mock(capabilities=ready, gpu_share=None)
+    return mock.Mock(
+        capabilities=ready, gpu_share=None, power=None, replies_file=ready.replies_file
+    )
 
 
 @contextlib.contextmanager
@@ -146,7 +148,10 @@ class ServerMainTests(unittest.TestCase):
         runtime.kill.assert_called_once_with()
         command = ["splash", "serve-native", "model", "auto", "auto"]
         runtime_type.assert_called_once_with(
-            command, relaunch_command=mock.ANY, pending_limit=args.queue_size
+            command,
+            relaunch_command=mock.ANY,
+            pending_limit=args.queue_size,
+            pause_on_battery=False,
         )
         # Each relaunch takes the first engine's context and the GPU share set last.
         relaunch_command = runtime_type.call_args.kwargs["relaunch_command"]
@@ -271,6 +276,33 @@ class ServerMainTests(unittest.TestCase):
                 )
                 turns = api.Frontend.return_value.prompt_tokenizer.turns
                 self.assertEqual(turns.persist.call_args.args[0](), replies)
+
+    def test_main_distinguishes_a_cold_ceiling_from_live_context(self):
+        for state, tokens, context in (
+            (
+                native_wire.PowerState.BATTERY,
+                0,
+                "context ceiling 128K · inference paused",
+            ),
+            (native_wire.PowerState.AVAILABLE, 8192, "context 8K"),
+        ):
+            runtime = ready_runtime()
+            runtime.power = native_wire.PowerEvent(state, tokens, 1)
+            with (
+                self.subTest(state=state),
+                starting(main_args(pause_on_battery=True), runtime),
+            ):
+                api.main()
+                launch = api.engine_runtime.MultiplexedRuntime.call_args
+                self.assertTrue(launch.kwargs["pause_on_battery"])
+                self.assertIn("--pause-on-battery", launch.args[0])
+                self.assertIn(
+                    "--pause-on-battery",
+                    launch.kwargs["relaunch_command"](runtime.capabilities),
+                )
+                api.print_status.assert_any_call(
+                    f"Ready · test-model · {context} · text only · http://127.0.0.1:8000"
+                )
 
     def test_main_checks_the_tokenizer_against_the_engines_ready(self):
         """Its stop texts must be the engine's stop tokens."""

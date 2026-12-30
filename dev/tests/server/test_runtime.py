@@ -144,6 +144,70 @@ class StallingPipe:
 
 
 class RuntimeTests(RuntimeTestCase):
+    def test_cold_shell_then_admission_and_drain_keep_one_generation(self):
+        factory = FakeFactory()
+        runtime = self.runtime(factory, eager_start=False, pause_on_battery=True)
+        runtime.start()
+        wait_until(lambda: factory.processes and runtime._ready_message is not None)
+        self.assertFalse(runtime.ready)
+        process = factory.processes[0]
+        process.send(wire.PowerEvent(wire.PowerState.BATTERY, 0, 1))
+        self.assertTrue(runtime.wait_ready(1))
+        self.assertIsNone(runtime.replies_file)
+        replies = Path("/temporary/replies")
+        process.send(wire.PowerEvent(wire.PowerState.RESTORING, 0, 2))
+        process.send(wire.PowerEvent(wire.PowerState.AVAILABLE, 8192, 2, replies))
+        wait_until(lambda: runtime.power.context == 8192)
+        self.assertEqual(runtime.replies_file, replies)
+        events = []
+        call = runtime.submit(request(7), on_event=lambda _, e: events.append(e))
+        process.send(wire.AcceptedEvent(call.request_id))
+        process.send(wire.PowerEvent(wire.PowerState.UNKNOWN, 0, 3, replies))
+        send_success(process, call, capacity=8192)
+        self.assertEqual(call.result(1).completion_tokens, 3)
+        self.assertEqual(events[0], wire.AcceptedEvent(call.request_id))
+        self.assertEqual(events[1].capacity_tokens, 8192)
+        self.assertEqual(runtime.power.state, wire.PowerState.UNKNOWN)
+        self.assertEqual(runtime.replies_file, replies)
+        self.assertEqual(runtime.restart_count, 0)
+        self.assertEqual(runtime.capabilities, READY)
+        self.assertEqual(factory.processes, [process])
+
+    def test_power_protocol_rejects_bad_capacities_and_out_of_order_events(self):
+        for malformed, reason in (
+            (
+                wire.PowerEvent(
+                    wire.PowerState.AVAILABLE, READY.max_context_tokens + 1, 3
+                ),
+                "context",
+            ),
+            (wire.PowerEvent(wire.PowerState.BATTERY, 0, 1), "revision"),
+            (
+                [wire.PowerEvent(wire.PowerState.BATTERY, 0, 3), wire.AcceptedEvent(1)],
+                "admission",
+            ),
+            (
+                [wire.AcceptedEvent(1), wire.StartEvent(1, 0, 0, capacity_tokens=1023)],
+                "capacity",
+            ),
+            (wire.StartEvent(1, 0, 0), "before Accepted"),
+            ([wire.AcceptedEvent(1)] * 2, "duplicate or late Accepted"),
+        ):
+            with self.subTest(malformed=malformed):
+                runtime, process = self.running(
+                    initial_output=native_peer.serialize_event(READY)
+                    + native_peer.serialize_event(
+                        wire.PowerEvent(wire.PowerState.AVAILABLE, 1024, 2)
+                    ),
+                    pause_on_battery=True,
+                )
+                call = runtime.submit(request(10))
+                for event in malformed if isinstance(malformed, list) else [malformed]:
+                    process.send(event)
+                with self.assertRaisesRegex(engine_runtime.ProtocolFatal, reason):
+                    call.result(1)
+                self.assertFalse(runtime.ready)
+
     def test_the_engine_is_told_to_stop_on_the_servers_signal_alone(self):
         # A stop sent to the group reaches the engine too, which waits.
         with mock.patch.object(engine_runtime.subprocess, "Popen") as popen:

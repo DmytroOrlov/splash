@@ -84,7 +84,9 @@ Engine::Engine(EngineConfig config, Cache &cache, model::Model &model,
 
 Engine::~Engine() { config_.governor->ledger().removeSource(victims_); }
 
-void Engine::submit(EngineRequest value) {
+void Engine::submit(EngineRequest value) { static_cast<void>(submitIf(std::move(value), {})); }
+
+bool Engine::submitIf(EngineRequest value, const std::function<bool()> &admit) {
   const auto outOfVocabulary = [&](std::span<const uint32_t> tokens) {
     return std::ranges::any_of(tokens, [&](uint32_t token) { return token >= config_.vocabularySize; });
   };
@@ -114,6 +116,10 @@ void Engine::submit(EngineRequest value) {
     throw std::invalid_argument(
         "image has more patches than the server's pixel cap allows");
   }
+  // The engine owns the validated request at this point. On success all later observations
+  // must drain it, even if the observer interrupts this thread before the scheduler runs.
+  if (admit && !admit())
+    return false;
   const uint64_t id = value.id;
   // A finalized request stays until the next sweepTerminal, but its id is free again.
   if (const auto found = requests_.find(id); found != requests_.end()) {
@@ -139,6 +145,7 @@ void Engine::submit(EngineRequest value) {
     idleReply_.reset();
     cache_.setWantedChains({});
   }
+  return true;
 }
 
 void Engine::cancel(uint64_t id, double now) {
@@ -188,7 +195,7 @@ bool Engine::flushRestorePoints() {
   return writeBehind_.flush();
 }
 
-bool Engine::tick(double now) {
+bool Engine::tick(double now, bool drainingForPower) {
   holds(now);
   scheduler_.promoteStarved(now, passCommand_.progress());
   // Unless this tick plans the wait again, its time works off the prefill's debt, as a decode would have.
@@ -322,7 +329,12 @@ bool Engine::tick(double now) {
   }
   if (!weightsHeld()) {
     busySinceMilliseconds_.reset();
-    progressed = advanceWeights(now) || progressed;
+    // Normally an interrupted demand restore runs to completion. During a power drain
+    // the owner drops the partial images once the last waiter and writer have retired.
+    if (drainingForPower)
+      sweepTerminal(now);
+    if (!drainingForPower || !idle())
+      progressed = advanceWeights(now) || progressed;
   }
   if (!weightsHeld() || pause_) {
     sweepTerminal(now);
@@ -2225,10 +2237,42 @@ void Engine::sweepTerminal(double now) {
 }
 
 bool Engine::releaseIdleWeights(double now) {
-  return weights_.value().release(idle(), now - idleSinceMilliseconds_);
+  if (!weights_.value().release(idle(), now - idleSinceMilliseconds_))
+    return false;
+  keepBatteryCache_ = false;
+  return true;
 }
 
-bool Engine::releaseWeights() { return weights_.value().release(idle(), std::nullopt); }
+bool Engine::powerQuiescent() const noexcept {
+  // A finished lane may have left both a KV copy and a state offload behind.
+  return idle() && !passCommand_.active() && !weightsWriting() &&
+         !cache_.transfersInFlight() && !cache_.writesInFlight();
+}
+
+bool Engine::releaseWeights(ReleaseReason reason) {
+  const bool battery = reason == ReleaseReason::Battery;
+  if (battery && !powerQuiescent())
+    return false;
+  if (!weights_.value().release(idle(), std::nullopt, battery))
+    return false;
+  keepBatteryCache_ = battery;
+  return true;
+}
+
+void Engine::restorePowerWeights(double now) {
+  if (!idle() || weightsWriting() || weightsHeld())
+    throw std::logic_error("power restore requires idle, released weights");
+  keepBatteryCache_ = true;
+  static_cast<void>(advanceWeights(now, true));
+}
+
+void Engine::abandonPowerRestore(bool failed) {
+  if (!idle() || weightsWriting() || weightsHeld())
+    throw std::logic_error("only an idle, incomplete power restore can be abandoned");
+  if (weights_->restoring())
+    weights_->abandon(failed);
+  keepBatteryCache_ = true;
+}
 
 void Engine::setGpuShare(uint32_t percent, double now) {
   if (percent < kLeastGpuSharePercent || percent > 100)
@@ -2254,12 +2298,12 @@ WeightsSnapshot Engine::weightsSnapshot() const {
   return snapshot;
 }
 
-bool Engine::advanceWeights(double now) {
+bool Engine::advanceWeights(double now, bool power) {
   std::vector<Request *> waiting;
   for (auto &[_, active] : requests_)
     if (!active.finalized)
       waiting.push_back(&active);
-  if (waiting.empty() && !weights_->restoring())
+  if (waiting.empty() && !weights_->restoring() && !power)
     return false;
   const metal::AllocationFailure failure = [&] {
     // With requests waiting, a Floor claim: the host's margins do not hold it back.
@@ -2271,8 +2315,10 @@ bool Engine::advanceWeights(double now) {
     return weights_->restore(now);
   }();
   if (failure == metal::AllocationFailure::None) {
-    if (weights_->held())
+    if (weights_->held()) {
       idleSinceMilliseconds_ = now;
+      keepBatteryCache_ = false;
+    }
     for (Request *waiter : waiting) {
       waiter->resourceWait = {};
       scheduler_.deferAdmission(waiter->request.id);
@@ -2280,6 +2326,8 @@ bool Engine::advanceWeights(double now) {
     signalResourceProgress();
     return true;
   }
+  if (power)
+    throw metal::MetalAllocationError(std::string("power restore: ") + metal::allocationFailureName(failure), failure);
   // Each request keeps its own limit, and fails only after an attempt at or past it was refused.
   bool failed = false;
   for (Request *waiter : waiting) {

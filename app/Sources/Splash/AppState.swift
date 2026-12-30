@@ -207,8 +207,9 @@ final class AppState {
         case .ready:
             let look: MarkLook = switch server.serving {
             case .running: .on
-            case .sleeping: .asleep
-            case .recovering: .loading
+            case .sleeping, .battery, .unknownPower: .asleep
+            case .recovering, .restoring: .loading
+            case .restoreFailed: .failed
             }
             return ServerStatus(look: look, phrase: server.serving.rawValue)
         case .failed:

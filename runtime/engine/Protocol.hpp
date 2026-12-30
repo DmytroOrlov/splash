@@ -16,7 +16,7 @@
 // server/protocol.py does the reverse; both must agree on every byte.
 namespace splash::protocol {
 
-inline constexpr uint16_t kProtocolVersion = 21;
+inline constexpr uint16_t kProtocolVersion = 22;
 // A frame is its header, the magic "SPLH", the u16 protocol version, the
 // u16 FrameType and the u64 payload length, then the payload.
 inline constexpr size_t kFrameHeaderBytes = 16;
@@ -47,6 +47,8 @@ enum class FrameType : uint16_t {
   StartFailed = 0x0109,
   Warming = 0x010A,
   PixelsRequest = 0x010B,
+  Power = 0x010C,
+  Accepted = 0x010D,
 };
 
 enum class FailureClass : uint8_t {
@@ -210,7 +212,7 @@ struct RequestFrame {
 //                  u32 stop tokens, the replies file's path
 //   Start          u64 requestId, u32 lane, u32 matchedPromptTokens,
 //                  u32 prefixTokens, u8 stateSource, u8 lostState, u8 reuseEnd,
-//                  u32 reuseEndTokens
+//                  u32 reuseEndTokens, u32 capacityTokens (0 without power management)
 //   PromptProgress u64 requestId, u32 processedTokens, u64 elapsedMicros
 //   Tokens         u64 requestId, u32 sequenceOffset, u32 count, u32 tokens
 //   MaskRequest    u64 requestId, u64 maskRequestId, u32 wordsPerMask,
@@ -225,6 +227,8 @@ struct RequestFrame {
 //                  u64 requestId, u8 capacityLimit, u32 fitsTokens, u32 code
 //                  bytes, u32 message bytes, the code, the message
 //   StatusJson     u64 correlationId, the JSON
+//   Power          u8 state, u32 effective context (0 while closed), u64 revision, replies file
+//   Accepted       u64 requestId
 //   StartFailed    u8 kind, u8 bound, u64 requiredBytes, u64 budgetBytes,
 //                  u32 planContextTokens, u32 message bytes, the message
 //   Warming        u32 stepsDone, u32 steps
@@ -292,7 +296,7 @@ struct WarmingEvent {
 
 struct ReadyEvent {
   uint32_t maxConcurrentRequests = 0;
-  // The context this start serves, which can be less than was asked for or than an earlier start served.
+  // With power management this is the configured ceiling. Power reports the live serving limit.
   uint32_t maxContextTokens = 0;
   // Without vision each request with an image span is rejected with a request error.
   bool vision = false;
@@ -307,6 +311,24 @@ struct ReadyEvent {
   bool operator==(const ReadyEvent &) const = default;
 };
 
+// Only in --pause-on-battery mode. A closed gate does not end accepted requests.
+enum class PowerState : uint8_t { Available, Battery, Unknown, Restoring, Failed };
+
+struct PowerEvent {
+  PowerState state = PowerState::Unknown;
+  uint32_t context = 0;
+  uint64_t revision = 0;
+  // A cold start learns this path only when the cache opens on AC.
+  std::string repliesFile{};
+  bool operator==(const PowerEvent &) const = default;
+};
+
+// Sent immediately after Engine::submit, even if a lane is not available yet.
+struct AcceptedEvent {
+  uint64_t requestId = 0;
+  bool operator==(const AcceptedEvent &) const = default;
+};
+
 struct StartEvent {
   uint64_t requestId = 0;
   uint32_t lane = 0;
@@ -316,6 +338,7 @@ struct StartEvent {
   bool lostState = false;
   engine::ReuseEnd reuseEnd = engine::ReuseEnd::NothingMatched;
   uint32_t reuseEndTokens = 0;
+  uint32_t capacityTokens = 0;
 
   bool operator==(const StartEvent &) const = default;
 };
@@ -453,7 +476,7 @@ using ClientMessage = std::variant<RequestFrame, CancelFrame, MaskResponseFrame,
 using EngineEvent =
     std::variant<ReadyEvent, StartEvent, PromptProgressEvent, TokensEvent,
                  MaskRequestEvent, DoneEvent, ErrorEvent, StatusJsonEvent,
-                 StartFailedEvent, WarmingEvent, PixelsRequestEvent>;
+                 StartFailedEvent, WarmingEvent, PixelsRequestEvent, PowerEvent, AcceptedEvent>;
 
 struct Frame {
   FrameType type = FrameType::Request;

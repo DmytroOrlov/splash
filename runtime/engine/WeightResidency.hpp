@@ -43,9 +43,9 @@ public:
   [[nodiscard]] metal::AllocationFailure restore(double nowMilliseconds);
   void waiterFailed() noexcept;
   // Gives back the parts restored so far; the next restore starts over.
-  void abandon();
+  void abandon(bool powerFailure = false);
   // With the engine's idle time only once it reaches idleReleaseMilliseconds; without it, on request, at once.
-  [[nodiscard]] bool release(bool engineIdle, std::optional<double> idleMilliseconds);
+  [[nodiscard]] bool release(bool engineIdle, std::optional<double> idleMilliseconds, bool battery = false);
   [[nodiscard]] WeightsSnapshot snapshot() const noexcept;
 
 private:

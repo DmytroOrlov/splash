@@ -13,7 +13,7 @@ from enum import IntEnum, IntFlag
 from pathlib import Path
 from typing import TypeAlias
 
-PROTOCOL_VERSION = 21
+PROTOCOL_VERSION = 22
 # Magic, protocol version, frame type and payload length.
 FRAME_HEADER_BYTES = 16
 STATUS_SCHEMA_VERSION = 9
@@ -57,9 +57,12 @@ _GPU_SHARE = struct.Struct("<QI")
 _IMAGE_PIXELS = struct.Struct("<QI")
 # Concurrent requests, context, vision, vocabulary, mask rows, stop count.
 _READY = struct.Struct("<IIBIII")
+# Admission state, effective context, source revision. The persistent replies file follows.
+_POWER = struct.Struct("<BIQ")
+_ACCEPTED = struct.Struct("<Q")
 # Request, lane, matched prompt tokens, prefix tokens, state source, lost
-# state, reuse end, reuse end tokens.
-_START = struct.Struct("<QIIIBBBI")
+# state, reuse end, reuse end tokens, serving capacity (0 without power management).
+_START = struct.Struct("<QIIIBBBII")
 _PROMPT_PROGRESS = struct.Struct("<QIQ")
 _TOKENS = struct.Struct("<QII")
 _MASK_REQUEST = struct.Struct("<QQII")
@@ -84,7 +87,9 @@ assert _HEADER.size == FRAME_HEADER_BYTES
 assert _REQUEST.size == 142
 assert _IMAGE_SPAN.size == 40
 assert _READY.size == 21
-assert _START.size == 27
+assert _POWER.size == 13
+assert _ACCEPTED.size == 8
+assert _START.size == 31
 assert _DONE.size == 62
 assert _ERROR.size == 27
 assert _STATUS_JSON.size == 8
@@ -115,12 +120,16 @@ class FrameType(IntEnum):
     START_FAILED = 0x0109
     WARMING = 0x010A
     PIXELS_REQUEST = 0x010B
+    POWER = 0x010C
+    ACCEPTED = 0x010D
 
 
 # The frame types the engine sends; the others are the server's.
 _EVENT_TYPES = frozenset(
     {
         FrameType.READY,
+        FrameType.POWER,
+        FrameType.ACCEPTED,
         FrameType.START,
         FrameType.TOKENS,
         FrameType.MASK_REQUEST,
@@ -396,7 +405,7 @@ class WarmingEvent:
 @dataclass(slots=True, frozen=True)
 class ReadyEvent:
     max_concurrent_requests: int
-    # What this start serves; a relaunch may serve less than the first engine did.
+    # With power management this is the ceiling. PowerEvent carries the live limit.
     max_context_tokens: int
     # False for a model serving without vision.
     vision: bool
@@ -407,6 +416,27 @@ class ReadyEvent:
     stop_token_ids: tuple[int, ...]
     # Holds the replies' tokens for the persistent cache; None without one.
     replies_file: Path | None = None
+
+
+class PowerState(IntEnum):
+    AVAILABLE = 0
+    BATTERY = 1
+    UNKNOWN = 2
+    RESTORING = 3
+    FAILED = 4
+
+
+@dataclass(slots=True, frozen=True)
+class PowerEvent:
+    state: PowerState
+    context: int
+    revision: int
+    replies_file: Path | None = None
+
+
+@dataclass(slots=True, frozen=True)
+class AcceptedEvent:
+    request_id: int
 
 
 # Where the state a request resumes from was. The values must match the engine's.
@@ -437,6 +467,7 @@ class StartEvent:
     lost_state: bool = False
     reuse_end: ReuseEnd = ReuseEnd.NOTHING_MATCHED
     reuse_end_tokens: int = 0
+    capacity_tokens: int = 0
 
 
 @dataclass(slots=True, frozen=True)
@@ -586,6 +617,8 @@ ClientMessage: TypeAlias = (
 )
 EngineEvent: TypeAlias = (
     ReadyEvent
+    | PowerEvent
+    | AcceptedEvent
     | StartEvent
     | PromptProgressEvent
     | TokensEvent
@@ -692,6 +725,10 @@ def _payload_bounds(frame_type: FrameType) -> tuple[int, int]:
         case FrameType.READY:
             # The number of stop tokens is not limited here.
             bounds = (_READY.size, MAX_FRAME_PAYLOAD_BYTES)
+        case FrameType.POWER:
+            bounds = (_POWER.size, MAX_FRAME_PAYLOAD_BYTES)
+        case FrameType.ACCEPTED:
+            bounds = (_ACCEPTED.size, _ACCEPTED.size)
         case FrameType.PROMPT_PROGRESS:
             bounds = (_PROMPT_PROGRESS.size, _PROMPT_PROGRESS.size)
         case FrameType.START:
@@ -1034,6 +1071,25 @@ def _decode_event(frame: Frame) -> EngineEvent:
             stops,
             Path(replies_file) if replies_file else None,
         )
+    if frame_type is FrameType.POWER:
+        state, context, revision = _POWER.unpack_from(payload)
+        if not revision:
+            _fatal(IssueCode.INVALID_COUNT, "missing power revision")
+        if state > max(PowerState):
+            _fatal(IssueCode.INVALID_ENUM_VALUE, "invalid power state")
+        if (state == PowerState.AVAILABLE) != bool(context):
+            _fatal(IssueCode.INVALID_COUNT, "inconsistent serving context")
+        path = os.fsdecode(payload[_POWER.size :])
+        if "\x00" in path:
+            _fatal(IssueCode.INVALID_COUNT, "invalid replies file")
+        return PowerEvent(
+            PowerState(state), context, revision, Path(path) if path else None
+        )
+    if frame_type is FrameType.ACCEPTED:
+        (request_id,) = _ACCEPTED.unpack(payload)
+        if not request_id:
+            _fatal(IssueCode.INVALID_REQUEST_ID, "accepted request id must be non-zero")
+        return AcceptedEvent(request_id)
     if frame_type is FrameType.START_FAILED:
         kind, bound, required, budget, plan_context, message_bytes = (
             _START_FAILED.unpack_from(payload)
@@ -1054,9 +1110,11 @@ def _decode_event(frame: Frame) -> EngineEvent:
             kind, bound, required, budget, plan_context, payload[_START_FAILED.size :]
         )
     if frame_type is FrameType.START:
-        request_id, lane, matched, prefix, source, lost, end, end_tokens = (
+        request_id, lane, matched, prefix, source, lost, end, end_tokens, capacity = (
             _START.unpack(payload)
         )
+        if capacity > MAX_PROMPT_TOKENS:
+            _fatal(IssueCode.INVALID_COUNT, "invalid serving capacity", request_id)
         if not request_id:
             _fatal(
                 IssueCode.INVALID_REQUEST_ID, "start event request id must be non-zero"
@@ -1076,6 +1134,7 @@ def _decode_event(frame: Frame) -> EngineEvent:
             bool(lost),
             ReuseEnd(end),
             end_tokens,
+            capacity,
         )
     if frame_type is FrameType.PROMPT_PROGRESS:
         request_id, processed, elapsed = _PROMPT_PROGRESS.unpack(payload)

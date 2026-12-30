@@ -42,7 +42,7 @@ void writeWeights(json::Writer &w, const WeightsSnapshot &weights) {
 }
 
 // reruns: the chunks the GPU ran again alone once the split's work for them failed.
-void writeAneFfn(json::Writer &w, const AneFfnSnapshot &split, uint64_t reruns) {
+void writeAneFfn(json::Writer &w, const AneFfnSnapshot &split, uint64_t reruns, bool reportResidency) {
   constexpr std::string_view kStates[] = {"off", "split", "stopped"};
   w.object([&] {
     w.field("state", kStates[static_cast<size_t>(split.state)])
@@ -53,6 +53,8 @@ void writeAneFfn(json::Writer &w, const AneFfnSnapshot &split, uint64_t reruns) 
         .field("reruns", reruns)
         .field("ane_ms", split.aneMilliseconds)
         .field("evaluations", split.evaluations);
+    if (reportResidency)
+      w.field("program_released", split.programReleased).field("allocated_bytes", split.allocatedBytes);
   });
 }
 
@@ -699,9 +701,50 @@ void writeWarmup(json::Writer &w, const WarmupReport &warmup, uint32_t lanes) {
   });
 }
 
+void writePower(json::Writer &w, const PowerSnapshot &power, bool ready, bool resident, uint32_t context) {
+  constexpr const char *phases[] = {"ready", "draining", "releasing", "suspended", "restoring", "failed"};
+  const Power source = power.observed.source;
+  w.field("control_ready", true)
+      .field("inference_ready", ready)
+      .field("model_resident", resident)
+      .key("effective_context_tokens");
+  if (ready)
+    w.value(context);
+  else
+    w.null();
+  w.object("power", [&] {
+    w.field("source", source == Power::AC ? "ac" : source == Power::Battery ? "battery" : "unknown")
+        .field("revision", power.observed.revision)
+        .field("state", phases[static_cast<unsigned>(power.phase)])
+        .field("resource_snapshot_frozen", power.borrowed)
+        .field("releases", power.releases)
+        .field("recovery_attempts", power.attempts)
+        .field("last_release_ms", power.lastReleaseMilliseconds)
+        .field("last_recovery_ms", power.lastRecoveryMilliseconds);
+    if (power.lastDrainToReleaseMilliseconds)
+      w.field("last_drain_to_release_ms", *power.lastDrainToReleaseMilliseconds);
+    if (!power.failure.empty())
+      w.field("error", power.failure);
+  });
+}
+
 } // namespace
 
-std::string runtimeStatusJson(const StatusStart &start, const StatusSample &sample) {
+std::string coldStatusJson(const PowerSnapshot &power, uint32_t gpuShare) {
+  json::Writer w;
+  w.object([&] {
+    w.field("schema_version", protocol::kStatusSchemaVersion).field("ready", false);
+    writePower(w, power, false, false, 0);
+    w.object("gpu_share", [&] { w.field("percent", gpuShare).field("paused_ms", 0); });
+    w.object("weights", [&] {
+      w.field("released", true).field("restoring", power.phase == PowerPhase::Restoring);
+    });
+  });
+  return w.str();
+}
+
+std::string runtimeStatusJson(const StatusStart &start, const StatusSample &sample,
+                              const std::optional<PowerSnapshot> &power) {
   const EngineMemoryPlan &plan = start.plan;
   const EngineSnapshot &core = sample.engine;
   const metal::MetalMemoryStats &metalMemory = sample.metalMemory;
@@ -715,7 +758,7 @@ std::string runtimeStatusJson(const StatusStart &start, const StatusSample &samp
        metalMemory.devicePeakAllocatedBytes});
   // Only the governor's critical verdict makes host pressure a readiness failure; the thermal state never does.
   const bool hostSafe = memoryGovernor.pressure != MemoryPressure::Critical;
-  const bool ready = sample.metalHealthy && hostSafe &&
+  const bool ready = (!power || power->available) && sample.metalHealthy && hostSafe &&
                      currentBytes <= plan.breakdown().hardBudgetBytes;
 
   json::Writer w;
@@ -725,6 +768,8 @@ std::string runtimeStatusJson(const StatusStart &start, const StatusSample &samp
         .field("maximum_context_tokens", core.maximumContextTokens)
         .field("memory_pressure", memoryPressureName(memoryGovernor.pressure))
         .field("thermal_state", thermalStateName(sample.thermalState));
+    if (power)
+      writePower(w, *power, ready, !sample.weights.released && !sample.weights.restoring, core.maximumContextTokens);
     w.object("admission", [&] {
       w.field("waiting", resourceWait.memory + resourceWait.concurrency)
           .field("waiting_memory", resourceWait.memory)
@@ -769,7 +814,7 @@ std::string runtimeStatusJson(const StatusStart &start, const StatusSample &samp
       writeKvSpill(w, *sample.kvSpill, plan.breakdown().kvIndexPageBytes, core, resourceWait);
     }
     w.key("ane_ffn");
-    writeAneFfn(w, sample.aneFfn, executorTelemetry.aneFfnReruns);
+    writeAneFfn(w, sample.aneFfn, executorTelemetry.aneFfnReruns, power.has_value());
     w.key("kv");
     writeKv(w, core.resources);
     w.key("state");

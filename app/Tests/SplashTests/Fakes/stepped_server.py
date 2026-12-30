@@ -86,6 +86,16 @@ class Handler(BaseHTTPRequestHandler):
                     "recovering": (root / "recovering").exists(),
                 },
             }
+            if "--pause-on-battery" in sys.argv:
+                paused = (root / "battery").exists()
+                body["power"] = {
+                    "source": "battery" if paused else "ac",
+                    "state": "suspended" if paused else "ready",
+                }
+                body["capabilities"] = {"max_context_tokens": 32768}
+                body["inference_ready"] = not paused
+                body["effective_context_tokens"] = None if paused else 8192
+                body["weights"] = {"released": paused}
             if (root / "cache-off").exists():
                 body["disk"] = {"capacity_bytes": 0, "off_reason": (root / "cache-off").read_text()}
             if (root / "plain-deleted").exists():

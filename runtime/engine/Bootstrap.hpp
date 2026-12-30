@@ -102,12 +102,14 @@ struct RuntimeBootstrapConfig {
     RuntimeResourcesConfig resources;
     // A zero engine maxContext takes what the memory plan holds; a larger one than that fails the bootstrap.
     NativeLoopConfig nativeLoop;
+    std::shared_ptr<PowerGate> power;
 };
 
 using ActualMemoryReporter = std::function<ActualMemoryReport()>;
 using WarmupProgress = std::function<void(const protocol::WarmingEvent &)>;
 
-// The serving runtime. Everything that can refuse a start runs in start(), nothing after Ready.
+// Owns a control shell and, after the first powered start, its graph. A cold load failure
+// after Ready is reported as a power state, never a second bootstrap event.
 class ServingRuntime final {
 public:
     // loopMaxTick: the transport's longest loop tick; std::invalid_argument without it.
@@ -141,19 +143,23 @@ public:
     // Sends Ready and begins serving; a throw must end the process, as StartFailed is invalid after Ready.
     void announceReady();
 
+    [[nodiscard]] bool loaded() const noexcept { return resources_ != nullptr; }
+
     // Runs at a command-free point.
     [[nodiscard]] bool controlPass(MemoryPressure pressure) {
+        if (!resources_) return false;
         sampleThermalState();
         resources_->cache().keepDiskLimit();
-        return memoryControl_.run(pressure);
+        return memoryControl_->run(pressure);
     }
 private:
-    ServingRuntime(std::unique_ptr<RuntimeResources> resources,
-                   std::unique_ptr<model::RuntimeModel> modelRuntime,
-                   std::unique_ptr<NativeRuntime> nativeLoop,
-                   protocol::ReadyEvent ready, RuntimeBootstrapReport report,
+    struct Prepared;
+    ServingRuntime(std::unique_ptr<NativeRuntime> loop, protocol::ReadyEvent ready,
                    std::function<double()> loopMaxTick);
-
+    [[nodiscard]] std::shared_ptr<Prepared> prepare(RuntimeBootstrapConfig config, bool warming);
+    void install(Prepared &graph);
+    void beginServing();
+    [[nodiscard]] StatusSample statusSample();
     [[nodiscard]] std::string statusJson();
 
     // Polled by the control pass; logs a change.
@@ -163,7 +169,8 @@ private:
     std::unique_ptr<RuntimeResources> resources_;
     std::unique_ptr<model::RuntimeModel> model_;
     std::unique_ptr<NativeRuntime> nativeLoop_;
-    MemoryControl memoryControl_;
+    std::optional<MemoryControl> memoryControl_;
+    std::optional<StatusSample> frozen_;
     protocol::ReadyEvent ready_;
     RuntimeBootstrapReport report_;
     ThermalStateReporter thermalState_;

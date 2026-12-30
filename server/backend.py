@@ -19,7 +19,13 @@ from . import runtime as engine_runtime
 from .chat_format import THINK_END, ChatFormat
 from .constraints import TokenConstraint
 from .diagnostics import log_unexpected, print_status
-from .errors import APIError, CapacityError, ConstraintError, ContextLengthError
+from .errors import (
+    APIError,
+    CapacityError,
+    ConstraintError,
+    ContextLengthError,
+    PowerRefusal,
+)
 from .latency import RequestLatency
 from .metrics import metrics_dict
 from .output import Counts, StopSearch, TagMarker
@@ -100,6 +106,7 @@ class CacheInfo:
     lost_state: bool = False
     reuse_end: str | None = None
     reuse_end_tokens: int = 0
+    capacity_tokens: int | None = None
 
     def reuse(self):
         """The usage fields that say what the request reused."""
@@ -109,6 +116,11 @@ class CacheInfo:
             "lost_state": self.lost_state,
             "reuse_end": self.reuse_end,
             "reuse_end_tokens": self.reuse_end_tokens,
+            **(
+                {"capacity_tokens": self.capacity_tokens}
+                if self.capacity_tokens
+                else {}
+            ),
         }
 
 
@@ -169,6 +181,8 @@ class Job:
     thinking_token_budget: int | None = None
     reasoning_tokens: int = 0
     events: queue.Queue = field(default_factory=queue.Queue)
+    # A stream may keep alive once submit has crossed the engine's gate, even before Start.
+    awaiting_admission: bool = False
     cancelled: threading.Event = field(default_factory=threading.Event)
     # The failure the server cancelled the job for.
     ended_by: APIError | None = None
@@ -802,7 +816,7 @@ class NativeBackend:
 
     def _claim_parked_locked(self):
         """Take the parked requests: those to re-run, and those too long for the new engine's context, with errors."""
-        context = self.runtime.capabilities.max_context_tokens
+        context = self.max_context
         reruns = []
         unfit = []
         for state in self.parked.values():
@@ -842,13 +856,27 @@ class NativeBackend:
             wait = next((each for each in waits if each > 0), 0.0)
         return min(max(math.ceil(wait), 1), supervision.RETRY_AFTER_LIMIT_SECONDS)
 
-    def refusal(self):
+    @property
+    def max_context(self):
+        power = self.runtime.power
+        if power is not None and power.context:
+            return power.context
+        return self.runtime.capabilities.max_context_tokens
+
+    def refusal(self, *, inference=True):
         """The error a new request gets now; None while the engine serves."""
         with self.lock:
             if self.closing or self.draining or self.stop_reason is not None:
                 return self._closed_error_locked()
             self._ensure_recovery_locked()
             if self.runtime.ready:
+                power = self.runtime.power
+                if (
+                    inference
+                    and power is not None
+                    and power.state != wire.PowerState.AVAILABLE
+                ):
+                    return PowerRefusal(power.state)
                 return None
             return self._recovery_error_locked(admitted=False)
 
@@ -884,6 +912,15 @@ class NativeBackend:
             raise ValueError("native status does not match the current schema")
         return snapshot
 
+    @staticmethod
+    def _current_power(snapshot, power):
+        sample = snapshot.get("power")
+        return (
+            isinstance(sample, dict)
+            and type(sample.get("revision")) is int
+            and sample["revision"] == power.revision
+        )
+
     def _cache_status(self, snapshot, restarts):
         """Cache `snapshot` unless the engine that answered has failed or been replaced since `restarts` was read."""
         with self.lock:
@@ -893,6 +930,11 @@ class NativeBackend:
                 or not self.runtime.ready
                 or self.runtime.restart_count != restarts
             ):
+                return False
+            # A previous AC sample can have the very same capacity. Only this
+            # generation's current source revision can update the cache.
+            power = self.runtime.power
+            if power is not None and not self._current_power(snapshot, power):
                 return False
             self.status_snapshot = copy.deepcopy(snapshot)
             self.status_snapshot_at = time.monotonic()
@@ -976,6 +1018,28 @@ class NativeBackend:
             snapshot["transport"]["error"] = engine_error or str(stale_error)
         if not transport_ready:
             snapshot["ready"] = False
+        power = self.runtime.power
+        if power is not None:
+            # A cached status cannot override a newer closure, or prove readiness on its own.
+            context = snapshot.get("effective_context_tokens")
+            ready = (
+                snapshot.get("ready") is True
+                and snapshot.get("inference_ready") is True
+                and power.state == wire.PowerState.AVAILABLE
+                and self._current_power(snapshot, power)
+                and snapshot["power"].get("source") == "ac"
+                and snapshot["power"].get("state") == "ready"
+                and snapshot.get("control_ready") is True
+                and type(context) is int
+                and context == power.context
+                and 0 < context <= self.runtime.capabilities.max_context_tokens
+                and type(snapshot.get("maximum_context_tokens")) is int
+                and context == snapshot["maximum_context_tokens"]
+                and stale_error is None
+            )
+            snapshot["ready"] = snapshot["inference_ready"] = ready
+            if not ready:
+                snapshot["effective_context_tokens"] = None
         return snapshot
 
     @staticmethod
@@ -1071,7 +1135,7 @@ class NativeBackend:
 
     def _ask_engine(self, ask, timeout):
         """The status that `ask(timeout=...)` returns, or None; raises a 503 if the engine does not answer in time."""
-        if refusal := self.refusal():
+        if refusal := self.refusal(inference=False):
             raise refusal
         restarts = self.runtime.restart_count
         try:
@@ -1088,7 +1152,7 @@ class NativeBackend:
             engine_runtime.ProtocolFatal,
             engine_runtime.RuntimeClosed,
         ) as error:
-            raise self.refusal() or self._api_error(error) from None
+            raise self.refusal(inference=False) or self._api_error(error) from None
         if event is None:
             return None
         snapshot = self._decode_status_event(event)
@@ -1130,6 +1194,13 @@ class NativeBackend:
                 # A re-run is still in `active`.
                 self._detach_locked(state)
                 refusal = self._closed_error_locked()
+            elif (
+                (power := self.runtime.power) is not None
+                and self.runtime.ready
+                and power.state != wire.PowerState.AVAILABLE
+            ):
+                self._detach_locked(state)
+                refusal = PowerRefusal(power.state)
             elif self.quarantine.refuses(request.fingerprint):
                 self._detach_locked(state)
                 trace = self.runtime.last_crash_trace
@@ -1142,6 +1213,7 @@ class NativeBackend:
                 )
             else:
                 refusal = None
+                job.awaiting_admission = power is not None
                 state.terminal_enqueued = False
                 state.started = False
                 state.call = None
@@ -1215,7 +1287,8 @@ class NativeBackend:
                 cancel = state.job.cancelled.is_set() or self.closing
                 # Published under the lock, so that a failed run's start cannot reach the client after its re-run's.
                 published = isinstance(
-                    event, (wire.StartEvent, wire.PromptProgressEvent)
+                    event,
+                    (wire.AcceptedEvent, wire.StartEvent, wire.PromptProgressEvent),
                 )
                 if published:
                     self._on_event(state, event)
@@ -1245,7 +1318,9 @@ class NativeBackend:
 
     def _on_event(self, state, event):
         job = state.job
-        if isinstance(event, wire.StartEvent):
+        if isinstance(event, wire.AcceptedEvent):
+            job.awaiting_admission = False
+        elif isinstance(event, wire.StartEvent):
             state.started = True
             cache = CacheInfo(
                 "hit" if event.matched_prompt_tokens else "miss",
@@ -1256,6 +1331,7 @@ class NativeBackend:
                 lost_state=event.lost_state,
                 reuse_end=REUSE_ENDS[event.reuse_end],
                 reuse_end_tokens=event.reuse_end_tokens,
+                capacity_tokens=event.capacity_tokens or None,
             )
             with self.lock:
                 job.cache = cache
@@ -1267,6 +1343,8 @@ class NativeBackend:
                 "reuse_end": cache.reuse_end,
                 "reuse_end_tokens": cache.reuse_end_tokens,
             }
+            if cache.capacity_tokens is not None:
+                record["capacity_tokens"] = cache.capacity_tokens
             if job.reasoning is not None:
                 record["reasoning"] = {
                     "sent_effort": job.reasoning.sent,
@@ -1456,12 +1534,14 @@ class NativeBackend:
     @staticmethod
     def _api_error(error):
         if isinstance(error, APIError):
-            return APIError(error.status, error.message, error.code)
+            return APIError(error.status, error.message, error.code, error.retry_after)
         if isinstance(error, ConstraintError):
             return APIError(400, str(error), "constraint_error")
         if isinstance(error, engine_runtime.RequestFailed):
             code = error.code.decode("ascii", "replace")
             message = error.message_bytes.decode("utf-8", "replace")
+            if code in PowerRefusal.by_code:
+                return PowerRefusal(PowerRefusal.by_code[code])
             # Worded like a timeout the server detects itself.
             if code == "deadline_exceeded":
                 return APIError(504, "request timed out", "request_timeout")

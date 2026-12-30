@@ -263,6 +263,7 @@ class StreamKeepaliveTests(HarnessTestCase):
             return next(events)
 
         job = SimpleNamespace(
+            awaiting_admission=False,
             public_id="request",
             thinking=False,
             tool_policy=policy,
@@ -293,7 +294,9 @@ class StreamKeepaliveTests(HarnessTestCase):
         handler.client_disconnected = lambda: False
         clock = [0.0]
         job = SimpleNamespace(
-            deadline=100, events=SimpleNamespace(get=lambda **_: ("text", "x"))
+            awaiting_admission=False,
+            deadline=100,
+            events=SimpleNamespace(get=lambda **_: ("text", "x")),
         )
         heartbeat = mock.Mock(wraps=handler.sse_keepalive)
         with mock.patch.object(api.time, "monotonic", side_effect=lambda: clock[0]):

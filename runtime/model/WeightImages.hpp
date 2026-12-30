@@ -68,6 +68,8 @@ public:
   // Ends the last image's write, then takes back the next and starts writing it.
   [[nodiscard]] bool restore(const metal::AllocationAdmission &admit) override;
   [[nodiscard]] bool writing() const noexcept override;
+  // At shutdown the writer must leave the backend before it stops accepting commands.
+  void finishWritesForShutdown() { static_cast<void>(endWrite()); }
   // `notifier` runs on the writing thread as each write ends.
   void setCompletionNotifier(std::function<void()> notifier) override { written_ = std::move(notifier); }
 

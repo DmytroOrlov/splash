@@ -500,6 +500,8 @@ class FakeRuntime:
         self.ready = True
         # The state lock the runtime fences a failed engine under (serving_held).
         self.state_lock = threading.RLock()
+        self.power = None
+        self.replies_file = None
         self.capabilities = READY
         self.pending_limit = 32
         self.restart_count = 0
@@ -956,8 +958,8 @@ def written_frame(process, call):
     )
 
 
-def send_success(process, call, *, lane=0, tokens=(10, 11, 12)):
-    process.send(wire.StartEvent(call.request_id, lane, 0))
+def send_success(process, call, *, lane=0, tokens=(10, 11, 12), capacity=0):
+    process.send(wire.StartEvent(call.request_id, lane, 0, capacity_tokens=capacity))
     process.send(wire.TokensEvent(call.request_id, 0, tokens[:2]))
     if tokens[2:]:
         process.send(wire.TokensEvent(call.request_id, 2, tokens[2:]))
@@ -1070,6 +1072,7 @@ def main_args(**overrides):
             "allowed_origin": [],
             "api_key": None,
             "allow_idle_sleep": False,
+            "pause_on_battery": False,
             "no_webui": False,
             "max_request_size": serve_options.DEFAULT_MAX_REQUEST_BYTES,
             "port": 0,
@@ -1124,6 +1127,7 @@ def make_frontend(
     backend = backend or SimpleNamespace()
     runtime = getattr(backend, "runtime", None)
     if runtime is None:
+        backend.max_context = max_context
         backend.runtime = SimpleNamespace(capabilities=capabilities, restart_count=0)
     elif not isinstance(runtime, engine_runtime.MultiplexedRuntime):
         # A runtime that runs engines serves what they announce.

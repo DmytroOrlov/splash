@@ -193,6 +193,8 @@ public:
 
   // The request must have passed protocol::decodeFrame.
   void submit(EngineRequest request);
+  // The last admission check runs inside the engine, after validation and before any state change.
+  [[nodiscard]] bool submitIf(EngineRequest request, const std::function<bool()> &admit);
   // At or after the request's deadline, the request counts as timed out.
   void cancel(uint64_t requestId, double nowMilliseconds);
   // Completes the request, or cancels it if it has generated nothing yet.
@@ -204,7 +206,7 @@ public:
   void setCompletionNotifier(std::function<void()> notifier);
 
   // True on progress. Released weights come back one part a tick, and no request runs until all are.
-  [[nodiscard]] bool tick(double nowMilliseconds);
+  [[nodiscard]] bool tick(double nowMilliseconds, bool drainingForPower = false);
   // Also true while weights are written, since their writer may run commands of its own.
   [[nodiscard]] bool commandInFlight() const noexcept {
     return pending_.has_value() || weightsWriting();
@@ -220,7 +222,12 @@ public:
   void collectLandings(double nowMilliseconds);
   // Both release only while the engine is idle, the first only after the idle delay.
   [[nodiscard]] bool releaseIdleWeights(double nowMilliseconds);
-  [[nodiscard]] bool releaseWeights();
+  enum class ReleaseReason { Manual, Battery };
+  [[nodiscard]] bool releaseWeights(ReleaseReason reason = ReleaseReason::Manual);
+  // These calls borrow an idle engine exclusively, between transport ticks.
+  [[nodiscard]] bool powerQuiescent() const noexcept;
+  void restorePowerWeights(double nowMilliseconds);
+  void abandonPowerRestore(bool failed);
   // Called at Ready, so that warmup does not count as idle time.
   void startIdleClock(double nowMilliseconds) noexcept { idleSinceMilliseconds_ = nowMilliseconds; }
   // The percentage of time the GPU may work; pauses between commands keep to it.
@@ -722,10 +729,12 @@ private:
   // The idle period begins once no request is left.
   void sweepTerminal(double nowMilliseconds);
   // Takes back the next part of the weights, or ends a restore that no request waits for.
-  [[nodiscard]] bool advanceWeights(double nowMilliseconds);
+  [[nodiscard]] bool advanceWeights(double nowMilliseconds, bool power = false);
 
   EngineConfig config_;
   std::optional<WeightResidency> weights_;
+  // Unwiring on battery is not a request to give the host all cached prefixes.
+  bool keepBatteryCache_ = false;
   Cache &cache_;
   WriteBehind writeBehind_;
   model::Model &model_;

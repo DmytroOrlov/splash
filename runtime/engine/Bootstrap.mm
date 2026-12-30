@@ -2,6 +2,7 @@
 #include "StderrLine.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <span>
 #include <sstream>
@@ -141,36 +142,56 @@ protocol::StartFailedEvent startFailedEvent(const RuntimeBootstrapReport &report
   return {report.kind, report.shortfall.value_or(protocol::StartShortfall{}), report.message};
 }
 
-ServingRuntime::ServingRuntime(std::unique_ptr<RuntimeResources> resources,
-                               std::unique_ptr<model::RuntimeModel> modelRuntime,
-                               std::unique_ptr<NativeRuntime> nativeLoop,
-                               protocol::ReadyEvent ready,
-                               RuntimeBootstrapReport report,
+// Only a first AC after a cold start needs a new graph. Never rebuild it on a warm transition.
+struct ServingRuntime::Prepared {
+  std::unique_ptr<RuntimeResources> resources;
+  std::unique_ptr<model::RuntimeModel> model;
+  std::unique_ptr<Engine> engine;
+  EngineConfig config;
+  protocol::ReadyEvent ready;
+  RuntimeBootstrapReport report;
+
+  ~Prepared() {
+    if (resources)
+      resources->stop();
+  }
+};
+
+ServingRuntime::ServingRuntime(std::unique_ptr<NativeRuntime> loop, protocol::ReadyEvent ready,
                                std::function<double()> loopMaxTick)
-    : resources_(std::move(resources)), model_(std::move(modelRuntime)),
-      nativeLoop_(std::move(nativeLoop)),
-      memoryControl_(resources_->memoryGovernor(), resources_->backend(),
-                     *nativeLoop_),
-      ready_(std::move(ready)), report_(std::move(report)), loopMaxTick_(std::move(loopMaxTick)) {
-  sampleThermalState();
-  // Safe: the runtime owns the loop and is never moved.
+    : nativeLoop_(std::move(loop)), ready_(std::move(ready)), loopMaxTick_(std::move(loopMaxTick)) {
   nativeLoop_->serveStatus([this] { return statusJson(); });
 }
 
 ServingRuntime::~ServingRuntime() {
-  // Before the loop, the model and the resources that commands reach are destroyed.
-  resources_->backend().stop();
+  nativeLoop_->stopPower();
+  if (resources_)
+    resources_->stop();
+}
+
+void ServingRuntime::install(Prepared &graph) {
+  resources_ = std::move(graph.resources);
+  model_ = std::move(graph.model);
+  report_ = std::move(graph.report);
+  nativeLoop_->installEngine(std::move(graph.config), std::move(graph.engine), graph.ready.repliesFile);
+  memoryControl_.emplace(resources_->memoryGovernor(), resources_->backend(), *nativeLoop_);
+  sampleThermalState();
+}
+
+void ServingRuntime::beginServing() {
+  resources_->backend().setOperationGuard({});
+  resources_->backend().beginServing();
 }
 
 void ServingRuntime::announceReady() {
-  // The per-operation guard is only for startup: from here on the engine meets memory pressure between its ticks.
-  resources_->backend().setOperationGuard({});
-  resources_->backend().beginServing();
+  if (resources_)
+    beginServing();
   nativeLoop_->announceReady(ready_);
-  resources_->beginServing();
+  if (resources_)
+    resources_->beginServing();
 }
 
-std::string ServingRuntime::statusJson() {
+StatusSample ServingRuntime::statusSample() {
   // Status can arrive during GPU work, so it reads cached samples and does not refresh them.
   metal::MetalBackend &backend = resources_->backend();
   const bool healthy = backend.healthy();
@@ -194,11 +215,22 @@ std::string ServingRuntime::statusJson() {
     sample.kvSpill = StatusSample::KvSpill{.cache = std::move(*spill),
                                            .blockCache = resources_->kvBlockCacheStats(),
                                            .historyStream = resources_->kvHistoryStreamStats()};
+  return sample;
+}
+
+std::string ServingRuntime::statusJson() {
+  const auto power = nativeLoop_->powerSnapshot();
+  if (!resources_)
+    return coldStatusJson(power.value(), nativeLoop_->gpuShare());
+  StatusSample sample = power && power->borrowed ? frozen_.value() : statusSample();
+  sample.engine.gpuSharePercent = nativeLoop_->gpuShare();
+  if (power && power->phase == PowerPhase::Restoring)
+    sample.weights.restoring = true;
   return runtimeStatusJson({.plan = resources_->memoryPlan(),
                             .cacheIdentity = resources_->cacheIdentity(),
                             .warmup = report_.warmup,
                             .memoryAudit = report_.memoryAudit},
-                           sample);
+                           sample, power);
 }
 
 void ServingRuntime::sampleThermalState() {
@@ -345,6 +377,68 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
     std::function<double()> loopMaxTick) {
   if (!loopMaxTick)
     throw std::invalid_argument("the serving runtime was given no measure of its loop's ticks");
+  const auto &options = config.resources;
+  EngineConfig declared = config.nativeLoop.engine;
+  if (!declared.maxContext)
+    declared.maxContext = options.model.capabilities.maximumContextTokens;
+  if (options.relaunchContext)
+    declared.maxContext = std::min(declared.maxContext, options.relaunchContext);
+  declared.maxImagePatches = options.model.hasVision() ? options.maximumImagePatches : 0;
+  const auto limits = protocolLimitsFor(options.model.capabilities, declared.maxContext);
+  auto runtime = std::unique_ptr<ServingRuntime>(new ServingRuntime(
+      std::make_unique<NativeRuntime>(config.nativeLoop, std::move(output), limits),
+      readyEventFor(options.model, declared, limits, options.lanes), std::move(loopMaxTick)));
+
+  const auto gate = config.power;
+  const Observation initial = gate ? gate->read() : Observation{Power::AC};
+  if (initial.source == Power::AC) {
+    auto graph = runtime->prepare(config, true);
+    runtime->install(*graph);
+    runtime->ready_ = std::move(graph->ready);
+    if (gate)
+      runtime->ready_.maxContextTokens = declared.maxContext;
+  }
+  if (gate) {
+    auto *owner = runtime.get();
+    PowerConfig power{.gate = gate};
+    if (!runtime->loaded()) {
+      power.load = [owner, config](std::function<bool()> stale) {
+        RuntimeBootstrapConfig cold = config;
+        // The backend also keeps the shutdown check after startup. A later power observation
+        // must never interrupt an admitted Metal command.
+        auto loading = std::make_shared<std::atomic<bool>>(true);
+        cold.resources.cancelled = [stop = config.resources.cancelled, loading, stale] {
+          return (stop && stop()) || (loading->load() && stale());
+        };
+        std::shared_ptr<Prepared> graph;
+        try {
+          graph = owner->prepare(std::move(cold), false);
+        } catch (const RuntimeBootstrapError &error) {
+          // The same two startup refusals are recoverable on a cold AC edge.
+          using Kind = protocol::StartFailureKind;
+          if (error.report().kind == Kind::HostMemory)
+            throw metal::MetalAllocationError(error.what(), metal::AllocationFailure::HostPressure);
+          if (error.report().kind == Kind::DriverAllocation)
+            throw metal::MetalAllocationError(error.what());
+          throw;
+        }
+        loading->store(false);
+        if (stale())
+          throw std::runtime_error("cold start superseded by a power change");
+        graph->resources->backend().setOperationGuard({});
+        graph->resources->backend().beginServing();
+        graph->resources->beginServing();
+        return [owner, graph] { owner->install(*graph); };
+      };
+    }
+    power.capture = [owner] { owner->frozen_ = owner->statusSample(); };
+    power.healthy = [owner] { return owner->loaded() && owner->resources().backend().healthy(); };
+    runtime->nativeLoop().enablePower(std::move(power));
+  }
+  return runtime;
+}
+
+std::shared_ptr<ServingRuntime::Prepared> ServingRuntime::prepare(RuntimeBootstrapConfig config, bool warming) {
   std::unique_ptr<RuntimeResources> resources;
   try {
     resources = RuntimeResources::create(config.resources, config.nativeLoop.engine.maxContext);
@@ -420,7 +514,7 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
       readyEventFor(config.resources.model, config.nativeLoop.engine, limits,
                     resources->memoryPlan().breakdown().maximumBatchWidth);
   ready.repliesFile = resources->repliesFile();
-  std::unique_ptr<NativeRuntime> nativeLoop;
+  std::unique_ptr<Engine> engine;
   try {
     connectToGovernor(config.nativeLoop.engine, resources->memoryGovernor());
     // The ledger ranks the pools after the victim sources, which the engine registers as it is built.
@@ -434,16 +528,13 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
         .weights = &resources->releasableMemory(),
         .admit = resources->memoryGovernor().allocationAdmission(),
         .idleReleaseMilliseconds = 1000.0 * config.resources.idleReleaseSeconds};
-    nativeLoop = std::make_unique<NativeRuntime>(
-        config.nativeLoop, resources->cache(),
-        *modelRuntime, std::move(output), limits);
+    engine = nativeLoop_->prepareEngine(config.nativeLoop.engine, resources->cache(), *modelRuntime);
   } catch (const std::exception &error) {
     fail(std::move(base), RuntimeBootstrapStage::ModelCreation, "native loop creation failed: ", error);
   }
 
   RuntimeResources *resourcesPointer = resources.get();
   model::RuntimeModel *modelPointer = modelRuntime.get();
-  NativeRuntime *loopPointer = nativeLoop.get();
   // Given the GPU time of the warmup's full-chunk prefill; returns the fewest rows the split takes.
   std::function<uint32_t(double)> aneFfn;
   if (resources->aneFfnPending())
@@ -453,7 +544,10 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
     };
   RuntimeBootstrapReport report = requireWarmup(
       resources->memoryPlan(), modelRuntime->prefillRowClasses(), *modelRuntime, resources->kvPool(),
-      [loopPointer](const protocol::WarmingEvent &event) { loopPointer->announceWarming(event); },
+      [this, warming](const protocol::WarmingEvent &event) {
+        if (warming)
+          nativeLoop_->announceWarming(event);
+      },
       [resourcesPointer, modelPointer] {
         // Audit every warmup before reclaiming idle buffers.
         ActualMemoryReport report = resourcesPointer->actualMemoryReport(
@@ -487,13 +581,21 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
           modelRuntime->activationsDescription(config.nativeLoop.engine.maxContext), " (--activations)",
           resources->aneFfnMinimumRows() ? "; the Neural Engine FFN split multiplies its share in int8" : "", ".");
   // The pools start at their floors. A memory warning that began during the start keeps them there.
-  resources->memoryGovernor().growToTargets(nativeLoop->monotonicMilliseconds(),
+  resources->memoryGovernor().growToTargets(config.nativeLoop.monotonicMilliseconds(),
                                             config.resources.memoryPressure ? config.resources.memoryPressure()
                                                                             : MemoryPressure::Normal);
 
-  return std::unique_ptr<ServingRuntime>(
-      new ServingRuntime(std::move(resources), std::move(modelRuntime), std::move(nativeLoop), ready,
-                         std::move(report), std::move(loopMaxTick)));
+  // Reject an unusable cold candidate on the worker before lending it to the owner.
+  if (ready.maxContextTokens > ready_.maxContextTokens || !resources->backend().healthy())
+    throw std::logic_error("engine cannot serve within the advertised limits");
+  auto graph = std::make_shared<Prepared>();
+  graph->resources = std::move(resources);
+  graph->model = std::move(modelRuntime);
+  graph->engine = std::move(engine);
+  graph->config = std::move(config.nativeLoop.engine);
+  graph->ready = std::move(ready);
+  graph->report = std::move(report);
+  return graph;
 }
 
 } // namespace splash::engine

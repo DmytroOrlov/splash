@@ -202,6 +202,10 @@ EngineEvent decodeEvent(FrameType type, Reader &in) {
     event.repliesFile = in.rest();
     return event;
   }
+  case FrameType::Power:
+    return PowerEvent{static_cast<PowerState>(in.u8()), in.u32(), in.u64(), in.rest()};
+  case FrameType::Accepted:
+    return AcceptedEvent{in.u64()};
   case FrameType::Start: {
     StartEvent event;
     event.requestId = in.u64();
@@ -212,6 +216,7 @@ EngineEvent decodeEvent(FrameType type, Reader &in) {
     event.lostState = in.u8() != 0;
     event.reuseEnd = static_cast<engine::ReuseEnd>(in.u8());
     event.reuseEndTokens = in.u32();
+    event.capacityTokens = in.u32();
     return event;
   }
   case FrameType::PromptProgress: {

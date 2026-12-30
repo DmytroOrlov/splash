@@ -123,9 +123,13 @@ NativeArguments parseNativeArguments(int argc, const char *const *argv) {
       throw UsageError("MAX_CACHE_DISK_BYTES must be a nonnegative integer");
   }
   // A missing value fails its option's check.
-  for (; next < argc; next += 2) {
-    const std::string_view option(argv[next]);
-    const std::string_view value(next + 1 < argc ? argv[next + 1] : "");
+  while (next < argc) {
+    const std::string_view option(argv[next++]);
+    if (option == "--pause-on-battery") {
+      result.pauseOnBattery = true;
+      continue;
+    }
+    const std::string_view value(next < argc ? argv[next++] : "");
     // Whether the value is the first of the option's two words.
     const auto isFirst = [&](std::string_view first, std::string_view second) {
       if (value != first && value != second)

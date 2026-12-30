@@ -132,6 +132,28 @@ extension ServerScreenTests {
 }
 
 extension ServerScreenTests {
+    @Test func batteryPausesChatAndKeepsServerControls() async throws {
+        let fake = try FakeRuntime("splash-battery", launcher: "stepped_server")
+        defer { try? FileManager.default.removeItem(at: fake.root) }
+        let state = fake.state()
+        defer { state.quit() }
+        state.options["--port"] = String(fake.port)
+        state.options["--pause-on-battery"] = "true"
+        for name in ["loaded", "warm", "battery"] {
+            try "".write(to: fake.root.appending(path: name), atomically: true, encoding: .utf8)
+        }
+        state.server.start("example/Model", settings: state.settings(for: "example/Model"))
+        try await waitFor(state.server.serving == .battery, "the battery status")
+        #expect(state.server.phase == .ready && !state.server.answers && state.server.context == nil)
+        #expect(state.serverStatus.look == .asleep && state.server.asleep)
+        state.options["--gpu-share"] = "75"
+        let share = fake.root.appending(path: "gpu-share")
+        try await waitFor((try? String(contentsOf: share, encoding: .utf8)) == "75", "GPU share during the pause")
+        try FileManager.default.removeItem(at: fake.root.appending(path: "battery"))
+        try await waitFor(state.server.answers, "AC recovery")
+        #expect(state.server.context == 8192 && state.server.serving == .running)
+    }
+
     /// What a busy or recovering engine does not take is sent again after the next status.
     @Test func gpuUseReachesTheModelRunningAtOnce() async throws {
         let fake = try FakeRuntime("splash-gpu-use", launcher: "stepped_server")

@@ -179,6 +179,9 @@ def engine_events():
             (150_001, 150_003, 150_005, 150_018),
             Path("/caches/0123/splash-replies"),
         ),
+        "power": p.PowerEvent(p.PowerState.AVAILABLE, 512, 19, Path("/cache/replies")),
+        "battery": p.PowerEvent(p.PowerState.BATTERY, 0, 20),
+        "accepted": p.AcceptedEvent(91),
         "start_failed_memory": p.StartFailedEvent(
             p.StartFailureKind.MEMORY_BUDGET,
             p.ShortfallBound.MAX_MEMORY,
@@ -215,7 +218,15 @@ def engine_events():
         ),
         "warming": p.WarmingEvent(3, 9),
         "start": p.StartEvent(
-            91, 2, 4096, 4160, p.StateSource.DISK, True, p.ReuseEnd.KV_WITHOUT_STATE, 64
+            91,
+            2,
+            4096,
+            4160,
+            p.StateSource.DISK,
+            True,
+            p.ReuseEnd.KV_WITHOUT_STATE,
+            64,
+            8192,
         ),
         "prompt_progress": p.PromptProgressEvent(91, 2048, 123456),
         "tokens": p.TokensEvent(91, 17, (10, 11, 12)),
@@ -731,6 +742,18 @@ class ProtocolPythonTests(unittest.TestCase):
             now + request.remaining_deadline_micros,
         )
         self.assertEqual(p.refresh_request_deadline(bytes(wire), now), bytes(expected))
+
+    def test_power_context_and_admission_invariants(self):
+        for event in (
+            p.PowerEvent(p.PowerState.AVAILABLE, 0, 1),
+            p.PowerEvent(p.PowerState.UNKNOWN, 1024, 1),
+            p.PowerEvent(p.PowerState.BATTERY, 0, 0),
+            p.PowerEvent(255, 0, 1),
+            p.PowerEvent(p.PowerState.RESTORING, 0, 1, Path("invalid\x00path")),
+            p.AcceptedEvent(0),
+        ):
+            with self.subTest(event=event), self.assertRaises(p.ProtocolError):
+                decode_event(native_peer.serialize_event(event))
 
     def test_one_byte_incremental_parser(self):
         events = list(engine_events().values())

@@ -23,14 +23,67 @@ uint64_t systemUnixMicros() noexcept {
 NativeRuntime::NativeRuntime(NativeLoopConfig config, engine::Cache &cache,
                              model::Model &model, ByteSink output,
                              protocol::ProtocolLimits limits)
-    : config_(std::move(config)), output_(std::move(output)), limits_(limits),
-      parser_(limits_), core_(config_.engine, cache, model, *this) {
-  if (!output_ || !config_.engine.weights ||
-      !config_.unixMicros || !config_.monotonicMilliseconds)
+    : NativeRuntime(std::move(config), std::move(output), limits) {
+  core_ = prepareEngine(config_.engine, cache, model);
+  core_->startIdleClock(monotonicMilliseconds());
+}
+
+NativeRuntime::NativeRuntime(NativeLoopConfig config, ByteSink output, protocol::ProtocolLimits limits)
+    : config_(std::move(config)), output_(std::move(output)), limits_(limits), parser_(limits_) {
+  if (!output_ || !config_.unixMicros || !config_.monotonicMilliseconds)
     throw std::invalid_argument("the native engine loop lacks a component it needs");
   if (auto issue = protocol::validateLimits(limits_))
     throw std::invalid_argument(issue->describe());
-  core_.startIdleClock(config_.monotonicMilliseconds());
+}
+
+std::unique_ptr<Engine> NativeRuntime::prepareEngine(const EngineConfig &config, Cache &cache, model::Model &model) {
+  if (!config.weights)
+    throw std::invalid_argument("the native engine loop lacks a component it needs");
+  // Construction merely binds the sink. Only an installed engine may tick or publish events.
+  return std::make_unique<Engine>(config, cache, model, static_cast<EngineEventSink &>(*this));
+}
+
+void NativeRuntime::installEngine(EngineConfig config, std::unique_ptr<Engine> engine, std::string repliesFile) {
+  if (core_ || !engine || !config.maxContext || config.maxContext > limits_.maxPromptTokens)
+    throw std::logic_error("invalid engine publication");
+  if (!ready_) {
+    // Before the first frame, preserve the plan's exact parser limits. A cold shell keeps its
+    // declared ceiling across publication (a frame may already be partial); Engine checks the plan.
+    limits_.maxPromptTokens = limits_.maxLogicalOutputTokens = config.maxContext;
+    parser_ = protocol::FrameParser(limits_);
+  }
+  config_.engine = std::move(config);
+  core_ = std::move(engine);
+  repliesFile_ = std::move(repliesFile);
+  core_->startIdleClock(monotonicMilliseconds());
+  if (ready_) {
+    power_->arm();
+    applyGpuShare();
+  }
+}
+
+void NativeRuntime::enablePower(PowerConfig config) {
+  if (ready_ || power_ || !config.gate || (!core_ && !config.load))
+    throw std::logic_error("invalid power configuration");
+  power_ = std::make_unique<PowerControl>(*this, std::move(config));
+}
+
+void NativeRuntime::stopPower() {
+  if (power_)
+    power_->stop();
+}
+
+std::optional<PowerSnapshot> NativeRuntime::powerSnapshot() const {
+  return power_ ? std::optional{power_->snapshot()} : std::nullopt;
+}
+
+void NativeRuntime::setCompletionNotifier(std::function<void()> notifier) {
+  if (!power_) {
+    core_->setCompletionNotifier(std::move(notifier));
+    return;
+  }
+  notifier_ = std::move(notifier);
+  power_->arm();
 }
 
 void NativeRuntime::serveStatus(StatusProvider provider) {
@@ -94,7 +147,15 @@ bool NativeRuntime::tick() {
   if (closeConnection_ || !engineHealthy_)
     return false;
   try {
-    return core_.tick(config_.monotonicMilliseconds());
+    if (power_)
+      power_->advance();
+    if (!core_ || borrowed() || closeConnection_)
+      return false;
+    const bool progressed = core_->tick(config_.monotonicMilliseconds(), power_ && !power_->serving());
+    // The terminal tick is itself a safe point. Do not rely on another frame or a control timer.
+    if (power_ && !closeConnection_)
+      power_->advance();
+    return progressed;
   } catch (...) {
     executionFailed(std::current_exception());
   }
@@ -116,7 +177,7 @@ bool NativeRuntime::flushRestorePoints() {
   if (!engineHealthy_)
     return false;
   try {
-    return core_.flushRestorePoints();
+    return !core_ || core_->flushRestorePoints();
   } catch (...) {
     executionFailed(std::current_exception());
   }
@@ -124,7 +185,8 @@ bool NativeRuntime::flushRestorePoints() {
 }
 
 void NativeRuntime::releaseIdleWeights() {
-  static_cast<void>(core_.releaseIdleWeights(config_.monotonicMilliseconds()));
+  if (core_ && !borrowed() && (!power_ || power_->serving()))
+    static_cast<void>(core_->releaseIdleWeights(config_.monotonicMilliseconds()));
 }
 
 void NativeRuntime::executionFailed(std::exception_ptr failure) {
@@ -159,12 +221,24 @@ void NativeRuntime::announceReady(const protocol::ReadyEvent &ready) {
   }
   ready_ = true;
   // The idle time counts from here: warmup is not idleness.
-  core_.startIdleClock(config_.monotonicMilliseconds());
-  core_.setGpuShare(config_.gpuSharePercent, config_.monotonicMilliseconds());
+  if (core_) {
+    core_->startIdleClock(monotonicMilliseconds());
+    applyGpuShare();
+  }
+  if (power_)
+    power_->announce();
+}
+
+void NativeRuntime::applyGpuShare() {
+  core_->setGpuShare(config_.gpuSharePercent, monotonicMilliseconds());
 }
 
 std::optional<double> NativeRuntime::millisecondsUntilNextWakeup() const {
-  auto wakeup = core_.nextWakeupMilliseconds();
+  auto wakeup = core_ && !borrowed() ? core_->nextWakeupMilliseconds() : std::nullopt;
+  if (power_ && power_->retryAt() && !borrowed()) {
+    const double retry = *power_->retryAt();
+    wakeup = std::min(retry, wakeup.value_or(retry));
+  }
   if (!wakeup)
     return std::nullopt;
   return std::max(0.0, *wakeup - config_.monotonicMilliseconds());
@@ -237,7 +311,15 @@ bool NativeRuntime::handleRequest(protocol::RequestFrame &request) {
         request.flags & protocol::kReturnProgressFlag;
     engineRequest.deadlineMilliseconds =
         nowMonotonic + double(remaining) / 1000.0;
-    core_.submit(std::move(engineRequest));
+    if (power_) {
+      const auto state = power_->submit(std::move(engineRequest));
+      if (state != protocol::PowerState::Available) {
+        refusePower(request.requestId, state);
+        return true;
+      }
+    } else {
+      core_->submit(std::move(engineRequest));
+    }
   } catch (const std::invalid_argument &error) {
     requestError(request.requestId, "invalid_request", error.what());
     return true;
@@ -246,19 +328,35 @@ bool NativeRuntime::handleRequest(protocol::RequestFrame &request) {
                      RequestTelemetry{.arrivedMilliseconds = nowMonotonic});
   if (telemetry_.size() == 1 && config_.holdingRequests)
     config_.holdingRequests(true);
-  return true;
+  return !power_ || send(protocol::AcceptedEvent{request.requestId});
+}
+
+void NativeRuntime::refusePower(uint64_t requestId, protocol::PowerState state) {
+  using protocol::PowerState;
+  switch (state) {
+  case PowerState::Battery:
+    return requestError(requestId, "battery_suspended", "Local inference is paused while this Mac is on battery.");
+  case PowerState::Unknown:
+    return requestError(requestId, "power_source_unknown", "The power source is unknown.");
+  case PowerState::Restoring:
+    return requestError(requestId, "power_recovering", "The model is being restored after a power change.");
+  case PowerState::Failed:
+    return requestError(requestId, "power_recovery_failed", "Model recovery failed after a power change.");
+  case PowerState::Available:
+    throw std::logic_error("an available engine cannot refuse for power");
+  }
 }
 
 bool NativeRuntime::handleCancel(const protocol::CancelFrame &cancel) {
   // A cancel can arrive after the terminal event.
   if (telemetry_.contains(cancel.requestId))
-    core_.cancel(cancel.requestId, config_.monotonicMilliseconds());
+    core_->cancel(cancel.requestId, config_.monotonicMilliseconds());
   return true;
 }
 
 bool NativeRuntime::handleStop(const protocol::StopFrame &stop) {
   if (telemetry_.contains(stop.requestId))
-    core_.stop(stop.requestId);
+    core_->stop(stop.requestId);
   return true;
 }
 
@@ -271,20 +369,20 @@ bool NativeRuntime::handleMask(const protocol::MaskResponseFrame &mask) {
   if (found == pendingMasks_.end() ||
       found->second.maskRequestId != mask.maskRequestId ||
       found->second.expectedWords != mask.maskWords.size()) {
-    core_.failRequest(mask.requestId, LaneOutcome::InvalidMask,
+    core_->failRequest(mask.requestId, LaneOutcome::InvalidMask,
                       "mask response does not match the pending request");
     return true;
   }
   // Erased first: unusable contents fail the request, which erases it too.
   pendingMasks_.erase(found);
-  core_.provideMask(mask.requestId, mask.maskWords, mask.forcedTokens);
+  core_->provideMask(mask.requestId, mask.maskWords, mask.forcedTokens);
   return true;
 }
 
 bool NativeRuntime::handlePixels(protocol::ImagePixelsFrame &pixels) {
   // A request can end while the server prepares its images.
   if (telemetry_.contains(pixels.requestId))
-    core_.providePixels(pixels.requestId, pixels.span, std::move(pixels.pixels));
+    core_->providePixels(pixels.requestId, pixels.span, std::move(pixels.pixels));
   return true;
 }
 
@@ -297,15 +395,16 @@ bool NativeRuntime::handleStatus(const protocol::StatusRequestFrame &status) {
 
 // Changes nothing while the engine holds a request or restores.
 bool NativeRuntime::handleRelease(const protocol::ReleaseRequestFrame &release) {
-  static_cast<void>(core_.releaseWeights());
+  if (core_ && !borrowed() && (!power_ || power_->serving()))
+    static_cast<void>(core_->releaseWeights());
   return handleStatus(protocol::StatusRequestFrame{release.correlationId});
 }
 
 bool NativeRuntime::handleGpuShare(const protocol::GpuShareFrame &share) {
   // Before Ready the share waits for it.
   config_.gpuSharePercent = share.percent;
-  if (ready_)
-    core_.setGpuShare(share.percent, config_.monotonicMilliseconds());
+  if (ready_ && core_ && !borrowed())
+    applyGpuShare();
   return handleStatus(protocol::StatusRequestFrame{share.correlationId});
 }
 
@@ -313,7 +412,7 @@ bool NativeRuntime::handleResponseIssue(protocol::ProtocolIssue issue, LaneOutco
   if (!telemetry_.contains(issue.requestId)) {
     return true;
   }
-  core_.failRequest(issue.requestId, outcome,
+  core_->failRequest(issue.requestId, outcome,
                     std::string(protocol::issueCodeName(issue.code)) + ": " +
                         issue.message);
   return !closeConnection_;
@@ -395,7 +494,8 @@ void NativeRuntime::started(uint64_t requestId, const engine::StartFound &found,
   RequestTelemetry &telemetry = telemetry_.at(requestId);
   telemetry.startedMilliseconds = config_.monotonicMilliseconds();
   send(protocol::StartEvent{requestId, lane, found.matchedPromptTokens, found.prefixTokens,
-                            found.stateSource, found.lostState, found.reuseEnd, found.reuseEndTokens});
+                            found.stateSource, found.lostState, found.reuseEnd, found.reuseEndTokens,
+                            power_ ? config_.engine.maxContext : 0});
 }
 
 void NativeRuntime::promptProgress(uint64_t requestId,
@@ -408,7 +508,7 @@ void NativeRuntime::promptProgress(uint64_t requestId,
 }
 
 engine::EngineSnapshot NativeRuntime::statusSnapshot() const {
-  engine::EngineSnapshot result = core_.snapshot();
+  engine::EngineSnapshot result = core_->snapshot();
   const double now = config_.monotonicMilliseconds();
   for (engine::ActiveRequestSnapshot &request : result.activeRequests)
     if (const auto found = telemetry_.find(request.id); found != telemetry_.end())
@@ -506,8 +606,12 @@ void NativeRuntime::failed(uint64_t requestId, LaneOutcome outcome,
 void NativeRuntime::ended(uint64_t requestId) {
   pendingMasks_.erase(requestId);
   telemetry_.erase(requestId);
-  if (telemetry_.empty() && config_.holdingRequests)
-    config_.holdingRequests(false);
+  if (telemetry_.empty()) {
+    if (power_)
+      power_->drained();
+    if (config_.holdingRequests)
+      config_.holdingRequests(false);
+  }
 }
 
 uint64_t NativeRuntime::durationMicros(double startMilliseconds,

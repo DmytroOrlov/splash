@@ -44,6 +44,13 @@ to the same memory: do not bind any that the kernel writes through another.
 Native tests are in `dev/tests/engine`, the app's in `app/Tests`, Python tests in
 `dev/tests/server`, `dev/tests/install` and `dev/tests/tools`.
 
+## Battery transitions
+
+[Measure battery mode](battery.md#reproduce-the-measurements) with a local
+resolved model. The test runs the production model and memory code with
+scripted power events, a continuous-AC control or manual IOKit transitions.
+Run these separately from shader validation.
+
 ## Real models
 
 These targets use an installation in this checkout's `install/models`: run

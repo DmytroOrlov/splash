@@ -1177,10 +1177,10 @@ void Engine::collectLandings(double now) {
   if (idle() && now - idleSinceMilliseconds_ >= kIdleTrimMilliseconds)
     static_cast<void>(model_.releaseIdleBuffers(true));
   governor().ledger().setLanes(laneDemandBytes(), highestLanePriority());
-  governor().setReleased(weights_ && idle() && !weights_->held() && !weights_->restoring());
+  governor().setReleased(!keepBatteryCache_ && weights_ && idle() && !weights_->held() && !weights_->restoring());
   // A host pass may spare the last paid reply until a request arrives.
   if (idleReply_) {
-    if (idle() && (!weights_ || weights_->held()) && governor().canKeepIdleReply(idleReply_->bytes) &&
+    if (idle() && (keepBatteryCache_ || weightsHeld()) && governor().canKeepIdleReply(idleReply_->bytes) &&
         cache_.wantIdleReply(*idleReply_))
       return;
     idleReply_.reset();

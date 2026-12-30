@@ -93,6 +93,11 @@ request (`Cancel`).
 6. `ServingRuntime::announceReady` sends `Ready`. The server checks it against
    the tokenizer, builds its `Frontend` and answers requests.
 
+With [battery mode](battery.md), a start away from AC defers steps 4 and 5.
+The server can already answer discovery and control requests. The first AC
+observation starts preparation on a worker. Later power changes reuse the
+same engine and the cache it owns.
+
 ## Words
 
 | Word | Meaning |

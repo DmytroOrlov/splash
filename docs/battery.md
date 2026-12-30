@@ -22,7 +22,9 @@ and keeps the normal 1.9.3 startup, idle and manual release policies.
   battery or unknown power brings up the control server with model metadata
   and the tokenizer. The first AC load builds and warms the model. The
   launcher's normal file preparation still applies. Use `--offline` for
-  already installed weights.
+  already installed weights. Unplugging during the first load or warmup
+  stops preparation at the next safe boundary. The same process starts the
+  control server with inference paused and tries again on AC without a request.
 - A power change keeps the server, native process, cache identity and model
   selection. Cancellations, deadlines, shutdown and genuine failures retain
   their normal meanings. Do not expect data already evicted, invalidated or
@@ -31,7 +33,7 @@ and keeps the normal 1.9.3 startup, idle and manual release policies.
 ## OpenCode
 
 This behavior was checked with [DmytroOrlov/opencode at
-99adaeb](https://github.com/DmytroOrlov/opencode/tree/99adaebf03fc16f48bb4fd206e867c1881cf8826).
+dceadf8](https://github.com/DmytroOrlov/opencode/tree/dceadf847c7badc5beaa20b00e2f0c614bbfe758).
 Choose a provider and a model already configured in that client. For example,
 set the top-level `fallback` in your OpenCode config using
 `provider/model#variant` and replace the placeholders.
@@ -47,9 +49,22 @@ attempt.** This can include conversation history, code and tool output.
 Check that the provider is appropriate for the project. Splash returns a local
 error. Only OpenCode can choose a different provider and send a request to it.
 `splash opencode` preserves an explicit `fallback`, including `null`. The
-[default in this fork](https://github.com/DmytroOrlov/opencode/blob/99adaebf03fc16f48bb4fd206e867c1881cf8826/packages/core/src/config/fallback.ts)
+[default in this fork](https://github.com/DmytroOrlov/opencode/blob/dceadf847c7badc5beaa20b00e2f0c614bbfe758/packages/core/src/config/fallback.ts)
 when the field is omitted is `mlx/qwen3.8-27b#xhigh`, another local model.
 Configure a remote fallback explicitly if you want one.
+
+With `--max-context auto`, each launch of `splash opencode` reads the first
+model in `/v1/models`. For an 8,192-token plan it sets `limit.context` to
+8,192, `limit.input` to 6,144 and `limit.output` to 2,048, even if the model
+supports 131,072. This lets the client compact history before the engine
+refuses an oversized prompt.
+
+If you start OpenCode during a cold pause, you can use the fallback right
+away. After the first successful load, compare `effective_context_tokens`
+from `/status` with the context printed by the launcher. If the limit differs,
+restart the client with `splash opencode` to pick up the plan. Do the same after an
+engine relaunch that shrinks the window. A running client keeps its launch
+configuration. A warm pause and resume in the same process keep the budget.
 
 The following results assume a safe attempt before output, no plugin changing
 retry policy, and an available distinct reserve. Both HTTP providers in the
@@ -64,7 +79,7 @@ synthetic SSE and OpenCode used its actual HTTP client and session runner.
 | A new user turn after AC and readiness | Splash 200 | 0 | Local answer |
 
 The tool case is an important limitation of
-[the client's recovery policy](https://github.com/DmytroOrlov/opencode/blob/99adaebf03fc16f48bb4fd206e867c1881cf8826/packages/core/src/session/runner/llm.ts).
+[the client's recovery policy](https://github.com/DmytroOrlov/opencode/blob/dceadf847c7badc5beaa20b00e2f0c614bbfe758/packages/core/src/session/runner/llm.ts).
 `DistinctOnly` can choose a reserve for one attempt. A later step can return
 to the primary while the reserve is already used for that turn. Check the
 tool result before requesting another action. No setting is changed for the
@@ -88,7 +103,7 @@ Cache-Control: no-store
 {"error":{"message":"Local inference is paused while this Mac is on battery. Connect to power or use another model.","type":"server_error","code":"battery_suspended"}}
 ```
 
-The [client reads the exact value `false` on a failed HTTP response](https://github.com/DmytroOrlov/opencode/blob/99adaebf03fc16f48bb4fd206e867c1881cf8826/packages/ai/src/schema/errors.ts).
+The [client reads the exact value `false` on a failed HTTP response](https://github.com/DmytroOrlov/opencode/blob/dceadf847c7badc5beaa20b00e2f0c614bbfe758/packages/ai/src/schema/errors.ts).
 The code identifies the reason. There is no `Retry-After`, successful stream
 header, assistant role, ping or SSE byte before the refusal.
 
@@ -111,10 +126,13 @@ counts and GPU share remain available. Neither `POST /v1/memory/release`
 nor `POST /v1/gpu-share` requests a reload. A manual release during an
 active job remains busy.
 
-- `capabilities.max_context_tokens` and `/v1/models` give the configured
-  ceiling. `effective_context_tokens` is the current usable context or `null`.
-  The live plan can be smaller than the ceiling. Once a job starts,
-  `capacity_tokens` in its prompt usage records the serving engine's limit
+- In battery mode, `/status` keeps the configured ceiling in
+  `capabilities.max_context_tokens`. Its `effective_context_tokens` is the
+  usable context while ready and `null` during a pause or recovery.
+  `/v1/models` reports the last confirmed plan in this native process
+  (`max_model_len` and `context_length` on every alias). Before the first
+  successful load it reports the ceiling without loading weights.
+  A job's prompt usage records the engine's limit as `capacity_tokens`
   alongside `prefix_tokens`, `state_source`, `lost_state` and `reuse_end`.
 - `control_ready`, `inference_ready`, `model_resident` and `weights.restoring`
   answer different questions. An ordinary idle release can still accept work
@@ -165,9 +183,18 @@ control only.
    unchanged.
 6. AC drives the existing incremental restore without a synthetic job.
    An obsolete restore waits for its writer and releases partial work.
-   Cold load uses the same builder as normal startup on a private graph.
-   An obsolete candidate is discarded in engine, model, resources order.
-   The owner checks current AC and health before opening. A refused allocation
+   Both initial and deferred loads build a private graph for one AC
+   revision. A different revision cancels further startup operations and
+   warmup steps, even if AC has already returned. Only process shutdown
+   interrupts Metal command waits. An obsolete candidate is discarded in
+   engine, model, resources order.
+7. The owner's last check of the AC revision before installation commits
+   the graph to normal shutdown and cache closing. A discarded graph never
+   begins SSD crash probation. For a deferred load the worker synchronizes
+   the serving and probation markers after installation. Control requests
+   remain available and admission stays closed. A power change during this
+   step now belongs to the installed graph. The owner checks current AC and
+   health again before opening. A refused allocation
    has one timed retry after a second. A new AC edge can retry a failed private
    load or allocation. A corrupt live weight image follows normal engine
    failure supervision.
@@ -264,12 +291,19 @@ temporary home, cache and encryption key.
 ```sh
 make install-development
 make -j4 build/splash build/splash-power-test
+.venv/bin/python -m dev.tests.battery_real "$MODEL_ROOT" --interrupt-start
 .venv/bin/python -m dev.tests.battery_real "$MODEL_ROOT" --control > build/ac.jsonl
 for disk in off on spent; do
   .venv/bin/python -m dev.tests.battery_real "$MODEL_ROOT" --disk "$disk" \
     --against build/ac.jsonl > "build/battery-$disk.jsonl" || break
 done
 ```
+
+For just the startup check, stop after `--interrupt-start`. This uses auto
+context, disables ANE and idle release, and switches the test FIFO to battery
+on the first warming event. It requires an incomplete warmup, an empty shell
+and automatic recovery on AC with one Ready. Add `--expert-memory-gib 16`
+for a model that needs that expert store.
 
 `--control` omits the option. The test observer fails if constructed in this
 run. The three power runs use a private observer linked into the test binary

@@ -177,7 +177,7 @@ DiskTier openDiskTier(const RuntimeResourcesConfig &config, const std::string &c
     }
     if (persistent && !rootRefusal) {
       tier.persistent = openPersistentCache(config.cacheRoot, config.persistentCacheKey, cacheNamespace, kvFiles,
-                                            stateSlotBytes, stateOptions, tier.budget, config.cancelled);
+                                            stateSlotBytes, stateOptions, tier.budget, config.startupCancellation());
       tier.states = tier.persistent.states;
     }
     if (!tier.states && temporaryRefusal) {

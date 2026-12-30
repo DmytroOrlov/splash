@@ -539,14 +539,15 @@ class FrontendHandler(BaseHTTPRequestHandler):
         )
 
     def _models(self):
+        context = self.app.max_context
         return [
             {
                 "id": name,
                 "object": "model",
                 "created": 0,
                 "owned_by": "splash",
-                "max_model_len": self.app.declared_context,
-                "context_length": self.app.declared_context,
+                "max_model_len": context,
+                "context_length": context,
                 "vision": self.app.vision,
                 "input_modalities": self.app.input_modalities,
                 "limits": self._limits(),

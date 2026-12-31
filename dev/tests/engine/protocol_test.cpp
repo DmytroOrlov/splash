@@ -297,6 +297,9 @@ const std::vector<std::pair<std::string, EngineEvent>> &engineEvents() {
        ReadyEvent{4, 524'288, false, 248'320, {248'044, 248'046}, 9}},
       {"ready_vision", ReadyEvent{4, 524'288, true, 150'144,
                                   {150'001, 150'003, 150'005, 150'018}, 9, "/caches/0123/splash-replies"}},
+      {"power", PowerEvent{PowerState::Available, 512, 19, "/cache/replies"}},
+      {"battery", PowerEvent{PowerState::Battery, 0, 20}},
+      {"accepted", AcceptedEvent{91}},
       {"start_failed_memory",
        StartFailedEvent{StartFailureKind::MemoryBudget,
                         {ShortfallBound::MaxMemory, 10'858'659'840ULL,
@@ -318,7 +321,7 @@ const std::vector<std::pair<std::string, EngineEvent>> &engineEvents() {
                         "a start command ran out of GPU memory"}},
       {"warming", WarmingEvent{3, 9}},
       {"start", StartEvent{91, 2, 4096, 4160, splash::engine::StateSource::Disk, true,
-                           splash::engine::ReuseEnd::KvWithoutState, 64}},
+                           splash::engine::ReuseEnd::KvWithoutState, 64, 8192}},
       {"prompt_progress", PromptProgressEvent{91, 2048, 123456}},
       {"tokens", TokensEvent{91, 17, {10, 11, 12}}},
       {"mask_request_initial", MaskRequestEvent{91, 6, 4, {}, {}}},
@@ -1277,6 +1280,10 @@ void testFailureTaxonomy() {
                    IssueCode::InvalidCount);
   expectEventIssue(test, ReadyEvent{4, 4096, false, 64, {1}, 0},
                    IssueCode::InvalidCount);
+  expectEventIssue(test, PowerEvent{PowerState::Available, 0, 1}, IssueCode::InvalidCount);
+  expectEventIssue(test, PowerEvent{PowerState::Battery, 64, 1}, IssueCode::InvalidCount);
+  expectEventIssue(test, PowerEvent{PowerState::Unknown, 0, 0}, IssueCode::InvalidCount);
+  expectEventIssue(test, AcceptedEvent{0}, IssueCode::InvalidRequestId);
   StartFailedEvent unknownKind;
   unknownKind.kind = static_cast<StartFailureKind>(9);
   expectEventIssue(test, unknownKind, IssueCode::InvalidEnumValue);

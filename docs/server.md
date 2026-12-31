@@ -21,8 +21,10 @@ repository's own metadata and pairs the DFlash2 draft trained for it. It loads:
 | [Integers](models.md#integer-targets) of GPTQ, AWQ, AutoRound or compressed-tensors | `RedHatAI/Qwen3.8-27B-INT4`, `cyankiwi/Qwen3.8-27B-AWQ-INT4` |
 
 The first start installs the Python dependencies and downloads the model and its
-draft. Every start asks the Hub for a newer commit ([revisions](#revisions)),
-loads the weights and warms up (`Warming up · 3 of 11 steps`). The first start
+draft. Normally a start asks the Hub for a newer commit ([revisions](#revisions)),
+loads the weights and warms up (`Warming up · 3 of 11 steps`). With
+[Free memory on battery](battery.md), loading and warmup wait for external
+power. Use `--offline` to skip the Hub check for an installed model. The first start
 after an update takes a couple of minutes, as macOS compiles the GPU's programs.
 
 Public repositories need no login. A private or gated one needs `HF_TOKEN` or
@@ -75,8 +77,9 @@ What requests see while the engine restarts:
   in an open stream.
 - A request the engine was running at two failures in a row is refused with 400
   `request_quarantined` for an hour, or until the server restarts.
-- A restarted engine may serve a shorter context, where the Mac's memory budget
-  shrank; `/status` reports it as `capabilities.max_context_tokens`.
+- A restarted engine may serve a shorter context if the memory budget shrank.
+  Check `/v1/models` after readiness. With `--pause-on-battery`, the ceiling
+  in `/status` under `capabilities.max_context_tokens` can exceed that limit.
 
 A failed engine that does not exit holds its memory, so no other is started
 until it does: [`/health`](api.md#status-readiness-and-metrics) then reports 503.
@@ -173,6 +176,7 @@ Completion suggests commands, installed and suggested models
 | `--expert-memory` | Auto | MoE models: memory for the experts, e.g. `16G`; the others are read from the SSD when a token needs them. `off` loads them all; auto loads them all where they fit. See [streamed experts](#streamed-experts). |
 | `--expert-file-cache` | `off` | `on` lets macOS keep streamed experts it read in its file cache, outside `--max-memory`. Try it where the experts in use are many more than `--expert-memory` holds. See [streamed experts](#streamed-experts). |
 | `--sparse-kv-memory` | Auto | Qwen3.8-Flash-Next and Qwen4-35B-A3B: memory for KV read back from the SSD, e.g. `1200M`. See [KV on the SSD](#kv-on-the-ssd). |
+| `--pause-on-battery` | Off | [Free memory on battery](battery.md). Close inference on battery or unknown power, finish accepted work, free weights and reload on AC. Independent of the idle timer. |
 | `--idle-release` | `10m` | Time without a request before Splash frees the model's memory; the next request loads it again. `off` keeps it. Chats are written to the SSD cache first, the oldest first. A cache too small for all of them keeps the newest; once `--max-cache-disk-writes` is spent, those not yet written are lost. 80,000 tokens take about 0.9 GiB with Qwen4-35B-A3B ([size](#ssd-cache)). |
 | `--max-cache-disk` | `auto` | Size of the SSD cache: `auto` takes a quarter of the free space, at most 32 GiB; a size such as `16G`; `0` turns it off. See [SSD cache](#ssd-cache). |
 | `--max-cache-disk-writes` | `0` (no limit) | The most the SSD cache writes a day on average, e.g. `200G`, to spare the drive. See [SSD cache](#ssd-cache). |
@@ -212,7 +216,9 @@ number with `s`, `m` or `h`, such as `90s` or `1.5h`. `auto` names the default o
 the memory and cache sizes.
 
 `POST /v1/memory/release` frees the model's memory at once, also under
-`--idle-release off` ([endpoints](api.md#endpoints)).
+`--idle-release off` ([endpoints](api.md#endpoints)). A manual or idle
+release still follows its ordinary cache policy. A [power pause](battery.md)
+keeps compatible cached prefixes in memory while there is room.
 
 ### Many requests at once
 
@@ -357,6 +363,13 @@ otherwise what the budget holds. `--max-context` sets it, such as
 can. The startup summary, `/status` (`maximum_context_tokens`, and what bounds it
 in `memory_plan.budget.context_bounds`) and `/v1/models` (`max_model_len`,
 `context_length`) report the limit. A client may set a smaller one.
+
+With [Free memory on battery](battery.md#status), `/v1/models` retains the
+last confirmed limit for this process during a pause. It falls back to the
+configured ceiling only until the first successful load. In `/status`,
+`effective_context_tokens` is the usable limit when ready and `null` while
+paused. Relaunch `splash opencode` if the confirmed limit differs from the
+one the client received at launch.
 
 Qwen3.8-Flash-Next and Qwen4-35B-A3B keep the KV of long requests on the SSD
 ([KV on the SSD](#kv-on-the-ssd)), so their context also follows the free disk
@@ -949,6 +962,10 @@ server that holds the port, its address and its phase. Where the server requires
 key, set `SPLASH_API_KEY` to it in the shell you start them from. They never send
 the key through a proxy that `http_proxy`, `https_proxy` or `all_proxy` names; a
 proxy set only in macOS's settings follows those settings' exceptions.
+
+**OpenCode** can discover the model during a power pause. See [configuring a
+fallback in the OpenCode fork](battery.md#opencode) before connecting a remote
+provider. That provider receives the request context if OpenCode selects it.
 
 **Claude Code** starts in its default permission mode; `splash claude
 --permission-mode auto` selects auto mode, in which the served model also judges

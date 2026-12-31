@@ -349,7 +349,10 @@ struct Composer: View {
     }
 
     private var help: String {
-        if !state.server.answers { return "Available once a model is running" }
+        if !state.server.answers {
+            if state.server.phase == .ready, !state.server.serving.help.isEmpty { return state.server.serving.help }
+            return "Available once a model is running"
+        }
         if draft.attaching > 0 { return "Reading the attachments…" }
         if let streaming = state.chats.streaming, streaming != state.chats.selection {
             let title = state.chats.conversations.first { $0.id == streaming }?.title ?? ""
@@ -427,7 +430,7 @@ private struct EngineSlot: View {
         let server = state.server
         let name = server.model.map(state.displayName(of:)) ?? ""
         let words = switch server.phase {
-        case .ready where !server.recovering: name
+        case .ready where server.answers: name
         case .stopped: state.installed.isEmpty ? "No model on this Mac" : "No model running"
         default: state.status
         }

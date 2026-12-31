@@ -28,6 +28,7 @@ struct NativeArguments final {
   SchedulerConfig scheduling;
   uint32_t gpuSharePercent = 100;
   bool preventIdleSleep = true;
+  bool pauseOnBattery = false;
 };
 
 // Also inspects the model root. Throws UsageError or ModelRootError.

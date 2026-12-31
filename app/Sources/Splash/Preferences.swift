@@ -494,6 +494,10 @@ extension LaunchOption {
                           choices: [("30m", "After 30 Minutes"), ("1h", "After 1 Hour"), ("off", "Never")],
                           custom: duration(message: "Seconds, or with s, m or h, such as 45m."))),
         LaunchOption(
+            flag: "--pause-on-battery", title: "Free memory on battery",
+            help: "Finish current requests and free model weights on battery or unknown power. Reload automatically on external power.",
+            section: .main, kind: .toggle(on: true)),
+        LaunchOption(
             flag: "--language-only", title: "Text only",
             help: "Leaves the model’s vision out: it loads less, and refuses images and PDFs.",
             section: .main, kind: .toggle(on: true)),

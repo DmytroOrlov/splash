@@ -139,6 +139,7 @@ void testServerCommandLines(const char *path) {
        }},
       {"state_bf16",
        [](NativeArguments &read) { read.resources.stateFormat = ops::GdnStateFormat::BFloat16; }},
+      {"pause_on_battery", [](NativeArguments &read) { read.pauseOnBattery = true; }},
       {"idle_release", [](NativeArguments &read) { read.resources.idleReleaseSeconds = 1800.0; }},
       {"idle_release_off",
        [](NativeArguments &read) {
@@ -227,7 +228,7 @@ void testServerCommandLines(const char *path) {
     return read.maxContext == meant.maxContext && read.gpuSharePercent == meant.gpuSharePercent &&
            read.scheduling.decodeShare == meant.scheduling.decodeShare &&
            read.scheduling.decodeGapMilliseconds == meant.scheduling.decodeGapMilliseconds &&
-           read.preventIdleSleep == meant.preventIdleSleep &&
+           read.preventIdleSleep == meant.preventIdleSleep && read.pauseOnBattery == meant.pauseOnBattery &&
            a.modelRoot == b.modelRoot && a.model.ropeScaling == b.model.ropeScaling &&
            a.relaunchContext == b.relaunchContext && a.maximumMemoryBytes == b.maximumMemoryBytes &&
            a.cacheDisk.automatic == b.cacheDisk.automatic && a.cacheDisk.bytes == b.cacheDisk.bytes &&
@@ -244,6 +245,9 @@ void testServerCommandLines(const char *path) {
            a.verifyRows == b.verifyRows && a.int8Activations == b.int8Activations &&
            a.weights == b.weights && a.lanes == b.lanes;
   };
+  require(!parse(model, {"auto", "auto"}).pauseOnBattery, "battery pause defaulted on");
+  require(parse(model, {"auto", "auto", "--idle-release", "off", "--pause-on-battery", "--ane", "off"})
+              .pauseOnBattery, "battery switch consumed an adjacent option");
   const auto golden = readGolden(path);
   require(golden.size() == changes.size(),
           "a golden command line has no meaning to check, or a meaning no line");

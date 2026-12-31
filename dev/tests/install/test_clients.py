@@ -654,6 +654,7 @@ class ClientTests(unittest.TestCase):
         }
         user = {
             "permission": {"bash": "ask"},
+            "fallback": "other/cloud-model#high",
             "mcp": {"test": {"type": "local"}},
             "compaction": {"auto": True, "reserved": 12000, "prune": False},
             # An agent's own model outranks the top-level one.
@@ -675,7 +676,7 @@ class ClientTests(unittest.TestCase):
         before = dict(original)
         config = self.configured("opencode", env=original)
         self.assertEqual(original, before)
-        for name in ("permission", "mcp", "compaction"):
+        for name in ("permission", "mcp", "compaction", "fallback"):
             self.assertEqual(config[name], user[name])
         served = f"splash/{MODEL}"
         agents = config["agent"]

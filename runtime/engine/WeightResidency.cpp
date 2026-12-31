@@ -44,10 +44,15 @@ metal::AllocationFailure WeightResidency::restore(double now) {
 
 void WeightResidency::waiterFailed() noexcept { waiterFailed_ = true; }
 
-void WeightResidency::abandon() {
+void WeightResidency::abandon(bool powerFailure) {
   config_.weights->release();
   restoringSince_.reset();
   refused_ = false;
+  if (powerFailure) {
+    ++failures_;
+    waiterFailed_ = false;
+    return;
+  }
   if (!std::exchange(waiterFailed_, false)) {
     logLine("Weights not restored: no request waits for them");
     return;
@@ -57,11 +62,13 @@ void WeightResidency::abandon() {
           "the next request restores them");
 }
 
-bool WeightResidency::release(bool engineIdle, std::optional<double> idleMilliseconds) {
+bool WeightResidency::release(bool engineIdle, std::optional<double> idleMilliseconds, bool battery) {
   if (!held() || !engineIdle || (idleMilliseconds && *idleMilliseconds < config_.idleReleaseMilliseconds))
     return false;
   config_.weights->release();
-  if (idleMilliseconds)
+  if (battery)
+    logLine("Weights released for power suspension");
+  else if (idleMilliseconds)
     logLine("Weights released after ", config_.idleReleaseMilliseconds / 1000.0,
             " s without a request; the next request restores them");
   else

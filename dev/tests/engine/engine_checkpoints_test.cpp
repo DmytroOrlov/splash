@@ -562,6 +562,8 @@ TEST(IdleReplyYieldsToTheNextRequestAndToReclaim) {
     LongIdle,
     Critical,
     Released,
+    Battery,
+    BatteryCritical,
     Other,
     Normal,
     Tiered,
@@ -572,7 +574,8 @@ TEST(IdleReplyYieldsToTheNextRequestAndToReclaim) {
     Invalid
   };
   for (Next next :
-       {Next::Matches, Next::Edited, Next::LongIdle, Next::Critical, Next::Released, Next::Other, Next::Normal,
+       {Next::Matches, Next::Edited, Next::LongIdle, Next::Critical, Next::Released, Next::Battery,
+        Next::BatteryCritical, Next::Other, Next::Normal,
         Next::Tiered, Next::Persistent, Next::Full, Next::Known, Next::Short, Next::Invalid}) {
     test::Weights weights;
     test::HarnessOptions options{.pages = 1024,
@@ -580,7 +583,8 @@ TEST(IdleReplyYieldsToTheNextRequestAndToReclaim) {
                                  .extentPages = 4,
                                  .memory = test::FakeMemory::Config{},
                                  .limits = {.limitBytes = 32768}};
-    if (next == Next::Released)
+    const bool battery = next == Next::Battery || next == Next::BatteryCritical;
+    if (next == Next::Released || battery)
       options.engine.weights = WeightResidencyConfig{
           .weights = &weights, .admit = [](uint64_t, const std::function<void()> &allocate) -> metal::AllocationResult {
             allocate();
@@ -668,7 +672,9 @@ TEST(IdleReplyYieldsToTheNextRequestAndToReclaim) {
       require(!h.cache.wantIdleReply(*point), "an older publication kept its replacement wanted");
       continue;
     }
-    if (next == Next::Critical)
+    if (battery)
+      require(h.engine.releaseWeights(Engine::ReleaseReason::Battery), "battery release refused an idle reply");
+    if (next == Next::Critical || next == Next::BatteryCritical)
       debt(MemoryPressure::Critical);
     if (next == Next::Released) {
       require(h.engine.releaseWeights(), "weights were not released");
@@ -693,9 +699,17 @@ TEST(IdleReplyYieldsToTheNextRequestAndToReclaim) {
       h.engine.submit(h.request(2, prompt));
     for (int i = 0; i < 3; ++i)
       pass();
-    if (next == Next::Critical || next == Next::Released)
+    if (next == Next::Critical || next == Next::Released || next == Next::BatteryCritical)
       require(!h.cache.probe(prompt, {}).cachedTokens(), "a dormant or critical engine retained its reply");
-    else if (next == Next::LongIdle)
+    else if (next == Next::Battery) {
+      require(h.cache.probe(prompt, {}).cachedTokens() == 16352, "battery alone evicted a paid reply");
+      memory.setHost(test::FakeMemory::Config{}.otherBytes, MemoryPressure::Normal);
+      h.governor->setPressure(MemoryPressure::Normal);
+      for (uint32_t step = 0; step < test::Weights::kImages; ++step)
+        h.engine.restorePowerWeights(h.now());
+      h.serve(h.request(2, prompt));
+      require(h.events.starts.back() == 16352, "AC repeated the last reply");
+    } else if (next == Next::LongIdle)
       require(h.cache.probe(prompt, {}).cachedTokens() == 16352, "elapsed time alone evicted a paid reply");
     else if (next == Next::Other || next == Next::Short || h.tier)
       require(h.cache.probe(prompt, {}).cachedTokens() == 16032, "a reply outlived its idle budget");

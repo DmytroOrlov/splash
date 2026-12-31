@@ -370,6 +370,8 @@ ENGINE_MM_SOURCES := \
 	runtime/ane/Program.mm \
 	runtime/model/SafetensorsCheckpoint.mm \
 	runtime/model/ModelDescriptor.mm \
+	runtime/engine/PowerControl.mm \
+	runtime/engine/PowerSource.mm \
 	runtime/engine/ThermalState.mm \
 	runtime/engine/AneFfnModel.mm \
 	runtime/engine/DiskTier.mm \

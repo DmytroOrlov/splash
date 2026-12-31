@@ -312,6 +312,11 @@ class Frontend:
     @property
     def max_context(self):
         """The latest engine's context; a relaunched engine may serve less than the first."""
+        return self.backend.max_context
+
+    @property
+    def declared_context(self):
+        """The capability advertised even when this generation has no weights."""
         return self.backend.runtime.capabilities.max_context_tokens
 
     @property
@@ -340,7 +345,7 @@ class Frontend:
 
     def status(self):
         status = self.backend.status()
-        status["capabilities"] = {"max_context_tokens": self.max_context}
+        status["capabilities"] = {"max_context_tokens": self.declared_context}
         status["vision"] = self.vision
         status["input_modalities"] = self.input_modalities
         status["reasoning_switch"] = self.reasoning_switch

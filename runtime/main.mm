@@ -8,6 +8,7 @@
 #include "engine/Json.hpp"
 #include "engine/MemoryPlan.hpp"
 #include "engine/NativeArguments.hpp"
+#include "engine/PowerSource.hpp"
 #include "model/ModelDescriptor.hpp"
 
 #include <IOKit/pwr_mgt/IOPMLib.h>
@@ -132,7 +133,7 @@ void printUsage(std::string_view executable) {
       " [--decode-gap MS] [--gpu-share PERCENT]"
       " [--max-image-patches PATCHES] [--max-video-bytes BYTES] [--persistent-cache KEY_FILE] [--cache-dir DIRECTORY]"
       " [--max-cache-disk-writes BYTES] [--cache-history-spacing TOKENS]"
-      " [--idle-release SECONDS|off] [--idle-sleep prevent|allow] [--ane on|off] [--ane-calibration again]"
+      " [--pause-on-battery] [--idle-release SECONDS|off] [--idle-sleep prevent|allow] [--ane on|off] [--ane-calibration again]"
       " [--activations auto|bf16] [--weights original|auto] [--relaunch-context TOKENS]"
       " [--ple-memory BYTES|auto|off] [--ple-file-cache on|off|auto]"
       " [--expert-memory BYTES|auto|off] [--expert-file-cache on|off] [--sparse-kv-memory BYTES|auto]"
@@ -252,8 +253,14 @@ int serveNative(int argc, char **argv) {
   IdleSleepAssertion idleSleep;
 
   std::unique_ptr<engine::ServingRuntime> runtime;
+  std::shared_ptr<engine::PowerGate> power;
+  std::unique_ptr<engine::PowerSource> observer;
   try {
     const engine::NativeArguments arguments = engine::parseNativeArguments(argc, argv);
+    if (arguments.pauseOnBattery) {
+      power = std::make_shared<engine::PowerGate>(transport.controlNotifier());
+      observer = engine::observeSystemPower(power);
+    }
     pressureMonitor.emplace(transport.controlNotifier());
     engine::StartupRetryWindow recovery(supervision::kStartRetryWindow);
     bool reportedRecoveryWait = false;
@@ -261,6 +268,7 @@ int serveNative(int argc, char **argv) {
       if (transport.shutdownRequested())
         return static_cast<int>(engine::NativeProcessExit::CleanEof);
       engine::RuntimeBootstrapConfig config = bootstrapConfig(arguments);
+      config.power = power;
       config.resources.memoryPressure = [&] { return pressureMonitor->pressure(); };
       config.resources.cancelled = [&] { return transport.shutdownRequested(); };
       if (arguments.preventIdleSleep)
@@ -305,6 +313,8 @@ int serveNative(int argc, char **argv) {
     return runtime->controlPass(pressureMonitor->pressure());
   });
   const auto exit = transport.run(runtime->nativeLoop());
+  observer.reset();
+  runtime->nativeLoop().stopPower();
   switch (exit) {
   case engine::NativeProcessExit::CleanEof:
     break;
@@ -319,7 +329,7 @@ int serveNative(int argc, char **argv) {
                                      : transport.failure()) +
         ")");
     // A command the backend gave up on may never complete, and teardown would wait for it.
-    if (!runtime->resources().backend().healthy()) {
+    if (runtime->loaded() && !runtime->resources().backend().healthy()) {
       writeStderrLine(
           "error: the Metal backend is unhealthy; exiting without teardown");
       _exit(static_cast<int>(exit));
@@ -332,7 +342,7 @@ int serveNative(int argc, char **argv) {
     break;
   }
   // Not only after CleanEof: a protocol or I/O failure leaves the engine healthy.
-  if (runtime->resources().cache().persistent() && runtime->nativeLoop().engineHealthy())
+  if (runtime->loaded() && runtime->resources().cache().persistent() && runtime->nativeLoop().engineHealthy())
     closePersistentCache(transport, *runtime);
   return static_cast<int>(exit);
 }

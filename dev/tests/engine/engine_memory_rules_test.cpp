@@ -585,6 +585,54 @@ TEST(AHostPassForItsMarginAloneKeepsCertainReuse) {
   }
 }
 
+void batteryPrefixWithoutDisk(bool window, bool loseState) {
+  test::Weights weights;
+  HarnessOptions options{.pages = 256, .extentPages = 16, .memory = test::FakeMemory::Config{}};
+  if (window)
+    options.window = CacheWindowPolicy{4, 5};
+  options.engine.weights = WeightResidencyConfig{.weights = &weights, .admit = test::admitAll};
+  test::EngineHarness harness(std::move(options));
+  harness.model.laneFootprintBytes = 64 * 1024;
+  std::vector<uint32_t> chain(1025, 5);
+  harness.serve(harness.request(1, chain));
+  {
+    CacheLookup before = harness.cache.lookup(chain, {});
+    require(before.resumeBoundary() == 1024, "no compatible checkpoint before the pause");
+    const auto block = before.state->kvBlock();
+    before = {};
+    if (loseState)
+      harness.cache.invalidateState(block);
+  }
+  const uint32_t kept = harness.pool.snapshot().pagesPrefix;
+  require(kept > 0, "no prefix before battery release");
+  require(harness.engine.releaseWeights(Engine::ReleaseReason::Battery), "idle battery release failed");
+  for (int pass = 0; pass < 6; ++pass) {
+    harness.advanceTo(harness.now() + 500.0);
+    harness.engine.collectLandings(harness.now());
+    static_cast<void>(harness.governor->controlPass(harness.now()));
+    static_cast<void>(harness.tick());
+  }
+  require(harness.pool.snapshot().pagesPrefix == kept, "battery alone evicted the RAM prefix");
+  require(weights.released(), "idle ticks requested a restore");
+  for (unsigned step = 0; !harness.engine.weightsHeld() && step < test::Weights::kImages; ++step)
+    harness.engine.restorePowerWeights(harness.now());
+  require(harness.engine.weightsHeld(), "AC did not restore with an empty queue");
+  chain.push_back(6);
+  const auto prefill = harness.model.prefillRows;
+  harness.serve(harness.request(2, chain));
+  const auto &found = harness.events.startsFound.back();
+  const uint32_t expected = loseState ? 0 : 1024;
+  require(found.prefixTokens == 1024 && found.lostState == loseState &&
+              found.matchedPromptTokens == expected && harness.model.prefillRows - prefill == chain.size() - expected,
+          "battery lost a compatible checkpoint or falsely reused one already gone");
+}
+
+TEST(BatteryReleasePreservesPrefixWithoutDisk) {
+  for (bool window : {false, true})
+    for (bool loseState : {false, true})
+      batteryPrefixWithoutDisk(window, loseState);
+}
+
 // Certain reuse too, as fast as its writes land, also while other programs hold the host short of its margin; the next
 // turn restores it from the SSD cache, or prefills again.
 TEST(AReleasedEngineGivesBackItsCache) {

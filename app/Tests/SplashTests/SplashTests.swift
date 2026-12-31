@@ -74,6 +74,16 @@ struct ServeSettingsTests {
         }
     }
 
+    @Test func freeMemoryOnBatteryIsOptInAndIndependentOfIdleRelease() {
+        for value in [nil, "false", "true"] {
+            var settings = ServeSettings(values: ["--idle-release": "off"])
+            settings.values["--pause-on-battery"] = value
+            let arguments = settings.usable(by: .unknown).serveArguments(model: "a/b", localName: nil)
+            #expect(arguments.filter { $0 == "--pause-on-battery" }.count == (value == "true" ? 1 : 0))
+            #expect(arguments.suffix(2) == (value == "true" ? ["off", "--pause-on-battery"] : ["--idle-release", "off"]))
+        }
+    }
+
     @Test func passesTheOptionsSetInTheTablesOrder() {
         let settings = ServeSettings(values: [
             "--port": "8100", "--max-context": "131072", "--max-memory": "48G", "--idle-release": "off",
@@ -1316,6 +1326,32 @@ struct AppStateTests {
 }
 
 struct ServerTests {
+    @Test func readsPowerWithoutConfusingIdleReleaseOrDeclaredContext() throws {
+        for (source, phase, expected) in [
+            ("battery", "draining", Server.Serving.battery), ("unknown", "suspended", .unknownPower),
+            ("ac", "restoring", .restoring), ("ac", "failed", .restoreFailed),
+        ] {
+            let data = Data(#"{"power":{"source":"\#(source)","state":"\#(phase)"},"capabilities":{"max_context_tokens":32768}}"#.utf8)
+            let report = try #require(Server.report(data))
+            #expect(report.powerPause == expected && report.context == nil)
+        }
+        let ready = try #require(Server.report(Data(#"""
+        {"power":{"source":"ac","state":"ready"},"weights":{"released":true},
+         "capabilities":{"max_context_tokens":32768},"inference_ready":true,"effective_context_tokens":8192}
+        """#.utf8)))
+        #expect(ready.powerPause == nil && ready.context == 8192 && ready.asleep)
+        let stale = try #require(Server.report(Data(#"""
+        {"power":{"source":"ac","state":"ready"},"transport":{"status_stale":true},
+         "capabilities":{"max_context_tokens":32768},"inference_ready":false,"effective_context_tokens":null}
+        """#.utf8)))
+        #expect(stale.powerPause == .recovering && stale.context == nil)
+        let firstProbe = try #require(Server.report(Data(#"""
+        {"transport":{"status_stale":true}, "capabilities":{"max_context_tokens":32768},
+         "ready":false,"inference_ready":false,"effective_context_tokens":null}
+        """#.utf8)))
+        #expect(firstProbe.powerPause == .recovering && firstProbe.context == nil)
+    }
+
     @Test func readsTheStatus() throws {
         let golden = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../dev/tests/engine/status_golden.json")
         let now = Date(timeIntervalSince1970: 1_000)

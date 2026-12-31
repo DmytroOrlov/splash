@@ -6,7 +6,7 @@ from contextlib import contextmanager
 
 from . import protocol as wire
 
-# Answers that invite a retry with Retry-After: 529 is /v1/systemone's, 503 every other API's.
+# Answers normally inviting a retry with Retry-After: 529 is /v1/systemone's, 503 every other API's.
 RETRY_STATUSES = (503, 529)
 
 
@@ -19,6 +19,34 @@ class APIError(Exception):
         self.retry_after = retry_after
         # Whether the backend already logged this failure, so that the HTTP handler does not.
         self.logged = False
+
+
+class PowerRefusal(APIError):
+    """An intentional refusal before admission. None explicitly declines HTTP retries."""
+
+    reasons = {
+        wire.PowerState.BATTERY: (
+            "battery_suspended",
+            "Local inference is paused while this Mac is on battery. Connect to power or use another model.",
+        ),
+        wire.PowerState.UNKNOWN: (
+            "power_source_unknown",
+            "Local inference is paused because this Mac's power source is unknown. Connect to power or use another model.",
+        ),
+        wire.PowerState.RESTORING: (
+            "power_recovering",
+            "Local inference is restoring the model after a power change. Wait for readiness or use another model.",
+        ),
+        wire.PowerState.FAILED: (
+            "power_recovery_failed",
+            "Local inference could not restore the model after a power change. Check /status or use another model.",
+        ),
+    }
+    by_code = {reason[0]: state for state, reason in reasons.items()}
+
+    def __init__(self, state):
+        code, message = self.reasons[state]
+        super().__init__(503, message, code, retry_after=None)
 
 
 class RequestValidationError(APIError):

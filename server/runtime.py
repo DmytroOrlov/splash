@@ -223,6 +223,8 @@ class RuntimeCall:
         request: GenerationRequest,
         on_event: EventCallback | None,
         on_complete: CompletionCallback | None,
+        *,
+        awaiting_admission: bool = False,
     ):
         self._client = client
         self.request_id = request_id
@@ -243,6 +245,9 @@ class RuntimeCall:
         self._lock = threading.Lock()
         self._result: wire.DoneEvent | None = None
         self._error: EngineRuntimeError | None = None
+        # Capture the live context when admission crosses the gate. The source may
+        # change while the accepted request is waiting for a lane.
+        self._admitted_capacity = None if awaiting_admission else 0
         self._start: wire.StartEvent | None = None
         self._progress: wire.PromptProgressEvent | None = None
         self._next_token_offset = 0
@@ -317,8 +322,19 @@ class RuntimeCall:
             if self._callback_error is None:
                 self._callback_error = error
 
+    def _record_admission(self, event: wire.AcceptedEvent, capacity: int) -> None:
+        with self._lock:
+            if self._event.is_set() or self._admitted_capacity is not None:
+                raise ProtocolFatal("duplicate or late AcceptedEvent")
+            self._admitted_capacity = capacity
+        self._emit(event)
+
     def _record_start(self, event: wire.StartEvent) -> bool:
         with self._lock:
+            if self._admitted_capacity is None:
+                raise ProtocolFatal("StartEvent arrived before AcceptedEvent")
+            if event.capacity_tokens != self._admitted_capacity:
+                raise ProtocolFatal("StartEvent disagrees with admitted capacity")
             if self._event.is_set() or self._start is not None:
                 return False
             self._start = event
@@ -381,6 +397,8 @@ class RuntimeCall:
 
     def _check_done(self, done: wire.DoneEvent) -> wire.DoneEvent:
         with self._lock:
+            if self._admitted_capacity is None:
+                raise ProtocolFatal("DoneEvent arrived before AcceptedEvent")
             prompt_tokens = self._prompt_tokens
             logical_max = self._logical_max
             completion_tokens = self._next_token_offset
@@ -533,6 +551,7 @@ class MultiplexedRuntime:
         startup_timeout: float = supervision.START_TIMEOUT_SECONDS,
         pending_limit: int = 64,
         eager_start: bool = False,
+        pause_on_battery: bool = False,
         mask_workers: int | None = None,
     ):
         if process_factory is None and not command:
@@ -574,9 +593,16 @@ class MultiplexedRuntime:
         self._ready_message: wire.ReadyEvent | None = None
         self._ready_at: float | None = None
         self._first_ready: wire.ReadyEvent | None = None
+        # A cold Ready can advertise only a ceiling. Keep the first plan across relaunches.
+        self._first_serving_context: int | None = None
         self._gpu_share: int | None = None
         # Kept while a failed engine is relaunched.
         self._latest_ready: wire.ReadyEvent | None = None
+        self._initial_power = (
+            wire.PowerEvent(wire.PowerState.UNKNOWN, 0, 0) if pause_on_battery else None
+        )
+        self._power = self._initial_power
+        self._confirmed_context = 0
         self._last_start_seconds: float | None = None
         self._terminal_error: EngineRuntimeError | None = None
         self._exit_deadline: float | None = None
@@ -640,6 +666,31 @@ class MultiplexedRuntime:
         with self._state_lock:
             return self._latest_ready
 
+    @property
+    def power(self) -> wire.PowerEvent | None:
+        """The latest admission notice for this generation. None without the option."""
+        with self._state_lock:
+            return self._power
+
+    @property
+    def first_serving_context(self) -> int | None:
+        """First plan confirmed by a power notice, even if a later engine serves less."""
+        with self._state_lock:
+            return self._first_serving_context
+
+    @property
+    def context_limit(self) -> int:
+        """Keep the serving plan through a pause. Only a cold shell needs the ceiling."""
+        with self._state_lock:
+            return self._confirmed_context or self._latest_ready.max_context_tokens
+
+    @property
+    def replies_file(self):
+        with self._state_lock:
+            if self._power is not None and self._power.replies_file:
+                return self._power.replies_file
+            return self._latest_ready.replies_file
+
     def wait_for_failed_exit(self) -> bool:
         """Wait out a launch under way, then the failed engine's stop budget."""
         with self._state_lock:
@@ -682,7 +733,7 @@ class MultiplexedRuntime:
                 not self._closed
                 and process is not None
                 and process.poll() is None
-                and self._ready_message is not None
+                and self._ready_at is not None
                 and self._terminal_error is None
             )
 
@@ -763,6 +814,7 @@ class MultiplexedRuntime:
                     request,
                     on_event,
                     on_complete,
+                    awaiting_admission=self._power is not None,
                 )
                 self._pending[request_id] = call
             self._write_bytes(encoded, generation, call=call, deadline=deadline)
@@ -1088,6 +1140,8 @@ class MultiplexedRuntime:
                 self._exit_deadline = None
                 self._generation_failed = threading.Event()
                 self._ready_message = None
+                self._ready_at = None
+                self._power = self._initial_power
                 self._last_status = None
         if closed:
             self._stop_process(process, None)
@@ -1133,7 +1187,7 @@ class MultiplexedRuntime:
             raise EngineUnhealthy("native process generation is unavailable")
         if self._terminal_error:
             raise self._terminal_error.restate()
-        if self._ready_message is None or self._process.poll() is not None:
+        if self._ready_at is None or self._process.poll() is not None:
             raise EngineUnhealthy("native process is not ready")
 
     def _write_bytes(
@@ -1374,6 +1428,23 @@ class MultiplexedRuntime:
             return EngineUnhealthy(issue.describe())
         return ProtocolFatal(issue.describe())
 
+    def _finish_start_locked(self):
+        # A cold shell and a powered start both publish Ready exactly once. Wait for
+        # the initial power notice too, so that relaunch never replays into a guess.
+        attempt = self._startup_attempt
+        now = time.monotonic()
+        if now >= attempt.deadline:
+            raise EngineUnhealthy("native ReadyEvent timed out")
+        if self._first_ready is None:
+            self._first_ready = self._ready_message
+        # Keep discovery on the previous plan until the new generation publishes
+        # its capabilities and initial power state together under the same lock.
+        self._latest_ready = self._ready_message
+        self._confirmed_context = 0
+        self._ready_at = now
+        self._last_start_seconds = now - attempt.spawned
+        attempt.event.set()
+
     def _dispatch_message(self, generation: int, message: wire.EngineEvent) -> None:
         if isinstance(message, wire.WarmingEvent):
             with self._state_lock:
@@ -1399,15 +1470,9 @@ class MultiplexedRuntime:
                     )
                 if attempt.error is not None:
                     raise attempt.error.restate()
-                if time.monotonic() >= attempt.deadline:
-                    raise EngineUnhealthy("native ReadyEvent timed out")
-                if self._first_ready is None:
-                    self._first_ready = message
-                self._latest_ready = message
                 self._ready_message = message
-                self._ready_at = time.monotonic()
-                self._last_start_seconds = self._ready_at - attempt.spawned
-                attempt.event.set()
+                if self._power is None:
+                    self._finish_start_locked()
             return
 
         with self._state_lock:
@@ -1423,8 +1488,38 @@ class MultiplexedRuntime:
                     else "native event arrived before ReadyEvent"
                 )
 
+            if isinstance(message, wire.PowerEvent):
+                if (
+                    self._power is None
+                    or message.context > self._ready_message.max_context_tokens
+                ):
+                    raise ProtocolFatal(
+                        "unexpected power event or context above the configured limit"
+                    )
+                if message.revision < self._power.revision:
+                    raise ProtocolFatal("power revision went backwards")
+                self._power = message
+                if self._ready_at is None:
+                    self._finish_start_locked()
+                if message.context:
+                    self._confirmed_context = message.context
+                    if self._first_serving_context is None:
+                        self._first_serving_context = message.context
+                return
+            if self._ready_message is not None and self._ready_at is None:
+                raise ProtocolFatal("expected initial PowerEvent after ReadyEvent")
+            if isinstance(message, wire.AcceptedEvent):
+                if self._power is None or not self._power.context:
+                    raise ProtocolFatal("admission outside the live serving context")
+                capacity = self._power.context
+
         if isinstance(message, wire.StartFailedEvent):
             raise EngineStartFailed(message)
+        if isinstance(message, wire.AcceptedEvent):
+            self._require_call(generation, message.request_id)._record_admission(
+                message, capacity
+            )
+            return
         if isinstance(message, wire.StatusJsonEvent):
             self._dispatch_status(message)
             return

@@ -252,6 +252,82 @@ void requireReady(const RuntimeBootstrapReport &report) {
           "memory-limited warmup did not become ready");
 }
 
+// Power may change even while the output sink publishes Warming, or between
+// the last operation and the owner's decision. No clock is involved.
+void testStartupPowerBoundaries() {
+  const auto plan = memoryPlan();
+  auto gate = std::make_shared<PowerGate>([] {});
+  RuntimeBootstrapConfig config{.power = gate};
+  bool shutdown = false;
+  config.resources.cancelled = [&] { return shutdown; };
+  gate->observe(Power::AC);
+  auto initial = gate->read();
+  auto stale = [&] { return gate->read() != initial; };
+  for (Power edge : {Power::Battery, Power::Unknown, Power::AC}) {
+    gate->observe(Power::AC);
+    initial = gate->read();
+    Harness harness;
+    const bool accepted = config.prepareWhileCurrent(stale, [&](RuntimeBootstrapConfig attempt) {
+      static_cast<void>(ServingRuntime::requireWarmup(
+          plan, {}, harness.executor(), harness.pool(),
+          [&](const protocol::WarmingEvent &event) {
+            harness.recorder()(event);
+            gate->observe(edge == Power::AC ? Power::Battery : edge);
+            if (edge == Power::AC)
+              gate->observe(Power::AC);
+          },
+          [&] { return validActual(plan); }, {}, attempt.resources.superseded));
+    });
+    require(!accepted && harness.progress.size() == 1 && harness.executor().calls.empty(),
+            "a power change at Warming ran the rest of startup");
+  }
+
+  initial = gate->read();
+  require(!config.prepareWhileCurrent(stale, [&](auto) {
+            gate->observe(Power::Battery);
+            gate->observe(Power::AC);
+          }), "a brief loss of AC before handoff published the old graph");
+
+  initial = gate->read();
+  require(!config.prepareWhileCurrent(stale, [&](const auto &attempt) {
+            gate->observe(Power::Unknown);
+            require(attempt.resources.startupCancellation()() && !attempt.resources.cancelled(),
+                    "power must stop preparation without interrupting a command wait");
+            throw RuntimeBootstrapError({.message = "cancelled operation"});
+          }), "a superseded load was accepted");
+
+  gate->observe(Power::AC);
+  initial = gate->read();
+  std::function<bool()> retained;
+  require(config.prepareWhileCurrent(stale, [&](const auto &attempt) {
+            retained = attempt.resources.startupCancellation();
+            gate->observe(Power::AC);
+          }), "duplicate AC cancelled the load");
+  gate->observe(Power::Battery);
+  require(!retained(), "a retained callback cancelled accepted work");
+
+  // An edge alone must not hide a real startup error. Shutdown also has its
+  // own exit path, even if a power checkpoint was reached first.
+  for (bool stop : {false, true}) {
+    gate->observe(Power::AC);
+    initial = gate->read();
+    try {
+      static_cast<void>(config.prepareWhileCurrent(stale, [&](const auto &attempt) {
+        gate->observe(Power::Battery);
+        if (stop) {
+          require(attempt.resources.superseded(), "missed power change");
+          shutdown = true;
+        }
+        throw RuntimeBootstrapError({.message = "startup failure"});
+      }));
+      throw std::runtime_error("startup failure turned into a cold shell");
+    } catch (const RuntimeBootstrapError &error) {
+      require(error.report().message == "startup failure", "startup error changed");
+    }
+  }
+  require(retained(), "a command wait ignored shutdown");
+}
+
 void testAllNativeWarmupsPrecedeReady() {
   const EngineMemoryPlan plan = memoryPlan();
   Harness harness;
@@ -971,6 +1047,7 @@ int main() {
   try {
     testRuntimeCacheIdentityReportsTheLoadedModel();
     testAllNativeWarmupsPrecedeReady();
+    testStartupPowerBoundaries();
     testWarmupHoldsTheRunway();
     testPrefillRowClassesAreRequired();
     testBudgetLimitedWarmupTriesOnlyWidthsThatFit();

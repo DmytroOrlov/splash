@@ -119,7 +119,8 @@ Nano support up to 1,048,576 tokens when memory permits. To override a setting, 
 | Option | Purpose |
 | --- | --- |
 | `--max-memory 28G` | Cap Metal memory use. |
-| `--idle-release off` | Keep the model loaded while idle (default timeout: 10m). |
+| `--idle-release off` | Disable the idle timer (default timeout 10m). |
+| `--pause-on-battery` | Finish accepted requests, free the weights and resume automatically on external power. Off by default. See [battery mode and OpenCode](docs/battery.md). |
 | `--max-context 100K` | Set the context limit. |
 | `--max-concurrent-requests 16` | Answer up to 16 requests at once. Default: 4, at most 64. |
 | `--language-only` | Skip vision and serve text only. |

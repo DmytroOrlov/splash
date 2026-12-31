@@ -667,6 +667,12 @@ restarts, the server stops, or macOS reports critical memory pressure. A busy
 engine keeps its last answer for up to 30 s. The server listens before its first
 engine is ready, so an early client waits.
 
+With [battery mode](battery.md), a cold control server can already be listening
+while it has no inference engine. During a pause or recovery, `/health` stays
+live, `/ready` returns 503 and `/status` has `inference_ready: false`. A stale
+status cannot establish readiness in this mode. Discovery, status, metrics and
+token counts leave the weights alone.
+
 `GET /metrics` exports most of the counts below for Prometheus as `splash_…`,
 counters ending in `_total`, with latency histograms in seconds. The memory left is
 `splash_memory_headroom_bytes`, not `splash_kv_free_allocated_pages`. Expect
@@ -685,7 +691,9 @@ started.
 | --- | --- |
 | `requests.submitted`, `completed`, `cancelled`, `timed_out`, `failed` | Requests since the engine started. One a stop string ended is `completed`. |
 | `active_requests` | Each request the engine holds: `id`, `phase` (`queued`, `waiting_resources`, `waiting_prefix`, `prefill`, `decode` or `waiting_mask`), `priority`, `prompt_tokens` and `prompt_processed`, `generated_tokens` of `max_new_tokens`, `kv_mode` (`resident` or `spill`, where KV can go to the SSD) and `age_ms`. |
-| `maximum_context_tokens`, `capabilities.max_context_tokens` | The context limit, as planned and as served now. |
+| `maximum_context_tokens`, `capabilities.max_context_tokens` | The planned context and the advertised ceiling. In battery mode, `/v1/models` reports that ceiling even before the first load. |
+| `control_ready`, `inference_ready`, `effective_context_tokens`, `model_resident` | In battery mode, the control server can reply, inference is ready, the context available now (null while unavailable), and the weights are held. Each is independent. |
+| `power` | In battery mode, the source, observation revision, phase, last error if any, counts and timings. When `resource_snapshot_frozen` is true the resource counters are the last safe sample. See [the transition details](battery.md#status). |
 | `admission.stalled_wait_ms` | How far a waiting request is into the 30 s it may wait for memory while nothing ahead of it works. |
 
 **Speed**
@@ -793,9 +801,11 @@ as `not_found_error` for 404 and `overloaded_error` for 503. `/v1/systemone` ans
 an invalid request with 422 and `detail`, and uses 529 for every 503. A connection
 refused before its request was read gets OpenAI's shape on every path.
 
-Every 503 and 529 has a `Retry-After`: a second; while the engine restarts, about
-as long as that should take, at most 59 s; for `kv_write_budget`, until the budget
-has refilled. The codes a client may act on:
+A 503 or 529 normally carries `Retry-After`. The delay is one second, the
+estimated restart time (up to 59 s), or the time until the write budget refills
+for `kv_write_budget`. Only the [power refusals](battery.md#http) below carry
+`x-should-retry: false` and `Cache-Control: no-store` and omit `Retry-After`.
+They arrive before any streaming headers or data.
 
 | Status | `code` | Meaning |
 | --- | --- | --- |
@@ -816,6 +826,8 @@ has refilled. The codes a client may act on:
 | 500 | `output_validation_failed` | A structured answer could not be checked in time ([structured output](#structured-output)). |
 | 500 | `internal_server_error` | A fault in the server; the log names where it arose. |
 | 501 | `not_implemented` | An HTTP method the server does not have. |
+| 503 | `battery_suspended`, `power_source_unknown` | The Mac is on battery or its power source is unknown. Connect to external power or use another model. |
+| 503 | `power_recovering`, `power_recovery_failed` | The model is loading after a power change or recovery failed. Check `/status` and the server log. |
 | 503 | `engine_recovering`, `runtime_unavailable` | The engine is restarting; the first refuses a new request, the second ends one that ran. Retry. If the message says that recovery is blocked, the old engine does not exit: check `/health`. |
 | 503 | `server_shutdown` | The server is stopping. |
 | 503 | `frontend_overloaded` | Too many requests (`--queue-size`) or connections, or too much input at once; retry. |

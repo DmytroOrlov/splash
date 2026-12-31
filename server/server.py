@@ -211,6 +211,7 @@ class FrontendHandler(BaseHTTPRequestHandler):
         self.response_started = False
         # The Access-Control-Allow-Origin value, once the request has been validated.
         self._allow_origin = None
+        self._no_retry = False
         self._unread_body = 0
         # The native job submitted last, which a failure cancels.
         self._submitted = None
@@ -328,15 +329,21 @@ class FrontendHandler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", self._allow_origin)
             if self._allow_origin != ANY_ORIGIN:
                 self.send_header("Vary", "Origin")
+            retry_header = "x-should-retry" if self._no_retry else "Retry-After"
             self.send_header(
-                "Access-Control-Expose-Headers", "Retry-After, WWW-Authenticate"
+                "Access-Control-Expose-Headers", f"{retry_header}, WWW-Authenticate"
             )
         super().end_headers()
 
     def _send(self, status, data, content_type, retry_after=1):
         self.send_response(status)
         if status in RETRY_STATUSES:
-            self.send_header("Retry-After", str(retry_after))
+            if retry_after is None:
+                self._no_retry = True
+                self.send_header("x-should-retry", "false")
+                self.send_header("Cache-Control", "no-store")
+            else:
+                self.send_header("Retry-After", str(retry_after))
         if status == 401:
             self.send_header("WWW-Authenticate", "Bearer")
         self.send_header("Content-Type", content_type)
@@ -532,14 +539,15 @@ class FrontendHandler(BaseHTTPRequestHandler):
         )
 
     def _models(self):
+        context = self.app.max_context
         return [
             {
                 "id": name,
                 "object": "model",
                 "created": 0,
                 "owned_by": "splash",
-                "max_model_len": self.app.max_context,
-                "context_length": self.app.max_context,
+                "max_model_len": context,
+                "context_length": context,
                 "vision": self.app.vision,
                 "input_modalities": self.app.input_modalities,
                 "limits": self._limits(),
@@ -745,6 +753,7 @@ class FrontendHandler(BaseHTTPRequestHandler):
             # event queue.
             if (
                 on_idle is not None
+                and not job.awaiting_admission
                 and time.monotonic() - self._last_sse_write >= SSE_KEEPALIVE_SECONDS
             ):
                 on_idle()
@@ -1212,8 +1221,7 @@ def _sampling_defaults(family, args):
 def _native_command(
     args, model_root, relaunch_context=None, gpu_share=None, video_format=None
 ):
-    """The engine's command line. A relaunch passes the first engine's context, which an
-    automatic one might not match, and the GPU share that was set last."""
+    """A relaunch keeps the last GPU share and, once known, the first serving context."""
     if gpu_share is not None:
         args = argparse.Namespace(**{**vars(args), "gpu_share": gpu_share})
     command = [
@@ -1426,11 +1434,14 @@ def main():
             relaunch_command=lambda first: _native_command(
                 args,
                 model_root,
-                first.max_context_tokens,
+                runtime.first_serving_context
+                if args.pause_on_battery
+                else first.max_context_tokens,
                 runtime.gpu_share,
                 video_format,
             ),
             pending_limit=admitted,
+            pause_on_battery=args.pause_on_battery,
         )
         runtime.on_warming = warming
         runtime.start()
@@ -1510,9 +1521,7 @@ def main():
         )
         # Asked anew each time: a relaunched engine may find the cache in another
         # server's hands, and then has no replies file.
-        app.prompt_tokenizer.turns.persist(
-            lambda: runtime.capabilities.replies_file, thinking_key
-        )
+        app.prompt_tokenizer.turns.persist(lambda: runtime.replies_file, thinking_key)
         server.app = app
         # The app takes the server as ready from this record alone.
         serve_record.ready(args.serve_record)
@@ -1523,8 +1532,11 @@ def main():
             if server.address_family == socket.AF_UNIX
             else f"http://{args.host}:{server.server_port}"
         )
-        tokens = served.max_context_tokens
+        power = runtime.power if args.pause_on_battery else None
+        tokens = power.context if power and power.context else served.max_context_tokens
         context = f"{tokens // 1024}K" if tokens % 1024 == 0 else f"{tokens:,}"
+        if power and not power.context:
+            context = f"ceiling {context} · inference paused"
         mode = "" if served.vision else " · text only"
         print_status(f"Ready · {args.model} · context {context}{mode} · {address}")
         try:

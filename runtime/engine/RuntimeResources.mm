@@ -476,7 +476,7 @@ RuntimeResources::RuntimeResources(const RuntimeResourcesConfig &config, std::un
                                                   if (aneFfn_) aneFfn_->restore();
                                                 }}),
       aneFfnOutcome_(aneFfn.outcome), kvFormat_(config.kvFormat), buildId_(config.buildId),
-      cancelled_(config.cancelled), spillAlways_(config.kvSpillAlways), verifyRows_(config.verifyRows) {
+      cancelled_(config.startupCancellation()), spillAlways_(config.kvSpillAlways), verifyRows_(config.verifyRows) {
   const EngineMemoryBreakdown &budget = memoryPlan_.breakdown();
   const KvSpillPlan &spill = budget.kvSpill;
   const kv::Layout &kvLayout = cacheIdentity_.kvLayout;
@@ -653,7 +653,8 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
                                 *error);
   }
 
-  const auto admitMetalOperation = [cancelled = config.cancelled, pressure = config.memoryPressure,
+  const auto cancelled = config.startupCancellation();
+  const auto admitMetalOperation = [cancelled, pressure = config.memoryPressure,
                                     hostMemory = config.hostMemory,
                                     reserveBytes = EngineMemoryPolicy::hostAvailableReserveBytes(
                                         device.physicalMemoryBytes)](uint64_t bytes = 0) {
@@ -814,7 +815,7 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
     // The automatic tier gives way where the start holds more without its staging and floors.
     if (stateStagingBytes && config.cacheDisk.automatic) {
       const AneFfnModel split =
-          aneFfnModel(*backend, files.target, operators, config.kvFormat, config.buildId, {config.cancelled, {}});
+          aneFfnModel(*backend, files.target, operators, config.kvFormat, config.buildId, {cancelled, {}});
       // From what a start needs most to least.
       const std::array<std::string, 5> parts{
           "the model", "more of a " + std::to_string(requestedContextTokens) + "-token context",
@@ -911,7 +912,7 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
     weights.hostHeldBackBytes = stats.chargedBytes - (stats.liveBytes - stats.loanBytes);
   }
   const AneFfnModel splitModel =
-      aneFfnModel(*backend, loaded, operators, config.kvFormat, config.buildId, {config.cancelled, {}});
+      aneFfnModel(*backend, loaded, operators, config.kvFormat, config.buildId, {cancelled, {}});
   reportVerifyRows(config.verifyRows, loaded.expertStore() != nullptr);
   EngineMemoryPlan memoryPlan = requirePlan();
 
@@ -959,7 +960,7 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
         requestedContextTokens ? RequestedContext{.tokens = requestedContextTokens}
                                : RequestedContext{.tokens = config.relaunchContext,
                                                   .relaunch = config.relaunchContext != 0};
-    AneFfnStart aneFfn = startAneFfn(splitModel, config.aneFfn, splitContext, planMemory, config.cancelled);
+    AneFfnStart aneFfn = startAneFfn(splitModel, config.aneFfn, splitContext, planMemory, cancelled);
     if (aneFfn.plan)
       memoryPlan = std::move(*aneFfn.plan);
     const uint32_t served = asked ? std::min(asked, memoryPlan.maximumContextTokens()) : aneFfn.outcome.context;
@@ -994,6 +995,11 @@ RuntimeResources::create(const RuntimeResourcesConfig &config,
   } catch (const std::exception &error) {
     throw RuntimeResourcesError(RuntimeResourceStage::StorageAllocation, error, memoryPlan.breakdown().describe());
   }
+}
+
+void RuntimeResources::stop() {
+  model_.images->finishWritesForShutdown();
+  backend_->stop();
 }
 
 RuntimeResources::~RuntimeResources() {
@@ -1166,7 +1172,9 @@ AneFfnSnapshot RuntimeResources::aneFfnSnapshot() const {
           aneFfn_->minimumRows(),
           served.commands,
           served.evaluations,
-          served.milliseconds};
+          served.milliseconds,
+          aneFfn_->programReleased(),
+          aneFfn_->allocatedBytes()};
 }
 
 ActualMemoryReport RuntimeResources::actualMemoryReport(

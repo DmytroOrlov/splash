@@ -2,12 +2,14 @@
 
 #include "AwakeClock.hpp"
 #include "engine/Engine.hpp"
+#include "engine/PowerControl.hpp"
 #include "engine/Protocol.hpp"
 #include "engine/RuntimeMetrics.hpp"
 
 #include <cstdint>
 #include <exception>
 #include <functional>
+#include <memory>
 #include <optional>
 #include <span>
 #include <string>
@@ -39,6 +41,16 @@ public:
   NativeRuntime(NativeLoopConfig config, engine::Cache &cache, model::Model &model,
                 ByteSink output, protocol::ProtocolLimits limits);
 
+  // The shell owns the parser and transport even during a cold start without a graph.
+  NativeRuntime(NativeLoopConfig config, ByteSink output, protocol::ProtocolLimits limits);
+  [[nodiscard]] std::unique_ptr<Engine> prepareEngine(const EngineConfig &config, Cache &cache, model::Model &model);
+  void installEngine(EngineConfig config, std::unique_ptr<Engine> engine, std::string repliesFile);
+  void enablePower(PowerConfig config);
+  void stopPower();
+  [[nodiscard]] std::optional<PowerSnapshot> powerSnapshot() const;
+  [[nodiscard]] bool hasEngine() const noexcept { return core_ != nullptr; }
+  [[nodiscard]] uint32_t gpuShare() const noexcept { return config_.gpuSharePercent; }
+
   // To be called before any frame arrives: a status request without a source fails the engine.
   void serveStatus(StatusProvider provider);
 
@@ -54,9 +66,7 @@ public:
   bool flushRestorePoints();
   // Runs between commands, in the control pass.
   void releaseIdleWeights();
-  void setCompletionNotifier(std::function<void()> notifier) {
-    core_.setCompletionNotifier(std::move(notifier));
-  }
+  void setCompletionNotifier(std::function<void()> notifier);
 
   // Before announceReady, once the engine holds its weights.
   void announceWarming(const protocol::WarmingEvent &progress);
@@ -71,23 +81,28 @@ public:
     return engineFailure_;
   }
   [[nodiscard]] bool commandInFlight() const noexcept {
-    return core_.commandInFlight();
+    return borrowed() || (core_ && core_->commandInFlight());
   }
   // How long FdTransport may block in poll(2); without a limit when empty.
   [[nodiscard]] std::optional<double> millisecondsUntilNextWakeup() const;
   [[nodiscard]] engine::EngineSnapshot statusSnapshot() const;
-  [[nodiscard]] WeightsSnapshot weightsSnapshot() const { return core_.weightsSnapshot(); }
+  [[nodiscard]] WeightsSnapshot weightsSnapshot() const { return core_->weightsSnapshot(); }
   [[nodiscard]] RuntimeMetricsSnapshot metricsSnapshot() const { return metrics_.snapshot(); }
   [[nodiscard]] engine::ResourceWaitSnapshot resourceWaitSnapshot() const {
-    return core_.resourceWaitSnapshot(config_.monotonicMilliseconds());
+    return core_->resourceWaitSnapshot(config_.monotonicMilliseconds());
   }
   [[nodiscard]] double monotonicMilliseconds() const {
     return config_.monotonicMilliseconds();
   }
   // In the control pass, between commands.
-  void collectLandings(double nowMilliseconds) { core_.collectLandings(nowMilliseconds); }
+  void collectLandings(double nowMilliseconds) { core_->collectLandings(nowMilliseconds); }
 
 private:
+  friend class PowerControl;
+  [[nodiscard]] bool borrowed() const noexcept { return power_ && power_->borrowed(); }
+  void applyGpuShare();
+  void refusePower(uint64_t requestId, protocol::PowerState state);
+
   struct RequestTelemetry {
     double arrivedMilliseconds = 0.0;
     std::optional<double> startedMilliseconds;
@@ -150,7 +165,9 @@ private:
   protocol::FrameParser parser_;
   // Before core_, which reports to it through this loop's EngineEventSink.
   RuntimeMetrics metrics_;
-  engine::Engine core_;
+  std::unique_ptr<Engine> core_;
+  std::string repliesFile_;
+  std::function<void()> notifier_;
   std::unordered_map<uint64_t, RequestTelemetry> telemetry_;
   std::unordered_map<uint64_t, PendingMask> pendingMasks_;
   uint64_t nextMaskRequestId_ = 1;
@@ -158,6 +175,7 @@ private:
   bool closeConnection_ = false;
   bool engineHealthy_ = true;
   std::string engineFailure_;
+  std::unique_ptr<PowerControl> power_;
 };
 
 } // namespace splash::engine

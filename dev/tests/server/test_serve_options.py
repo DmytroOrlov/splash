@@ -220,6 +220,10 @@ OPTIONS = {
         },
         ("0", "-1G", "bad", "G", str(2**64), "1.5", "2.G", "1e3G", "0.0000000001K"),
     ),
+    "--pause-on-battery": (
+        [(["--pause-on-battery"], True)],
+        [["--pause-on-battery=true"]],
+    ),
     "--idle-release": values(
         "--idle-release",
         {"600": 600.0, "90s": 90.0, "30M": 1800.0, "1.5h": 5400.0, "off": math.inf},

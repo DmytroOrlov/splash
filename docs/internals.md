@@ -249,6 +249,16 @@ order:
 - Any other failure, such as a source that changed, stops the engine, and the
   server starts it again.
 
+### Power suspension
+
+With `--pause-on-battery`, `PowerSource.mm` records the power source and wakes
+the owner. `PowerControl.mm` closes admission, waits for the last accepted
+request and its resources, then lends the idle graph to one worker. The worker
+calls `Engine::releaseWeights` with the battery reason. This leaves the cache
+under ordinary pressure control. AC starts a restore even with no requests.
+See [battery mode](battery.md#native-lifecycle) for the admission boundary,
+cancellation rules and the comparison with rebuilding the graph.
+
 ### Explicit weights release
 
 `POST /v1/memory/release` runs the same release at once, whatever
@@ -1751,6 +1761,13 @@ the server checks its tokenizer. A start that fails sends `StartFailed` instead,
 with a class of failure by which the server decides whether to start again and
 the app chooses its words. An engine that ends without either ends the start
 with how it exited.
+
+With `--pause-on-battery`, the single `Ready` gives the declared ceiling. A
+cold start away from AC skips the warmup and reports the control server first.
+Protocol 22 adds `Power` for the current admission decision, context and replies
+file, and `Accepted` to let the server keep an admitted stream alive while it
+waits for a lane. A refusal can still use its HTTP status until then. The status
+schema remains 9.
 
 `Stop` ends a request whose text met a stop condition as completed; `Cancel`
 ends it as cancelled. An engine whose input closes stops as on a stop signal.

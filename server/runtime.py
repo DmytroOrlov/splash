@@ -593,6 +593,8 @@ class MultiplexedRuntime:
         self._ready_message: wire.ReadyEvent | None = None
         self._ready_at: float | None = None
         self._first_ready: wire.ReadyEvent | None = None
+        # A cold Ready can advertise only a ceiling. Keep the first plan across relaunches.
+        self._first_serving_context: int | None = None
         self._gpu_share: int | None = None
         # Kept while a failed engine is relaunched.
         self._latest_ready: wire.ReadyEvent | None = None
@@ -669,6 +671,12 @@ class MultiplexedRuntime:
         """The latest admission notice for this generation. None without the option."""
         with self._state_lock:
             return self._power
+
+    @property
+    def first_serving_context(self) -> int | None:
+        """First plan confirmed by a power notice, even if a later engine serves less."""
+        with self._state_lock:
+            return self._first_serving_context
 
     @property
     def context_limit(self) -> int:
@@ -1489,10 +1497,12 @@ class MultiplexedRuntime:
                 if message.revision < self._power.revision:
                     raise ProtocolFatal("power revision went backwards")
                 self._power = message
-                if message.context:
-                    self._confirmed_context = message.context
                 if self._ready_at is None:
                     self._finish_start_locked()
+                if message.context:
+                    self._confirmed_context = message.context
+                    if self._first_serving_context is None:
+                        self._first_serving_context = message.context
                 return
             if self._ready_message is not None and self._ready_at is None:
                 raise ProtocolFatal("expected initial PowerEvent after ReadyEvent")

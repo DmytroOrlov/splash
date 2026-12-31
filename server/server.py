@@ -1221,8 +1221,7 @@ def _sampling_defaults(family, args):
 def _native_command(
     args, model_root, relaunch_context=None, gpu_share=None, video_format=None
 ):
-    """The engine's command line. A relaunch passes the first engine's context, which an
-    automatic one might not match, and the GPU share that was set last."""
+    """A relaunch keeps the last GPU share and, once known, the first serving context."""
     if gpu_share is not None:
         args = argparse.Namespace(**{**vars(args), "gpu_share": gpu_share})
     command = [
@@ -1435,7 +1434,9 @@ def main():
             relaunch_command=lambda first: _native_command(
                 args,
                 model_root,
-                first.max_context_tokens,
+                runtime.first_serving_context
+                if args.pause_on_battery
+                else first.max_context_tokens,
                 runtime.gpu_share,
                 video_format,
             ),

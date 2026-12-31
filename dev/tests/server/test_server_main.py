@@ -304,6 +304,109 @@ class ServerMainTests(unittest.TestCase):
                     f"Ready · test-model · {context} · text only · http://127.0.0.1:8000"
                 )
 
+    def check_relaunches(
+        self, ceiling, initial, targets, *, events=(), second=None, explicit=None
+    ):
+        """Drive main's real runtime through crashes and check every serve-native argv."""
+
+        def frames(limit, power):
+            data = native_peer.serialize_event(engine_ready(limit))
+            if power is not None:
+                data += native_peer.serialize_event(power)
+            return data
+
+        def answer(process, message):
+            if isinstance(message, native_wire.GpuShareFrame):
+                process.send(native_peer.status_event(message.correlation_id))
+
+        args = main_args(
+            pause_on_battery=initial is not None,
+            max_context=explicit,
+            idle_release=math.inf,
+        )
+        factory = FakeFactory(handler=answer, initial_output=frames(ceiling, initial))
+
+        def serve():
+            runtime = api.NativeBackend.call_args.args[0]
+            self.assertIsNotNone(runtime.set_gpu_share(75, timeout=3))
+            for event in events:
+                factory.processes[-1].send(event)
+                wait_until(lambda: runtime.power == event)
+            with mock.patch.object(runtime._crash_trace, "dump"):
+                for index, target in enumerate(targets):
+                    limit, power = target or ceiling, initial
+                    if index == 0 and second:
+                        limit, power = second
+                    factory.initial_output = frames(limit, power)
+                    factory.processes[-1].kill()
+                    self.assertTrue(runtime.wait_ready(3))
+                    current = power.context if power and power.context else limit
+                    self.assertEqual(runtime.context_limit, current)
+
+        server = mock.Mock(server_port=8000)
+        server.serve_forever.side_effect = serve
+        with (
+            starting(args, real=("runtime",), FrontendServer={"return_value": server}),
+            mock.patch.object(
+                api.engine_runtime.subprocess,
+                "Popen",
+                side_effect=lambda *a, **kw: factory(),
+            ) as spawn,
+        ):
+            try:
+                api.main()
+            finally:
+                if api.NativeBackend.called:
+                    api.NativeBackend.call_args.args[0].close()
+
+        first, *restarts = [call.args[0] for call in spawn.call_args_list]
+        self.assertNotIn("--relaunch-context", first)
+        self.assertEqual(first[3], str(explicit) if explicit else "auto")
+        self.assertEqual(len(restarts), len(targets))
+        for command, target in zip(restarts, targets, strict=True):
+            extra = () if target is None else ("--relaunch-context", str(target))
+            self.assertEqual(command, (*first, "--gpu-share", "75", *extra))
+
+    def test_relaunch_context_uses_the_first_serving_plan(self):
+        ready = native_wire.PowerEvent(native_wire.PowerState.AVAILABLE, 8192, 1)
+        for ceiling, power, explicit, target in (
+            (8192, None, None, 8192),
+            (131072, ready, None, 8192),
+            (1010000, dataclasses.replace(ready, context=320000), None, 320000),
+            (8192, ready, 8192, 8192),
+        ):
+            with self.subTest(ceiling=ceiling, explicit=explicit):
+                self.check_relaunches(ceiling, power, [target], explicit=explicit)
+
+    def test_relaunch_context_survives_power_changes(self):
+        state = native_wire.PowerState
+        notice = native_wire.PowerEvent
+        self.check_relaunches(
+            131072,
+            notice(state.BATTERY, 0, 1),
+            [8192],
+            events=[notice(state.AVAILABLE, 8192, 2)],
+        )
+        self.check_relaunches(
+            131072,
+            notice(state.AVAILABLE, 8192, 1),
+            [8192],
+            events=[notice(state.BATTERY, 0, 2), notice(state.UNKNOWN, 0, 3)],
+        )
+
+    def test_relaunch_context_can_first_be_confirmed_by_a_later_engine(self):
+        cold = native_wire.PowerEvent(native_wire.PowerState.BATTERY, 0, 1)
+        live = native_wire.PowerEvent(native_wire.PowerState.AVAILABLE, 8192, 1)
+        self.check_relaunches(131072, cold, [None, 8192], second=(131072, live))
+        self.check_relaunches(8192, cold, [None], explicit=8192)
+        unknown = native_wire.PowerEvent(native_wire.PowerState.UNKNOWN, 0, 1)
+        self.check_relaunches(131072, live, [8192, 8192], second=(8192, unknown))
+
+    def test_relaunch_context_survives_a_smaller_plan(self):
+        ready = native_wire.PowerEvent(native_wire.PowerState.AVAILABLE, 8192, 1)
+        smaller = dataclasses.replace(ready, context=4096)
+        self.check_relaunches(131072, ready, [8192, 8192], second=(8192, smaller))
+
     def test_main_checks_the_tokenizer_against_the_engines_ready(self):
         """Its stop texts must be the engine's stop tokens."""
         record = self.recorded()

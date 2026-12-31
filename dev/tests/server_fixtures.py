@@ -500,7 +500,8 @@ class FakeRuntime:
         self.ready = True
         # The state lock the runtime fences a failed engine under (serving_held).
         self.state_lock = threading.RLock()
-        self.power = None
+        self.first_serving_context = None
+        self._power = None
         self.replies_file = None
         self.capabilities = READY
         self.pending_limit = 32
@@ -515,6 +516,16 @@ class FakeRuntime:
         self.gpu_shares = []
         self.gpu_share = None
         self.threads = []
+
+    @property
+    def power(self):
+        return self._power
+
+    @power.setter
+    def power(self, notice):
+        self._power = notice
+        if notice and notice.context and self.first_serving_context is None:
+            self.first_serving_context = notice.context
 
     @property
     def context_limit(self):

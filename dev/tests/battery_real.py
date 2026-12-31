@@ -57,7 +57,10 @@ class Session:
             path = root / "power"
             os.mkfifo(path, 0o600)
             self.pipe = os.open(path, os.O_RDWR)
-            env.update(SPLASH_TEST_POWER_PIPE=str(path), SPLASH_TEST_INITIAL_POWER="B")
+            env.update(
+                SPLASH_TEST_POWER_PIPE=str(path),
+                SPLASH_TEST_INITIAL_POWER="A" if args.interrupt_start else "B",
+            )
         # In the control run the test observer would fail immediately without a FIFO.
         binary = "build/splash" if args.manual else "build/splash-power-test"
         command = [
@@ -74,6 +77,8 @@ class Session:
             "--verify-rows",
             "all",
         ]
+        if args.interrupt_start:
+            command.extend(("--ane", "off"))
         if args.expert_memory_gib:
             command.extend(("--expert-memory", str(args.expert_memory_gib << 30)))
         if not args.control:
@@ -241,6 +246,53 @@ class Session:
                 | wire.RequestFlag.IGNORE_END_OF_SEQUENCE,
                 0,
             )
+        )
+
+    def interrupt_start(self):
+        deadline = time.monotonic() + 120
+        progress = self.event(deadline)
+        check(isinstance(progress, wire.WarmingEvent), repr(progress))
+        self.change("B")
+        while True:
+            event = self.event(deadline)
+            if isinstance(event, wire.ReadyEvent):
+                break
+            check(isinstance(event, wire.WarmingEvent), repr(event))
+            progress = event
+        state = self.event(deadline)
+        check(
+            isinstance(state, wire.PowerEvent)
+            and state.state == wire.PowerState.BATTERY,
+            f"unexpected initial admission: {state}",
+        )
+        paused = self.status()
+        report(
+            "interrupted",
+            pid=self.process.pid,
+            steps_done=progress.steps_done,
+            steps=progress.steps,
+            power=paused["power"],
+        )
+        check(progress.steps_done < progress.steps, "finished warmup on battery")
+        check(
+            paused["control_ready"]
+            and not paused["inference_ready"]
+            and paused["effective_context_tokens"] is None
+            and not paused["model_resident"]
+            and "warmup" not in paused,
+            "stale graph",
+        )
+        self.change("A")
+        # Do not send even a status request until the owner reports live capacity.
+        self.notice(wire.PowerState.AVAILABLE)
+        live = self.status()
+        check(self.ready == 1 and live["inference_ready"], "recovery failed")
+        check(live["effective_context_tokens"] == self.power.context > 0, "capacity")
+        report(
+            "recovered",
+            pid=self.process.pid,
+            ready_events=self.ready,
+            context=self.power.context,
         )
 
     def resume(self, label):
@@ -505,6 +557,11 @@ def main():
         action="store_true",
         help="start on battery and follow the power prompts",
     )
+    mode.add_argument(
+        "--interrupt-start",
+        action="store_true",
+        help="disconnect at the first warming event, then recover on AC with auto context and ANE off",
+    )
     parser.add_argument("--disk", choices=("off", "on", "spent"), default="off")
     parser.add_argument("--cycles", type=int, default=2)
     args = parser.parse_args()
@@ -522,9 +579,13 @@ def main():
         + args.reply_tokens
     )
     args.context = max(8192, 1 << (length - 1).bit_length())
+    if args.interrupt_start:
+        args.context = "auto"
     args.control_rows = []
     if args.against:
-        check(not args.control, "--against needs a power run")
+        check(
+            not (args.control or args.interrupt_start), "--against needs a power cycle"
+        )
         rows = [json.loads(line) for line in args.against.read_text().splitlines()]
         check(
             rows and rows[0]["sample"] == "control_ac", "need the stdout of --control"
@@ -537,7 +598,10 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         session = Session(args, Path(directory))
         try:
-            session.run()
+            if args.interrupt_start:
+                session.interrupt_start()
+            else:
+                session.run()
         finally:
             session.close()
 

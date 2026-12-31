@@ -178,14 +178,14 @@ void ServingRuntime::install(Prepared &graph) {
   sampleThermalState();
 }
 
-void ServingRuntime::beginServing() {
+void ServingRuntime::beginMetalServing() {
   resources_->backend().setOperationGuard({});
   resources_->backend().beginServing();
 }
 
 void ServingRuntime::announceReady() {
   if (resources_)
-    beginServing();
+    beginMetalServing();
   nativeLoop_->announceReady(ready_);
   if (resources_)
     resources_->beginServing();
@@ -242,15 +242,21 @@ void ServingRuntime::sampleThermalState() {
 RuntimeBootstrapReport ServingRuntime::requireWarmup(
     const EngineMemoryPlan &memoryPlan, std::span<const uint32_t> prefillRowClasses,
     model::RuntimeModel &modelRuntime, KvPool &kvPool, WarmupProgress progress,
-    ActualMemoryReporter memoryReporter, const std::function<uint32_t(double)> &setUp) {
+    ActualMemoryReporter memoryReporter, const std::function<uint32_t(double)> &setUp,
+    const std::function<bool()> &superseded) {
   RuntimeBootstrapReport report = reportForPlan(memoryPlan);
   // Each step counts as done when it ends, whatever its outcome.
   protocol::WarmingEvent warming{.steps = static_cast<uint32_t>(prefillRowClasses.size()) +
                                           memoryPlan.breakdown().maximumBatchWidth + 2 + (setUp ? 1 : 0)};
-  progress(warming);
+  const auto checkpoint = [&] {
+    progress(warming);
+    if (superseded && superseded())
+      throw RuntimeBootstrapError({.message = "warmup superseded by a power change"});
+  };
+  checkpoint();
   const auto ended = [&] {
     ++warming.stepsDone;
-    progress(warming);
+    checkpoint();
   };
   auto run = [&](RuntimeBootstrapStage stage, WarmupStepStatus &status,
                  auto &&operation, bool optional = false) {
@@ -371,6 +377,36 @@ RuntimeBootstrapReport ServingRuntime::requireWarmup(
   return report;
 }
 
+bool RuntimeBootstrapConfig::prepareWhileCurrent(
+    const std::function<bool()> &stale, const std::function<void(RuntimeBootstrapConfig)> &prepare) const {
+  if (!stale) {
+    prepare(*this);
+    return true;
+  }
+  if (stale())
+    return false;
+  // Some startup failures cross several layers of exception translation. Record
+  // actual cancellation at a checkpoint, not a power change seen after a fault.
+  // A retained ANE callback must stop checking the revision once preparation ends.
+  auto interrupted = std::make_shared<std::atomic<bool>>(false);
+  RuntimeBootstrapConfig attempt = *this;
+  attempt.resources.superseded = [active = std::weak_ptr{interrupted}, stale] {
+    auto flag = active.lock();
+    if (!flag || !stale())
+      return false;
+    flag->store(true);
+    return true;
+  };
+  try {
+    prepare(std::move(attempt));
+  } catch (const RuntimeBootstrapError &) {
+    if (!interrupted->load() || (resources.cancelled && resources.cancelled()))
+      throw;
+    return false;
+  }
+  return !stale();
+}
+
 std::unique_ptr<ServingRuntime> ServingRuntime::start(
     RuntimeBootstrapConfig config,
     NativeRuntime::ByteSink output,
@@ -392,27 +428,30 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
   const auto gate = config.power;
   const Observation initial = gate ? gate->read() : Observation{Power::AC};
   if (initial.source == Power::AC) {
-    auto graph = runtime->prepare(config, true);
-    runtime->install(*graph);
-    runtime->ready_ = std::move(graph->ready);
+    std::function<bool()> stale;
     if (gate)
-      runtime->ready_.maxContextTokens = declared.maxContext;
+      stale = [gate, initial] { return gate->read() != initial; };
+    std::shared_ptr<Prepared> graph;
+    if (config.prepareWhileCurrent(stale, [&](RuntimeBootstrapConfig attempt) {
+          graph = runtime->prepare(std::move(attempt), true);
+        })) {
+      runtime->install(*graph);
+      runtime->ready_ = std::move(graph->ready);
+      if (gate)
+        runtime->ready_.maxContextTokens = declared.maxContext;
+    }
   }
   if (gate) {
     auto *owner = runtime.get();
     PowerConfig power{.gate = gate};
     if (!runtime->loaded()) {
       power.load = [owner, config](std::function<bool()> stale) {
-        RuntimeBootstrapConfig cold = config;
-        // The backend also keeps the shutdown check after startup. A later power observation
-        // must never interrupt an admitted Metal command.
-        auto loading = std::make_shared<std::atomic<bool>>(true);
-        cold.resources.cancelled = [stop = config.resources.cancelled, loading, stale] {
-          return (stop && stop()) || (loading->load() && stale());
-        };
         std::shared_ptr<Prepared> graph;
         try {
-          graph = owner->prepare(std::move(cold), false);
+          if (!config.prepareWhileCurrent(stale, [&](RuntimeBootstrapConfig attempt) {
+                graph = owner->prepare(std::move(attempt), false);
+              }))
+            return PowerConfig::Candidate{};
         } catch (const RuntimeBootstrapError &error) {
           // The same two startup refusals are recoverable on a cold AC edge.
           using Kind = protocol::StartFailureKind;
@@ -422,13 +461,12 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
             throw metal::MetalAllocationError(error.what());
           throw;
         }
-        loading->store(false);
-        if (stale())
-          throw std::runtime_error("cold start superseded by a power change");
-        graph->resources->backend().setOperationGuard({});
-        graph->resources->backend().beginServing();
-        graph->resources->beginServing();
-        return [owner, graph] { owner->install(*graph); };
+        return PowerConfig::Candidate{
+            .install = [owner, graph] {
+              owner->install(*graph);
+              owner->beginMetalServing();
+            },
+            .beginServing = [owner] { owner->resources_->beginServing(); }};
       };
     }
     power.capture = [owner] { owner->frozen_ = owner->statusSample(); };
@@ -439,7 +477,8 @@ std::unique_ptr<ServingRuntime> ServingRuntime::start(
 }
 
 std::shared_ptr<ServingRuntime::Prepared> ServingRuntime::prepare(RuntimeBootstrapConfig config, bool warming) {
-  std::unique_ptr<RuntimeResources> resources;
+  auto graph = std::make_shared<Prepared>();
+  auto &resources = graph->resources;
   try {
     resources = RuntimeResources::create(config.resources, config.nativeLoop.engine.maxContext);
   } catch (const RuntimeResourcesError &error) {
@@ -478,7 +517,7 @@ std::shared_ptr<ServingRuntime::Prepared> ServingRuntime::prepare(RuntimeBootstr
     };
   }
 
-  std::unique_ptr<model::RuntimeModel> modelRuntime;
+  auto &modelRuntime = graph->model;
   try {
     // The plan already proved that the arenas fit.
     const auto &budget = resources->memoryPlan().breakdown();
@@ -514,7 +553,7 @@ std::shared_ptr<ServingRuntime::Prepared> ServingRuntime::prepare(RuntimeBootstr
       readyEventFor(config.resources.model, config.nativeLoop.engine, limits,
                     resources->memoryPlan().breakdown().maximumBatchWidth);
   ready.repliesFile = resources->repliesFile();
-  std::unique_ptr<Engine> engine;
+  auto &engine = graph->engine;
   try {
     connectToGovernor(config.nativeLoop.engine, resources->memoryGovernor());
     // The ledger ranks the pools after the victim sources, which the engine registers as it is built.
@@ -569,7 +608,7 @@ std::shared_ptr<ServingRuntime::Prepared> ServingRuntime::prepare(RuntimeBootstr
         }
         return report;
       },
-      aneFfn);
+      aneFfn, config.resources.superseded);
   // Logged after warmup, which has planned every kind of chunk and step.
   const DeviceCapabilities &device = resources->backend().capabilities();
   logLine("Runtime precision on GPU family ", device.appleGpuFamily, " with ", device.gpuCoreCount, " cores: weights ",
@@ -588,10 +627,6 @@ std::shared_ptr<ServingRuntime::Prepared> ServingRuntime::prepare(RuntimeBootstr
   // Reject an unusable cold candidate on the worker before lending it to the owner.
   if (ready.maxContextTokens > ready_.maxContextTokens || !resources->backend().healthy())
     throw std::logic_error("engine cannot serve within the advertised limits");
-  auto graph = std::make_shared<Prepared>();
-  graph->resources = std::move(resources);
-  graph->model = std::move(modelRuntime);
-  graph->engine = std::move(engine);
   graph->config = std::move(config.nativeLoop.engine);
   graph->ready = std::move(ready);
   graph->report = std::move(report);

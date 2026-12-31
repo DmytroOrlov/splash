@@ -31,9 +31,12 @@ struct PowerSnapshot {
 
 // A cold load constructs one private graph. Only the owner may install it.
 struct PowerConfig {
-  using Install = std::function<void()>;
+  struct Candidate {
+    std::function<void()> install;      // The owner commits the graph to normal shutdown.
+    std::function<void()> beginServing; // Only then may the worker arm persistent cache probation.
+  };
   std::shared_ptr<PowerGate> gate;
-  std::function<Install(std::function<bool()>)> load;
+  std::function<Candidate(std::function<bool()>)> load;
   // Save the last safe status sample before lending the graph to the worker.
   std::function<void()> capture;
   std::function<bool()> healthy;
@@ -59,7 +62,7 @@ public:
 
 private:
   class Worker;
-  enum class Task { None, Release, Restore, Load, Discard, Abandon };
+  enum class Task { None, Release, Restore, Load, Activate, Discard, Abandon };
   void start(Task task, std::function<void()> work);
   void finish();
   void fail(Task task, std::exception_ptr error);
@@ -90,7 +93,7 @@ private:
   bool stopped_ = false;
   std::weak_ptr<void> callbacks_;
   Task task_ = Task::None;
-  PowerConfig::Install install_;
+  PowerConfig::Candidate candidate_;
   // Destroyed before all the state the worker can reach.
   std::unique_ptr<Worker> worker_;
 };

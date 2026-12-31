@@ -77,8 +77,9 @@ What requests see while the engine restarts:
   in an open stream.
 - A request the engine was running at two failures in a row is refused with 400
   `request_quarantined` for an hour, or until the server restarts.
-- A restarted engine may serve a shorter context, where the Mac's memory budget
-  shrank; `/status` reports it as `capabilities.max_context_tokens`.
+- A restarted engine may serve a shorter context if the memory budget shrank.
+  Check `/v1/models` after readiness. With `--pause-on-battery`, the ceiling
+  in `/status` under `capabilities.max_context_tokens` can exceed that limit.
 
 A failed engine that does not exit holds its memory, so no other is started
 until it does: [`/health`](api.md#status-readiness-and-metrics) then reports 503.
@@ -362,6 +363,13 @@ otherwise what the budget holds. `--max-context` sets it, such as
 can. The startup summary, `/status` (`maximum_context_tokens`, and what bounds it
 in `memory_plan.budget.context_bounds`) and `/v1/models` (`max_model_len`,
 `context_length`) report the limit. A client may set a smaller one.
+
+With [Free memory on battery](battery.md#status), `/v1/models` retains the
+last confirmed limit for this process during a pause. It falls back to the
+configured ceiling only until the first successful load. In `/status`,
+`effective_context_tokens` is the usable limit when ready and `null` while
+paused. Relaunch `splash opencode` if the confirmed limit differs from the
+one the client received at launch.
 
 Qwen3.8-Flash-Next and Qwen4-35B-A3B keep the KV of long requests on the SSD
 ([KV on the SSD](#kv-on-the-ssd)), so their context also follows the free disk

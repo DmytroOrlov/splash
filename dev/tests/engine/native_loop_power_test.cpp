@@ -1,5 +1,7 @@
 #include "LoopFixture.hpp"
+#include "TestFiles.hpp"
 #include "TestRegistry.hpp"
+#include "engine/CacheDirectory.hpp"
 #include "engine/PowerSource.hpp"
 #include "engine/ReleasableMemory.hpp"
 #include "engine/WriteBehind.hpp"
@@ -9,6 +11,7 @@
 #include <condition_variable>
 #include <future>
 #include <mutex>
+#include <thread>
 
 using namespace splash;
 using namespace splash::engine;
@@ -624,6 +627,100 @@ TEST(PowerWaitsForWriteBehindAndCatchesTheLastLanding) {
           "the last storage completion did not release the weights");
 }
 
+TEST(PowerOnlyTheAcceptedColdLoadStartsCacheProbation) {
+  TemporaryDirectory root("splash-cold-cache");
+  const auto open = [&] { return CacheDirectory::open(root.path(), std::string(32, 'a'), 100ms); };
+  {
+    auto seed = open();
+    writeFile(seed->kvSlots(), "kv");
+    writeFile(seed->stateSlots(), "state");
+    writeFile(seed->replies(), "replies");
+    seed->beginServing();
+    seed->close();
+  }
+  Wakes wakes;
+  auto gate = std::make_shared<PowerGate>([&] { wakes.signal(); });
+  gate->observe(Power::Battery);
+  TestKvStorage storage{32, 4096, 4};
+  KvPool pool{storage, 32};
+  Cache cache(pool, nullptr, nullptr);
+  Executor executor;
+  Weights images;
+  const auto config = test::engineConfig({.maxContext = 512,
+      .weights = WeightResidencyConfig{.weights = &images, .admit = test::admitAll}});
+  std::shared_ptr<CacheDirectory> serving;
+  const auto owner = std::this_thread::get_id();
+  std::promise<void> marked, resume;
+  std::vector<uint8_t> output;
+  NativeRuntime loop({.unixMicros = [] { return uint64_t{1'000'000}; }},
+      [&](std::span<const uint8_t> bytes) { output.insert(output.end(), bytes.begin(), bytes.end()); }, {});
+  int loads = 0;
+  loop.enablePower({.gate = gate, .load = [&](auto stale) -> PowerConfig::Candidate {
+    ++loads;
+    std::shared_ptr<CacheDirectory> directory = open();
+    require(directory && !stale(), "the attempt did not hold its cache on AC");
+    auto built = std::make_shared<std::unique_ptr<Engine>>(loop.prepareEngine(config, cache, executor));
+    return {.install = [&, built, directory] {
+              serving = directory;
+              loop.installEngine(config, std::move(*built), directory->replies().string());
+            },
+            .beginServing = [&] {
+              require(std::this_thread::get_id() != owner && serving, "probation ran before or on the owner");
+              serving->beginServing();
+              marked.set_value();
+              require(resume.get_future().wait_for(5s) == std::future_status::ready, "the owner blocked");
+            }};
+  }});
+  loop.serveStatus(test::readyStatusJson);
+  loop.setCompletionNotifier([&] { wakes.signal(); });
+  loop.announceReady(protocol::peer::kTestReady);
+  for (Power edge : {Power::Battery, Power::Unknown}) {
+    gate->observe(Power::AC);
+    const unsigned before = wakes.count();
+    static_cast<void>(loop.tick());
+    wakes.wait(before); // Candidate complete. The owner has not consumed the result.
+    gate->observe(edge);
+    wakes.until(loop, [&] { return loop.powerSnapshot()->phase == PowerPhase::Suspended; });
+    require(!loop.hasEngine() && !serving, "accepted a superseded load");
+  }
+  gate->observe(Power::AC);
+  wakes.until(loop, [&] { return loop.hasEngine(); });
+  require(marked.get_future().wait_for(5s) == std::future_status::ready, "no probation after install");
+  const bool gated = loop.powerSnapshot()->borrowed && !loop.powerSnapshot()->available &&
+                     loop.receive(protocol::peer::serialize(request(1))) &&
+                     loop.receive(protocol::peer::serialize(protocol::GpuShareFrame{12, 80}));
+  // An edge after acceptance belongs to the installed graph. It must not
+  // abandon this directory or briefly publish the superseded AC revision.
+  gate->observe(Power::Battery);
+  resume.set_value();
+  require(gated, "the owner was unavailable or opened admission during probation setup");
+  wakes.until(loop, [&] { return loop.powerSnapshot()->phase == PowerPhase::Suspended; });
+  require(loop.hasEngine() && images.released(), "discarded or retained the accepted weights");
+  gate->observe(Power::AC);
+  wakes.until(loop, [&] { return loop.powerSnapshot()->available; });
+  int refusals = 0, ready = 0, opened = 0;
+  for (const auto &event : protocol::peer::decodeEvents(output)) {
+    ready += std::holds_alternative<protocol::ReadyEvent>(event);
+    if (const auto *power = std::get_if<protocol::PowerEvent>(&event); power && power->context)
+      ++opened;
+    if (const auto *error = std::get_if<protocol::ErrorEvent>(&event);
+        error && error->requestId == 1 && error->code == "power_recovering")
+      ++refusals;
+  }
+  require(ready == 1 && opened == 1 && refusals == 1, "admission during cache activation");
+  require(loop.statusSnapshot().gpuSharePercent == 80, "lost a control request during probation setup");
+  require(loads == 3 && serving && serving->coldReason().empty() && !serving->uncleanExit(),
+          "two dropped loads looked like consecutive crashes");
+  const auto contents = [](const auto &path) {
+    const auto bytes = readFile(path);
+    return std::string(bytes.begin(), bytes.end());
+  };
+  require(contents(serving->kvSlots()) == "kv" && contents(serving->stateSlots()) == "state" &&
+              contents(serving->replies()) == "replies", "a cancelled candidate lost the cache");
+  loop.stopPower();
+  serving->close();
+}
+
 TEST(PowerShutdownDoesNotPublishACompletedColdCandidate) {
   Wakes wakes;
   auto gate = std::make_shared<PowerGate>([&] { wakes.signal(); });
@@ -633,9 +730,9 @@ TEST(PowerShutdownDoesNotPublishACompletedColdCandidate) {
   std::vector<uint8_t> output;
   NativeRuntime loop({.unixMicros = [] { return uint64_t{1'000'000}; }},
       [&](std::span<const uint8_t> bytes) { output.insert(output.end(), bytes.begin(), bytes.end()); }, {});
-  loop.enablePower({.gate = gate, .load = [&](auto) -> PowerConfig::Install {
+  loop.enablePower({.gate = gate, .load = [&](auto) -> PowerConfig::Candidate {
     auto candidate = std::shared_ptr<void>(nullptr, [&](void *) { discarded = true; });
-    return [&, candidate] { installed = true; };
+    return {.install = [&, candidate] { installed = true; }, .beginServing = [&] { installed = true; }};
   }});
   loop.announceReady(protocol::peer::kTestReady);
   gate->observe(Power::AC);
@@ -667,17 +764,18 @@ TEST(PowerColdLoadsArePrivateUntilPublished) {
   int loads = 0;
   bool staleInstalled = false;
   std::atomic<bool> discarded = false;
-  loop.enablePower({.gate = gate, .load = [&](auto stale) -> PowerConfig::Install {
+  loop.enablePower({.gate = gate, .load = [&](auto stale) -> PowerConfig::Candidate {
     if (++loads == 1) {
       auto candidate = std::shared_ptr<void>(nullptr, [&](void *) { discarded = true; });
       gate->observe(Power::Battery);
       require(stale(), "cold loader could not detect supersession");
-      return [&, candidate] { staleInstalled = true; };
+      return {.install = [&, candidate] { staleInstalled = true; }, .beginServing = [] {}};
     }
     if (loads == 2)
       throw std::runtime_error("load stopped");
     auto built = std::make_shared<std::unique_ptr<Engine>>(loop.prepareEngine(config, cache, executor));
-    return [&, built] { loop.installEngine(config, std::move(*built), "/temporary/replies"); };
+    return {.install = [&, built] { loop.installEngine(config, std::move(*built), "/temporary/replies"); },
+            .beginServing = [] {}};
   }});
   loop.serveStatus(test::readyStatusJson);
   loop.setCompletionNotifier([&] { wakes.signal(); });

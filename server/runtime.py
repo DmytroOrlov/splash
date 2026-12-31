@@ -600,6 +600,7 @@ class MultiplexedRuntime:
             wire.PowerEvent(wire.PowerState.UNKNOWN, 0, 0) if pause_on_battery else None
         )
         self._power = self._initial_power
+        self._confirmed_context = 0
         self._last_start_seconds: float | None = None
         self._terminal_error: EngineRuntimeError | None = None
         self._exit_deadline: float | None = None
@@ -668,6 +669,12 @@ class MultiplexedRuntime:
         """The latest admission notice for this generation. None without the option."""
         with self._state_lock:
             return self._power
+
+    @property
+    def context_limit(self) -> int:
+        """Keep the serving plan through a pause. Only a cold shell needs the ceiling."""
+        with self._state_lock:
+            return self._confirmed_context or self._latest_ready.max_context_tokens
 
     @property
     def replies_file(self):
@@ -1127,6 +1134,7 @@ class MultiplexedRuntime:
                 self._ready_message = None
                 self._ready_at = None
                 self._power = self._initial_power
+                self._confirmed_context = 0
                 self._last_status = None
         if closed:
             self._stop_process(process, None)
@@ -1481,6 +1489,8 @@ class MultiplexedRuntime:
                 if message.revision < self._power.revision:
                     raise ProtocolFatal("power revision went backwards")
                 self._power = message
+                if message.context:
+                    self._confirmed_context = message.context
                 if self._ready_at is None:
                     self._finish_start_locked()
                 return

@@ -517,6 +517,12 @@ class FakeRuntime:
         self.threads = []
 
     @property
+    def context_limit(self):
+        if self.power and self.power.context:
+            return self.power.context
+        return self.capabilities.max_context_tokens
+
+    @property
     def pending_count(self):
         return sum(not call.done for call in self.calls)
 

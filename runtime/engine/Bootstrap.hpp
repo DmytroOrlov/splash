@@ -103,6 +103,10 @@ struct RuntimeBootstrapConfig {
     // A zero engine maxContext takes what the memory plan holds; a larger one than that fails the bootstrap.
     NativeLoopConfig nativeLoop;
     std::shared_ptr<PowerGate> power;
+
+    // False only for preparation superseded by a newer power observation.
+    [[nodiscard]] bool prepareWhileCurrent(const std::function<bool()> &stale,
+                                          const std::function<void(RuntimeBootstrapConfig)> &prepare) const;
 };
 
 using ActualMemoryReporter = std::function<ActualMemoryReport()>;
@@ -126,7 +130,8 @@ public:
         KvPool &kvPool,
         WarmupProgress progress,
         ActualMemoryReporter memoryReporter,
-        const std::function<uint32_t(double gpuMilliseconds)> &setUp = {});
+        const std::function<uint32_t(double gpuMilliseconds)> &setUp = {},
+        const std::function<bool()> &superseded = {});
 
     ServingRuntime(const ServingRuntime &) = delete;
     ServingRuntime &operator=(const ServingRuntime &) = delete;
@@ -158,7 +163,7 @@ private:
                    std::function<double()> loopMaxTick);
     [[nodiscard]] std::shared_ptr<Prepared> prepare(RuntimeBootstrapConfig config, bool warming);
     void install(Prepared &graph);
-    void beginServing();
+    void beginMetalServing();
     [[nodiscard]] StatusSample statusSample();
     [[nodiscard]] std::string statusJson();
 

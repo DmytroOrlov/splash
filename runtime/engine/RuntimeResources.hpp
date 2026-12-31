@@ -141,7 +141,15 @@ struct RuntimeResourcesConfig {
   uint32_t relaunchContext = 0;
   // Reads the current pressure level; Normal without it.
   std::function<MemoryPressure()> memoryPressure;
+  // Only process shutdown interrupts a command already in flight.
   std::function<bool()> cancelled;
+  // During preparation a power change can also prevent the next operation.
+  std::function<bool()> superseded;
+  [[nodiscard]] std::function<bool()> startupCancellation() const {
+    if (!superseded)
+      return cancelled;
+    return [stop = cancelled, stale = superseded] { return (stop && stop()) || stale(); };
+  }
 };
 
 // The model of a start as its files give it, before any weight loads.

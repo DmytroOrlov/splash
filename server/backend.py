@@ -858,10 +858,7 @@ class NativeBackend:
 
     @property
     def max_context(self):
-        power = self.runtime.power
-        if power is not None and power.context:
-            return power.context
-        return self.runtime.capabilities.max_context_tokens
+        return self.runtime.context_limit
 
     def refusal(self, *, inference=True):
         """The error a new request gets now; None while the engine serves."""

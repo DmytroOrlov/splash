@@ -1,19 +1,25 @@
 """The admission boundary precedes every HTTP success byte."""
 
 import json
+import os
 import queue
 import threading
 from unittest import mock
 
 from dev.tests import native_peer
 from dev.tests.server_fixtures import (
+    READY,
+    FakeFactory,
     FakeRuntime,
+    FakeTokenizer,
     HarnessTestCase,
     Plan,
     chat_body,
     judgment_body,
     request_body,
+    wait_until,
 )
+from install import clients, launcher
 from server import protocol as wire
 from server import runtime as engine
 from server import server as api
@@ -273,6 +279,109 @@ class BatteryTests(HarnessTestCase):
         self.assertEqual(runtime.gpu_shares, [75])
         self.assertEqual(runtime.release_calls, 1)
         self.assertFalse(runtime.calls)
+
+    def check_client(self, harness, context, output, fallback="test/cloud#high"):
+        status, _, payload = harness.request("GET", "/v1/models")
+        self.assertEqual(status, 200, payload)
+        models = json.loads(payload)["data"]
+        for model in models:
+            self.assertEqual(model["max_model_len"], context)
+            self.assertEqual(model["context_length"], context)
+        args = launcher.parse_args(
+            ["opencode", "--port", str(harness.server.server_port)]
+        )
+        with (
+            mock.patch.dict(
+                os.environ,
+                {"OPENCODE_CONFIG_CONTENT": json.dumps({"fallback": fallback})},
+                clear=True,
+            ),
+            mock.patch.object(
+                clients, "find_executable", return_value="/fake/opencode"
+            ),
+            mock.patch.object(clients, "probe_major_version", return_value=2),
+            mock.patch.object(launcher.os, "execvpe") as run,
+        ):
+            launcher.coding_client(args)
+            config = json.loads(run.call_args.args[2]["OPENCODE_CONFIG_CONTENT"])
+        self.assertEqual(config["fallback"], fallback)
+        provider = config["provider"]["splash"]
+        self.assertEqual(
+            provider["models"][models[0]["id"]]["limit"],
+            {"context": context, "input": context - output, "output": output},
+        )
+
+    def test_discovery_and_input_validation_use_the_same_plan(self):
+        class Tokens(FakeTokenizer):
+            def __call__(self, text, **kwargs):
+                return {"input_ids": [101] * 9000}
+
+        runtime = FakeRuntime()
+        runtime.power = wire.PowerEvent(wire.PowerState.AVAILABLE, 8192, 1)
+        runtime.status_event = native_peer.status_event(
+            maximum_context_tokens=8192,
+            effective_context_tokens=8192,
+            inference_ready=True,
+            control_ready=True,
+            power={"revision": 1, "state": "ready", "source": "ac"},
+        )
+        harness = self.harness(
+            runtime,
+            tokenizer=Tokens(),
+            max_context=131072,
+            served_model_names=("local",),
+        )
+        self.assertEqual(harness.request("GET", "/ready")[0], 200)
+        snapshot = json.loads(harness.request("GET", "/status")[2])
+        self.assertEqual(snapshot["capabilities"]["max_context_tokens"], 131072)
+        self.assertEqual(snapshot["effective_context_tokens"], 8192)
+        for path in OPENAI[:2]:
+            response, body = self.answer(harness, path)
+            self.assertEqual(response.status, 400, body)
+            self.assertEqual(body["error"]["code"], "context_length_exceeded")
+        self.check_client(harness, 8192, 2048)
+        self.assertFalse(runtime.calls)
+
+    def test_discovery_keeps_only_this_generations_confirmed_context(self):
+        factory = FakeFactory(
+            initial_output=native_peer.serialize_event(READY)
+            + native_peer.serialize_event(
+                wire.PowerEvent(wire.PowerState.BATTERY, 0, 1)
+            )
+        )
+        runtime = engine.MultiplexedRuntime(
+            process_factory=factory, pause_on_battery=True
+        )
+        self.addCleanup(runtime.close)
+        self.assertTrue(runtime.wait_ready(1))
+        harness = self.harness(runtime)
+        self.check_client(harness, 131072, 32768)
+        first = factory.processes[0]
+        first.send(wire.PowerEvent(wire.PowerState.AVAILABLE, 16384, 2))
+        wait_until(lambda: runtime.power.context == 16384)
+        self.check_client(harness, 16384, 4096)
+        first.send(wire.PowerEvent(wire.PowerState.UNKNOWN, 0, 3))
+        wait_until(lambda: runtime.power.state == wire.PowerState.UNKNOWN)
+        self.check_client(harness, 16384, 4096, fallback=None)
+        # Drive relaunch ourselves so the new cold generation is observable.
+        with (
+            mock.patch.object(runtime, "on_engine_failure", None),
+            mock.patch.object(runtime._crash_trace, "dump"),
+        ):
+            first.kill()
+            self.assertTrue(runtime.wait_ready(1))
+        self.check_client(harness, 131072, 32768)
+        factory.processes[1].send(wire.PowerEvent(wire.PowerState.AVAILABLE, 8192, 2))
+        wait_until(lambda: runtime.power.context == 8192)
+        self.check_client(harness, 8192, 2048)
+        self.assertEqual(len(factory.processes), 2)
+
+    def test_discovery_with_fixed_context_and_without_power_control(self):
+        for power in (None, wire.PowerEvent(wire.PowerState.AVAILABLE, 8192, 1)):
+            runtime = FakeRuntime()
+            runtime.power = power
+            self.check_client(self.harness(runtime, max_context=8192), 8192, 2048)
+            self.assertFalse(runtime.calls)
 
     def test_old_status_after_power_cycle_cannot_replace_a_newer_sample(self):
         runtime = FakeRuntime()

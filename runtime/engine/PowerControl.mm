@@ -88,7 +88,7 @@ void PowerControl::stop() {
     return;
   config_.gate->stop();
   worker_.reset();
-  install_ = {};
+  candidate_ = {};
   // Restore the ordinary completion path for the shutdown flush. Retained callbacks can
   // outlive the loop through the cache; their final release must not call a stopped owner.
   if (loop_.core_)
@@ -296,12 +296,25 @@ void PowerControl::finish() {
       phase_ = PowerPhase::Suspended;
     thaw();
     break;
-  case Task::Load:
+  case Task::Load: {
+    auto candidate = std::exchange(candidate_, {});
     if (config_.gate->read() != attempt_) {
-      start(Task::Discard, [candidate = std::move(install_)] {});
+      start(Task::Discard, [candidate = std::move(candidate)] {});
       break;
     }
-    std::exchange(install_, {})();
+    if (!candidate.install || !candidate.beginServing)
+      throw std::logic_error("incomplete cold load on current power");
+    candidate.install();
+    // From this point the graph survives further edges. Keep admission closed and
+    // status available while the worker closes the startup claim and syncs the marks.
+    if (config_.capture)
+      config_.capture();
+    borrowed_ = true;
+    start(Task::Activate, std::move(candidate.beginServing));
+    break;
+  }
+  case Task::Activate:
+    thaw();
     resume();
     break;
   case Task::Discard:
@@ -326,7 +339,7 @@ void PowerControl::restore(Observation observed) {
     phase_ = PowerPhase::Restoring;
     if (!loop_.core_) {
       start(Task::Load, [this, observed] {
-        install_ = config_.load([gate = config_.gate, observed] { return gate->read() != observed; });
+        candidate_ = config_.load([gate = config_.gate, observed] { return gate->read() != observed; });
       });
       return;
     }
